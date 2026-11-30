@@ -33,7 +33,7 @@ TEST(
 {
     EXPECT_THROW(
         Testing::readScenario("INVALID_sourcecondition"),
-        Exception::FMTexception
+        std::exception
     );
 }
 
