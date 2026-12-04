@@ -30,7 +30,7 @@
     "onnx": {
       "description": "ONNX Runtime support",
       "dependencies": [
-        "onnxruntime-gpu"
+        "onnxruntime"
       ]
     }
   },
