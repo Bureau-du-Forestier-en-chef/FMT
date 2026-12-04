@@ -60,7 +60,7 @@ jobs:
       - name: Upload Internal MOSEK Release Assets
         uses: softprops/action-gh-release@v2
         with:
-          repository: your-org/FMT-internal-releases
+          repository: Bureau-du-Forestier-en-chef/FMT-internal-releases
           token: ${{ secrets.INTERNAL_RELEASE_TOKEN }}
           tag_name: ${{ github.event.inputs.tag || github.ref_name }}
           fail_on_unmatched_files: true
