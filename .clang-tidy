@@ -17,7 +17,7 @@ Checks: >
 
 WarningsAsErrors: ''
 
-HeaderFilterRegex: '^.*[\\/](Include|Source|UI[\\/]Source|Excel[\\/]Source)[\\/].*$'
+HeaderFilterRegex: '^.*[\\/](Include|Source|Tests|UI[\\/]Source|Excel[\\/]Source)[\\/].*$'
 
 CheckOptions:
   - key: modernize-loop-convert.MaxCopySize

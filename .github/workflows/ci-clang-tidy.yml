@@ -5,6 +5,7 @@ on:
     branches:
       - master
       - dev
+      - chore/430-clang-tidy-tests
 
   pull_request:
     branches:
@@ -68,13 +69,23 @@ jobs:
             -DCMAKE_CXX_COMPILER_LAUNCHER=sccache ^
             -DCMAKE_BUILD_TYPE=Release ^
             -DCMAKE_EXPORT_COMPILE_COMMANDS=ON ^
-            -DWITHOUT_TESTS=true ^
+            -DWITHOUT_TESTS=false ^
             -DVCPKG_MANIFEST_MODE=ON ^
             -DVCPKG_MANIFEST_FEATURES=onnx ^
             -DCMAKE_TOOLCHAIN_FILE="%VCPKG_ROOT%\scripts\buildsystems\vcpkg.cmake" ^
             -DVCPKG_TARGET_TRIPLET=x64-windows
 
-      - name: Run clang-tidy
+      - name: Verify test translation units in compilation database
+        shell: pwsh
+        run: |
+          $database = Get-Content "build/clang/compile_commands.json" -Raw | ConvertFrom-Json
+          $testEntries = @($database | Where-Object { $_.file -match '[\\\\/]+Tests[\\\\/] ' -or $_.file -match '[\\\\/]+Tests[\\\\/]' })
+          if ($testEntries.Count -eq 0) {
+            throw "No C++ test translation units were found in build/clang/compile_commands.json."
+          }
+          Write-Host "Found $($testEntries.Count) C++ test translation units in the compilation database."
+
+      - name: Run clang-tidy on production and test sources
         shell: cmd
         run: |
           call tools\build\clang-tidy-check.bat

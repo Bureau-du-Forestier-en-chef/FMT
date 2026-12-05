@@ -5,6 +5,7 @@ on:
     branches:
       - master
       - dev
+      - chore/430-clang-tidy-tests
 
   pull_request:
     branches:
