@@ -79,11 +79,27 @@ jobs:
         shell: pwsh
         run: |
           $database = Get-Content "build/clang/compile_commands.json" -Raw | ConvertFrom-Json
-          $testEntries = @($database | Where-Object { $_.file -match '[\\\\/]+Tests[\\\\/] ' -or $_.file -match '[\\\\/]+Tests[\\\\/]' })
-          if ($testEntries.Count -eq 0) {
-            throw "No C++ test translation units were found in build/clang/compile_commands.json."
+          $testFiles = @(Get-ChildItem -LiteralPath "Tests" -Recurse -File -Include *.cpp,*.cxx,*.cc)
+          $compiledFiles = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+
+          foreach ($entry in $database) {
+            $sourceFile = $entry.file
+            if (-not [System.IO.Path]::IsPathRooted($sourceFile)) {
+              $sourceFile = Join-Path $entry.directory $sourceFile
+            }
+            $fullPath = [System.IO.Path]::GetFullPath($sourceFile)
+            if ($fullPath -match '[/\\]Tests[/\\]') {
+              [void]$compiledFiles.Add($fullPath)
+            }
           }
-          Write-Host "Found $($testEntries.Count) C++ test translation units in the compilation database."
+
+          $missing = @($testFiles | Where-Object { -not $compiledFiles.Contains([System.IO.Path]::GetFullPath($_.FullName)) })
+          if ($missing.Count -gt 0) {
+            $missing | ForEach-Object { Write-Error "Missing compilation command: $($_.FullName)" }
+            throw "$($missing.Count) C++ test files are missing from compile_commands.json."
+          }
+
+          Write-Host "Verified all $($testFiles.Count) C++ test translation units in compile_commands.json."
 
       - name: Run clang-tidy on production and test sources
         shell: cmd
