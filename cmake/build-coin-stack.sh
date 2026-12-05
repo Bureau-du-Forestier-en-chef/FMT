@@ -24,13 +24,26 @@ COINUTILS_COMMIT="aae9b0b807a920c41d7782d7bf2775afb17a12c6"
 OSI_COMMIT="79167ab9a4487b5a1f88ec4fdfd4ed529a1c31ff"
 CLP_COMMIT="5315ef2e93f5f532a600e16ab604ac439a416e59"
 
+# HiGHS is a plain CMake project (MIT license). It is built as a static library
+# (including its "extras", BUILD_SHARED_EXTRAS_LIB=OFF) so that no extra DLL has
+# to be shipped with FMT.
+HIGHS_VERSION="v1.16.0"
+HIGHS_COMMIT="f3f113d230429a8c0014b12ab0dd1a3847e58c55"
+
 COINUTILS_SOURCE="$SOURCES/CoinUtils"
 OSI_SOURCE="$SOURCES/Osi"
 CLP_SOURCE="$SOURCES/Clp"
+HIGHS_SOURCE="$SOURCES/HiGHS"
+HIGHS_BUILD="$SOURCES/HiGHS-build"
 
 for cmd in basename find git grep make pkg-config sed sort tail; do
     command -v "$cmd" >/dev/null 2>&1 || fail "Required command not found: $cmd"
 done
+
+# FindOSI.cmake passes the CMake that drives the configure step; fall back to
+# the one of the PATH when the script is run by hand.
+CMAKE_BIN="${CMAKE_BIN:-cmake}"
+command -v "$CMAKE_BIN" >/dev/null 2>&1 || fail "Required command not found: $CMAKE_BIN (HiGHS is built with CMake)"
 
 CC_PATH="$RTOOLS_ROOT/bin/gcc"
 CXX_PATH="$RTOOLS_ROOT/bin/g++"
@@ -129,6 +142,24 @@ clone_exact() {
     test "$(git -C "$dir" rev-parse HEAD)" = "$commit" || fail "Unexpected commit in $dir"
 }
 
+# CMake is a native Windows program: it needs Windows-style paths, and the
+# compilers with their .exe suffix.
+to_native() {
+    if command -v cygpath >/dev/null 2>&1; then
+        cygpath -m "$1"
+    else
+        printf '%s\n' "$1"
+    fi
+}
+
+to_native_exe() {
+    if test -f "$1.exe"; then
+        to_native "$1.exe"
+    else
+        to_native "$1"
+    fi
+}
+
 patch_dependency_names() {
     local dir="$1" file
     while IFS= read -r file; do
@@ -207,7 +238,59 @@ export CPPFLAGS="$COINUTILS_CFLAGS $OSI_CFLAGS $GLPK_CFLAGS" CFLAGS="-O2 -DNDEBU
 make -j"$JOBS"
 make install
 
-for lib in libCoinUtils.a libOsi.a libOsiClp.a libOsiGlpk.a libClp.a; do
+log "Build HiGHS $HIGHS_VERSION"
+clone_exact https://github.com/ERGO-Code/HiGHS.git "$HIGHS_SOURCE" "$HIGHS_COMMIT"
+
+# Read the help first: "cmake --help | grep -q" would fail under pipefail when
+# grep exits early and cmake receives SIGPIPE.
+CMAKE_HELP="$("$CMAKE_BIN" --help 2>/dev/null || true)"
+HIGHS_GENERATOR="Unix Makefiles"
+case "$CMAKE_HELP" in
+    *"MSYS Makefiles"*) HIGHS_GENERATOR="MSYS Makefiles" ;;
+esac
+echo "HiGHS generator: $HIGHS_GENERATOR"
+
+# The flags exported for the autotools builds above (-std=gnu++14, CPPFLAGS...)
+# must not leak into HiGHS, which sets its own C++ standard. HIGHSINT64 stays
+# OFF: FMT needs HighsInt to be a 32-bit int, like CoinBigIndex. ZLIB is OFF
+# because FMT does not read compressed models and it saves a static dependency.
+env -u CPPFLAGS -u CFLAGS -u CXXFLAGS -u LDFLAGS \
+    "$CMAKE_BIN" \
+        -S "$(to_native "$HIGHS_SOURCE")" \
+        -B "$(to_native "$HIGHS_BUILD")" \
+        -G "$HIGHS_GENERATOR" \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX="$(to_native "$PREFIX")" \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DCMAKE_C_COMPILER="$(to_native_exe "$CC_PATH")" \
+        -DCMAKE_CXX_COMPILER="$(to_native_exe "$CXX_PATH")" \
+        -DCMAKE_AR="$(to_native_exe "$AR_PATH")" \
+        -DCMAKE_RANLIB="$(to_native_exe "$RANLIB_PATH")" \
+        -DBUILD_SHARED_LIBS=OFF \
+        -DBUILD_SHARED_EXTRAS_LIB=OFF \
+        -DBUILD_CXX_EXE=OFF \
+        -DBUILD_EXAMPLES=OFF \
+        -DBUILD_TESTING=OFF \
+        -DFAST_BUILD=ON \
+        -DHIGHSINT64=OFF \
+        -DHIPO=OFF \
+        -DZLIB=OFF
+"$CMAKE_BIN" --build "$(to_native "$HIGHS_BUILD")" --parallel "$JOBS"
+"$CMAKE_BIN" --install "$(to_native "$HIGHS_BUILD")"
+
+HIGHS_HEADER="$PREFIX/include/highs/Highs.h"
+HIGHS_CONFIG_HEADER="$PREFIX/include/highs/HConfig.h"
+test -f "$HIGHS_HEADER" || fail "HiGHS did not install $HIGHS_HEADER"
+test -f "$HIGHS_CONFIG_HEADER" || fail "HiGHS did not install $HIGHS_CONFIG_HEADER"
+test -f "$PREFIX/lib/libhighs.a" || fail "HiGHS did not install libhighs.a"
+# With BUILD_SHARED_EXTRAS_LIB=OFF the extras are a static library that must be
+# linked after libhighs.a (highs.pc lists it as Libs.private).
+test -f "$PREFIX/lib/libhighs_extras.a" || fail "HiGHS did not install libhighs_extras.a"
+if grep -q '^#define HIGHSINT64' "$HIGHS_CONFIG_HEADER"; then
+    fail "HiGHS was built with 64-bit indices (HIGHSINT64); FMT needs a 32-bit HighsInt"
+fi
+
+for lib in libCoinUtils.a libOsi.a libOsiClp.a libOsiGlpk.a libClp.a libhighs.a libhighs_extras.a; do
     test -f "$PREFIX/lib/$lib" || fail "Final library missing: $PREFIX/lib/$lib"
 done
 
@@ -215,6 +298,8 @@ done
     echo "CoinUtilsCommit=$COINUTILS_COMMIT"
     echo "OsiCommit=$OSI_COMMIT"
     echo "ClpCommit=$CLP_COMMIT"
+    echo "HighsVersion=$HIGHS_VERSION"
+    echo "HighsCommit=$HIGHS_COMMIT"
     echo "WithMosek=$WITH_MOSEK"
     echo "MosekRoot=$MOSEK_ROOT"
     echo "MosekLibraryName=$MOSEK_LIBRARY_NAME"
