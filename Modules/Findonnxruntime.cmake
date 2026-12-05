@@ -55,13 +55,11 @@ if(DEFINED VCPKG_TARGET_TRIPLET)
 
     set(onnxruntime_DLLs "")
     if(WIN32)
-        if(CMAKE_BUILD_TYPE MATCHES "Debug")
-            file(GLOB _debug_dlls "${_onnx_search_debug_bin}/*.dll")
-            list(APPEND onnxruntime_DLLs ${_debug_dlls})
-        else()
-            file(GLOB _release_dlls "${_onnx_search_bin}/*.dll")
-            list(APPEND onnxruntime_DLLs ${_release_dlls})
-        endif()
+        # The CPU NuGet package ships release DLLs only. Keep them available
+        # for Debug and multi-configuration generators as well.
+        file(GLOB _release_dlls "${_onnx_search_bin}/*.dll")
+        file(GLOB _debug_dlls "${_onnx_search_debug_bin}/*.dll")
+        list(APPEND onnxruntime_DLLs ${_release_dlls} ${_debug_dlls})
     endif()
 
 else()
