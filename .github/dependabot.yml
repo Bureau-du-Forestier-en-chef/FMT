@@ -1,0 +1,28 @@
+version: 2
+
+updates:
+  # GitHub Actions - master
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+
+  # GitHub Actions - dev
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "dev"
+    schedule:
+      interval: "weekly"
+
+  # vcpkg - master
+  - package-ecosystem: "vcpkg"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+
+  # vcpkg - dev
+  - package-ecosystem: "vcpkg"
+    directory: "/"
+    target-branch: "dev"
+    schedule:
+      interval: "weekly"
