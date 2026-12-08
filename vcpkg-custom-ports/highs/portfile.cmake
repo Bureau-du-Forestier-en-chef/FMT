@@ -7,7 +7,6 @@ vcpkg_from_github(
     PATCHES
         fix-hconfig-path.patch
         fix-cmake-output.patch
-        fix-threads.patch
         fix-compiler.patch
         fix-fast-build-install.patch
 )
