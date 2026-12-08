@@ -1,5 +1,5 @@
-<!-- SPDX-License-Identifier: LiLiQ-R-1.1 -->
 <?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: LiLiQ-R-1.1 -->
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="..\packages\ExcelDna.AddIn.1.9.0\build\ExcelDna.AddIn.props" Condition="Exists('..\packages\ExcelDna.AddIn.1.9.0\build\ExcelDna.AddIn.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
@@ -107,7 +107,6 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
-    <None Include="@FMTEXCEL_SOURCE_DIR@/Resources/.editorconfig" />
     <None Include="@FMTEXCEL_SOURCE_DIR@/Resources/E25F_color.png" />
     <None Include="@FMTEXCEL_SOURCE_DIR@/Resources/E31B_color.png" />
     <None Include="@FMTEXCEL_SOURCE_DIR@/Resources/274C_color.png" />
@@ -137,10 +136,8 @@
   <ItemGroup>
     <None Include="@FMTEXCEL_SOURCE_DIR@/Resources/2753_color.png" />
   </ItemGroup>
-  <ItemGroup>
-    
-  </ItemGroup>
-  <ItemGroup>
+
+<ItemGroup>
     <None Include="@FMTEXCEL_SOURCE_DIR@/Resources/check.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
