@@ -59,7 +59,7 @@ function(createcppsystemtests)
 	endif(TARGET FMTExcelWrapper)
 
 	#Executables whose rows write into the same output files: their rows never run at the same time
-	set(FMTTESTSsharedoutputs RunPlanningTask AggregateActions ScheduleOperatingAreas WriteAndReadProject)
+	set(FMTTESTSsharedoutputs RunPlanningTask AggregateActions ScheduleOperatingAreas WriteAndReadProject RunOpAreaSchedulerBranchAndBound)
 	FILE(GLOB FMTTESTSfiles ${CMAKE_CURRENT_LIST_DIR}/*.csv)
 	#BFECtests.csv, the private rows, is local and ignored by git. A copy left in Examples/C++/tests, its
 	#folder until phase 6 of the test reorganization (#350), is read in its place, first, as the glob lists it.

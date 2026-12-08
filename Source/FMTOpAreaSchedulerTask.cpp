@@ -1,11 +1,12 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 #ifdef FMTWITHOSI
 #include "FMTOpAreaSchedulerTask.h"
+#include "FMTModelParameters.h"
 #include "FMTYieldParser.h"
 #include "FMTLpModel.h"
 #include "FMTOutputNode.h"
@@ -502,6 +503,11 @@ namespace Parallel
 				{
 					--iterations;
 				}
+			}
+			if (basemodel->getParameter(Models::FMTboolmodelparameters::USE_BRANCH_AND_BOUND)
+				&& actualscheduler->branchNBoundSolve())
+			{
+				evaluateAndCopy();
 			}
 			//setStatus(true);
 		}catch (...)

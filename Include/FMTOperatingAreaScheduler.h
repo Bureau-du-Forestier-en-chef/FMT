@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -55,6 +55,122 @@ namespace Heuristics
 	*/
 	class FMTEXPORT FMTOperatingAreaScheduler : public FMTLpHeuristic
 	{
+	public:
+		// DocString: FMTOperatingAreaScheduler::generateInitialProportionOfSet
+		/**
+		@brief Compute a good proportion of set for the initialSolve, defaulting to 0.25 and decreasing linearly with the scheme complexity to a minimum of 0.01.
+		@return the initial proportion of set.
+		*/
+		double generateInitialProportionOfSet() const;
+		// DocString: FMTOperatingAreaScheduler::empty
+		/**
+		@brief Return true if the operating areas are empty.
+		@return true if the operating areas are empty else false.
+		*/
+		bool empty() const;
+		// DocString: FMTOperatingAreaScheduler::initialSolve
+		/**
+		@brief Solve the heuristic problem until an initial solution is found for each operating area.
+		@return true if an initial solution is found else false.
+		*/
+		bool initialSolve() final;
+		// DocString: FMTOperatingAreaScheduler::branchNBoundSolve
+		/**
+		@brief Solve the problem using branch and bound on the primal formulation, using the heuristic solution as a starting MIP solution when initialSolve has been called.
+		@return true if a solution is found else false.
+		*/
+		bool branchNBoundSolve() final;
+		// DocString: FMTOperatingAreaScheduler::greedyPass
+		/**
+		@brief Do a greedy pass to try to improve the solution.
+		@param[in] initsol the initial solution value.
+		@param[in] iteration the iteration.
+		@return true if the pass improved the solution else false.
+		*/
+		bool greedyPass(const double& initsol, const unsigned int& iteration) final;
+		// DocString: FMTOperatingAreaScheduler::setAsRandom
+		/**
+		@brief Set the randomness member to true.
+		*/
+		void setAsRandom();
+		// DocString: FMTOperatingAreaScheduler::setAsPrimal
+		/**
+		@brief Set the primal member to true.
+		*/
+		void setAsPrimal();
+		// DocString: FMTOperatingAreaScheduler::setProportionOfSet
+		/**
+		@brief Set the allowed proportion of operating area status change before resolving the problem.
+		@param[in] proportion the proportion of set.
+		*/
+		void setProportionOfSet(const double& proportion);
+		// DocString: FMTOperatingAreaScheduler::getSolution
+		/**
+		@brief Return the actual solution as a vector of time yield handlers, one per operating area.
+		@details If a selected mask and base themes are given the returned yield handlers are postsolved.
+		@param[in] yldname the yield name to use.
+		@return the yield handlers.
+		*/
+		std::vector<Core::FMTTimeYieldHandler> getSolution(	const std::string& yldname) const;
+		// DocString: FMTOperatingAreaScheduler::getLevelSolution
+		/**
+		@brief Return the lower bounds of the solution for each operating area as two outputs: the level and the variable output to bound to.
+		@param[in] outputname the output name.
+		@param[in] aggregate the aggregate.
+		@param[in] outputid the output id.
+		@return the level solution outputs.
+		*/
+		std::vector<Core::FMTOutput>getLevelSolution(const std::string& outputname,const std::string& aggregate,int outputid) const;
+		// DocString: FMTOperatingAreaScheduler(const std::vector<FMTOperatingArea>,const Graph::FMTGraph,const Models::FMTModel,const Core::FMTOutputNode,std::shared_ptr<OsiSolverInterface>,const Models::FMTSolverInterface,size_t lseed,double proportionofset,bool userandomness,bool copysolver)
+		/**
+		@brief Main constructor for FMTOperatingAreaScheduler, taking the information coming from a FMTLpModel.
+		@details Constructing the scheduler copies the solver interface when copysolver is true; after construction the scheduler no longer needs the FMTLpModel.
+		@param[in] loperatingareas the operating areas.
+		@param[in] maingraph the main graph.
+		@param[in] model the model.
+		@param[in] target the output node.
+		@param[in,out] basesolve the base solver.
+		@param[in] lseed the seed.
+		@param[in] proportionofset the proportion of set.
+		@param[in] userandomness if true uses randomness.
+		@param[in] copysolver if true copies the solver.
+		*/
+		FMTOperatingAreaScheduler(const std::vector<FMTOperatingAreaScheme>& loperatingareas,
+			const Graph::FMTGraph<Graph::FMTVertexProperties, Graph::FMTEdgeProperties>& maingraph,
+			const Models::FMTModel& model,
+			const Core::FMTOutputNode& target,
+			Models::FMTLpSolver& basesolve, size_t lseed = 0,
+			double proportionofset = 0.25, bool userandomness = false, bool copysolver = true);
+		// DocString: FMTOperatingAreaScheduler()
+		/**
+		@brief Default constructor for FMTOperatingAreaScheduler.
+		*/
+		FMTOperatingAreaScheduler()=default;
+		// DocString: FMTOperatingAreaScheduler(const FMToperatingareaheuristic&)
+		/**
+		@brief Copy constructor for FMTOperatingAreaScheduler.
+		@param[in] rhs the FMTOperatingAreaScheduler to copy.
+		*/
+		FMTOperatingAreaScheduler(const FMTOperatingAreaScheduler& rhs);
+		// DocString: FMTOperatingAreaScheduler(const FMToperatingareaheuristic&&)
+		/**
+		@brief Move constructor for FMTOperatingAreaScheduler.
+		@param[in,out] rhs the FMTOperatingAreaScheduler to move from.
+		*/
+		FMTOperatingAreaScheduler(FMTOperatingAreaScheduler&& rhs)=default;
+		// DocString: FMTOperatingAreaScheduler::operator=
+		/**
+		@brief Copy assignment operator for FMTOperatingAreaScheduler.
+		@param[in] rhs the FMTOperatingAreaScheduler to copy.
+		@return a reference to this FMTOperatingAreaScheduler.
+		*/
+		FMTOperatingAreaScheduler& operator = (const FMTOperatingAreaScheduler& rhs);
+		// DocString: ~FMTOperatingAreaScheduler()
+		/**
+		@brief Destructor for FMTOperatingAreaScheduler.
+		*/
+		~FMTOperatingAreaScheduler() override;	protected:
+	private:
 		// DocString: FMToperatingareaheuristic::save
 		/**
 		@brief Serialize the FMTOperatingAreaScheduler for multiprocessing across multiple cpus (pickle in Python).
@@ -261,121 +377,7 @@ namespace Heuristics
 		@brief Get back to the base form of the formulation by releasing all the bounds and resolving when setting the initial solution fails.
 		*/
 		void resetBaseInitialSolution();
-	public:
-		// DocString: FMTOperatingAreaScheduler::generateInitialProportionOfSet
-		/**
-		@brief Compute a good proportion of set for the initialSolve, defaulting to 0.25 and decreasing linearly with the scheme complexity to a minimum of 0.01.
-		@return the initial proportion of set.
-		*/
-		double generateInitialProportionOfSet() const;
-		// DocString: FMTOperatingAreaScheduler::empty
-		/**
-		@brief Return true if the operating areas are empty.
-		@return true if the operating areas are empty else false.
-		*/
-		bool empty() const;
-		// DocString: FMTOperatingAreaScheduler::initialSolve
-		/**
-		@brief Solve the heuristic problem until an initial solution is found for each operating area.
-		@return true if an initial solution is found else false.
-		*/
-		bool initialSolve() final;
-		// DocString: FMTOperatingAreaScheduler::branchNBoundSolve
-		/**
-		@brief Solve the problem using branch and bound on the primal formulation, using the heuristic solution as a starting MIP solution when initialSolve has been called.
-		@return true if a solution is found else false.
-		*/
-		bool branchNBoundSolve() final;
-		// DocString: FMTOperatingAreaScheduler::greedyPass
-		/**
-		@brief Do a greedy pass to try to improve the solution.
-		@param[in] initsol the initial solution value.
-		@param[in] iteration the iteration.
-		@return true if the pass improved the solution else false.
-		*/
-		bool greedyPass(const double& initsol, const unsigned int& iteration) final;
-		// DocString: FMTOperatingAreaScheduler::setAsRandom
-		/**
-		@brief Set the randomness member to true.
-		*/
-		void setAsRandom();
-		// DocString: FMTOperatingAreaScheduler::setAsPrimal
-		/**
-		@brief Set the primal member to true.
-		*/
-		void setAsPrimal();
-		// DocString: FMTOperatingAreaScheduler::setProportionOfSet
-		/**
-		@brief Set the allowed proportion of operating area status change before resolving the problem.
-		@param[in] proportion the proportion of set.
-		*/
-		void setProportionOfSet(const double& proportion);
-		// DocString: FMTOperatingAreaScheduler::getSolution
-		/**
-		@brief Return the actual solution as a vector of time yield handlers, one per operating area.
-		@details If a selected mask and base themes are given the returned yield handlers are postsolved.
-		@param[in] yldname the yield name to use.
-		@return the yield handlers.
-		*/
-		std::vector<Core::FMTTimeYieldHandler> getSolution(	const std::string& yldname) const;
-		// DocString: FMTOperatingAreaScheduler::getLevelSolution
-		/**
-		@brief Return the lower bounds of the solution for each operating area as two outputs: the level and the variable output to bound to.
-		@param[in] outputname the output name.
-		@param[in] aggregate the aggregate.
-		@param[in] outputid the output id.
-		@return the level solution outputs.
-		*/
-		std::vector<Core::FMTOutput>getLevelSolution(const std::string& outputname,const std::string& aggregate,int outputid) const;
-		// DocString: FMTOperatingAreaScheduler(const std::vector<FMTOperatingArea>,const Graph::FMTGraph,const Models::FMTModel,const Core::FMTOutputNode,std::shared_ptr<OsiSolverInterface>,const Models::FMTSolverInterface,size_t lseed,double proportionofset,bool userandomness,bool copysolver)
-		/**
-		@brief Main constructor for FMTOperatingAreaScheduler, taking the information coming from a FMTLpModel.
-		@details Constructing the scheduler copies the solver interface when copysolver is true; after construction the scheduler no longer needs the FMTLpModel.
-		@param[in] loperatingareas the operating areas.
-		@param[in] maingraph the main graph.
-		@param[in] model the model.
-		@param[in] target the output node.
-		@param[in,out] basesolve the base solver.
-		@param[in] lseed the seed.
-		@param[in] proportionofset the proportion of set.
-		@param[in] userandomness if true uses randomness.
-		@param[in] copysolver if true copies the solver.
-		*/
-		FMTOperatingAreaScheduler(const std::vector<FMTOperatingAreaScheme>& loperatingareas,
-			const Graph::FMTGraph<Graph::FMTVertexProperties, Graph::FMTEdgeProperties>& maingraph,
-			const Models::FMTModel& model,
-			const Core::FMTOutputNode& target,
-			Models::FMTLpSolver& basesolve, size_t lseed = 0,
-			double proportionofset = 0.25, bool userandomness = false, bool copysolver = true);
-		// DocString: FMTOperatingAreaScheduler()
-		/**
-		@brief Default constructor for FMTOperatingAreaScheduler.
-		*/
-		FMTOperatingAreaScheduler()=default;
-		// DocString: FMTOperatingAreaScheduler(const FMToperatingareaheuristic&)
-		/**
-		@brief Copy constructor for FMTOperatingAreaScheduler.
-		@param[in] rhs the FMTOperatingAreaScheduler to copy.
-		*/
-		FMTOperatingAreaScheduler(const FMTOperatingAreaScheduler& rhs);
-		// DocString: FMTOperatingAreaScheduler(const FMToperatingareaheuristic&&)
-		/**
-		@brief Move constructor for FMTOperatingAreaScheduler.
-		@param[in,out] rhs the FMTOperatingAreaScheduler to move from.
-		*/
-		FMTOperatingAreaScheduler(FMTOperatingAreaScheduler&& rhs)=default;
-		// DocString: FMTOperatingAreaScheduler::operator=
-		/**
-		@brief Copy assignment operator for FMTOperatingAreaScheduler.
-		@param[in] rhs the FMTOperatingAreaScheduler to copy.
-		@return a reference to this FMTOperatingAreaScheduler.
-		*/
-		FMTOperatingAreaScheduler& operator = (const FMTOperatingAreaScheduler& rhs);
-		// DocString: ~FMTOperatingAreaScheduler()
-		/**
-		@brief Destructor for FMTOperatingAreaScheduler.
-		*/
-		~FMTOperatingAreaScheduler() override;
+
 	};
 }
 BOOST_CLASS_EXPORT_KEY(Heuristics::FMTOperatingAreaScheduler)
