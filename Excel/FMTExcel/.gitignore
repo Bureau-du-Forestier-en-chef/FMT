@@ -1,4 +1,4 @@
-/FMTExcel/obj/*
-/FMTExcel/bin/*
-/packages/*
-/.vs/*
+/packages/
+/bin/
+/obj/
+/.vs/
