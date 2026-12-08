@@ -55,7 +55,9 @@ int main(int argc, char* argv[])
 
     // The public TWD_land/cos_pass scenario defines YOUVERT and has an action that uses it.
     const std::string aggregateName("~BFECOPTOUTPUTYOUVERT~");
+    const std::vector<Core::FMTTheme> themes = optimizationModel.getThemes();
     std::vector<Core::FMTAction> actions;
+    std::vector<std::string> operatingAreaAttributes;
     bool foundYouvertAction = false;
     for (Core::FMTAction action : optimizationModel.getActions())
     {
@@ -71,6 +73,23 @@ int main(int argc, char* argv[])
                     "RunOpAreaSchedulerBranchAndBound", __LINE__, primaryLocation);
             }
             action.pushAggregate(aggregateName);
+
+            // Only create operating areas for masks whose specifications actually use YOUVERT.
+            for (const auto& specification : action)
+            {
+                const std::vector<std::string>& yields = specification.second.getYlds();
+                if (std::find(yields.begin(), yields.end(), "YOUVERT") == yields.end())
+                {
+                    continue;
+                }
+                const std::string& attribute = specification.first.getAttribute(themes.at(0));
+                if (attribute != "NA" &&
+                    std::find(operatingAreaAttributes.begin(), operatingAreaAttributes.end(), attribute)
+                        == operatingAreaAttributes.end())
+                {
+                    operatingAreaAttributes.push_back(attribute);
+                }
+            }
         }
         actions.push_back(action);
     }
@@ -83,19 +102,22 @@ int main(int argc, char* argv[])
     }
     optimizationModel.setActions(actions);
 
-    const std::vector<Core::FMTTheme> themes = optimizationModel.getThemes();
+    if (operatingAreaAttributes.empty())
+    {
+        Exception::FMTFreeExceptionHandler().raise(
+            Exception::FMTexc::FMTfunctionfailed,
+            "The test scenario must define a usable operating-area mask for YOUVERT",
+            "RunOpAreaSchedulerBranchAndBound", __LINE__, primaryLocation);
+    }
+
     const std::vector<std::string> wildcardMask(themes.size(), "?");
     const Core::FMTOutputNode outputNode(Core::FMTMask(wildcardMask, themes), aggregateName);
 
-    // Build non-adjacent operating areas on the first static theme; no private shapefile is needed.
+    // Build non-overlapping operating areas from the actual YOUVERT specifications.
     std::vector<Heuristics::FMTOperatingAreaScheme> operatingAreas;
     const int startingPeriod = optimizationModel.getParameter(Models::FMTintmodelparameters::UPDATE);
-    for (const std::string& attribute : themes.at(0).getAttributes("?", false))
+    for (const std::string& attribute : operatingAreaAttributes)
     {
-        if (attribute == "NA")
-        {
-            continue;
-        }
         std::vector<std::string> mask(themes.size(), "?");
         mask.at(0) = attribute;
         const Core::FMTMask operatingAreaMask(mask, themes);
