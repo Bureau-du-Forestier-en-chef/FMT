@@ -2,17 +2,20 @@
 
 ## vcpkg package and version
 
-The root manifest installs the `highs` port and pins it to **1.6.0#2**. FMT keeps
-the existing `builtin-baseline` unchanged, avoiding upgrades to unrelated
-dependencies.
+The root manifest installs the `highs` port through the repository's configured
+`vcpkg-custom-ports` overlay. The overlay fetches the pinned upstream HiGHS
+source tag `v1.6.0` and verifies it with a SHA512 checksum. The overlay port
+also records its local port revision in `vcpkg-custom-ports/highs/vcpkg.json`.
 
-FMT carries a small overlay port in `vcpkg-custom-ports/highs`. The upstream
-HiGHS 1.6.0 port builds with `FAST_BUILD=ON`, but that build path installs the
-headers and CMake config without installing/exporting the `highs` library target.
-The overlay adds the missing target install/export rules and makes the exported
-target find its ZLIB and Threads dependencies. The source version and upstream
-port patches otherwise follow the vcpkg port at the repository's existing
-builtin baseline.
+FMT keeps the existing `builtin-baseline` unchanged. This avoids upgrading
+unrelated registry dependencies. vcpkg resolves overlay ports before registry
+version resolution, so the HiGHS overlay itself—not a top-level version
+override—is the source of the selected HiGHS port.
+
+The upstream HiGHS 1.6.0 port builds with `FAST_BUILD=ON`, but that build path
+installs its headers and CMake config without installing/exporting the `highs`
+library target. FMT's overlay adds the missing target install/export rules and
+makes the exported target find its ZLIB and Threads dependencies.
 
 HiGHS is installed as a manifest dependency, but FMT does not link it by default.
 The CMake option `FMT_WITH_HIGHS` is opt-in and defaults to `OFF`. Enable it with:

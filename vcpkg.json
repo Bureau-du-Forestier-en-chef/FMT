@@ -37,7 +37,6 @@
   },
   "builtin-baseline": "13766fcd1292a973fea53fba731a0fb90c7ee310",
   "overrides": [
-    {"name": "highs", "version": "1.6.0#2"},
    {"name":"coin-or-osi","version":"2023-02-01"},
     {"name":"coinutils","version":"2023-02-02"},
     {
