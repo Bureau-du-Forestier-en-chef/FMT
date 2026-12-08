@@ -18,6 +18,8 @@ project(FMT VERSION 1.5.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 
+option(FMT_WITH_HIGHS "Enable the optional HiGHS solver dependency" OFF)
+
 string(TIMESTAMP DATE "%Y-%m-%d")
 string(TIMESTAMP TIME "%H:%M:%S")
 message("On ${DATE} at ${TIME}")
@@ -212,7 +214,7 @@ endif(DEFINED PYTHON_DIR OR DEFINED R_DIR)
 
 SetBinaryLocation(FMT)
 
-list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_LIST_DIR}/modules)
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}/Modules")
 
 if (DEFINED ONNXR_DIR)
 	find_package(onnxruntime)
@@ -659,6 +661,85 @@ if (DEFINED ENV{OSI_DIR})
 		message("Get OSI and CLP throught CBC project: (https://github.com/coin-or/Cbc)")
 	endif(OSI_FOUND)
 endif(DEFINED ENV{OSI_DIR})
+
+# HiGHS is installed by the vcpkg manifest, but FMT only links it when explicitly requested.
+if(FMT_WITH_HIGHS)
+	if(NOT OSI_FOUND)
+		message(FATAL_ERROR
+			"FMT_WITH_HIGHS requires the COIN-OR Osi/CoinUtils stack. "
+			"Configure with the vcpkg manifest and ensure FindOSI succeeds.")
+	endif()
+
+	# HiGHS 1.6.0's package config uses FAST_BUILD to select the exported target.
+	# The vcpkg port builds with FAST_BUILD=ON; keep that setting local to find_package.
+	if(DEFINED FAST_BUILD)
+		set(_FMT_HIGHS_FAST_BUILD_WAS_DEFINED TRUE)
+		set(_FMT_HIGHS_PREVIOUS_FAST_BUILD "${FAST_BUILD}")
+	else()
+		set(_FMT_HIGHS_FAST_BUILD_WAS_DEFINED FALSE)
+	endif()
+	set(FAST_BUILD ON)
+	find_package(highs CONFIG REQUIRED)
+	if(_FMT_HIGHS_FAST_BUILD_WAS_DEFINED)
+		set(FAST_BUILD "${_FMT_HIGHS_PREVIOUS_FAST_BUILD}")
+	else()
+		unset(FAST_BUILD)
+	endif()
+
+	if(TARGET highs)
+		set(FMT_HIGHS_TARGET highs)
+	elseif(TARGET libhighs)
+		set(FMT_HIGHS_TARGET libhighs)
+	else()
+		message(FATAL_ERROR
+			"HiGHS was found, but its CMake package did not export a highs or libhighs target.")
+	endif()
+
+	# Check both the ABI and the actual link of HiGHS with the installed COIN-OR stack.
+	# This catches accidental 64-bit index builds before the adapter in issue #433 is compiled.
+	include(CheckCXXSourceCompiles)
+	set(_FMT_HIGHS_SAVED_REQUIRED_INCLUDES "${CMAKE_REQUIRED_INCLUDES}")
+	set(_FMT_HIGHS_SAVED_REQUIRED_LIBRARIES "${CMAKE_REQUIRED_LIBRARIES}")
+	set(CMAKE_REQUIRED_INCLUDES "${HIGHS_INCLUDE_DIRS};${OSI_INCLUDE_DIRS}")
+	set(CMAKE_REQUIRED_LIBRARIES "${OSI_LIBRARIES};${OSI_LINKER_FLAGS};${FMT_HIGHS_TARGET}")
+	unset(FMT_HIGHS_STACK_LINKS CACHE)
+	unset(FMT_HIGHS_STACK_LINKS)
+	check_cxx_source_compiles([=[
+#include <type_traits>
+#include <Highs.h>
+#include <CoinTypes.h>
+#include <OsiClpSolverInterface.hpp>
+
+static_assert(std::is_same<HighsInt, int>::value,
+              "HiGHS must use 32-bit indices for the FMT Osi adapter");
+static_assert(std::is_same<CoinBigIndex, int>::value,
+              "CoinUtils must use 32-bit indices for the FMT Osi adapter");
+
+int main()
+{
+    Highs highs;
+    OsiClpSolverInterface osi;
+    (void)highs.clear();
+    return osi.getNumCols();
+}
+]=] FMT_HIGHS_STACK_LINKS)
+	set(CMAKE_REQUIRED_INCLUDES "${_FMT_HIGHS_SAVED_REQUIRED_INCLUDES}")
+	set(CMAKE_REQUIRED_LIBRARIES "${_FMT_HIGHS_SAVED_REQUIRED_LIBRARIES}")
+	unset(_FMT_HIGHS_SAVED_REQUIRED_INCLUDES)
+	unset(_FMT_HIGHS_SAVED_REQUIRED_LIBRARIES)
+
+	if(NOT FMT_HIGHS_STACK_LINKS)
+		message(FATAL_ERROR
+			"HiGHS could not be linked with the installed COIN-OR stack, or its index types "
+			"are incompatible. FMT requires HighsInt == int and CoinBigIndex == int.")
+	endif()
+
+	message(STATUS "HiGHS and COIN-OR link check passed with 32-bit index types")
+	target_include("${HIGHS_INCLUDE_DIRS}")
+	target_lib("${FMT_HIGHS_TARGET}")
+	set(FMTWITHHIGHS "-DFMTWITHHIGHS")
+	add_definitions("${FMTWITHHIGHS}")
+endif()
 
 if (NOT MSVC)
 	#target_link_libraries(FMT "-lbz2")
