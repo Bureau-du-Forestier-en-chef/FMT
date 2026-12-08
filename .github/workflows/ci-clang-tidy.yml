@@ -68,7 +68,6 @@ jobs:
             -DCMAKE_CXX_COMPILER_LAUNCHER=sccache ^
             -DCMAKE_BUILD_TYPE=Release ^
             -DCMAKE_EXPORT_COMPILE_COMMANDS=ON ^
-            -DWITHOUT_TESTS=true ^
             -DVCPKG_MANIFEST_MODE=ON ^
             -DVCPKG_MANIFEST_FEATURES=onnx ^
             -DCMAKE_TOOLCHAIN_FILE="%VCPKG_ROOT%\scripts\buildsystems\vcpkg.cmake" ^
