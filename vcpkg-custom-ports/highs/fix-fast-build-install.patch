@@ -6,8 +6,8 @@ index 74c7f8a..8e4db12 100644
        $<BUILD_INTERFACE:${HIGHS_SOURCE_DIR}/extern/zstr>
      )
      target_link_libraries(highs ZLIB::ZLIB)
--    set(CONF_DEPENDENCIES "include(CMakeFindDependencyMacro)\\nfind_dependency(ZLIB)")
-+    set(CONF_DEPENDENCIES "include(CMakeFindDependencyMacro)\\nfind_dependency(ZLIB)\\nfind_dependency(Threads)")
+-    set(CONF_DEPENDENCIES "include(CMakeFindDependencyMacro)\nfind_dependency(ZLIB)")
++    set(CONF_DEPENDENCIES "include(CMakeFindDependencyMacro)\nfind_dependency(ZLIB)\nfind_dependency(Threads)")
    endif()
  
    # # on UNIX system the 'lib' prefix is automatically added
