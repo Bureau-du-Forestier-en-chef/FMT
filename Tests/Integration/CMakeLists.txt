@@ -16,3 +16,7 @@ include("${CMAKE_CURRENT_LIST_DIR}/Parser/CMakeLists.txt")
 include("${CMAKE_CURRENT_LIST_DIR}/Models/CMakeLists.txt")
 include("${CMAKE_CURRENT_LIST_DIR}/Serialization/CMakeLists.txt")
 include("${CMAKE_CURRENT_LIST_DIR}/Parallel/CMakeLists.txt")
+
+if(FMTWITHONNXR)
+	include("${CMAKE_CURRENT_LIST_DIR}/ONNXRuntime/CMakeLists.txt")
+endif()

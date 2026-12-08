@@ -30,6 +30,7 @@ for /R Source %%f in (*.cpp) do (
  )
 )
 
+
 for /R Tests\Integration %%f in (*.cpp) do (
  echo.
  echo ===== %%f =====
@@ -62,6 +63,7 @@ for /R Tests\Unit %%f in (*.cpp) do (
   set FAILED=1
  )
 )
+
 
 echo.
 
