@@ -83,7 +83,14 @@ int main(int argc, char* argv[])
                     continue;
                 }
                 const std::string& attribute = specification.first.getAttribute(themes.at(0));
-                if (attribute != "NA" &&
+                if (attribute == "?")
+                {
+                    // A wildcard covers every narrower first-theme mask.
+                    operatingAreaAttributes.assign(1, "?");
+                }
+                else if (attribute != "NA" &&
+                    std::find(operatingAreaAttributes.begin(), operatingAreaAttributes.end(), "?")
+                        == operatingAreaAttributes.end() &&
                     std::find(operatingAreaAttributes.begin(), operatingAreaAttributes.end(), attribute)
                         == operatingAreaAttributes.end())
                 {
