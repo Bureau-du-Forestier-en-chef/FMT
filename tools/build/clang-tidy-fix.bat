@@ -19,22 +19,48 @@ echo Fixing source files
 echo ==========================================
 echo.
 
-for /R Source %%f in (*.cpp *.cxx *.cc) do (
-    echo.
-    echo ===== FIXING %%f =====
-    clang-tidy "%%f" -p "%BUILD_DIR%" --fix --quiet
+for /R Source %%f in (*.cpp) do (
+ echo.
+ echo ===== %%f =====
+ clang-tidy "%%f" -p "%BUILD_DIR%" --fix  --quiet
+ if errorlevel 1 (
+  echo.
+  echo ERROR while processing %%f
+  set FAILED=1
+ )
 )
 
-for /R UI\Source %%f in (*.cpp *.cxx *.cc) do (
-    echo.
-    echo ===== FIXING %%f =====
-    clang-tidy "%%f" -p "%BUILD_DIR%" --fix --quiet
+for /R Tests\Integration %%f in (*.cpp) do (
+ echo.
+ echo ===== %%f =====
+ clang-tidy "%%f" -p "%BUILD_DIR%" --fix  --quiet
+ if errorlevel 1 (
+  echo.
+  echo ERROR while processing %%f
+  set FAILED=1
+ )
 )
 
-for /R Excel\Source %%f in (*.cpp *.cxx *.cc) do (
-    echo.
-    echo ===== FIXING %%f =====
-    clang-tidy "%%f" -p "%BUILD_DIR%" --fix --quiet
+for /R Tests\System\Cpp %%f in (*.cpp) do (
+ echo.
+ echo ===== %%f =====
+ clang-tidy "%%f" -p "%BUILD_DIR%" --fix  --quiet
+ if errorlevel 1 (
+  echo.
+  echo ERROR while processing %%f
+  set FAILED=1
+ )
+)
+
+for /R Tests\Unit %%f in (*.cpp) do (
+ echo.
+ echo ===== %%f =====
+ clang-tidy "%%f" -p "%BUILD_DIR%" --fix  --quiet
+ if errorlevel 1 (
+  echo.
+  echo ERROR while processing %%f
+  set FAILED=1
+ )
 )
 
 echo.
@@ -46,6 +72,7 @@ echo.
 
 
 cmake --build "%BUILD_DIR%"
+
 
 
 if errorlevel 1 (
@@ -62,6 +89,6 @@ echo ==========================================
 echo.
 
 popd
-pause
+
 
 

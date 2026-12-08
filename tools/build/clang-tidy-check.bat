@@ -19,45 +19,47 @@ echo ==========================================
 echo.
 
 for /R Source %%f in (*.cpp) do (
-
-    echo.
-    echo ===== %%f =====
-
-    clang-tidy "%%f" -p "%BUILD_DIR%" --quiet
-
-    if errorlevel 1 (
-        echo.
-        echo ERROR while processing %%f
-        set FAILED=1
-    )
+ echo.
+ echo ===== %%f =====
+ clang-tidy "%%f" -p "%BUILD_DIR%" --quiet
+ if errorlevel 1 (
+  echo.
+  echo ERROR while processing %%f
+  set FAILED=1
+ )
 )
 
-for /R UI\Source %%f in (*.cpp) do (
-
-    echo.
-    echo ===== %%f =====
-
-    clang-tidy "%%f" -p "%BUILD_DIR%" --quiet
-
-    if errorlevel 1 (
-        echo.
-        echo ERROR while processing %%f
-        set FAILED=1
-    )
+for /R Tests\Integration %%f in (*.cpp) do (
+ echo.
+ echo ===== %%f =====
+ clang-tidy "%%f" -p "%BUILD_DIR%" --quiet
+ if errorlevel 1 (
+  echo.
+  echo ERROR while processing %%f
+  set FAILED=1
+ )
 )
 
-for /R Excel\Source %%f in (*.cpp) do (
+for /R Tests\System\Cpp %%f in (*.cpp) do (
+ echo.
+ echo ===== %%f =====
+ clang-tidy "%%f" -p "%BUILD_DIR%" --quiet
+ if errorlevel 1 (
+  echo.
+  echo ERROR while processing %%f
+  set FAILED=1
+ )
+)
 
-    echo.
-    echo ===== %%f =====
-
-    clang-tidy "%%f" -p "%BUILD_DIR%" --quiet
-
-    if errorlevel 1 (
-        echo.
-        echo ERROR while processing %%f
-        set FAILED=1
-    )
+for /R Tests\Unit %%f in (*.cpp) do (
+ echo.
+ echo ===== %%f =====
+ clang-tidy "%%f" -p "%BUILD_DIR%" --quiet
+ if errorlevel 1 (
+  echo.
+  echo ERROR while processing %%f
+  set FAILED=1
+ )
 )
 
 popd
@@ -75,3 +77,5 @@ echo ==========================================
 echo CLANG-TIDY PASSED
 echo ==========================================
 exit /b 0
+
+
