@@ -8,6 +8,9 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #ifdef FMTWITHOSI
 #include "FMTLpSolver.h"
 #include "OsiSolverInterface.hpp"
+#ifdef FMTWITHHIGHS
+	#include "OsiHiGHSSolverInterface.hpp"
+#endif
 
 #ifdef FMTWITHGLPK
 	#include "OsiGlpkSolverInterface.hpp"
@@ -49,6 +52,11 @@ namespace Models
 			case FMTSolverInterface::CLP:
 				newsolverinterface = std::shared_ptr<OsiClpSolverInterface>(new OsiClpSolverInterface());
 				break;
+			#ifdef FMTWITHHIGHS
+			case FMTSolverInterface::HIGHS:
+				newsolverinterface = std::shared_ptr<OsiHiGHSSolverInterface>(new OsiHiGHSSolverInterface());
+				break;
+			#endif
 			#ifdef  FMTWITHMOSEK
 				case FMTSolverInterface::MOSEK:
 					newsolverinterface = std::shared_ptr<OsiMskSolverInterface>(new OsiMskSolverInterface());
@@ -103,6 +111,7 @@ namespace Models
 		{
        m_solverLogger = rhs.m_solverLogger;
 		solverinterface = copySolverInterface(rhs.solverinterface, rhs.solvertype);
+		passInMessageHandler(*m_solverLogger);
 		//Fix because mosek resolve in the copysolver maybe return an non optimal solution 
 		if(rhs.solverinterface->isProvenOptimal() && !solverinterface->isProvenOptimal())
 		{
@@ -129,8 +138,9 @@ namespace Models
 			matrixcache = rhs.matrixcache;
 			usecache = rhs.usecache;
 			solvertype = rhs.solvertype;
+			m_solverLogger = rhs.m_solverLogger;
 			solverinterface = copySolverInterface(rhs.solverinterface,rhs.solvertype);
-            m_solverLogger = rhs.m_solverLogger;
+			passInMessageHandler(*m_solverLogger);
 			m_ColdStartParameters=rhs.m_ColdStartParameters;
 			m_WarmStartParameters=rhs.m_WarmStartParameters;
 			if(rhs.solverinterface->isProvenOptimal() && !solverinterface->isProvenOptimal())
@@ -610,6 +620,9 @@ namespace Models
 		#ifdef FMTWITHMOSEK
 				Models::FMTSolverInterface::MOSEK,
 		#endif
+		#ifdef FMTWITHHIGHS
+				Models::FMTSolverInterface::HIGHS,
+		#endif
 		};
 	}
 
@@ -620,6 +633,12 @@ namespace Models
 		case Models::FMTSolverInterface::CLP:   return "CLP";
 		case Models::FMTSolverInterface::GLPK:  return "GLPK";
 		case Models::FMTSolverInterface::MOSEK: return "MOSEK";
+		#ifdef FMTWITHHIGHS
+		case Models::FMTSolverInterface::HIGHS: return "HiGHS";
+		#endif
+		#ifdef FMTWITHHIGHS
+		case Models::FMTSolverInterface::HIGHS: return "HiGHS";
+		#endif
 		default:                                return "Unknown Solver";
 		}
 	}

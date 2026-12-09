@@ -56,11 +56,13 @@ jobs:
             -DCMAKE_TOOLCHAIN_FILE="%VCPKG_ROOT%\scripts\buildsystems\vcpkg.cmake" ^
             -DVCPKG_TARGET_TRIPLET=x64-windows ^
             -DVCPKG_MANIFEST_MODE=ON ^
-            -DVCPKG_MANIFEST_FEATURES=onnx ^
+            -DVCPKG_MANIFEST_FEATURES=onnx;highs ^
             "-DCMAKE_CXX_FLAGS_RELEASE=/Od /Ob0 /Zi /DNDEBUG" ^
             "-DCMAKE_SHARED_LINKER_FLAGS_RELEASE=/INCREMENTAL:NO /DEBUG:FULL /PROFILE" ^
             "-DCMAKE_EXE_LINKER_FLAGS_RELEASE=/INCREMENTAL:NO /DEBUG:FULL /PROFILE" ^
             -DINSTALL_TEST_SUITE=none
+
+          findstr /C:"FMT_WITH_HIGHS:INTERNAL=TRUE" build\coverage\CMakeCache.txt >nul || exit /b 1
 
       - name: Build
         run: cmake --build build/coverage --config Release --parallel

@@ -83,6 +83,25 @@ jobs:
           }
           stopifnot(file.exists(file.path(.Library, "Rcpp", "include", "Rcpp.h")))
 
+      - name: Build GoogleTest with the Rtools toolchain
+        env:
+          MSYSTEM: MINGW64
+          CHERE_INVOKING: 1
+        shell: C:\rtools45\usr\bin\bash.exe --login -eo pipefail "{0}"
+        run: |
+          export MINGW_MOUNT_POINT="/x86_64-w64-mingw32.static.posix"
+          export PATH="/x86_64-w64-mingw32.static.posix/bin:/usr/local/bin:/usr/bin:$PATH"
+
+          git clone --depth 1 --branch v1.14.0 https://github.com/google/googletest.git build/googletest
+          cmake -S build/googletest -B build/googletest-build \
+            -G "MSYS Makefiles" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="/x86_64-w64-mingw32.static.posix" \
+            -DBUILD_GMOCK=OFF \
+            -DINSTALL_GTEST=ON
+          cmake --build build/googletest-build --config Release -j 4
+          cmake --install build/googletest-build --config Release
+
       - name: Verify Rtools Toolchain
         shell: C:\rtools45\usr\bin\bash.exe --login -eo pipefail "{0}"
         run: |
@@ -134,8 +153,94 @@ jobs:
             -DCMAKE_BUILD_TYPE=Release \
             -DPARALLEL_TESTS=4 \
             -DENV_PREFIX="x86_64-w64-mingw32.static.posix" \
+            -DGTest_DIR="/x86_64-w64-mingw32.static.posix/lib/cmake/GTest" \
             -DGENERATE_RELEASE_PACKAGE=false \
-            -DWITHOUT_TESTS=false
+            -DWITHOUT_TESTS=false \
+            -DFMT_HIGHS_ONLY_TESTS=ON
+
+          if ! grep -q '^FMT_WITH_HIGHS:INTERNAL=TRUE$' build/ci/CMakeCache.txt; then
+            echo "HiGHS was not discovered from the existing Rtools dependency prefix" >&2
+            grep 'FMT_WITH_HIGHS' build/ci/CMakeCache.txt || true
+            exit 1
+          fi
+
+      - name: Build
+        env:
+          MSYSTEM: MINGW64
+          CHERE_INVOKING: 1
+        shell: C:\rtools45\usr\bin\bash.exe --login -eo pipefail "{0}"
+        run: |
+          export MINGW_MOUNT_POINT="/x86_64-w64-mingw32.static.posix"
+          export PATH="/x86_64-w64-mingw32.static.posix/bin:/usr/local/bin:/usr/bin:$PATH"
+
+          cmake --build build/ci --config Release -j 4
+
+      # The CMake install step runs the test suite (INSTALL_TEST_SUITE), so
+      # this step is the test step: it must fail when a test fails.
+      - name: Install and Run Tests
+        env:
+          MSYSTEM: MINGW64
+          CHERE_INVOKING: 1
+          R_LIBS_USER: ${{ steps.r-lib.outputs.path }}
+        shell: C:\rtools45\usr\bin\bash.exe --login -eo pipefail "{0}"
+        run: |
+          export MINGW_MOUNT_POINT="/x86_64-w64-mingw32.static.posix"
+          export PATH="/x86_64-w64-mingw32.static.posix/bin:/usr/local/bin:/usr/bin:$PATH"
+
+          cmake --install build/ci --config Release -j 4
+
+      - name: Upload test logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ctest-logs-rtools
+          path: build/ci/Testing
+          if-no-files-found: ignore
+          retention-days: 14
+ build/ci/CMakeCache.txt; then
+            echo "HiGHS was not discovered from the existing Rtools dependency prefix" >&2
+            grep 'FMT_WITH_HIGHS' build/ci/CMakeCache.txt || true
+            exit 1
+          fi
+
+      - name: Build
+        env:
+          MSYSTEM: MINGW64
+          CHERE_INVOKING: 1
+        shell: C:\rtools45\usr\bin\bash.exe --login -eo pipefail "{0}"
+        run: |
+          export MINGW_MOUNT_POINT="/x86_64-w64-mingw32.static.posix"
+          export PATH="/x86_64-w64-mingw32.static.posix/bin:/usr/local/bin:/usr/bin:$PATH"
+
+          cmake --build build/ci --config Release -j 4
+
+      # The CMake install step runs the test suite (INSTALL_TEST_SUITE), so
+      # this step is the test step: it must fail when a test fails.
+      - name: Install and Run Tests
+        env:
+          MSYSTEM: MINGW64
+          CHERE_INVOKING: 1
+          R_LIBS_USER: ${{ steps.r-lib.outputs.path }}
+        shell: C:\rtools45\usr\bin\bash.exe --login -eo pipefail "{0}"
+        run: |
+          export MINGW_MOUNT_POINT="/x86_64-w64-mingw32.static.posix"
+          export PATH="/x86_64-w64-mingw32.static.posix/bin:/usr/local/bin:/usr/bin:$PATH"
+
+          cmake --install build/ci --config Release -j 4
+
+      - name: Upload test logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ctest-logs-rtools
+          path: build/ci/Testing
+          if-no-files-found: ignore
+          retention-days: 14
+ build/ci/CMakeCache.txt; then
+            echo "HiGHS was not discovered from the existing Rtools dependency prefix" >&2
+            grep 'FMT_WITH_HIGHS' build/ci/CMakeCache.txt || true
+            exit 1
+          fi
 
       - name: Build
         env:

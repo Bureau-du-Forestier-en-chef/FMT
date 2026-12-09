@@ -60,9 +60,10 @@ jobs:
             -DCMAKE_TOOLCHAIN_FILE="%VCPKG_ROOT%\scripts\buildsystems\vcpkg.cmake" ^
             -DVCPKG_TARGET_TRIPLET=x64-windows ^
             -DVCPKG_MANIFEST_MODE=ON ^
-            -DVCPKG_MANIFEST_FEATURES=onnx ^
-            -DFMT_WITH_HIGHS=ON ^
+            -DVCPKG_MANIFEST_FEATURES=onnx;highs ^
             -DWITHOUT_TESTS=false
+
+          findstr /C:"FMT_WITH_HIGHS:INTERNAL=TRUE" build\tests\CMakeCache.txt >nul || exit /b 1
 
       - name: Build
         run: cmake --build build/tests --config Release --parallel
@@ -79,6 +80,37 @@ jobs:
           path: build/tests/Testing
           if-no-files-found: ignore
           retention-days: 14
+      # Also prove that HiGHS stays optional when the vcpkg feature is omitted.
+      - name: Configure without HiGHS
+        shell: cmd
+        run: |
+          cmake -S . ^
+            -B build/no-highs ^
+            -G "Visual Studio 17 2022" ^
+            -A x64 ^
+            -DBUILD_TYPE=Release ^
+            -DCMAKE_TOOLCHAIN_FILE="%VCPKG_ROOT%\scripts\buildsystems\vcpkg.cmake" ^
+            -DVCPKG_TARGET_TRIPLET=x64-windows ^
+            -DVCPKG_MANIFEST_MODE=ON ^
+            -DVCPKG_MANIFEST_FEATURES=onnx ^
+            -DWITHOUT_TESTS=false
+
+          findstr /C:"FMT_WITH_HIGHS:INTERNAL=FALSE" build\no-highs\CMakeCache.txt >nul || exit /b 1
+
+      - name: Build without HiGHS
+        run: cmake --build build/no-highs --config Release --parallel
+
+      - name: Verify no HiGHS tests are registered
+        shell: pwsh
+        run: |
+          $tests = ctest --test-dir build/no-highs -C Release -N 2>&1 | Out-String
+          if ($tests -match '(?i)HiGHS') {
+            throw "HiGHS tests were registered without the vcpkg highs feature."
+          }
+
+      - name: Install and run tests without HiGHS
+        run: cmake --install build/no-highs --config Release
+
       - name: Show sccache stats
         shell: cmd
         run: sccache --show-stats

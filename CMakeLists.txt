@@ -18,7 +18,7 @@ project(FMT VERSION 1.5.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 
-option(FMT_WITH_HIGHS "Enable the optional HiGHS solver dependency" OFF)
+set(FMT_WITH_HIGHS FALSE CACHE INTERNAL "Whether HiGHS was discovered for this build" FORCE)
 
 string(TIMESTAMP DATE "%Y-%m-%d")
 string(TIMESTAMP TIME "%H:%M:%S")
@@ -662,16 +662,13 @@ if (DEFINED ENV{OSI_DIR})
 	endif(OSI_FOUND)
 endif(DEFINED ENV{OSI_DIR})
 
-# HiGHS is installed by the vcpkg manifest, but FMT only links it when explicitly requested.
-if(FMT_WITH_HIGHS)
-	if(NOT OSI_FOUND)
-		message(FATAL_ERROR
-			"FMT_WITH_HIGHS requires the COIN-OR Osi/CoinUtils stack. "
-			"Configure with the vcpkg manifest and ensure FindOSI succeeds.")
-	endif()
+# HiGHS is optional. Its availability is controlled by the dependency environment
+# (the vcpkg "highs" feature or the Rtools prefix), never by a user CMake option.
+if(OSI_FOUND)
+	list(APPEND CMAKE_PREFIX_PATH "${OSI_DIR}")
 
-	# HiGHS 1.6.0's package config uses FAST_BUILD to select the exported target.
-	# The vcpkg port builds with FAST_BUILD=ON; keep that setting local to find_package.
+	# HiGHS 1.6.0's package config uses FAST_BUILD to select its exported target.
+	# The vcpkg port and the Rtools package are built in FAST_BUILD mode.
 	if(DEFINED FAST_BUILD)
 		set(_FMT_HIGHS_FAST_BUILD_WAS_DEFINED TRUE)
 		set(_FMT_HIGHS_PREVIOUS_FAST_BUILD "${FAST_BUILD}")
@@ -679,12 +676,18 @@ if(FMT_WITH_HIGHS)
 		set(_FMT_HIGHS_FAST_BUILD_WAS_DEFINED FALSE)
 	endif()
 	set(FAST_BUILD ON)
-	find_package(highs CONFIG REQUIRED)
+	find_package(highs CONFIG QUIET HINTS
+		"${OSI_DIR}"
+		"${OSI_DIR}/lib/cmake"
+		"${OSI_DIR}/lib/cmake/highs"
+		"${OSI_DIR}/lib/cmake/HiGHS")
 	if(_FMT_HIGHS_FAST_BUILD_WAS_DEFINED)
 		set(FAST_BUILD "${_FMT_HIGHS_PREVIOUS_FAST_BUILD}")
 	else()
 		unset(FAST_BUILD)
 	endif()
+endif()
+if(OSI_FOUND AND (highs_FOUND OR HIGHS_FOUND OR Highs_FOUND))
 
 	if(TARGET highs::highs)
 		set(FMT_HIGHS_TARGET highs::highs)
@@ -737,12 +740,20 @@ int main()
 	endif()
 
 	message(STATUS "HiGHS and COIN-OR link check passed with 32-bit index types")
+	set(FMT_WITH_HIGHS TRUE CACHE INTERNAL "Whether HiGHS was discovered for this build" FORCE)
 	target_include("${HIGHS_INCLUDE_DIRS}")
 	target_lib("${FMT_HIGHS_TARGET}")
+	target_sources(FMTlib PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source/OsiHiGHSSolverInterface.cpp")
+	if(TARGET FMT)
+		target_sources(FMT PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source/OsiHiGHSSolverInterface.cpp")
+	endif()
 	set(FMTWITHHIGHS "-DFMTWITHHIGHS")
 	add_definitions("${FMTWITHHIGHS}")
 endif()
 
+if(NOT FMT_WITH_HIGHS)
+	message(STATUS "HiGHS was not discovered; the optional HiGHS adapter and tests are disabled")
+endif()
 if (NOT MSVC)
 	#target_link_libraries(FMT "-lbz2")
 	#link_libraries("-lbz2")
