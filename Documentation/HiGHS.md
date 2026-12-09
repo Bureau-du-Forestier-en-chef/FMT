@@ -12,10 +12,11 @@ unrelated registry dependencies. vcpkg resolves overlay ports before registry
 version resolution, so the HiGHS overlay itself—not a top-level version
 override—is the source of the selected HiGHS port.
 
-The upstream HiGHS 1.6.0 port builds with `FAST_BUILD=ON`, but that build path
-installs its headers and CMake config without installing/exporting the `highs`
-library target. FMT's overlay adds the missing target install/export rules and
-makes the exported target find its ZLIB and Threads dependencies.
+The upstream HiGHS 1.6.0 `FAST_BUILD=ON` configuration already installs and
+exports its library target from `cmake/cpp-highs.cmake` as `highs::highs`.
+The overlay does not add a second install/export rule. It patches the generated
+package configuration to discover the target's transitive ZLIB and Threads
+dependencies, including `Threads::Threads`.
 
 HiGHS is installed as a manifest dependency, but FMT does not link it by default.
 The CMake option `FMT_WITH_HIGHS` is opt-in and defaults to `OFF`. Enable it with:
@@ -25,7 +26,8 @@ cmake ... -DFMT_WITH_HIGHS=ON
 ```
 
 When enabled, FMT requires the existing COIN-OR Osi/CoinUtils stack to be discovered,
-loads the HiGHS CMake package, and links its exported `highs` target to `FMTlib`.
+loads the HiGHS CMake package, and links its exported `highs::highs` target to
+`FMTlib`.
 HiGHS 1.6.0's package configuration tests `FAST_BUILD` when selecting its exported
 target; FMT sets that variable to `ON` only while loading the package, matching the
 vcpkg port's build configuration without changing the rest of FMT's build.

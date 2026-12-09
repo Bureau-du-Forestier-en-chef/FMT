@@ -8,7 +8,7 @@ vcpkg_from_github(
         fix-hconfig-path.patch
         fix-cmake-output.patch
         fix-compiler.patch
-        fix-fast-build-install.patch
+        fix-fast-build-dependencies.patch
 )
 
 vcpkg_cmake_configure(

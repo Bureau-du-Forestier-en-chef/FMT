@@ -686,13 +686,15 @@ if(FMT_WITH_HIGHS)
 		unset(FAST_BUILD)
 	endif()
 
-	if(TARGET highs)
+	if(TARGET highs::highs)
+		set(FMT_HIGHS_TARGET highs::highs)
+	elseif(TARGET highs)
 		set(FMT_HIGHS_TARGET highs)
 	elseif(TARGET libhighs)
 		set(FMT_HIGHS_TARGET libhighs)
 	else()
 		message(FATAL_ERROR
-			"HiGHS was found, but its CMake package did not export a highs or libhighs target.")
+			"HiGHS was found, but its CMake package did not export a highs::highs, highs or libhighs target.")
 	endif()
 
 	# Check both the ABI and the actual link of HiGHS with the installed COIN-OR stack.
