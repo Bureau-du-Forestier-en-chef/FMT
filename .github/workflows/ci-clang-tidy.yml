@@ -73,7 +73,7 @@ jobs:
             -DCMAKE_TOOLCHAIN_FILE="%VCPKG_ROOT%\scripts\buildsystems\vcpkg.cmake" ^
             -DVCPKG_TARGET_TRIPLET=x64-windows
 
-          findstr /C:"FMT_WITH_HIGHS:INTERNAL=TRUE" build\\clang\\CMakeCache.txt >nul || exit /b 1
+          findstr /C:"FMT_WITH_HIGHS:INTERNAL=TRUE" build\clang\CMakeCache.txt >nul || exit /b 1
 
       - name: Run clang-tidy
         shell: cmd
