@@ -83,25 +83,6 @@ jobs:
           }
           stopifnot(file.exists(file.path(.Library, "Rcpp", "include", "Rcpp.h")))
 
-      - name: Build GoogleTest with the Rtools toolchain
-        env:
-          MSYSTEM: MINGW64
-          CHERE_INVOKING: 1
-        shell: C:\rtools45\usr\bin\bash.exe --login -eo pipefail "{0}"
-        run: |
-          export MINGW_MOUNT_POINT="/x86_64-w64-mingw32.static.posix"
-          export PATH="/x86_64-w64-mingw32.static.posix/bin:/usr/local/bin:/usr/bin:$PATH"
-
-          git clone --depth 1 --branch v1.14.0 https://github.com/google/googletest.git build/googletest
-          cmake -S build/googletest -B build/googletest-build \
-            -G "MSYS Makefiles" \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_INSTALL_PREFIX="/x86_64-w64-mingw32.static.posix" \
-            -DBUILD_GMOCK=OFF \
-            -DINSTALL_GTEST=ON
-          cmake --build build/googletest-build --config Release -j 4
-          cmake --install build/googletest-build --config Release
-
       - name: Verify Rtools Toolchain
         shell: C:\rtools45\usr\bin\bash.exe --login -eo pipefail "{0}"
         run: |
@@ -122,6 +103,25 @@ jobs:
           if not exist "..\..\x86_64-w64-mingw32.static.posix" (
             mklink /J "..\..\x86_64-w64-mingw32.static.posix" "C:\rtools45\x86_64-w64-mingw32.static.posix"
           )
+
+      - name: Build GoogleTest with the Rtools toolchain
+        env:
+          MSYSTEM: MINGW64
+          CHERE_INVOKING: 1
+        shell: C:\rtools45\usr\bin\bash.exe --login -eo pipefail "{0}"
+        run: |
+          export MINGW_MOUNT_POINT="/x86_64-w64-mingw32.static.posix"
+          export PATH="/x86_64-w64-mingw32.static.posix/bin:/usr/local/bin:/usr/bin:$PATH"
+
+          git clone --depth 1 --branch v1.14.0 https://github.com/google/googletest.git build/googletest
+          cmake -S build/googletest -B build/googletest-build \
+            -G "MSYS Makefiles" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$(pwd)/../../x86_64-w64-mingw32.static.posix" \
+            -DBUILD_GMOCK=OFF \
+            -DINSTALL_GTEST=ON
+          cmake --build build/googletest-build --config Release -j 4
+          cmake --install build/googletest-build --config Release
 
       - name: Configure
         env:
