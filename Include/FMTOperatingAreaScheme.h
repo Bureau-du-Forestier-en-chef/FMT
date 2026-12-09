@@ -356,13 +356,23 @@ namespace Heuristics
 			// DocString: FMTOperatingAreaScheme::getPotentialDualSchemes
 			/**
 			@brief Return the potential scheme indexes from the dual solution, the rows upper bounds and the neighboring operating areas, ordered from the most to the least area used but greater than 0.
+			@param[in] p_primalsolution the primal solution.
 			@param[in] p_dualsolution the dual solution.
 			@param[in] p_upperbound the rows upper bounds.
 			@param[in] p_neighbors the neighboring operating areas.
+			@param[in] p_objVariables variables of the constraints
+			@param[in] p_objCoefs objectif coefficiant of the variables
+			@param[in] p_sense the sense of the objective function
 			@return the potential dual scheme indexes.
 			*/
-			std::vector<size_t>getPotentialDualSchemes(const double* p_dualsolution, const double* p_upperbound,
-						const std::vector<FMTOperatingAreaScheme>& p_neighbors) const;
+			std::vector<size_t>getPotentialDualSchemes(
+						const double* p_primalsolution,
+						const double* p_dualsolution, 
+						const double* p_upperbound,
+						const std::vector<FMTOperatingAreaScheme>& p_neighbors, 
+						const std::vector<std::vector<int>>& p_objVariables,
+						const double* p_objCoefs,
+						double p_sense) const;
 			// DocString: FMTOperatingAreaScheme::getRessourcesToDelete
 			/**
 			@brief Push all the variables and constraints of the operating area into the columns and rows to delete vectors.
@@ -599,12 +609,17 @@ namespace Heuristics
 			@param[in,out] potentialindexes the potential indexes.
 			@param[in,out] potentialValues the potential values.
 			@param[in] dualsolution the dual solution.
+			@param[in] p_multiplier the multiplier.
 			*/
 			void _addPotentialResults(
 				size_t indexlocation, 
 				std::vector<size_t>& potentialindexes, 
 				std::vector<double>& potentialValues,
-				const double* dualsolution) const;
+				const double* dualsolution,
+				double p_multiplier) const;
+
+			static double _getObjValue(const std::vector<int>& objVariables, 
+					const double* objCoefs, const double* primalsolution, double p_sense);
 			// DocString: FMTOperatingAreaScheme::_checkDoubleIncludes
 			/**
 			@brief Return true if a scheme opening constraints double includes another one.

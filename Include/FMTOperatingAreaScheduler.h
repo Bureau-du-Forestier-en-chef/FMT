@@ -43,6 +43,8 @@ namespace Core
 	class FMTOutputNode;
 	class FMTTimeYieldHandler;
 	class FMTOutput;
+	class FMTConstraint;
+	class m_objective;
 }
 
 
@@ -204,6 +206,9 @@ namespace Heuristics
 		// DocString: FMTOperatingAreaScheduler::useprimal
 		///If true the heuristic will solve try to solve the problem by the primal variables else by the dual constraints.
 		bool useprimal;
+		// DocString: FMTOperatingAreaScheduler::m_objective
+		///The base objective of the global model
+		std::unique_ptr<Core::FMTConstraint> m_objective;
 		// DocString: FMTOperatingAreaScheduler::setOperatingAreasConstraints
 		/**
 		@brief Set all the operating area constraints and add all the constraints and variables to the solver interface using the graph, the parent model and an output node.
@@ -377,6 +382,12 @@ namespace Heuristics
 		@brief Get back to the base form of the formulation by releasing all the bounds and resolving when setting the initial solution fails.
 		*/
 		void resetBaseInitialSolution();
+
+		std::vector<std::vector<int>> _getRowsVariables(
+			std::vector<FMTOperatingAreaScheme>::const_iterator p_oPArea) const;
+
+		std::vector<double> _getObjValues(
+			const std::vector<std::vector<int>>& p_variables) const;
 
 	};
 }

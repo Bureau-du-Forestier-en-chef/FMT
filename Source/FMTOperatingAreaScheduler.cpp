@@ -18,6 +18,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTOutputNode.h"
 #include "FMTTimeYieldHandler.h"
 #include "FMTOutput.h"
+#include "FMTConstraint.h"
 #include <numeric>
 
 namespace Heuristics
@@ -747,6 +748,7 @@ for (const Core::FMTAction* actptr : actions)
 			proportionofset = rhs.proportionofset;
 			userandomness = rhs.userandomness;
 			useprimal = rhs.useprimal;
+			m_objective = std::make_unique<Core::FMTConstraint>(rhs.m_objective);
 			}
 		return *this;
 		}
@@ -961,7 +963,8 @@ for (const Core::FMTAction* actptr : actions)
 		return false;
 	}
 
-	size_t FMTOperatingAreaScheduler::setBounds(const std::vector<std::vector<FMTOperatingAreaScheme>::const_iterator>& tobound,const std::vector<int>& schemestoskip,bool keeploose)
+	size_t FMTOperatingAreaScheduler::setBounds(const std::vector<std::vector<FMTOperatingAreaScheme>::const_iterator>& tobound,
+				const std::vector<int>& schemestoskip,bool keeploose)
 		{
 			size_t gotschedule = 0;
 			try{
@@ -970,6 +973,7 @@ for (const Core::FMTAction* actptr : actions)
 			const double* lowerprimalbounds = this->getColLower();
 			const double* upperprimalbounds = this->getColUpper();
 			const double* rowupperbound = this->getRowUpper();
+			
 			std::vector<int>ltargeteditems;
 			std::vector<double>lbounds;
 			size_t opat = 0;
@@ -991,7 +995,13 @@ for (const Core::FMTAction* actptr : actions)
 					potentialschemes = opit->getPotentialPrimalSchemes(primalsolution, lowerprimalbounds, upperprimalbounds, allneighbors);
 				}
 				else {
-					potentialschemes = opit->getPotentialDualSchemes(dualsolution, rowupperbound, allneighbors);
+					const std::vector<std::vector<int>> ALL_VARIABLES = _getRowsVariables(opit);
+					const double* OBJ_COEF = this->getObjCoefficients();
+					const double SENSE = this->getObjSense();
+					potentialschemes = opit->getPotentialDualSchemes(
+						primalsolution,dualsolution,
+								rowupperbound, allneighbors, 
+						ALL_VARIABLES, OBJ_COEF,SENSE);
 				}
 
 				bool boundallscheme = true;
@@ -1021,33 +1031,6 @@ for (const Core::FMTAction* actptr : actions)
 						"FMTOperatingAreaScheduler::setBounds", __LINE__, __FILE__);
 				}
 				gotschedule += opgotschedule;
-				/*if (!potentialschemes.empty())
-				{
-					//if (userandomness)
-					//{
-					//	std::shuffle(potentialschemes.begin(), potentialschemes.end(), generator);
-					//}
-					++gotschedule;
-					if (useprimal)
-					{
-						opit->boundPrimalScheme(targeteditems, bounds, *potentialschemes.begin());
-					}
-					else {
-						bool emptyness = opit->unboundDualScheme(targeteditems, bounds, *potentialschemes.begin());
-					}
-				}
-				else {
-					_exhandler->raise(Exception::FMTexc::FMTignore,
-						"No schedule found for Operating area "+std::s__LINE__opit->getmask()),
-						"FMTOperatingAreaScheduler::setBounds",__LINE__, __FILE__);
-					if (useprimal)
-					{
-						opit->boundAllPrimalSchemes(targeteditems, bounds);
-					}
-					else {
-						opit->boundAllDualSchemes(targeteditems, bounds);
-					}
-				}*/
 				++opat;
 			}
 			if (!ltargeteditems.empty())
@@ -1068,6 +1051,45 @@ for (const Core::FMTAction* actptr : actions)
 	            }
 			return gotschedule;
 			}
+
+	std::vector<std::vector<int>> FMTOperatingAreaScheduler::_getRowsVariables(
+		std::vector<FMTOperatingAreaScheme>::const_iterator p_oPArea) const
+	{
+		std::vector<std::vector<int>>allVariables;
+		for (const std::vector<int>& CONSTRAINTS : p_oPArea->getOpeningConstraints())
+			{
+			for (int CONSTRAINT : CONSTRAINTS)
+				{
+				double lower = 0;
+				double upper = 0;
+				std::vector<double>coefs;
+				std::vector<int>indices;
+				getRow(CONSTRAINT,lower,upper,indices, coefs);
+				allVariables.push_back(indices);
+				}
+			}
+		return allVariables;
+	}
+
+	std::vector<std::vector<double>> FMTOperatingAreaScheduler::_getObjCoefs(
+		const std::vector<std::vector<int>>& p_variables) const
+	{
+		std::vector<std::vector<double>>allCoefs;
+		const double* PRIMAL_SOLUTION = this->getColSolution();
+		const int N_COLS = this->getNumCols();
+		std::vector<double>localObjective(N_COLS,0.0);
+		for (const std::vector<int>& VARIABLES : p_variables)
+			{
+			std::vector<double>coefs;
+			for (const int& VARIABLE : VARIABLES)
+				{
+				coefs.push_back(getObjCoefficient(VARIABLE));
+				}
+			allCoefs.push_back(coefs);
+			}
+		return allCoefs;
+	}
+
 
 	std::vector<Core::FMTTimeYieldHandler> FMTOperatingAreaScheduler::getSolution(const std::string& yldname) const
 		{
