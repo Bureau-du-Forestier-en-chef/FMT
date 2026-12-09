@@ -61,6 +61,7 @@ jobs:
             -DVCPKG_TARGET_TRIPLET=x64-windows ^
             -DVCPKG_MANIFEST_MODE=ON ^
             -DVCPKG_MANIFEST_FEATURES=onnx ^
+            -DFMT_WITH_HIGHS=ON ^
             -DWITHOUT_TESTS=false
 
       - name: Build

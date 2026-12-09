@@ -9,6 +9,7 @@
 	"zlib",
     "boost",
     "coin-or-cbc",
+    "highs",
 	"mimalloc",
 	"gtest",
 	{
