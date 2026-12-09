@@ -272,7 +272,10 @@ elseif(OSI_USING_RTOOLS_BUILD)
         "${OSI_PRIVATE_PREFIX}/lib/libOsi.a"
         "${OSI_PRIVATE_PREFIX}/lib/libOsiClp.a"
         "${OSI_PRIVATE_PREFIX}/lib/libOsiGlpk.a"
-        "${OSI_PRIVATE_PREFIX}/lib/libClp.a")
+        "${OSI_PRIVATE_PREFIX}/lib/libClp.a"
+        "${OSI_PRIVATE_PREFIX}/lib/libhighs.a"
+        "${OSI_PRIVATE_PREFIX}/lib/libhighs_extras.a"
+        "${OSI_PRIVATE_PREFIX}/include/highs/Highs.h")
     if(OSI_WITH_MOSEK)
         list(APPEND _osi_required_files
             "${OSI_PRIVATE_PREFIX}/lib/libOsiMsk.a")
@@ -369,7 +372,8 @@ elseif(OSI_USING_RTOOLS_BUILD)
             "ROOT=${OSI_ROOT_MSYS}"
             "PREFIX=${OSI_PREFIX_MSYS}"
             "RTOOLS_ROOT=${OSI_RTOOLS_TOOLCHAIN_ROOT_MSYS}"
-            "JOBS=${OSI_BUILD_JOBS}")
+            "JOBS=${OSI_BUILD_JOBS}"
+            "CMAKE_BIN=${CMAKE_COMMAND}")
         if(OSI_WITH_MOSEK)
             execute_process(
                 COMMAND "${OSI_RTOOLS_BASH}" -lc
@@ -449,6 +453,15 @@ elseif(OSI_USING_RTOOLS_BUILD)
 
     # Preserve legacy behavior for callers that inspect OSI_DIR.
     set(ENV{OSI_DIR} "${OSI_PRIVATE_PREFIX}")
+
+    # HiGHS is built by build-coin-stack.sh as static libraries next to the
+    # COIN-OR stack. They are only exposed here; they are not part of
+    # OSI_LIBRARIES until an OsiSolverInterface for HiGHS uses them. The extras
+    # library must come after libhighs.a on the link line.
+    set(HIGHS_INCLUDE_DIR "${OSI_PRIVATE_PREFIX}/include/highs")
+    set(HIGHS_LIBRARIES
+        "${OSI_PRIVATE_PREFIX}/lib/libhighs.a"
+        "${OSI_PRIVATE_PREFIX}/lib/libhighs_extras.a")
 
 else()
     message(STATUS "FindOSI: using legacy OSI_DIR discovery")
@@ -705,6 +718,9 @@ message(STATUS "FindOSI: OsiMsk library: ${OSI_MSK_LIBRARY_RELEASE}")
 message(STATUS "FindOSI: CoinUtils library: ${COINUTILS_LIBRARY_RELEASE}")
 message(STATUS "FindOSI: Clp library: ${CLP_LIBRARY_RELEASE}")
 message(STATUS "FindOSI: GLPK library: ${GLPK_LIBRARY_RELEASE}")
+if(HIGHS_LIBRARIES)
+    message(STATUS "FindOSI: HiGHS libraries: ${HIGHS_LIBRARIES}")
+endif()
 message(STATUS "FindOSI: ordered libraries: ${OSI_LIBRARIES}")
 
 # -----------------------------------------------------------------------------
@@ -738,6 +754,8 @@ mark_as_advanced(
     OSI_INCLUDE_DIRS
     CLP_INCLUDE_DIR
     GLPK_INCLUDE_DIR
+    HIGHS_INCLUDE_DIR
+    HIGHS_LIBRARIES
     CU_INCLUDE_DIR
     OSICLP_INCLUDE_DIR
     OSIGLPK_INCLUDE_DIR
