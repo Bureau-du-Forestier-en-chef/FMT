@@ -122,7 +122,9 @@ namespace Core {
 				size_t index = 0;
 				for (const double& vdata : ldata->data)
 				{
-					if (abs(vdata - value) <= minimal_gap && index > 0 && m_bases.at(index) <= starting_age)
+					if (abs(vdata - value) <= minimal_gap && 
+						index >= 0 && 
+						m_bases.at(index) <= starting_age)
 					{
 						minimal_gap = abs(vdata - value);
 						minimal_gap_index = index;
