@@ -3,6 +3,8 @@ name: CI Coverage
 on:
   push:
     branches: [master, dev]
+  pull_request:
+    branches: [master, dev]
   workflow_dispatch:
 
 permissions:
@@ -137,10 +139,10 @@ jobs:
           path: site
           retention-days: 30
 
-      # Only master publishes the badge, and only to the separate
-      # coverage-badge branch: the source branches never get a commit.
+      # Only pushes to master publish the badge to the separate coverage-badge
+      # branch. Pull-request runs never attempt to publish or push the badge.
       - name: Publish badge to the coverage-badge branch
-        if: github.ref == 'refs/heads/master'
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/dev')
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
