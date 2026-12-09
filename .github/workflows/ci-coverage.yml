@@ -3,6 +3,8 @@ name: CI Coverage
 on:
   push:
     branches: [master, dev]
+  pull_request:
+    branches: [master, dev]
   workflow_dispatch:
 
 permissions:
@@ -21,8 +23,8 @@ jobs:
       contents: write
 
     env:
-      VCPKG_ROOT: C:\vcpkg
-      VCPKG_BINARY_SOURCES: clear;files,${{ github.workspace }}\vcpkg-binary-cache,readwrite
+      VCPKG_ROOT: C:\\vcpkg
+      VCPKG_BINARY_SOURCES: clear;files,${{ github.workspace }}\\vcpkg-binary-cache,readwrite
 
     steps:
       - name: Checkout
@@ -43,7 +45,7 @@ jobs:
 
       # Options from the header of Measure-Coverage.ps1. Tests must be built,
       # so WITHOUT_TESTS is not set. Adjust the common options (vcpkg, triplet,
-      # ...) to match tools\build\CMakeFMTVS2022vcpkg_GL.bat if they differ.
+      # ...) to match tools\\build\\CMakeFMTVS2022vcpkg_GL.bat if they differ.
       - name: Configure (coverage build)
         shell: cmd
         run: |
@@ -51,7 +53,7 @@ jobs:
             -G "Visual Studio 17 2022" ^
             -A x64 ^
             -DBUILD_TYPE=Release ^
-            -DCMAKE_TOOLCHAIN_FILE="%VCPKG_ROOT%\scripts\buildsystems\vcpkg.cmake" ^
+            -DCMAKE_TOOLCHAIN_FILE="%VCPKG_ROOT%\\scripts\\buildsystems\\vcpkg.cmake" ^
             -DVCPKG_TARGET_TRIPLET=x64-windows ^
             -DVCPKG_MANIFEST_MODE=ON ^
             -DVCPKG_MANIFEST_FEATURES=onnx ^
@@ -101,7 +103,7 @@ jobs:
       - name: Install ReportGenerator
         run: |
           dotnet tool install --global dotnet-reportgenerator-globaltool
-          Add-Content $env:GITHUB_PATH "$env:USERPROFILE\.dotnet\tools"
+          Add-Content $env:GITHUB_PATH "$env:USERPROFILE\\.dotnet\\tools"
 
       - name: Build HTML report and badge
         shell: pwsh
@@ -137,10 +139,10 @@ jobs:
           path: site
           retention-days: 30
 
-      # Only master publishes the badge, and only to the separate
-      # coverage-badge branch: the source branches never get a commit.
+      # Only pushes to master publish the badge to the separate coverage-badge
+      # branch. Pull-request runs never attempt to publish or push the badge.
       - name: Publish badge to the coverage-badge branch
-        if: github.ref == 'refs/heads/master'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
