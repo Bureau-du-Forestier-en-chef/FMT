@@ -12,7 +12,7 @@
 #include "FMTExceptionHandler.h"
 #include "FMTException.h"
 #include "FMTObject.h"
-#include <msclr\marshal_cppstd.h>
+#include <msclr/marshal_cppstd.h>
 #include <cliext/list>
 #include "FMTModelParser.h"
 #include "FMTModelCache.h"
