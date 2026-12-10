@@ -13,6 +13,26 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include <boost/filesystem.hpp>
 #include "FMTDefaultLogger.h"
 #include "FMTLpModel.h"
+#include <boost/filesystem.hpp>
+#include <iostream>
+
+std::string CreateModelSubdirectory(const std::string& priFilePath, const std::string& targetDirectory)
+{
+	boost::filesystem::path filePath(priFilePath);
+	boost::filesystem::path newDir = boost::filesystem::path(targetDirectory) / filePath.stem();
+
+	boost::system::error_code ec;
+	if (!boost::filesystem::exists(newDir, ec))
+	{
+		if (!boost::filesystem::create_directories(newDir, ec))
+		{
+			return "";
+		}
+	}
+
+	return newDir.string();
+}
+
 
 
 int main(int argc, char* argv[])
@@ -22,7 +42,6 @@ int main(int argc, char* argv[])
 		std::string SCENARIO;
 		std::string TARGET_YIELD;
 		std::string ACTION_NAME;
-		const std::string OUTPUT_DIRECTORY = "../../tests/BuildAction/";
 		if (argc > 1) {
 			const std::string vals = argv[1];
 			std::vector<std::string>results;
@@ -32,16 +51,16 @@ int main(int argc, char* argv[])
 			SCENARIO = results.at(1);
 			TARGET_YIELD = argv[2];
 			ACTION_NAME = argv[3];
-			//OUTPUT_DIRECTORY = "../../tests/BuildAction/";
 		}
 		else {
-			PRIMARYm_location = "T:/Donnees/02_Courant/07_Outil_moyen_methode/01_Entretien_developpement/Interne/FMT/Entretien/Modeles_test/Prototype_Dec2023_TBE/PC_7002071_UA08152_FINAL.pri";
-			SCENARIO = "20_Regl_prov";
+			PRIMARYm_location = "T:/Donnees/02_Courant/01_CPF/01_UA/_2028_2033/05151/40_Phase3/43_ModeleWS/03_Carbone/PC_10116_U05151_2028_MODB01.pri";
+			SCENARIO = "200_StratReg_apsp";
 			TARGET_YIELD = "YV_S_MORT";
 			ACTION_NAME = "TBE";
-			//OUTPUT_DIRECTORY = "../outputs/";
 
 		}
+		const std::string OUTPUT_DIRECTORY = CreateModelSubdirectory(PRIMARYm_location, 
+															"../../tests/BuildAction/");
 		Parser::FMTModelParser ModelParser;
 		std::vector<Exception::FMTexc>errors;
 		errors.push_back(Exception::FMTexc::FMTmissingyield);
