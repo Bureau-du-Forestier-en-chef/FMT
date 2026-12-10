@@ -6,8 +6,9 @@ Tests/System/Python, runs in the ctest pass of BaseInstallTests.cmake.
 set(FMT_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/${BUILD_TYPE}")
 
 if(EXISTS "${FMT_OUTPUT_DIRECTORY}/setup.py" AND NOT EXISTS "${R_DIR}")
-    set(PYTHON "${FMT_PYTHON_EXECUTABLE}")
-    if(NOT EXISTS "${PYTHON}")
+    if(DEFINED FMT_PYTHON_EXECUTABLE AND NOT FMT_PYTHON_EXECUTABLE STREQUAL "")
+        set(PYTHON "${FMT_PYTHON_EXECUTABLE}")
+    else()
         set(PYTHON "${Python_EXECUTABLE}")
     endif()
     if(NOT EXISTS "${PYTHON}")
