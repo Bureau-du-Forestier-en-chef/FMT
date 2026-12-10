@@ -81,7 +81,7 @@ def main(arguments: list) -> int:
 
     metadata = {}
     for line in metadataLines:
-        if ":" in line and not line.startswith((" ", "\\t")):
+        if ":" in line and not line.startswith((" ", "\t")):
             key, value = line.split(":", 1)
             metadata.setdefault(key, value.strip())
 
