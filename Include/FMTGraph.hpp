@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -29,7 +29,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTSchedule.h"
 #include "FMTConstraint.h"
 #include "FMTOutputNodeCache.h"
-#include <boost\unordered_set.hpp>
+#include <boost/unordered_set.hpp>
 #include "FMTPredictor.h"
 #include "FMTGraphVertexToYield.h"
 
@@ -3878,7 +3878,7 @@ class FMTEXPORT FMTGraph : public Core::FMTObject
 				const int& EdgeId = Edge.getActionID();
 				FMTvertex_descriptor nextDev = boost::target(*edge_pair.first, data);
 				const size_t DEV_ID = static_cast<size_t>(nextDev);
-				if (EdgeId < 0) // évolution naturelle si actionid < 0
+				if (EdgeId < 0) // Ã©volution naturelle si actionid < 0
 				{
 					if (p_LastPeriod == p_period - 1 &&
 						m_visitedVerticies[DEV_ID]!= m_VerticiesGeneration)
@@ -3914,7 +3914,7 @@ class FMTEXPORT FMTGraph : public Core::FMTObject
 			{
 				const FMTBaseEdgeProperties& Edge = data[*edge_pair.first];
 				const int& EdgeId = Edge.getActionID();
-				if (EdgeId < 0) // évolution naturelle si actionid < 0
+				if (EdgeId < 0) // Ã©volution naturelle si actionid < 0
 				{
 					NextPeriod = boost::target(*edge_pair.first, data);
 				}
