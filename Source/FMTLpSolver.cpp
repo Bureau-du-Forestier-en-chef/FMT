@@ -111,7 +111,6 @@ namespace Models
 		{
        m_solverLogger = rhs.m_solverLogger;
 		solverinterface = copySolverInterface(rhs.solverinterface, rhs.solvertype);
-		passInMessageHandler(*m_solverLogger);
 		//Fix because mosek resolve in the copysolver maybe return an non optimal solution 
 		if(rhs.solverinterface->isProvenOptimal() && !solverinterface->isProvenOptimal())
 		{
@@ -138,9 +137,8 @@ namespace Models
 			matrixcache = rhs.matrixcache;
 			usecache = rhs.usecache;
 			solvertype = rhs.solvertype;
-			m_solverLogger = rhs.m_solverLogger;
 			solverinterface = copySolverInterface(rhs.solverinterface,rhs.solvertype);
-			passInMessageHandler(*m_solverLogger);
+			m_solverLogger = rhs.m_solverLogger;
 			m_ColdStartParameters=rhs.m_ColdStartParameters;
 			m_WarmStartParameters=rhs.m_WarmStartParameters;
 			if(rhs.solverinterface->isProvenOptimal() && !solverinterface->isProvenOptimal())
