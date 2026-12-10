@@ -8,7 +8,8 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #[[
 The pytest suite, one system test per file: test<Domain>.py becomes System.Python.<Domain>, labelled system
 and python. Each test runs runTestFile.py, which imports the FMT module of this build, FMT.pyd in the folder
-of the executables, rather than the wheel last installed.
+of the executables, rather than the wheel last installed. System.Python.Install separately installs and
+tests the wheel in an isolated target directory on vcpkg builds.
 
 The tests are registered where cmake/BaseInstallPython.cmake builds the wheel: a build with the FMT target
 and a Python interpreter, without R_DIR or WITHOUT_PYTHONLIB. FMT.pyd needs the DLLs that cmake --install
@@ -17,8 +18,8 @@ configuration.
 ]]
 
 #A function, so that its variables stay out of the variables exported to the install scripts.
+set(binarydirectory "${CMAKE_BINARY_DIR}/bin/${BUILD_TYPE}")
 function(registerpythonsystemtests)
-	set(binarydirectory "${CMAKE_BINARY_DIR}/bin/${BUILD_TYPE}")
 	file(GLOB testfiles LIST_DIRECTORIES false "${CMAKE_CURRENT_LIST_DIR}/test*.py")
 	list(SORT testfiles)
 	foreach(testfile IN LISTS testfiles)
@@ -36,7 +37,8 @@ endfunction(registerpythonsystemtests)
 # Prefer the interpreter shipped by vcpkg: it is the interpreter whose headers and Boost.Python
 # library were used to build FMT. Do not silently fall back to a Python found on PATH in a vcpkg build.
 set(FMT_PYTHON_EXECUTABLE "${Python_EXECUTABLE}")
-if (DEFINED VCPKG_INSTALLED_DIR AND DEFINED VCPKG_TARGET_TRIPLET)
+if (TARGET FMT AND NOT EXISTS "${R_DIR}" AND NOT DEFINED WITHOUT_PYTHONLIB
+		AND DEFINED VCPKG_INSTALLED_DIR AND DEFINED VCPKG_TARGET_TRIPLET)
 	set(FMT_VCPKG_PYTHON_ROOT "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/tools/python3")
 	find_program(FMT_VCPKG_PYTHON_EXECUTABLE
 		NAMES python.exe python3 python
