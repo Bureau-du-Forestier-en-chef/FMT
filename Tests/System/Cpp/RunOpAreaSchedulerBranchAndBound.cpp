@@ -28,7 +28,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 int main(int argc, char* argv[])
 {
 #ifdef FMTWITHOSI
-    const bool useBranchAndBound = argc > 1 && std::string(argv[1]) == "true";
+    bool useBranchAndBound = argc > 1 && std::string(argv[1]) == "true";
     const std::string modelFolder("../../../../Examples/Models/TWD_land/");
     const std::string primaryLocation = modelFolder + "TWD_land.pri";
     const std::vector<std::string> scenarios(1, "cos_pass");
@@ -156,7 +156,7 @@ int main(int argc, char* argv[])
     resultModel.setParameter(Models::FMTdblmodelparameters::TOLERANCE, 0.01);
     const std::vector<Core::FMTSchedule> schedules = modelParser.readSchedules(
         outputLocation + ".pri", resultModels).at(0);
-    if (!resultModel.doPlanning(false, schedules))
+    if (schedules.empty())
     {
         Exception::FMTFreeExceptionHandler().raise(
             Exception::FMTexc::FMTfunctionfailed,

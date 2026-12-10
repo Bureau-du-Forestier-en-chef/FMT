@@ -908,13 +908,9 @@ double FMTOperatingAreaScheme::getRowsActivitySum(const std::vector<int>& rows, 
 	}
 
 std::vector<size_t> FMTOperatingAreaScheme::getPotentialDualSchemes(
-	const double* p_primalsolution,
 	const double* dualsolution, 
 	const double* upperbound, 
-	const std::vector<FMTOperatingAreaScheme>& m_neighbors,
-	const std::vector<std::vector<int>>& p_objVariables,
-	const double* p_objCoefs,
-	double p_sense) const
+	const std::vector<FMTOperatingAreaScheme>& m_neighbors) const
 	{
 	std::vector<size_t> potentialIndexes;
 	if (haveActivitySolution(dualsolution))//Got something more than zero...
@@ -947,10 +943,8 @@ std::vector<size_t> FMTOperatingAreaScheme::getPotentialDualSchemes(
 				
 				if (isThresholdActivityRows(openingconstraints.at(indexLocation), dualsolution))
 				{
-					const double OBJECTIVE_FACTOR = _getObjValue(p_objVariables.at(indexLocation), 
-														p_objCoefs, p_primalsolution,p_sense);
 					_addPotentialResults(indexLocation, potentialIndexes, 
-							potentialValues, dualsolution, OBJECTIVE_FACTOR);
+							potentialValues, dualsolution);
 				}
 			}
 
@@ -976,10 +970,8 @@ std::vector<size_t> FMTOperatingAreaScheme::getPotentialDualSchemes(
 
 					if (isThresholdActivityRows(openingconstraints.at(indexLocation), dualsolution, tempThresholds[index]))
 					{
-						const double OBJECTIVE_FACTOR = _getObjValue(p_objVariables.at(indexLocation),
-							p_objCoefs, p_primalsolution,p_sense);
 						_addPotentialResults(indexLocation, potentialIndexes, 
-							potentialValues, dualsolution, OBJECTIVE_FACTOR);
+							potentialValues, dualsolution);
 						_exhandler->raise(Exception::FMTexc::FMTunreachable_threshold,
 							"Initial threshold of " + std::to_string(threshold) +
 							". New threshold set at " + std::to_string(tempThresholds[index]) +
@@ -1135,10 +1127,9 @@ void FMTOperatingAreaScheme::_addPotentialResults(
 	size_t indexlocation, 
 	std::vector<size_t>& potentialindexes, 
 	std::vector<double>& potentialValues,
-	const double* dualsolution,
-	double p_multiplier) const
+	const double* dualsolution) const
 {
-	const double VALUE = getRowsActivitySum(openingconstraints.at(indexlocation), dualsolution) * p_multiplier;
+	const double VALUE = getRowsActivitySum(openingconstraints.at(indexlocation), dualsolution);
 	if (VALUE > FMT_DBL_TOLERANCE || 
 		VALUE < -FMT_DBL_TOLERANCE)
 	{

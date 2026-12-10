@@ -1154,6 +1154,7 @@ namespace Models
 		try{
 		matrixcache.synchronize(solverinterface);
 		solverinterface->branchAndBound();
+		writeLp("D:/tset34/test");
 		}
 		catch (...)
 		{
