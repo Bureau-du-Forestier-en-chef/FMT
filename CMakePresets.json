@@ -73,6 +73,22 @@
         "PATH": "C:/Program Files/Microsoft Visual Studio/2022/Professional/Common7/IDE/CommonExtensions/Microsoft/CMake/Ninja;$penv{PATH}",
         "VCPKG_KEEP_ENV_VARS": "MOSEK_DIR;MODULE_PATH;CMAKE_MAKE_PROGRAM;VCPKG_VISUAL_STUDIO_PATH;VCPKG_PLATFORM_TOOLSET"
       }
+    },
+    {
+      "name": "linux-gcc",
+      "displayName": "Linux GCC (C++ tests)",
+      "description": "Portable Ubuntu build of FMTlib and the public C++ unit and integration tests. Optional platform integrations remain disabled.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/linux-gcc",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "WITHOUT_PYTHONLIB": "ON",
+        "WITHOUT_TESTS": "OFF",
+        "INSTALL_TEST_SUITE": "none",
+        "FMT_WITH_HIGHS": "OFF"
+      }
     }
   ],
   "buildPresets": [
@@ -90,6 +106,10 @@
       "name": "release-gl",
       "configurePreset": "release-gl",
       "configuration": "Release"
+    },
+    {
+      "name": "linux-gcc",
+      "configurePreset": "linux-gcc"
     }
   ],
   "testPresets": [
@@ -137,6 +157,35 @@
       "inherits": "base",
       "displayName": "Tout sauf les tests privés de T:/",
       "filter": { "exclude": { "name": "T:/" } }
+    },
+    {
+      "name": "linux-base",
+      "hidden": true,
+      "configurePreset": "linux-gcc",
+      "configuration": "Release",
+      "output": { "outputOnFailure": true, "shortProgress": true },
+      "execution": { "jobs": 8 }
+    },
+    {
+      "name": "linux-unit",
+      "inherits": "linux-base",
+      "displayName": "Linux C++ unit tests",
+      "filter": { "include": { "label": "^unit$" } }
+    },
+    {
+      "name": "linux-integration",
+      "inherits": "linux-base",
+      "displayName": "Linux C++ integration tests",
+      "filter": { "include": { "label": "^integration$" } }
+    },
+    {
+      "name": "linux-public",
+      "inherits": "linux-base",
+      "displayName": "Linux public C++ tests",
+      "filter": {
+        "include": { "label": "^(unit|integration)$" },
+        "exclude": { "name": "T:/" }
+      }
     }
   ]
 }

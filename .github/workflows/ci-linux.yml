@@ -1,0 +1,55 @@
+name: Linux Build and Tests
+
+on:
+  push:
+    branches:
+      - dev
+      - master
+  pull_request:
+    branches:
+      - dev
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-linux-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux-cpp-tests:
+    name: Ubuntu 24.04 / GCC
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            build-essential \
+            cmake \
+            libboost-all-dev \
+            libbz2-dev \
+            libgtest-dev \
+            ninja-build \
+            zlib1g-dev
+
+      - name: Configure, build and run public C++ tests
+        run: ./tools/build/linux-test.sh public
+
+      - name: Upload CMake and CTest logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-ctest-logs
+          path: |
+            build/linux-gcc/logs/**
+            build/linux-gcc/Testing/Temporary/**
+          if-no-files-found: ignore
+          retention-days: 14
