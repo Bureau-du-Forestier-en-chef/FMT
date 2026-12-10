@@ -26,13 +26,51 @@ function(registerpythonsystemtests)
 		string(REGEX REPLACE "^test" "" domain "${domain}")
 		set(testname "System.Python.${domain}")
 		registersystemtest("${testname}" "Tests/System/Python/CMakeLists.txt" INTERFACE python
-			"${Python_EXECUTABLE}" "${CMAKE_CURRENT_LIST_DIR}/runTestFile.py" "${binarydirectory}" "${testfile}")
+			"${FMT_PYTHON_EXECUTABLE}" "${CMAKE_CURRENT_LIST_DIR}/runTestFile.py" "${binarydirectory}" "${testfile}")
 		set_tests_properties("${testname}" PROPERTIES
 			ENVIRONMENT "FMT_SOURCE_DIR=${PROJECT_SOURCE_DIR};PYTHONPATH=${binarydirectory};PYTHONDONTWRITEBYTECODE=1"
 			)
 	endforeach()
 endfunction(registerpythonsystemtests)
 
-if (TARGET FMT AND EXISTS "${Python_EXECUTABLE}" AND NOT EXISTS "${R_DIR}" AND NOT DEFINED WITHOUT_PYTHONLIB)
+# Prefer the interpreter shipped by vcpkg: it is the interpreter whose headers and Boost.Python
+# library were used to build FMT. Do not silently fall back to a Python found on PATH in a vcpkg build.
+set(FMT_PYTHON_EXECUTABLE "${Python_EXECUTABLE}")
+if (DEFINED VCPKG_INSTALLED_DIR AND DEFINED VCPKG_TARGET_TRIPLET)
+	set(FMT_VCPKG_PYTHON_ROOT "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/tools/python3")
+	find_program(FMT_VCPKG_PYTHON_EXECUTABLE
+		NAMES python.exe python3 python
+		PATHS "${FMT_VCPKG_PYTHON_ROOT}" "${FMT_VCPKG_PYTHON_ROOT}/bin"
+		NO_DEFAULT_PATH
+		)
+	if (NOT FMT_VCPKG_PYTHON_EXECUTABLE)
+		message(FATAL_ERROR "Could not find the vcpkg Python interpreter under ${FMT_VCPKG_PYTHON_ROOT}")
+	endif()
+	if (DEFINED Python_VERSION_MAJOR AND DEFINED Python_VERSION_MINOR)
+		execute_process(
+			COMMAND "${FMT_VCPKG_PYTHON_EXECUTABLE}" -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')"
+			OUTPUT_VARIABLE FMT_VCPKG_PYTHON_VERSION
+			OUTPUT_STRIP_TRAILING_WHITESPACE
+			RESULT_VARIABLE FMT_VCPKG_PYTHON_VERSION_RESULT
+			)
+		if (NOT FMT_VCPKG_PYTHON_VERSION_RESULT EQUAL 0
+				OR NOT FMT_VCPKG_PYTHON_VERSION STREQUAL "${Python_VERSION_MAJOR}.${Python_VERSION_MINOR}")
+			message(FATAL_ERROR
+				"The vcpkg Python interpreter (${FMT_VCPKG_PYTHON_EXECUTABLE}, ${FMT_VCPKG_PYTHON_VERSION}) "
+				"does not match the Python used to build FMT (${Python_VERSION_MAJOR}.${Python_VERSION_MINOR})")
+		endif()
+	endif()
+	set(FMT_PYTHON_EXECUTABLE "${FMT_VCPKG_PYTHON_EXECUTABLE}")
+endif()
+
+if (TARGET FMT AND EXISTS "${FMT_PYTHON_EXECUTABLE}" AND NOT EXISTS "${R_DIR}" AND NOT DEFINED WITHOUT_PYTHONLIB)
 	registerpythonsystemtests()
+	if (DEFINED VCPKG_INSTALLED_DIR AND DEFINED VCPKG_TARGET_TRIPLET)
+		registersystemtest("System.Python.Install" "Tests/System/Python/CMakeLists.txt" INTERFACE python
+			"${FMT_PYTHON_EXECUTABLE}" "${CMAKE_CURRENT_LIST_DIR}/runInstallTest.py"
+			"${binarydirectory}" "${CMAKE_BINARY_DIR}/Testing/pip_target" "${PROJECT_VERSION}")
+		set_tests_properties("System.Python.Install" PROPERTIES
+			ENVIRONMENT "FMT_SOURCE_DIR=${PROJECT_SOURCE_DIR};PYTHONDONTWRITEBYTECODE=1"
+			)
+	endif()
 endif()

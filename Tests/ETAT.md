@@ -5684,3 +5684,28 @@ public de `master`, son nom d'aujourd'hui. Restent ouverts :
   section 2.3 qui ne vérifient que l'absence d'erreur y attendent leurs vérifications ; la règle
   Arrange / Act / Assert s'applique à tout test qu'on touche (section 9.2). Le lot 5, livré le
   2026-10-19 (section 5.7), a ouvert le niveau Integration et ramené ces lignes à 16.
+
+
+## 10. Vérification de l'installation du wheel Python (#469)
+
+Le test système `System.Python.Install` complète les tests Python existants, qui importent directement
+`FMT.pyd` depuis `bin/<type>`. Dans les builds vcpkg, il emploie l'interpréteur de
+`${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/tools/python3`, vérifié à la configuration contre
+la version Python utilisée pour compiler FMT.
+
+Après la construction du wheel par `cmake --install`, le test :
+
+- saute avec le code 77 si aucun wheel `FMT-*.whl` n'a été produit ;
+- installe le wheel hors réseau et sans dépendances dans `build/Testing/pip_target` ;
+- vérifie que le wheel contient l'extension native et les bibliothèques d'exécution présentes dans
+  `bin/<type>` ;
+- lance un sous-processus depuis `build/Testing`, avec uniquement `pip_target` dans
+  `PYTHONPATH`, et vérifie l'origine de `FMT`, sa version et la construction d'objets de
+  `Core`, `Models` et `Parser`.
+
+Un wheel présent mais invalide fait échouer le test ; le dossier d'installation est conservé en cas
+d'échec pour faciliter le diagnostic. La vérification se lance avec :
+
+```bash
+ctest --test-dir build/release -C Release -R "^System\\.Python\\.Install$" --output-on-failure
+```
