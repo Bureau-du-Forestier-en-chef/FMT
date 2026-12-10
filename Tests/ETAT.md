@@ -5703,6 +5703,8 @@ Après la construction du wheel par `cmake --install`, le test :
   `PYTHONPATH`, et vérifie l'origine de `FMT`, sa version et la construction d'objets de
   `Core`, `Models` et `Parser`.
 
+Le template `Templates/setup.py.in` utilise une contrainte `python_requires` PEP 440 valide (`>=X.Y`, sans wildcard après `>=`).
+
 Un wheel présent mais invalide fait échouer le test ; le dossier d'installation est conservé en cas
 d'échec pour faciliter le diagnostic. La vérification se lance avec :
 
