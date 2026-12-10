@@ -741,62 +741,11 @@ if(OSI_FOUND)
 endif()
 
 if(OSI_FOUND AND _FMT_HIGHS_FOUND)
-	# Validate the ABI at configure time. The real dependency link is performed
-	# by FMTlib below; making this probe a static-library try-compile avoids
-	# false failures from compiler/linker combinations used by clang-tidy.
-	include(CheckCXXSourceCompiles)
-	set(_FMT_HIGHS_SAVED_REQUIRED_INCLUDES "${CMAKE_REQUIRED_INCLUDES}")
-	if(DEFINED CMAKE_TRY_COMPILE_TARGET_TYPE)
-		set(_FMT_HIGHS_TRY_COMPILE_TYPE_WAS_DEFINED TRUE)
-		set(_FMT_HIGHS_SAVED_TRY_COMPILE_TARGET_TYPE "${CMAKE_TRY_COMPILE_TARGET_TYPE}")
-	else()
-		set(_FMT_HIGHS_TRY_COMPILE_TYPE_WAS_DEFINED FALSE)
-	endif()
+	# The adapter source contains compile-time assertions that require both
+	# HighsInt and CoinBigIndex to be 32-bit. Keep that check in the actual
+	# target compilation so it uses the same toolchain and include paths as FMT.
 
-	set(CMAKE_REQUIRED_INCLUDES
-		"${_FMT_HIGHS_INCLUDE_DIRS};${_FMT_HIGHS_INCLUDE_DIRS}/highs;${OSI_INCLUDE_DIRS}")
-	list(REMOVE_DUPLICATES CMAKE_REQUIRED_INCLUDES)
-	set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
-	unset(FMT_HIGHS_INDEX_TYPES_COMPATIBLE CACHE)
-	unset(FMT_HIGHS_INDEX_TYPES_COMPATIBLE)
-	check_cxx_source_compiles([=[
-#include <type_traits>
-#include <Highs.h>
-#include <CoinTypes.h>
-#include <OsiClpSolverInterface.hpp>
-
-static_assert(std::is_same<HighsInt, int>::value,
-              "HiGHS must use 32-bit indices for the FMT Osi adapter");
-static_assert(std::is_same<CoinBigIndex, int>::value,
-              "CoinUtils must use 32-bit indices for the FMT Osi adapter");
-
-int main()
-{
-    Highs highs;
-    OsiClpSolverInterface osi;
-    (void)highs;
-    (void)osi;
-    return 0;
-}
-]=] FMT_HIGHS_INDEX_TYPES_COMPATIBLE)
-
-	set(CMAKE_REQUIRED_INCLUDES "${_FMT_HIGHS_SAVED_REQUIRED_INCLUDES}")
-	if(_FMT_HIGHS_TRY_COMPILE_TYPE_WAS_DEFINED)
-		set(CMAKE_TRY_COMPILE_TARGET_TYPE "${_FMT_HIGHS_SAVED_TRY_COMPILE_TARGET_TYPE}")
-	else()
-		unset(CMAKE_TRY_COMPILE_TARGET_TYPE)
-	endif()
-	unset(_FMT_HIGHS_SAVED_REQUIRED_INCLUDES)
-	unset(_FMT_HIGHS_SAVED_TRY_COMPILE_TARGET_TYPE)
-	unset(_FMT_HIGHS_TRY_COMPILE_TYPE_WAS_DEFINED)
-
-	if(NOT FMT_HIGHS_INDEX_TYPES_COMPATIBLE)
-		message(FATAL_ERROR
-			"HiGHS and CoinUtils must both use 32-bit indices: "
-			"FMT requires HighsInt == int and CoinBigIndex == int.")
-	endif()
-
-	message(STATUS "HiGHS and COIN-OR headers are compatible with 32-bit indices")
+	message(STATUS "HiGHS adapter enabled; its source enforces 32-bit index compatibility")
 	set(FMT_WITH_HIGHS TRUE CACHE INTERNAL "Whether HiGHS was discovered for this build" FORCE)
 	target_include("${_FMT_HIGHS_INCLUDE_DIRS}")
 	target_lib("${FMT_HIGHS_TARGET}")
