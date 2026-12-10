@@ -24,12 +24,10 @@ namespace Models
 		GLPK = 3,
 		CPLEX = 4,/**< IBM CPLEX Optimizer : https://www.ibm.com/analytics/cplex-optimizer */
 		GUROBI = 5,/**< Gurobi optimizer : https://www.gurobi.com/ */
-		#ifdef FMTWITHHIGHS
+		// Keep the solver identifiers stable across builds. HIGHS is only
+		// available when FMTWITHHIGHS is enabled.
 		HIGHS = 6,/**< HiGHS linear programming solver : https://highs.dev/ */
 		COUNT = 7
-		#else
-		COUNT = 6
-		#endif
 	};
 
 }
