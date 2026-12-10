@@ -51,6 +51,12 @@ def main(arguments: list) -> int:
     wheelDirectory = Path(arguments[0]).resolve()
     pipTarget = Path(arguments[1]).resolve()
     expectedVersion = arguments[2]
+
+    # Every run starts from an empty target. Keep any partial installation only when a later
+    # step fails, so that it remains available for diagnosis.
+    if pipTarget.exists():
+        shutil.rmtree(pipTarget)
+
     wheels = sorted(wheelDirectory.glob("FMT-*.whl"))
 
     if not wheels:
