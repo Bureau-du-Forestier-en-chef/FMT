@@ -68,8 +68,33 @@ def main(arguments: list) -> int:
     try:
         with zipfile.ZipFile(wheel) as archive:
             members = archive.namelist()
-    except (OSError, zipfile.BadZipFile) as error:
+            metadataFiles = [
+                name for name in members if name.endswith(".dist-info/METADATA")
+            ]
+            if len(metadataFiles) != 1:
+                return fail(
+                    f"expected one wheel METADATA file, found {len(metadataFiles)}"
+                )
+            metadataLines = archive.read(metadataFiles[0]).decode("utf-8").splitlines()
+    except (OSError, UnicodeDecodeError, zipfile.BadZipFile) as error:
         return fail(f"cannot read wheel {wheel}: {error}")
+
+    metadata = {}
+    for line in metadataLines:
+        if ":" in line and not line.startswith((" ", "\\t")):
+            key, value = line.split(":", 1)
+            metadata.setdefault(key, value.strip())
+
+    if metadata.get("Version") != expectedVersion:
+        return fail(
+            f"wheel metadata version {metadata.get('Version')!r} does not match "
+            f"build version {expectedVersion!r}"
+        )
+    requiresPython = metadata.get("Requires-Python", "")
+    if not requiresPython or "@" in requiresPython:
+        return fail(
+            f"wheel has missing or unsubstituted Requires-Python metadata: {requiresPython!r}"
+        )
 
     nativeModules = [
         name
