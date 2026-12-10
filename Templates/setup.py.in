@@ -111,15 +111,15 @@ except ImportError:
 
 
 def generate_YieldPredModels(base_dir="YieldPredModels"):
-    base = Path(__file__).parent / base_dir
-    patterns = []
+    base = Path(__file__).resolve().parent / base_dir
+    if not base.exists():
+        return []
+    return [
+        path.relative_to(Path(__file__).resolve().parent).as_posix()
+        for path in base.rglob("*")
+        if path.is_file()
+    ]
 
-    for path in base.rglob("*"):
-        if path.is_dir() and any(path.iterdir()):
-            rel = path.relative_to(Path(__file__).parent)
-            patterns.append(rel.as_posix() + "/*")
-
-    return patterns
 
 
 setup(
