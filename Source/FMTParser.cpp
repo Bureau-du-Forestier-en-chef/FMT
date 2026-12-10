@@ -67,7 +67,7 @@ namespace Parser
 		"([-]*\\d*)|([-]*\\d*.[-]*\\d*))(\\))(.+)", boost::regex_constants::ECMAScript | boost::regex_constants::icase);
 	const boost::regex Parser::FMTParser::m_AAGE = boost::regex("^(.+)(\\@AGE[\\s\\t]*\\()([\\s\\t]*)((#[^\\.]*)|(\\d*)|"
 		"(\\d*.\\d*))(\\.\\.)((#[^\\.]*)|(\\d*)|(\\d*.\\d*)|(_MAXAGE))(\\))(.+)|"
-		"(. + )(\\@AGE[\\s\\t] * \\()([\\s\\t] *)((#[^ \\.] *) | (\\d*) | (\\d * .\\d*))(\\))(. + )",
+		"(.+)(\\@AGE[\\s\\t]*\\()([\\s\\t]*)((#[^\\.]*)|(\\d*)|(\\d*.\\d*))(\\))(.+)",
 		boost::regex_constants::ECMAScript | boost::regex_constants::icase);
 	const boost::regex Parser::FMTParser::m_AYLD_AGE = boost::regex(
 		"^(.+)(\\@YLD[\\s\\t]*\\()([^,]*)([,])([^\\)]*)(\\))(.+)|"
