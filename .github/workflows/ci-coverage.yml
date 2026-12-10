@@ -80,6 +80,59 @@ jobs:
           path: vcpkg-binary-cache
           key: vcpkg-coverage-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**') }}
 
+      # Run test discovery directly before the coverage script. This distinguishes
+      # a missing runtime DLL search path from a DLL initialization failure and
+      # compares the core and HiGHS test executables under identical conditions.
+      - name: Diagnose test executable startup
+        shell: pwsh
+        run: |
+          $bin = Join-Path $env:GITHUB_WORKSPACE "build/coverage/bin/Release"
+          $vcpkgBin = Join-Path $env:GITHUB_WORKSPACE "build/coverage/vcpkg_installed/x64-windows/bin"
+
+          Write-Host "Test executable directory: $bin"
+          Write-Host "vcpkg runtime directory: $vcpkgBin"
+          Get-ChildItem $bin -Filter "*.dll" | Select-Object Name, Length | Format-Table -AutoSize
+          if (Test-Path $vcpkgBin) {
+            Write-Host "vcpkg runtime DLLs:"
+            Get-ChildItem $vcpkgBin -Filter "*.dll" | Select-Object Name, Length | Format-Table -AutoSize
+          }
+
+          $originalPath = $env:PATH
+          foreach ($withVcpkgPath in @($false, $true)) {
+            if ($withVcpkgPath) {
+              $env:PATH = "$bin;$vcpkgBin;$originalPath"
+              Write-Host "Retrying with build and vcpkg runtime directories prepended to PATH"
+            } else {
+              $env:PATH = $originalPath
+              Write-Host "Testing with the workflow's original PATH"
+            }
+
+            foreach ($name in @("UnitCore", "IntegrationHiGHS")) {
+              $exe = Join-Path $bin "$name.exe"
+              if (-not (Test-Path $exe)) {
+                Write-Host "$name.exe was not built; skipping."
+                continue
+              }
+              Write-Host "Running $name.exe --gtest_list_tests"
+              & $exe --gtest_list_tests 2>&1 | ForEach-Object { "$_" }
+              Write-Host "$name exit code: $LASTEXITCODE"
+            }
+          }
+          $env:PATH = $originalPath
+
+          $dumpbin = Get-Command dumpbin.exe -ErrorAction SilentlyContinue
+          if ($dumpbin) {
+            foreach ($name in @("UnitCore.exe", "IntegrationHiGHS.exe", "FMTlib.dll")) {
+              $file = Join-Path $bin $name
+              if (Test-Path $file) {
+                Write-Host "Static dependencies of $name"
+                & $dumpbin.Source /DEPENDENTS $file
+              }
+            }
+          } else {
+            Write-Host "dumpbin.exe is unavailable; skipping static dependency listing."
+          }
+
       - name: Measure coverage
         id: measure
         shell: pwsh
