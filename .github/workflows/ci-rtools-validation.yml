@@ -117,7 +117,7 @@ jobs:
           cmake -S build/googletest -B build/googletest-build \
             -G "MSYS Makefiles" \
             -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_INSTALL_PREFIX="$(pwd)/../../x86_64-w64-mingw32.static.posix" \
+            -DCMAKE_INSTALL_PREFIX="$(pwd)/build/ci/googletest-install" \
             -DBUILD_GMOCK=OFF \
             -DINSTALL_GTEST=ON
           cmake --build build/googletest-build --config Release -j 4
