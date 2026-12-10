@@ -548,8 +548,9 @@ const double *OsiHiGHSSolverInterface::getRowRange() const {
 
 const CoinPackedMatrix *OsiHiGHSSolverInterface::getMatrixByCol() const {
   if (matrixByCol_ == nullptr) {
-    highs_->ensureColwise();
-    const HighsSparseMatrix &a = highs_->getLp().a_matrix_;
+    HighsSparseMatrix colwiseMatrix = highs_->getLp().a_matrix_;
+    colwiseMatrix.ensureColwise();
+    const HighsSparseMatrix &a = colwiseMatrix;
     const int n = getNumCols();
     const int m = getNumRows();
     static const int emptyIndex[1] = {0};

@@ -636,9 +636,6 @@ namespace Models
 		#ifdef FMTWITHHIGHS
 		case Models::FMTSolverInterface::HIGHS: return "HiGHS";
 		#endif
-		#ifdef FMTWITHHIGHS
-		case Models::FMTSolverInterface::HIGHS: return "HiGHS";
-		#endif
 		default:                                return "Unknown Solver";
 		}
 	}

@@ -662,53 +662,103 @@ if (DEFINED ENV{OSI_DIR})
 	endif(OSI_FOUND)
 endif(DEFINED ENV{OSI_DIR})
 
-# HiGHS is optional. Its availability is controlled by the dependency environment
-# (the vcpkg "highs" feature or the Rtools prefix), never by a user CMake option.
-if(OSI_FOUND)
-	list(APPEND CMAKE_PREFIX_PATH "${OSI_DIR}")
 
-	# HiGHS 1.6.0's package config uses FAST_BUILD to select its exported target.
-	# The vcpkg port and the Rtools package are built in FAST_BUILD mode.
-	if(DEFINED FAST_BUILD)
-		set(_FMT_HIGHS_FAST_BUILD_WAS_DEFINED TRUE)
-		set(_FMT_HIGHS_PREVIOUS_FAST_BUILD "${FAST_BUILD}")
+# HiGHS is optional. Its availability is controlled by the dependency environment
+# (the vcpkg "highs" feature or the Rtools private COIN-OR stack), never by
+# a user-facing FMT option.
+set(_FMT_HIGHS_FOUND FALSE)
+set(_FMT_HIGHS_INCLUDE_DIRS "")
+set(FMT_HIGHS_TARGET "")
+
+if(OSI_FOUND)
+	if(OSI_USING_RTOOLS_BUILD)
+		# FindOSI builds HiGHS together with the matching Osi/CoinUtils stack.
+		# That private build intentionally does not install a HiGHS package config.
+		if(HIGHS_INCLUDE_DIR AND HIGHS_LIBRARIES)
+			add_library(FMT_HIGHS_RTOOLS INTERFACE)
+			target_include_directories(FMT_HIGHS_RTOOLS INTERFACE "${HIGHS_INCLUDE_DIR}")
+			# Keep libhighs_extras after libhighs; FindOSI defines this order.
+			target_link_libraries(FMT_HIGHS_RTOOLS INTERFACE ${HIGHS_LIBRARIES})
+			set(FMT_HIGHS_TARGET FMT_HIGHS_RTOOLS)
+			set(_FMT_HIGHS_INCLUDE_DIRS "${HIGHS_INCLUDE_DIR}")
+			set(_FMT_HIGHS_FOUND TRUE)
+		else()
+			message(STATUS "FindOSI did not expose the private Rtools HiGHS headers and libraries")
+		endif()
 	else()
-		set(_FMT_HIGHS_FAST_BUILD_WAS_DEFINED FALSE)
-	endif()
-	set(FAST_BUILD ON)
-	find_package(highs CONFIG QUIET HINTS
-		"${OSI_DIR}"
-		"${OSI_DIR}/lib/cmake"
-		"${OSI_DIR}/lib/cmake/highs"
-		"${OSI_DIR}/lib/cmake/HiGHS")
-	if(_FMT_HIGHS_FAST_BUILD_WAS_DEFINED)
-		set(FAST_BUILD "${_FMT_HIGHS_PREVIOUS_FAST_BUILD}")
-	else()
-		unset(FAST_BUILD)
+		list(APPEND CMAKE_PREFIX_PATH "${OSI_DIR}")
+
+		# HiGHS 1.6.0's package config uses FAST_BUILD to select its exported target.
+		# The vcpkg port is built in FAST_BUILD mode.
+		if(DEFINED FAST_BUILD)
+			set(_FMT_HIGHS_FAST_BUILD_WAS_DEFINED TRUE)
+			set(_FMT_HIGHS_PREVIOUS_FAST_BUILD "${FAST_BUILD}")
+		else()
+			set(_FMT_HIGHS_FAST_BUILD_WAS_DEFINED FALSE)
+		endif()
+		set(FAST_BUILD ON)
+		find_package(highs CONFIG QUIET HINTS
+			"${OSI_DIR}"
+			"${OSI_DIR}/lib/cmake"
+			"${OSI_DIR}/lib/cmake/highs"
+			"${OSI_DIR}/lib/cmake/HiGHS")
+		if(_FMT_HIGHS_FAST_BUILD_WAS_DEFINED)
+			set(FAST_BUILD "${_FMT_HIGHS_PREVIOUS_FAST_BUILD}")
+		else()
+			unset(FAST_BUILD)
+		endif()
+
+		if(highs_FOUND OR HIGHS_FOUND OR Highs_FOUND)
+			if(TARGET highs::highs)
+				set(FMT_HIGHS_TARGET highs::highs)
+			elseif(TARGET highs)
+				set(FMT_HIGHS_TARGET highs)
+			elseif(TARGET libhighs)
+				set(FMT_HIGHS_TARGET libhighs)
+			else()
+				message(FATAL_ERROR
+					"HiGHS was found, but its CMake package did not export a highs::highs, highs or libhighs target.")
+			endif()
+
+			if(HIGHS_INCLUDE_DIRS)
+				list(APPEND _FMT_HIGHS_INCLUDE_DIRS ${HIGHS_INCLUDE_DIRS})
+			endif()
+			if(HIGHS_INCLUDE_DIR)
+				list(APPEND _FMT_HIGHS_INCLUDE_DIRS "${HIGHS_INCLUDE_DIR}")
+			endif()
+			# Some package-config variants expose include directories only on the target.
+			if(NOT _FMT_HIGHS_INCLUDE_DIRS)
+				get_target_property(_FMT_HIGHS_TARGET_INCLUDE_DIRS
+					"${FMT_HIGHS_TARGET}" INTERFACE_INCLUDE_DIRECTORIES)
+				if(_FMT_HIGHS_TARGET_INCLUDE_DIRS
+				   AND NOT _FMT_HIGHS_TARGET_INCLUDE_DIRS MATCHES "-NOTFOUND$")
+					list(APPEND _FMT_HIGHS_INCLUDE_DIRS ${_FMT_HIGHS_TARGET_INCLUDE_DIRS})
+				endif()
+			endif()
+			set(_FMT_HIGHS_FOUND TRUE)
+		endif()
 	endif()
 endif()
-if(OSI_FOUND AND (highs_FOUND OR HIGHS_FOUND OR Highs_FOUND))
 
-	if(TARGET highs::highs)
-		set(FMT_HIGHS_TARGET highs::highs)
-	elseif(TARGET highs)
-		set(FMT_HIGHS_TARGET highs)
-	elseif(TARGET libhighs)
-		set(FMT_HIGHS_TARGET libhighs)
-	else()
-		message(FATAL_ERROR
-			"HiGHS was found, but its CMake package did not export a highs::highs, highs or libhighs target.")
-	endif()
-
-	# Check both the ABI and the actual link of HiGHS with the installed COIN-OR stack.
-	# This catches accidental 64-bit index builds before the adapter in issue #433 is compiled.
+if(OSI_FOUND AND _FMT_HIGHS_FOUND)
+	# Validate the ABI at configure time. The real dependency link is performed
+	# by FMTlib below; making this probe a static-library try-compile avoids
+	# false failures from compiler/linker combinations used by clang-tidy.
 	include(CheckCXXSourceCompiles)
 	set(_FMT_HIGHS_SAVED_REQUIRED_INCLUDES "${CMAKE_REQUIRED_INCLUDES}")
-	set(_FMT_HIGHS_SAVED_REQUIRED_LIBRARIES "${CMAKE_REQUIRED_LIBRARIES}")
-	set(CMAKE_REQUIRED_INCLUDES "${HIGHS_INCLUDE_DIRS};${HIGHS_INCLUDE_DIRS}/highs;${OSI_INCLUDE_DIRS}")
-	set(CMAKE_REQUIRED_LIBRARIES "${OSI_LIBRARIES};${OSI_LINKER_FLAGS};${FMT_HIGHS_TARGET}")
-	unset(FMT_HIGHS_STACK_LINKS CACHE)
-	unset(FMT_HIGHS_STACK_LINKS)
+	if(DEFINED CMAKE_TRY_COMPILE_TARGET_TYPE)
+		set(_FMT_HIGHS_TRY_COMPILE_TYPE_WAS_DEFINED TRUE)
+		set(_FMT_HIGHS_SAVED_TRY_COMPILE_TARGET_TYPE "${CMAKE_TRY_COMPILE_TARGET_TYPE}")
+	else()
+		set(_FMT_HIGHS_TRY_COMPILE_TYPE_WAS_DEFINED FALSE)
+	endif()
+
+	set(CMAKE_REQUIRED_INCLUDES
+		"${_FMT_HIGHS_INCLUDE_DIRS};${_FMT_HIGHS_INCLUDE_DIRS}/highs;${OSI_INCLUDE_DIRS}")
+	list(REMOVE_DUPLICATES CMAKE_REQUIRED_INCLUDES)
+	set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+	unset(FMT_HIGHS_INDEX_TYPES_COMPATIBLE CACHE)
+	unset(FMT_HIGHS_INDEX_TYPES_COMPATIBLE)
 	check_cxx_source_compiles([=[
 #include <type_traits>
 #include <Highs.h>
@@ -724,24 +774,31 @@ int main()
 {
     Highs highs;
     OsiClpSolverInterface osi;
-    (void)highs.clear();
-    return osi.getNumCols();
+    (void)highs;
+    (void)osi;
+    return 0;
 }
-]=] FMT_HIGHS_STACK_LINKS)
-	set(CMAKE_REQUIRED_INCLUDES "${_FMT_HIGHS_SAVED_REQUIRED_INCLUDES}")
-	set(CMAKE_REQUIRED_LIBRARIES "${_FMT_HIGHS_SAVED_REQUIRED_LIBRARIES}")
-	unset(_FMT_HIGHS_SAVED_REQUIRED_INCLUDES)
-	unset(_FMT_HIGHS_SAVED_REQUIRED_LIBRARIES)
+]=] FMT_HIGHS_INDEX_TYPES_COMPATIBLE)
 
-	if(NOT FMT_HIGHS_STACK_LINKS)
+	set(CMAKE_REQUIRED_INCLUDES "${_FMT_HIGHS_SAVED_REQUIRED_INCLUDES}")
+	if(_FMT_HIGHS_TRY_COMPILE_TYPE_WAS_DEFINED)
+		set(CMAKE_TRY_COMPILE_TARGET_TYPE "${_FMT_HIGHS_SAVED_TRY_COMPILE_TARGET_TYPE}")
+	else()
+		unset(CMAKE_TRY_COMPILE_TARGET_TYPE)
+	endif()
+	unset(_FMT_HIGHS_SAVED_REQUIRED_INCLUDES)
+	unset(_FMT_HIGHS_SAVED_TRY_COMPILE_TARGET_TYPE)
+	unset(_FMT_HIGHS_TRY_COMPILE_TYPE_WAS_DEFINED)
+
+	if(NOT FMT_HIGHS_INDEX_TYPES_COMPATIBLE)
 		message(FATAL_ERROR
-			"HiGHS could not be linked with the installed COIN-OR stack, or its index types "
-			"are incompatible. FMT requires HighsInt == int and CoinBigIndex == int.")
+			"HiGHS and CoinUtils must both use 32-bit indices: "
+			"FMT requires HighsInt == int and CoinBigIndex == int.")
 	endif()
 
-	message(STATUS "HiGHS and COIN-OR link check passed with 32-bit index types")
+	message(STATUS "HiGHS and COIN-OR headers are compatible with 32-bit indices")
 	set(FMT_WITH_HIGHS TRUE CACHE INTERNAL "Whether HiGHS was discovered for this build" FORCE)
-	target_include("${HIGHS_INCLUDE_DIRS}")
+	target_include("${_FMT_HIGHS_INCLUDE_DIRS}")
 	target_lib("${FMT_HIGHS_TARGET}")
 	target_sources(FMTlib PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Source/OsiHiGHSSolverInterface.cpp")
 	if(TARGET FMT)
@@ -754,6 +811,10 @@ endif()
 if(NOT FMT_WITH_HIGHS)
 	message(STATUS "HiGHS was not discovered; the optional HiGHS adapter and tests are disabled")
 endif()
+
+unset(_FMT_HIGHS_FOUND)
+unset(_FMT_HIGHS_INCLUDE_DIRS)
+unset(FMT_HIGHS_TARGET)
 if (NOT MSVC)
 	#target_link_libraries(FMT "-lbz2")
 	#link_libraries("-lbz2")
