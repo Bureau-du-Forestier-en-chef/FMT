@@ -13,7 +13,12 @@ sudo apt-get update
 sudo apt-get install --no-install-recommends -y \
   build-essential \
   cmake \
-  libboost-all-dev \
+  libboost-filesystem-dev \
+  libboost-iostreams-dev \
+  libboost-regex-dev \
+  libboost-serialization-dev \
+  libboost-system-dev \
+  libboost-thread-dev \
   libbz2-dev \
   libgtest-dev \
   ninja-build \
