@@ -10,6 +10,12 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 if(FMT_WITH_HIGHS AND FMTWITHOSI)
   registergoogletests(IntegrationHiGHS Integration highs
     "${CMAKE_CURRENT_LIST_DIR}/../HiGHS.cpp")
+  target_include_directories(IntegrationHiGHS PRIVATE
+    ${OSI_INCLUDE_DIRS}
+    ${_FMT_HIGHS_INCLUDE_DIRS})
+  target_link_libraries(IntegrationHiGHS PRIVATE
+    ${OSI_LIBRARIES}
+    ${FMT_HIGHS_TARGET})
 
   # Osi's standalone conformance sources/data are not consistently installed
   # by dependency managers. Build the supplied driver only when its test

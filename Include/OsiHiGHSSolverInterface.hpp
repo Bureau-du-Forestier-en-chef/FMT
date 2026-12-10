@@ -15,11 +15,12 @@
 
 #include "CoinPackedMatrix.hpp"
 #include "CoinWarmStartBasis.hpp"
+#include "FMTutility.h"
 #include "OsiSolverInterface.hpp"
 
 class Highs;
 
-class OsiHiGHSSolverInterface : virtual public OsiSolverInterface {
+class FMTEXPORT OsiHiGHSSolverInterface : virtual public OsiSolverInterface {
 public:
   OsiHiGHSSolverInterface();
   OsiHiGHSSolverInterface(const OsiHiGHSSolverInterface &source);
