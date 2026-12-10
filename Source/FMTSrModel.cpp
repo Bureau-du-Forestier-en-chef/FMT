@@ -902,24 +902,22 @@ for (const std::pair<size_t, size_t>& id : locksorter)
 								}
 								//we can add a constraint here to force a given level!
 								std::vector<int>mixedvariables;
+								bool gotSomethingThatFit = false;
+								Core::FMTDevelopment lastWrong;
 								for (int lockid = 0; lockid <= maximallock; ++lockid)
 								{
 									locked.setLock(lockid);
 									if (m_graph->containsDevelopment(locked, lookup))
 									{
+										gotSomethingThatFit = true;
 										const Graph::FMTGraph<Graph::FMTVertexProperties, Graph::FMTEdgeProperties>::FMTvertex_descriptor vdescriptor = m_graph->getDevelopment(locked, lookup);
 										//const int variable = m_graph->getOutVariables(vdescriptor)[actionid];
 										std::map<int, int> outvariables = m_graph->getOutVariables(vdescriptor);
 										std::map<int, int>::const_iterator varit = outvariables.find(actionid);
 										if (varit == outvariables.cend())
 										{
-											const Graph::FMTGraphVertexToYield VERTEX_INFO = m_graph->getVertexToYieldInfo(*this, vdescriptor);
-											const std::string OP_INFO = m_graph->getDevelopment(vdescriptor).getNonOperabilityInfo(
-												actions.at(actionid), yields, &VERTEX_INFO);
-											_exhandler->raise(Exception::FMTexc::FMTinvalid_number,
-														"Developement " + std::string(devit.first) + " is not operable "
-														" for action " + actionit->first.getName() + " " + OP_INFO,
-														"FMTSrModel::setSolutionByLp", __LINE__, __FILE__);
+											lastWrong = locked;
+											continue;
 										}
 										const int variable = varit->second;
 										gotsomething = true;
@@ -929,6 +927,25 @@ for (const std::pair<size_t, size_t>& id : locksorter)
 										mixedvariables.push_back(variable);
 										
 									}
+								}
+								if (gotSomethingThatFit &&
+									mixedvariables.empty())
+								{
+									std::string opInfo;
+									if(m_graph->containsDevelopment(lastWrong, lookup))
+									{
+										const Graph::FMTGraph<Graph::FMTVertexProperties, Graph::FMTEdgeProperties>::FMTvertex_descriptor vdescriptor = m_graph->getDevelopment(
+											lastWrong, lookup);
+										std::map<int, int> outvariables = m_graph->getOutVariables(vdescriptor);
+										const Graph::FMTGraphVertexToYield VERTEX_INFO = m_graph->getVertexToYieldInfo(*this, vdescriptor);
+										opInfo = m_graph->getDevelopment(vdescriptor).getNonOperabilityInfo(
+											actions.at(actionid), yields, &VERTEX_INFO);
+									}
+									
+									_exhandler->raise(Exception::FMTexc::FMTinvalid_number,
+										"Developement " + std::string(devit.first) + " is not operable "
+										" for action " + actionit->first.getName() + " " + opInfo,
+										"FMTSrModel::setSolutionByLp", __LINE__, __FILE__);
 								}
 								std::vector<double>rowcoefs(mixedvariables.size(), 1.0);
 								solver.addRow(static_cast<int>(rowcoefs.size()), &mixedvariables[0],
