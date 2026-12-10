@@ -108,7 +108,7 @@ if (MSVC)
 		string(APPEND CMAKE_CXX_FLAGS " /Zc:__cplusplus")
 	endif(MSVC_VERSION GREATER_EQUAL 1914)
 	string(REPLACE "/EHsc" "/EHa" CMAKE_CXX_FLAGS ${CMAKE_CXX_FLAGS})
-else()
+elseif(MINGW OR CYGWIN)
 	add_definitions("-Wa,-mbig-obj")
 endif(MSVC)
 
