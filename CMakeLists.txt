@@ -212,7 +212,9 @@ if (DEFINED PYTHON_DIR OR DEFINED R_DIR)
 endif(DEFINED PYTHON_DIR OR DEFINED R_DIR)
 
 
-SetBinaryLocation(FMT)
+if (TARGET FMT)
+	SetBinaryLocation(FMT)
+endif()
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}/Modules")
 
