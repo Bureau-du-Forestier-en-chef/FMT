@@ -91,7 +91,10 @@ jobs:
 
           $probe = Join-Path $env:TEMP "probe-native-dll.ps1"
           @'
-          param([Parameter(Mandatory)][string] $Path)
+          param(
+            [Parameter(Mandatory)][string] $Path,
+            [string[]] $Preload = @()
+          )
           Add-Type -TypeDefinition @"
           using System;
           using System.Runtime.InteropServices;
@@ -147,6 +150,59 @@ jobs:
             Write-Host "Isolated LoadLibrary test: $name"
             & (Join-Path $PSHOME "pwsh.exe") -NoProfile -File $probe $file.FullName
             Write-Host "Probe process exit code: $LASTEXITCODE"
+          }
+
+          # The direct GDAL dependencies all load individually. Check whether
+          # one of them changes GDAL's initialization when it is already loaded
+          # in the same process (DLL load-order / process-global state conflict).
+          $gdal = Get-ChildItem @($bin, $vcpkgBin) -Filter "gdal.dll" -File -ErrorAction SilentlyContinue |
+            Select-Object -First 1
+          if ($gdal) {
+            $gdalDependencies = @(
+              "zlib1.dll", "json-c.dll", "libxml2.dll",
+              "libcrypto-3-x64.dll", "libssl-3-x64.dll", "zstd.dll",
+              "liblzma.dll", "geos_c.dll", "proj.dll", "qhull_r.dll",
+              "libexpat.dll", "jpeg62.dll", "tiff.dll", "geotiff.dll",
+              "Lerc.dll", "libpng16.dll", "gif.dll", "netcdf.dll",
+              "hdf5.dll", "libwebp.dll", "sqlite3.dll", "LIBPQ.dll",
+              "pcre2-8.dll", "arrow.dll", "parquet.dll", "iconv-2.dll",
+              "libcurl.dll", "openjp2.dll", "spatialite.dll", "minizip.dll"
+            )
+            foreach ($dependency in $gdalDependencies) {
+              $dependencyFile = Get-ChildItem @($bin, $vcpkgBin) -Filter $dependency -File -ErrorAction SilentlyContinue |
+                Select-Object -First 1
+              if ($dependencyFile) {
+                Write-Host "GDAL load-order test: preload $dependency, then load gdal.dll"
+                & (Join-Path $PSHOME "pwsh.exe") -NoProfile -File $probe $gdal.FullName @($dependencyFile.FullName)
+                Write-Host "Load-order probe exit code: $LASTEXITCODE"
+              }
+            }
+
+            $allDependencyPaths = @(
+              foreach ($dependency in $gdalDependencies) {
+                $dependencyFile = Get-ChildItem @($bin, $vcpkgBin) -Filter $dependency -File -ErrorAction SilentlyContinue |
+                  Select-Object -First 1
+                if ($dependencyFile) { $dependencyFile.FullName }
+              }
+            )
+            Write-Host "GDAL load-order test: preload all $($allDependencyPaths.Count) direct dependencies, then load gdal.dll"
+            & (Join-Path $PSHOME "pwsh.exe") -NoProfile -File $probe $gdal.FullName $allDependencyPaths
+            Write-Host "All-dependencies preload exit code: $LASTEXITCODE"
+          }
+
+          # Loader snaps can identify the exact DLL whose process-attach routine
+          # fails. Use the Windows SDK debugger tools when the runner image has them.
+          $debuggerDirs = @(
+            "${env:ProgramFiles(x86)}\Windows Kits\10\Debuggers\x64",
+            "${env:ProgramFiles}\Windows Kits\10\Debuggers\x64"
+          )
+          foreach ($tool in @("gflags.exe", "cdb.exe")) {
+            $found = Get-Command $tool -ErrorAction SilentlyContinue
+            if ($found) { Write-Host "Found $tool at $($found.Source)" }
+            foreach ($directory in $debuggerDirs) {
+              $candidate = Join-Path $directory $tool
+              if (Test-Path $candidate) { Write-Host "Found $tool at $candidate" }
+            }
           }
 
           foreach ($name in @("UnitCore", "IntegrationHiGHS")) {
