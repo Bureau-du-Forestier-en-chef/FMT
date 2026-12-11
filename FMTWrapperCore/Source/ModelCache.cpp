@@ -62,6 +62,13 @@ namespace FMTWrapper::Backend
 		return *m_Models.at(index).get();
 	}
 
+	Models::FMTModel& ModelCache::getModelForUpdate(const int& index)
+	{
+		// getModel raises the range error for an index that has no scenario.
+		getModel(index);
+		return *m_Models.at(index).get();
+	}
+
 	WarningExceptionHandler* ModelCache::GetWarningHandler()
 	{
 		WarningExceptionHandler* wwarptr =
