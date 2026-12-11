@@ -189,6 +189,7 @@ namespace Models
 
     void FMTSaModel::_writeDisturbances() const
     {
+#ifdef FMTWITHGDAL
         try {
             if (_doWriteDisturbances())
             {
@@ -209,6 +210,7 @@ namespace Models
         {
             _exhandler->raiseFromCatch("", "FMTSaModel::_writeDisturbances", __LINE__, __FILE__);
         }
+#endif // FMTWITHGDAL
     }
 
 
@@ -1264,4 +1266,4 @@ namespace Models
 
 }
 
-BOOST_CLASS_EXPORT_IMPLEMENT(Models::FMTSaModel)
+BOOST_CLASS_EXPORT_IMPLEMENT(Models::FMTSaModel)  

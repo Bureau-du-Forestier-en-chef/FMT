@@ -7,7 +7,6 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 #include "FMTScheduleParser.h"
 
-#include <CoinTime.hpp>
 
 #include "FMTTheme.h"
 #include "FMTAction.h"
