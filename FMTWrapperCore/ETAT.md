@@ -117,9 +117,10 @@ OperatingAreaResults Controller::scheduleOperatingAreas(const OperatingAreaParam
 |---|---|
 | `Controller` | Contrôleur façade : le seul point d'entrée du wrapper, une méthode par opération de `FMTForm`, chacune une délégation |
 | `EventPublisher` | Point de publication unique des événements : abonnement, désabonnement, diffusion (lot C) |
-| `SessionUseCases`, `ScenarioUseCases`, `QueryUseCases`, `TransformationUseCases`, `SpatialUseCases`, `PlanningUseCases` | Cas d'utilisation (lot B) : résolution des index de scénario, coordination des services, mise à jour du cache |
+| `SessionUseCases`, `ScenarioUseCases`, `QueryUseCases`, `ModelParameterUseCases`, `TransformationUseCases`, `SpatialUseCases`, `PlanningUseCases` | Cas d'utilisation (lot B) : résolution des index de scénario, coordination des services, mise à jour du cache |
 | `Environment` | Capacités de FMT, sans modèle : solveurs, pilotes GDAL, changelog, exceptions |
 | `ModelQuery` | Interrogation d'un modèle : yields, masques, thèmes, actions, cédules, écriture de projet |
+| `ModelParameters` | Lecture et modification des paramètres d'un modèle (entiers, réels, booléens, textes), par des `enum class` miroirs de ceux de FMTlib (#471) |
 | `Selection` | Filtrage des contraintes et outputs par nom |
 | `Transformation` | Agrégation, séparation et construction d'actions |
 | `SES` | Simulation spatiale explicite et optimisation par recuit simulé |
@@ -697,6 +698,40 @@ lignes, aucun fichier, aucun message, et le code de retour zéro. Le défaut dat
   l'interface qui la validera, en demandant plus de périodes que la cédule de `sse_pass` n'en
   couvre.
 
+### Paramètres d'un scénario par le contrôleur (2026-12-11)
+
+**Statut** : écrit, **pas compilé avec la chaîne complète** (#471).
+
+Le contrôleur ne permettait pas de lire ni de modifier les `FMTModelParameters` d'un scénario du
+cache. Ajout :
+
+- `ModelParametersTypes.h` : quatre `enum class` (`IntegerModelParameter`, `RealModelParameter`,
+  `BooleanModelParameter`, `TextModelParameter`), miroirs des enums de FMTlib. *Pourquoi* : le
+  contrôleur n'expose aucun type FMT, et la règle « Type Safety » préfère une `enum class` à un
+  `int`. La conversion est un `switch` explicite dans `ModelParameters.cpp`, et un `static_assert`
+  par famille échoue si FMTlib gagne un paramètre non reflété.
+- `ModelParameters` (service exporté, sans cache) et `ModelParameterUseCases` (interne).
+- `ModelCache::getModelForUpdate` : le premier accès non `const` du cache. *Pourquoi* : la
+  modification est **en place** (décision de Gabriel), et aucun cas d'utilisation ne modifiait un
+  scénario jusque-là. Réservé aux cas d'utilisation qui changent un scénario ; non sûr pour les fils.
+- `Controller::setModelParameter` et `getModelParameter`, surchargés par le type de la clé.
+- `Length` doit être au moins 1 : `FMTModelParameters::setIntParameter(LENGTH, v)` lit `back()` d'un
+  vecteur vide ou itère avant `begin()` sinon. Le défaut de FMTlib n'est pas corrigé ici.
+
+**Limite** : les opérations copient le modèle et posent leurs propres paramètres, qui l'emportent
+sur ceux du scénario : `LENGTH` partout, `NUMBER_OF_THREADS`, `TOLERANCE` et `FORCE_PARTIAL_BUILD`
+(`Planning`), `STRICTLY_POSITIVE` et `UPDATE` (`OperatingArea`), `NUMBER_OF_ITERATIONS`,
+`FORCE_PARTIAL_BUILD`, `POSTSOLVE`, `MAX_MOVES`, `MAX_ACCEPTED_CYCLE_MOVES` et `MAX_CYCLE_MOVES`
+(`SES`). Les autres paramètres sont transmis tels que posés.
+
+- Test : `WrapperCoreModelParameters`, premier test qui passe par `Controller` (deux copies d'un
+  scénario dans le cache). Exception assumée à la règle de la section 6.
+- Vérifié : `ModelParameters.cpp` compilé et exécuté contre un `FMTModel` factice bâti sur les
+  vraies enums (`-Wall -Wextra -Wswitch-enum`, correspondance des 32 paramètres) ; `Controller.cpp`
+  et le test compilés sans édition de liens contre les en-têtes du wrapper. `ModelParameterUseCases.cpp`
+  et `ModelCache.cpp` n'ont pas été compilés (Boost, GDAL, COIN absents).
+- Pas touché : l'interface managée (`FMTForm`), qui n'expose pas encore ces méthodes.
+
 ## 4. Prochain lot
 
 Les lots de domaine sont terminés depuis le lot 6. La revue de la PR #345 ouvre trois lots :
@@ -1099,6 +1134,8 @@ lots A et B compris, avec les sept tests du Core inscrits au lot « Tests dans c
 - Chaque lot ajoute son `testWrapperCore<Domaine>.cpp` selon ce patron. Les tests
   appellent les entrées pures des services, jamais `Controller` : ils n'ont pas à peupler
   le singleton.
+  Seule exception : `WrapperCoreModelParameters`, qui teste le contrôleur lui-même et vide
+  le cache à la fin.
 - Un test qui écrit dans un projet (planification) travaille sur une copie du jeu de
   données, jamais sur `Examples/Models` : voir `WrapperCoreRunPlanning`.
 - Quand un jeu de données public existe, le test l'utilise par défaut et reprend la forme

@@ -79,6 +79,7 @@ WrapperCoreRasterize;../../../../Examples/Models/TWD_land/TWD_land.pri|ROOT|1420
 WrapperCoreRunAreaVariability;;;;ValidAndInvalidParameters;RunsTheValidOnesAndRefusesTheOthers
 WrapperCoreRunPlanning;;;;ScenariosToPlanAndToReplan;WritesTheResultsAndReportsTheMissingSchedule
 WrapperCoreDescribeEnvironment;;;;TheLinkedLibrary;DescribesTheChangeLogAndTheErrors
+WrapperCoreModelParameters;../../../../Examples/Models/TWD_land/TWD_land.pri;LP;;TwoCopiesOfAScenarioInTheCache;ChangesAndReadsBackTheParametersOfOneOfThem
 LogThroughCallback;;;;ACallbackLoggerAndAReplanningTask;EndsWithoutError
 DoPlanning;../../../../Examples/Models/TWD_land/TWD_land.pri|planification_pass;5;65733;ThePlanningScenarioOfTheInterfaceBench;FindsTheKnownOptimum
 DoPlanning;../../../../Examples/Models/TWD_land/TWD_land.pri|cos_pass;3;302;TheCosScenarioOfTheInterfaceBench;FindsTheKnownOptimum
