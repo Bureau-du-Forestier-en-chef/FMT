@@ -1266,4 +1266,4 @@ namespace Models
 
 }
 
-BOOST_CLASS_EXPORT_IMPLEMENT(Models::FMTSaModel)  
+BOOST_CLASS_EXPORT_IMPLEMENT(Models::FMTSaModel)
