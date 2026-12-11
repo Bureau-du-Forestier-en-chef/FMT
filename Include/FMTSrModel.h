@@ -45,6 +45,7 @@ namespace Models
 	class FMTEXPORT FMTSrModel : public FMTModel
 	{
 	public:
+		using FMTModel::setParameter;
 		// DocString: FMTSrModel::setNodeCacheSize
 		/**
 		@brief Set the size of reserved memory used when caching output nodes during the build process and output requests.

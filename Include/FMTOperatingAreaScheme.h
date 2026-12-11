@@ -361,7 +361,9 @@ namespace Heuristics
 			@param[in] p_neighbors the neighboring operating areas.
 			@return the potential dual scheme indexes.
 			*/
-			std::vector<size_t>getPotentialDualSchemes(const double* p_dualsolution, const double* p_upperbound,
+			std::vector<size_t>getPotentialDualSchemes(
+						const double* p_dualsolution, 
+						const double* p_upperbound,
 						const std::vector<FMTOperatingAreaScheme>& p_neighbors) const;
 			// DocString: FMTOperatingAreaScheme::getRessourcesToDelete
 			/**
@@ -605,6 +607,9 @@ namespace Heuristics
 				std::vector<size_t>& potentialindexes, 
 				std::vector<double>& potentialValues,
 				const double* dualsolution) const;
+
+			static double _getObjValue(const std::vector<int>& objVariables, 
+					const double* objCoefs, const double* primalsolution, double p_sense);
 			// DocString: FMTOperatingAreaScheme::_checkDoubleIncludes
 			/**
 			@brief Return true if a scheme opening constraints double includes another one.

@@ -1,11 +1,12 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 #ifdef FMTWITHOSI
 #include "FMTOpAreaSchedulerTask.h"
+#include "FMTModelParameters.h"
 #include "FMTYieldParser.h"
 #include "FMTLpModel.h"
 #include "FMTOutputNode.h"
@@ -27,6 +28,8 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 namespace Parallel
 {
+
+	Logging::FMTLogger* FMTOpAreaSchedulerTask::m_baseLogger = nullptr;
 	boost::mutex FMTOpAreaSchedulerTask::generalmutex;
 	std::string FMTOpAreaSchedulerTask::solutionlocation = std::string();
 	unsigned int FMTOpAreaSchedulerTask::iterations = 0;
@@ -157,6 +160,8 @@ namespace Parallel
 			Models::FMTLpModel modelcopy(model);
 			//Force postSolve to keep logic with the FMTOperatingAreaScheme
 			modelcopy.FMTModel::setParameter(Models::FMTboolmodelparameters::POSTSOLVE,true);
+			modelcopy.FMTModel::setParameter(Models::FMTboolmodelparameters::USE_BRANCH_AND_BOUND, true); //to change
+
 			//Keep the non build modelcopy.
 			basemodel = std::move(std::unique_ptr<Models::FMTLpModel>(new Models::FMTLpModel(modelcopy)));
 			solveInitialModel(modelcopy);
@@ -243,8 +248,16 @@ namespace Parallel
 					_exhandler->raise(Exception::FMTexc::FMTfunctionfailed,
 						"Non optimal best scheduler",
 						"FMTOpAreaSchedulerTask::finalize", __LINE__, __FILE__);
-				}
-				else {
+				}else {
+					if (basemodel->getParameter(Models::FMTboolmodelparameters::USE_BRANCH_AND_BOUND))
+						{
+						bestscheduler->setNumberOfThreads(_getNumberOfthreads());	
+						if (m_baseLogger) 
+							{
+							bestscheduler->passInMessageHandler(*m_baseLogger);
+							}
+						bestscheduler->branchNBoundSolve();
+						}
 					writeSolution();
 					writeFinalModel();
 				}
@@ -472,6 +485,7 @@ namespace Parallel
 	{
 		try {
 			//If you dont have initialsolution, you need to do an initialSolve
+			m_baseLogger = _logger.get();
 			actualscheduler->passInMessageHandler(*m_tasklogger.get());
 			bool needinitialsolve = !gotInitialSolution();
 			while (goodToGo())

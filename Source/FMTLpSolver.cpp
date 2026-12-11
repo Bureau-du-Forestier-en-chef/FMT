@@ -287,21 +287,28 @@ namespace Models
 				#ifdef  FMTWITHMOSEK
 				case FMTSolverInterface::MOSEK:
 					{
-						OsiMskSolverInterface* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get());
-						MSKtask_t task = msksolver->getMutableLpPtr();
-						MSK_putintparam(task, MSK_IPAR_MIO_FEASPUMP_LEVEL, 1);
-						MSK_putintparam(task, MSK_IPAR_MIO_HEURISTIC_LEVEL, 100);
-						//MSK_putintparam(task, MSK_IPAR_MIO_MAX_NUM_ROOT_CUT_ROUNDS, 1);
-						MSK_putintparam(task, MSK_IPAR_MIO_CUT_SELECTION_LEVEL, 0);
-						MSK_putintparam(task, MSK_IPAR_MIO_RINS_MAX_NODES, 1000);
-						MSK_putintparam(task, MSK_IPAR_MIO_CUT_CLIQUE, MSK_OFF);
-						MSK_putintparam(task, MSK_IPAR_MIO_CUT_CMIR, MSK_OFF);
-						MSK_putintparam(task, MSK_IPAR_MIO_CUT_GMI, MSK_OFF);
-						MSK_putintparam(task, MSK_IPAR_MIO_CUT_IMPLIED_BOUND, MSK_OFF);
-						MSK_putintparam(task, MSK_IPAR_MIO_CUT_KNAPSACK_COVER, MSK_OFF);
-						MSK_putintparam(task, MSK_IPAR_MIO_ROOT_OPTIMIZER, MSK_OPTIMIZER_INTPNT);
-						MSK_putintparam(task, MSK_IPAR_MIO_NODE_OPTIMIZER, MSK_MIO_NODE_SELECTION_FIRST);
+						if (auto* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get())) {
+							MSKtask_t task = msksolver->getMutableLpPtr();
 
+							// 1. Warm Start (Improves immediately via RINS)
+							MSK_putintparam(task, MSK_IPAR_MIO_CONSTRUCT_SOL, MSK_ON);
+
+							// 3. Primal Improvement Strategy (Focus on better solutions, not proving optimality)
+							MSK_putintparam(task, MSK_IPAR_MIO_HEURISTIC_LEVEL, 4);               // Aggressive primal heuristics
+							MSK_putintparam(task, MSK_IPAR_MIO_FEASPUMP_LEVEL, 0);                // Off (you already have a start)
+							MSK_putintparam(task, MSK_IPAR_MIO_RINS_MAX_NODES, 1000);             // Deep neighborhood search around warm start
+							MSK_putintparam(task, MSK_IPAR_MIO_NODE_SELECTION, MSK_MIO_NODE_SELECTION_FIRST); // Depth-first plunging for new incumbents
+							MSK_putintparam(task, MSK_IPAR_MIO_BRANCH_DIR, MSK_BRANCH_DIR_UP);    // Prefer branching binaries toward 1 (active harvest schemes)
+
+							// 4. Cuts: Moderate root cuts only (keeps node solves fast for heuristics)
+							MSK_putintparam(task, MSK_IPAR_MIO_CUT_SELECTION_LEVEL, 1);           // Light/moderate cuts (0=off, 2=aggressive)
+							MSK_putintparam(task, MSK_IPAR_MIO_MAX_NUM_ROOT_CUT_ROUNDS, 5);       // Cap root cut rounds so search starts sooner
+
+							// 5. Optimizers & Stopping Criteria
+							MSK_putintparam(task, MSK_IPAR_MIO_ROOT_OPTIMIZER, MSK_OPTIMIZER_FREE);
+							MSK_putintparam(task, MSK_IPAR_MIO_NODE_OPTIMIZER, MSK_OPTIMIZER_DUAL_SIMPLEX);
+							MSK_putdouparam(task, MSK_DPAR_MIO_TOL_REL_GAP, 0.02);                // Stop at 2% gap instead of grinding to 0.01%
+						}
 						break;
 					}
 				#endif
@@ -1154,6 +1161,7 @@ namespace Models
 		try{
 		matrixcache.synchronize(solverinterface);
 		solverinterface->branchAndBound();
+		
 		}
 		catch (...)
 		{

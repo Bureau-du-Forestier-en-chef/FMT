@@ -943,7 +943,8 @@ std::vector<size_t> FMTOperatingAreaScheme::getPotentialDualSchemes(
 				
 				if (isThresholdActivityRows(openingconstraints.at(indexLocation), dualsolution))
 				{
-					_addPotentialResults(indexLocation, potentialIndexes, potentialValues, dualsolution);
+					_addPotentialResults(indexLocation, potentialIndexes, 
+							potentialValues, dualsolution);
 				}
 			}
 
@@ -969,7 +970,8 @@ std::vector<size_t> FMTOperatingAreaScheme::getPotentialDualSchemes(
 
 					if (isThresholdActivityRows(openingconstraints.at(indexLocation), dualsolution, tempThresholds[index]))
 					{
-						_addPotentialResults(indexLocation, potentialIndexes, potentialValues, dualsolution);
+						_addPotentialResults(indexLocation, potentialIndexes, 
+							potentialValues, dualsolution);
 						_exhandler->raise(Exception::FMTexc::FMTunreachable_threshold,
 							"Initial threshold of " + std::to_string(threshold) +
 							". New threshold set at " + std::to_string(tempThresholds[index]) +
@@ -1128,11 +1130,26 @@ void FMTOperatingAreaScheme::_addPotentialResults(
 	const double* dualsolution) const
 {
 	const double VALUE = getRowsActivitySum(openingconstraints.at(indexlocation), dualsolution);
-	if (VALUE > FMT_DBL_TOLERANCE)
+	if (VALUE > FMT_DBL_TOLERANCE || 
+		VALUE < -FMT_DBL_TOLERANCE)
 	{
 		potentialindexes.push_back(indexlocation);
 		potentialValues.push_back(VALUE);
 	}
+}
+
+double  FMTOperatingAreaScheme::_getObjValue(
+	const std::vector<int>& objVariables,
+	const double* objCoefs, 
+	const double* primalsolution,
+	double p_sense)
+{
+	double value = 0;
+	for (int varId : objVariables)
+		{
+		value += (*(primalsolution + varId)) * (*(objCoefs + varId));
+		}
+	return value * (-p_sense);
 }
 
 bool FMTOperatingAreaScheme::_checkDoubleIncludes(const std::vector<std::vector<int>>& p_openingconstraints)

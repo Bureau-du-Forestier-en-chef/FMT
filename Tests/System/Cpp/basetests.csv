@@ -1,4 +1,6 @@
 TEST;primarylocation;scenario;doublevalue;given;then
+RunOpAreaSchedulerBranchAndBound;true;;;AnOperatingAreaSchedulerTaskWithBranchAndBound;RunsToCompletion
+RunOpAreaSchedulerBranchAndBound;false;;;AnOperatingAreaSchedulerTaskWithDefaultParameters;RunsToCompletion
 SolveAndWriteSchedules;../../../../Examples/Models/TWD_land/TWD_land.pri;LP;;AMaxMinHarvest;RereadsTheOptimalSchedules
 SimulateSpatially;;;;ASpatialScheduleOnRasters;EndsWithoutError
 SimulateSpatiallyWithActionSeries;../../../../Examples/Models/TWD_land/TWD_land.pri|Spatial_actionseries|COUPETOTALE|PLANTATION|PLANTATIONCC;10;;AnActionSeriesInASpatialSimulation;NeverBreaksTheSeries

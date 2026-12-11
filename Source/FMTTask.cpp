@@ -42,6 +42,11 @@ namespace Parallel
 		--m_workingThreads;
 	}
 
+size_t FMTTask::_getNumberOfthreads()
+	{
+		return m_allThreads;
+	}
+
 	void FMTTask::_checkpoint()
 	{
 		_decrementWorkingThread();

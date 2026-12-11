@@ -18,6 +18,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTOutputNode.h"
 #include "FMTTimeYieldHandler.h"
 #include "FMTOutput.h"
+#include "FMTConstraint.h"
 #include <numeric>
 
 namespace Heuristics
@@ -56,6 +57,7 @@ namespace Heuristics
 				}else {
 					this->setRowSetBounds(&targeteditems[0], &targeteditems.back() + 1, &bounds[0]);
 					}
+				this->synchronize();
 		}catch (...)
 			{
 			_exhandler->raiseFromCatch("", "FMTOperatingAreaScheduler::unboundAll", __LINE__, __FILE__);
@@ -961,7 +963,8 @@ for (const Core::FMTAction* actptr : actions)
 		return false;
 	}
 
-	size_t FMTOperatingAreaScheduler::setBounds(const std::vector<std::vector<FMTOperatingAreaScheme>::const_iterator>& tobound,const std::vector<int>& schemestoskip,bool keeploose)
+	size_t FMTOperatingAreaScheduler::setBounds(const std::vector<std::vector<FMTOperatingAreaScheme>::const_iterator>& tobound,
+				const std::vector<int>& schemestoskip,bool keeploose)
 		{
 			size_t gotschedule = 0;
 			try{
@@ -970,6 +973,7 @@ for (const Core::FMTAction* actptr : actions)
 			const double* lowerprimalbounds = this->getColLower();
 			const double* upperprimalbounds = this->getColUpper();
 			const double* rowupperbound = this->getRowUpper();
+			
 			std::vector<int>ltargeteditems;
 			std::vector<double>lbounds;
 			size_t opat = 0;
@@ -991,7 +995,8 @@ for (const Core::FMTAction* actptr : actions)
 					potentialschemes = opit->getPotentialPrimalSchemes(primalsolution, lowerprimalbounds, upperprimalbounds, allneighbors);
 				}
 				else {
-					potentialschemes = opit->getPotentialDualSchemes(dualsolution, rowupperbound, allneighbors);
+					potentialschemes = opit->getPotentialDualSchemes(dualsolution,
+								rowupperbound, allneighbors);
 				}
 
 				bool boundallscheme = true;
@@ -1021,33 +1026,6 @@ for (const Core::FMTAction* actptr : actions)
 						"FMTOperatingAreaScheduler::setBounds", __LINE__, __FILE__);
 				}
 				gotschedule += opgotschedule;
-				/*if (!potentialschemes.empty())
-				{
-					//if (userandomness)
-					//{
-					//	std::shuffle(potentialschemes.begin(), potentialschemes.end(), generator);
-					//}
-					++gotschedule;
-					if (useprimal)
-					{
-						opit->boundPrimalScheme(targeteditems, bounds, *potentialschemes.begin());
-					}
-					else {
-						bool emptyness = opit->unboundDualScheme(targeteditems, bounds, *potentialschemes.begin());
-					}
-				}
-				else {
-					_exhandler->raise(Exception::FMTexc::FMTignore,
-						"No schedule found for Operating area "+std::s__LINE__opit->getmask()),
-						"FMTOperatingAreaScheduler::setBounds",__LINE__, __FILE__);
-					if (useprimal)
-					{
-						opit->boundAllPrimalSchemes(targeteditems, bounds);
-					}
-					else {
-						opit->boundAllDualSchemes(targeteditems, bounds);
-					}
-				}*/
 				++opat;
 			}
 			if (!ltargeteditems.empty())
@@ -1068,6 +1046,7 @@ for (const Core::FMTAction* actptr : actions)
 	            }
 			return gotschedule;
 			}
+
 
 	std::vector<Core::FMTTimeYieldHandler> FMTOperatingAreaScheduler::getSolution(const std::string& yldname) const
 		{
