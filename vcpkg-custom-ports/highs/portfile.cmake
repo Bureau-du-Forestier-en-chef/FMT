@@ -1,3 +1,5 @@
+set(VCPKG_LIBRARY_LINKAGE static)
+
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO ERGO-Code/HiGHS
@@ -15,6 +17,10 @@ vcpkg_cmake_configure(
     SOURCE_PATH "${SOURCE_PATH}"
     OPTIONS
         -DFAST_BUILD=ON
+        # HiGHS 1.6.0's FAST_BUILD CMake path defaults to shared on Windows
+        # because BUILD_SHARED_LIBS is declared ON before its Windows OFF option.
+        # Force static linkage to prevent a Debug-CRT highs.dll entering Release builds.
+        -DBUILD_SHARED_LIBS=OFF
         -DBUILD_TESTING=OFF
         -DBUILD_EXAMPLES=OFF
         -DCMAKE_REQUIRE_FIND_PACKAGE_ZLIB=ON
