@@ -80,57 +80,83 @@ jobs:
           path: vcpkg-binary-cache
           key: vcpkg-coverage-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**') }}
 
-      # Run test discovery directly before the coverage script. This distinguishes
-      # a missing runtime DLL search path from a DLL initialization failure and
-      # compares the core and HiGHS test executables under identical conditions.
+      # Diagnose DLL initialization by loading each direct FMTlib dependency in a
+      # fresh process. This identifies the specific DLL returning STATUS_DLL_INIT_FAILED.
       - name: Diagnose test executable startup
         shell: pwsh
         run: |
           $bin = Join-Path $env:GITHUB_WORKSPACE "build/coverage/bin/Release"
           $vcpkgBin = Join-Path $env:GITHUB_WORKSPACE "build/coverage/vcpkg_installed/x64-windows/bin"
+          $env:PATH = "$bin;$vcpkgBin;$env:PATH"
 
-          Write-Host "Test executable directory: $bin"
-          Write-Host "vcpkg runtime directory: $vcpkgBin"
-          Get-ChildItem $bin -Filter "*.dll" | Select-Object Name, Length | Format-Table -AutoSize
-          if (Test-Path $vcpkgBin) {
-            Write-Host "vcpkg runtime DLLs:"
-            Get-ChildItem $vcpkgBin -Filter "*.dll" | Select-Object Name, Length | Format-Table -AutoSize
+          $probe = Join-Path $env:TEMP "probe-native-dll.ps1"
+          @'
+          param([Parameter(Mandatory)][string] $Path)
+          Add-Type -TypeDefinition @"
+          using System;
+          using System.Runtime.InteropServices;
+          public static class NativeDllProbe {
+              [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+              public static extern IntPtr LoadLibrary(string path);
+              [DllImport("kernel32.dll", SetLastError = true)]
+              [return: MarshalAs(UnmanagedType.Bool)]
+              public static extern bool FreeLibrary(IntPtr module);
+          }
+          "@
+          $module = [NativeDllProbe]::LoadLibrary($Path)
+          if ($module -eq [IntPtr]::Zero) {
+              $code = [Runtime.InteropServices.Marshal]::GetLastWin32Error()
+              $message = [ComponentModel.Win32Exception]::new($code).Message
+              Write-Output "FAIL $Path (Win32 $code): $message"
+              exit 1
+          }
+          [void][NativeDllProbe]::FreeLibrary($module)
+          Write-Output "OK   $Path"
+          '@ | Set-Content -Path $probe -Encoding UTF8
+
+          $names = @(
+            "FMTlib.dll",
+            "onnxruntime.dll", "onnxruntime_providers_shared.dll",
+            "gdal.dll",
+            "OsiClp-0.dll", "OsiGlpk-0.dll", "Clp-0.dll", "Osi-0.dll", "CoinUtils-0.dll",
+            "highs.dll",
+            "boost_filesystem-vc143-mt-x64-1_84.dll",
+            "boost_serialization-vc143-mt-x64-1_84.dll",
+            "boost_thread-vc143-mt-x64-1_84.dll",
+            "dbgeng.dll",
+            "gtest.dll", "gtest_main.dll"
+          )
+
+          foreach ($name in $names) {
+            $file = Get-ChildItem @($bin, $vcpkgBin) -Filter $name -File -ErrorAction SilentlyContinue |
+              Select-Object -First 1
+            if (-not $file) {
+              Write-Host "MISSING $name in build and vcpkg runtime directories"
+              continue
+            }
+            Write-Host "Isolated LoadLibrary test: $name"
+            & (Join-Path $PSHOME "pwsh.exe") -NoProfile -File $probe $file.FullName
+            Write-Host "Probe process exit code: $LASTEXITCODE"
           }
 
-          $originalPath = $env:PATH
-          foreach ($withVcpkgPath in @($false, $true)) {
-            if ($withVcpkgPath) {
-              $env:PATH = "$bin;$vcpkgBin;$originalPath"
-              Write-Host "Retrying with build and vcpkg runtime directories prepended to PATH"
-            } else {
-              $env:PATH = $originalPath
-              Write-Host "Testing with the workflow's original PATH"
-            }
-
-            foreach ($name in @("UnitCore", "IntegrationHiGHS")) {
-              $exe = Join-Path $bin "$name.exe"
-              if (-not (Test-Path $exe)) {
-                Write-Host "$name.exe was not built; skipping."
-                continue
-              }
+          foreach ($name in @("UnitCore", "IntegrationHiGHS")) {
+            $exe = Join-Path $bin "$name.exe"
+            if (Test-Path $exe) {
               Write-Host "Running $name.exe --gtest_list_tests"
-              & $exe --gtest_list_tests 2>&1 | ForEach-Object { "$_" }
+              & $exe --gtest_list_tests
               Write-Host "$name exit code: $LASTEXITCODE"
             }
           }
-          $env:PATH = $originalPath
 
           $dumpbin = Get-Command dumpbin.exe -ErrorAction SilentlyContinue
           if ($dumpbin) {
-            foreach ($name in @("UnitCore.exe", "IntegrationHiGHS.exe", "FMTlib.dll")) {
+            foreach ($name in @("FMTlib.dll", "onnxruntime.dll", "gdal.dll", "highs.dll")) {
               $file = Join-Path $bin $name
               if (Test-Path $file) {
                 Write-Host "Static dependencies of $name"
                 & $dumpbin.Source /DEPENDENTS $file
               }
             }
-          } else {
-            Write-Host "dumpbin.exe is unavailable; skipping static dependency listing."
           }
 
       - name: Measure coverage
