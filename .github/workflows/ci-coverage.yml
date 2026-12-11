@@ -118,6 +118,16 @@ jobs:
             "FMTlib.dll",
             "onnxruntime.dll", "onnxruntime_providers_shared.dll",
             "gdal.dll",
+            # Direct GDAL imports from dumpbin /DEPENDENTS. Probe each in a
+            # fresh process to identify a failing transitive DLL initializer.
+            "zlib1.dll", "json-c.dll", "libxml2.dll",
+            "libcrypto-3-x64.dll", "libssl-3-x64.dll", "zstd.dll",
+            "liblzma.dll", "geos_c.dll", "proj.dll", "qhull_r.dll",
+            "libexpat.dll", "jpeg62.dll", "tiff.dll", "geotiff.dll",
+            "Lerc.dll", "libpng16.dll", "gif.dll", "netcdf.dll",
+            "hdf5.dll", "libwebp.dll", "sqlite3.dll", "LIBPQ.dll",
+            "pcre2-8.dll", "arrow.dll", "parquet.dll", "iconv-2.dll",
+            "libcurl.dll", "openjp2.dll", "spatialite.dll", "minizip.dll",
             "OsiClp-0.dll", "OsiGlpk-0.dll", "Clp-0.dll", "Osi-0.dll", "CoinUtils-0.dll",
             "highs.dll",
             "boost_filesystem-vc143-mt-x64-1_84.dll",
