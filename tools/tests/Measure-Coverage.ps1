@@ -302,6 +302,12 @@ Write-Host "Reports: $runFolder"
 # Modules to instrument and settings of the tool
 ###############################################################################
 
+# CTest's GoogleTest discovery and the test processes it starts must resolve the same
+# runtime DLLs as the installed binaries. The install step copies FMT's runtime
+# dependencies beside the executables; make that directory available to DLLs
+# loaded dynamically as well as to the Windows loader.
+$env:PATH = "$binDir;$env:PATH"
+
 $modules = New-Object System.Collections.Generic.SortedSet[string]
 [void]$modules.Add("FMTlib.dll")
 if (Test-Path (Join-Path $binDir "FMTWrapperCore.dll"))
