@@ -23,6 +23,11 @@ namespace Core
 	class FMTConstraint;
 }
 
+namespace Logging
+{
+	class FMTLogger;
+}
+
 
 namespace Models
 {
@@ -131,8 +136,8 @@ namespace Parallel
 		@return true if it support
 		*/
 		bool SupportsMultiThreading() const override;
-	protected:
 	private:
+		static Logging::FMTLogger* m_baseLogger;
 		// DocString: FMTOpAreaSchedulerTask::generalmutex
 		///When you want to get/set the bestscheduler or change the number of iterations.
 		static boost::mutex generalmutex;

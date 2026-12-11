@@ -36,7 +36,7 @@ int main(int argc, char* argv[])
     Parser::FMTModelParser modelParser;
     modelParser.setDefaultExceptionHandler();
     const std::vector<Models::FMTModel> models = modelParser.readproject(primaryLocation, scenarios);
-    Models::FMTLpModel optimizationModel(models.at(0), Models::FMTSolverInterface::CLP);
+    Models::FMTLpModel optimizationModel(models.at(0), Models::FMTSolverInterface::MOSEK);
     optimizationModel.setParameter(Models::FMTintmodelparameters::LENGTH, 5);
     optimizationModel.setParameter(Models::FMTintmodelparameters::NUMBER_OF_THREADS, 1);
     optimizationModel.setParameter(Models::FMTboolmodelparameters::STRICTLY_POSITIVE, true);
@@ -142,15 +142,15 @@ int main(int argc, char* argv[])
         "YOUVERT",
         1,
         120));
-    Parallel::FMTTaskHandler handler(mainTask, 1);
-    handler.setTaskLogger();
+    Parallel::FMTTaskHandler handler(mainTask, 2);
+    //handler.setTaskLogger();
     handler.conccurentRun();
-    mainTask->finalize();
+
 
     // Verify that the task wrote a readable model and schedule for both parameter values.
     const std::vector<Models::FMTModel> resultModels = modelParser.readproject(
         outputLocation + ".pri", std::vector<std::string>(1, "ROOT"));
-    Models::FMTLpModel resultModel(resultModels.at(0), Models::FMTSolverInterface::CLP);
+    Models::FMTLpModel resultModel(resultModels.at(0), Models::FMTSolverInterface::MOSEK);
     resultModel.setParameter(Models::FMTintmodelparameters::LENGTH, 5);
     resultModel.setParameter(Models::FMTboolmodelparameters::STRICTLY_POSITIVE, true);
     resultModel.setParameter(Models::FMTdblmodelparameters::TOLERANCE, 0.01);
