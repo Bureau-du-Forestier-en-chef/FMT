@@ -106,6 +106,17 @@ jobs:
               public static extern bool FreeLibrary(IntPtr module);
           }
           "@
+          $preloadedModules = [System.Collections.Generic.List[IntPtr]]::new()
+          foreach ($dependency in $Preload) {
+              $dependencyModule = [NativeDllProbe]::LoadLibrary($dependency)
+              if ($dependencyModule -eq [IntPtr]::Zero) {
+                  $code = [Runtime.InteropServices.Marshal]::GetLastWin32Error()
+                  $message = [ComponentModel.Win32Exception]::new($code).Message
+                  Write-Output "PRELOAD FAIL $dependency (Win32 $code): $message"
+                  exit 2
+              }
+              $preloadedModules.Add($dependencyModule)
+          }
           $module = [NativeDllProbe]::LoadLibrary($Path)
           if ($module -eq [IntPtr]::Zero) {
               $code = [Runtime.InteropServices.Marshal]::GetLastWin32Error()
@@ -114,6 +125,9 @@ jobs:
               exit 1
           }
           [void][NativeDllProbe]::FreeLibrary($module)
+          for ($index = $preloadedModules.Count - 1; $index -ge 0; $index--) {
+              [void][NativeDllProbe]::FreeLibrary($preloadedModules[$index])
+          }
           Write-Output "OK   $Path"
           '@ | Set-Content -Path $probe -Encoding UTF8
 
