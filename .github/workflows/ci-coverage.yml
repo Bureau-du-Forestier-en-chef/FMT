@@ -65,6 +65,24 @@ jobs:
       - name: Build
         run: cmake --build build/coverage --config Release --parallel
 
+      # Capture UnitCore's loader behavior before installation to compare with the post-install result.
+      - name: Diagnose UnitCore before install
+        shell: pwsh
+        run: |
+          $bin = Join-Path $env:GITHUB_WORKSPACE "build/coverage/bin/Release"
+          $vcpkgBin = Join-Path $env:GITHUB_WORKSPACE "build/coverage/vcpkg_installed/x64-windows/bin"
+          $env:PATH = "$bin;$vcpkgBin;$env:PATH"
+          $exe = Join-Path $bin "UnitCore.exe"
+          if (-not (Test-Path $exe)) { throw "$exe was not built" }
+          $log = Join-Path $env:GITHUB_WORKSPACE "unitcore-before-install.log"
+          "PATH=$env:PATH" | Set-Content $log
+          if (Get-Command dumpbin.exe -ErrorAction SilentlyContinue) {
+            dumpbin.exe /dependents $exe 2>&1 | Add-Content $log
+          }
+          & $exe --gtest_list_tests 2>&1 | Add-Content $log
+          "UnitCore exit code: $LASTEXITCODE" | Add-Content $log
+          exit 0
+
       # setup.py would make the install build and pip-install the Python wheel.
       - name: Remove setup.py and install
         run: |
@@ -128,7 +146,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: coverage-reports
-          path: coverage-reports
+          path: |
+            coverage-reports
+            unitcore-before-install.log
           if-no-files-found: ignore
           retention-days: 30
 

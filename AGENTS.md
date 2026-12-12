@@ -225,6 +225,15 @@ registered at the next configuration.
   `runTestFile.py` runs one file with pytest against `FMT.pyd` in `build/release/bin/Release`, put first
   on the path by `PYTHONPATH`, so they check the current build rather than the wheel last installed.
   `FMT.pyd` needs the DLLs that `cmake --install` copies next to it: until then, the tests are skipped.
+- `System.Python.Install` is registered for vcpkg builds. It uses the interpreter in
+  `${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/tools/python3`, the same interpreter used to build
+  and install the wheel. `runInstallTest.py` checks the wheel's version and `Requires-Python` metadata, installs it with
+  `pip --no-index --no-deps` into `build/Testing/pip_target`, then starts a clean subprocess from
+  outside `bin/` with only that target on `PYTHONPATH`. It checks the native module and runtime
+  libraries, package origin, runtime version and basic construction from `Core`, `Models` and
+  `Parser`. A missing wheel returns 77;
+  an existing but invalid wheel fails. Run it with `ctest --test-dir build/release -C Release -R
+  "^System\\.Python\\.Install$" --output-on-failure` after `cmake --install`.
 - The R tests are registered with `R_DIR`, when its `Rscript` is found at configuration: the MSYS2
   builds. `runTestFile.R` runs one file with testthat against the FMT package installed in that R by
   `cmake/BaseInstallR.cmake`: the tests are skipped until the package of this build's version is

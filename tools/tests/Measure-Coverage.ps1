@@ -302,6 +302,28 @@ Write-Host "Reports: $runFolder"
 # Modules to instrument and settings of the tool
 ###############################################################################
 
+# CTest's GoogleTest discovery and the test processes it starts must resolve the same
+# runtime DLLs as the installed binaries. The install step copies FMT's runtime
+# dependencies beside the executables; make that directory available to DLLs
+# loaded dynamically as well as to the Windows loader.
+$env:PATH = "$binDir;$env:PATH"
+# Compare the installed executable's loader behavior with the pre-install workflow
+# diagnostic. Keep this informational: CTest remains responsible for failing the job.
+$unitCore = Join-Path $binDir "UnitCore.exe"
+if (Test-Path $unitCore)
+{
+    $diagnosticLog = Join-Path $runFolder "unitcore_after_install.log"
+    "PATH=$env:PATH" | Set-Content $diagnosticLog
+    if (Get-Command "dumpbin.exe" -ErrorAction SilentlyContinue)
+    {
+        & dumpbin.exe /dependents $unitCore 2>&1 | Add-Content $diagnosticLog
+    }
+    & $unitCore --gtest_list_tests 2>&1 | Add-Content $diagnosticLog
+    $unitCoreExitCode = $LASTEXITCODE
+    "UnitCore exit code: $unitCoreExitCode" | Add-Content $diagnosticLog
+}
+
+
 $modules = New-Object System.Collections.Generic.SortedSet[string]
 [void]$modules.Add("FMTlib.dll")
 if (Test-Path (Join-Path $binDir "FMTWrapperCore.dll"))
@@ -312,11 +334,14 @@ foreach ($level in $Levels)
 {
     $previous = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
-    $json = (& $ctest --test-dir $BuildDir -C Release --show-only=json-v1 @(Get-LevelSelection $level) 2>$null) -join "`n"
+    $listError = Join-Path $runFolder "ctest_list_$level.stderr.log"
+    $json = (& $ctest --test-dir $BuildDir -C Release --show-only=json-v1 @(Get-LevelSelection $level) 2> $listError) -join "`n"
+    $listExitCode = $LASTEXITCODE
     $ErrorActionPreference = $previous
-    if ($LASTEXITCODE -ne 0)
+    if ($listExitCode -ne 0)
     {
-        throw "ctest could not list the $level tests of $BuildDir."
+        $diagnostic = if (Test-Path $listError) { (Get-Content $listError -Raw).Trim() } else { "" }
+        throw "ctest could not list the $level tests of $BuildDir (exit code $listExitCode).`nCommand: $ctest --test-dir `"$BuildDir`" -C Release --show-only=json-v1 $((Get-LevelSelection $level) -join ', ')`nStandard output:`n$json`nStandard error:`n$diagnostic"
     }
     foreach ($test in (ConvertFrom-Json $json).tests)
     {
