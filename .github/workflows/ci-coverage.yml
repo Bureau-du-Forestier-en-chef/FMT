@@ -221,29 +221,29 @@ jobs:
 
           # Enable Windows loader snaps for the probe process and capture the
           # exact DLL whose process-attach routine returns failure.
-          $gflags = Get-Command gflags.exe -ErrorAction SilentlyContinue
-          $cdb = Get-Command cdb.exe -ErrorAction SilentlyContinue
-          if (-not $gflags) {
+          $gflagsPath = (Get-Command gflags.exe -ErrorAction SilentlyContinue).Source
+          $cdbPath = (Get-Command cdb.exe -ErrorAction SilentlyContinue).Source
+          if (-not $gflagsPath) {
             foreach ($directory in $debuggerDirs) {
               $candidate = Join-Path $directory "gflags.exe"
-              if (Test-Path $candidate) { $gflags = Get-Item $candidate; break }
+              if (Test-Path $candidate) { $gflagsPath = $candidate; break }
             }
           }
-          if (-not $cdb) {
+          if (-not $cdbPath) {
             foreach ($directory in $debuggerDirs) {
               $candidate = Join-Path $directory "cdb.exe"
-              if (Test-Path $candidate) { $cdb = Get-Item $candidate; break }
+              if (Test-Path $candidate) { $cdbPath = $candidate; break }
             }
           }
-          if ($gflags -and $cdb -and $gdal) {
+          if ($gflagsPath -and $cdbPath -and $gdal) {
             $loaderLog = Join-Path $env:RUNNER_TEMP "gdal-loader-snaps.log"
-            & $gflags.Source /i pwsh.exe +sls
+            & $gflagsPath /i pwsh.exe +sls
             try {
-              & $cdb.Source -logo $loaderLog -g -G (Join-Path $PSHOME "pwsh.exe") -NoProfile -File $probe -Path $gdal.FullName
+              & $cdbPath -logo $loaderLog -g -G (Join-Path $PSHOME "pwsh.exe") -NoProfile -File $probe -Path $gdal.FullName
               Write-Host "GDAL loader-snap debugger exit code: $LASTEXITCODE"
             }
             finally {
-              & $gflags.Source /i pwsh.exe -sls
+              & $gflagsPath /i pwsh.exe -sls
             }
             if (Test-Path $loaderLog) {
               Write-Host "Relevant Windows loader-snap diagnostics:"
