@@ -307,6 +307,22 @@ Write-Host "Reports: $runFolder"
 # dependencies beside the executables; make that directory available to DLLs
 # loaded dynamically as well as to the Windows loader.
 $env:PATH = "$binDir;$env:PATH"
+# Compare the installed executable's loader behavior with the pre-install workflow
+# diagnostic. Keep this informational: CTest remains responsible for failing the job.
+$unitCore = Join-Path $binDir "UnitCore.exe"
+if (Test-Path $unitCore)
+{
+    $diagnosticLog = Join-Path $runFolder "unitcore_after_install.log"
+    "PATH=$env:PATH" | Set-Content $diagnosticLog
+    if (Get-Command "dumpbin.exe" -ErrorAction SilentlyContinue)
+    {
+        & dumpbin.exe /dependents $unitCore 2>&1 | Add-Content $diagnosticLog
+    }
+    & $unitCore --gtest_list_tests 2>&1 | Add-Content $diagnosticLog
+    $unitCoreExitCode = $LASTEXITCODE
+    "UnitCore exit code: $unitCoreExitCode" | Add-Content $diagnosticLog
+}
+
 
 $modules = New-Object System.Collections.Generic.SortedSet[string]
 [void]$modules.Add("FMTlib.dll")
