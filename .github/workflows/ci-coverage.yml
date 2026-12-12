@@ -56,11 +56,13 @@ jobs:
             -DCMAKE_TOOLCHAIN_FILE="%VCPKG_ROOT%\scripts\buildsystems\vcpkg.cmake" ^
             -DVCPKG_TARGET_TRIPLET=x64-windows ^
             -DVCPKG_MANIFEST_MODE=ON ^
-            -DVCPKG_MANIFEST_FEATURES=onnx ^
+            -DVCPKG_MANIFEST_FEATURES=onnx;highs ^
             "-DCMAKE_CXX_FLAGS_RELEASE=/Od /Ob0 /Zi /DNDEBUG" ^
             "-DCMAKE_SHARED_LINKER_FLAGS_RELEASE=/INCREMENTAL:NO /DEBUG:FULL /PROFILE" ^
             "-DCMAKE_EXE_LINKER_FLAGS_RELEASE=/INCREMENTAL:NO /DEBUG:FULL /PROFILE" ^
             -DINSTALL_TEST_SUITE=none
+
+          findstr /C:"FMT_WITH_HIGHS:INTERNAL=TRUE" build\coverage\CMakeCache.txt >nul || exit /b 1
 
       - name: Build
         run: cmake --build build/coverage --config Release --parallel
@@ -77,6 +79,200 @@ jobs:
         with:
           path: vcpkg-binary-cache
           key: vcpkg-coverage-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**') }}
+
+      # Diagnose DLL initialization by loading each direct FMTlib dependency in a
+      # fresh process. This identifies the specific DLL returning STATUS_DLL_INIT_FAILED.
+      - name: Diagnose test executable startup
+        shell: pwsh
+        run: |
+          $bin = Join-Path $env:GITHUB_WORKSPACE "build/coverage/bin/Release"
+          $vcpkgBin = Join-Path $env:GITHUB_WORKSPACE "build/coverage/vcpkg_installed/x64-windows/bin"
+          $env:PATH = "$bin;$vcpkgBin;$env:PATH"
+
+          $probe = Join-Path $env:TEMP "probe-native-dll.ps1"
+          @'
+          param(
+            [Parameter(Mandatory)][string] $Path,
+            [string[]] $Preload = @()
+          )
+          Add-Type -TypeDefinition @"
+          using System;
+          using System.Runtime.InteropServices;
+          public static class NativeDllProbe {
+              [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+              public static extern IntPtr LoadLibrary(string path);
+              [DllImport("kernel32.dll", SetLastError = true)]
+              [return: MarshalAs(UnmanagedType.Bool)]
+              public static extern bool FreeLibrary(IntPtr module);
+          }
+          "@
+          $preloadedModules = [System.Collections.Generic.List[IntPtr]]::new()
+          foreach ($dependency in $Preload) {
+              $dependencyModule = [NativeDllProbe]::LoadLibrary($dependency)
+              if ($dependencyModule -eq [IntPtr]::Zero) {
+                  $code = [Runtime.InteropServices.Marshal]::GetLastWin32Error()
+                  $message = [ComponentModel.Win32Exception]::new($code).Message
+                  Write-Output "PRELOAD FAIL $dependency (Win32 $code): $message"
+                  exit 2
+              }
+              $preloadedModules.Add($dependencyModule)
+          }
+          $module = [NativeDllProbe]::LoadLibrary($Path)
+          if ($module -eq [IntPtr]::Zero) {
+              $code = [Runtime.InteropServices.Marshal]::GetLastWin32Error()
+              $message = [ComponentModel.Win32Exception]::new($code).Message
+              Write-Output "FAIL $Path (Win32 $code): $message"
+              exit 1
+          }
+          [void][NativeDllProbe]::FreeLibrary($module)
+          for ($index = $preloadedModules.Count - 1; $index -ge 0; $index--) {
+              [void][NativeDllProbe]::FreeLibrary($preloadedModules[$index])
+          }
+          Write-Output "OK   $Path"
+          '@ | Set-Content -Path $probe -Encoding UTF8
+
+          $names = @(
+            "FMTlib.dll",
+            "onnxruntime.dll", "onnxruntime_providers_shared.dll",
+            "gdal.dll",
+            # Direct GDAL imports from dumpbin /DEPENDENTS. Probe each in a
+            # fresh process to identify a failing transitive DLL initializer.
+            "zlib1.dll", "json-c.dll", "libxml2.dll",
+            "libcrypto-3-x64.dll", "libssl-3-x64.dll", "zstd.dll",
+            "liblzma.dll", "geos_c.dll", "proj.dll", "qhull_r.dll",
+            "libexpat.dll", "jpeg62.dll", "tiff.dll", "geotiff.dll",
+            "Lerc.dll", "libpng16.dll", "gif.dll", "netcdf.dll",
+            "hdf5.dll", "libwebp.dll", "sqlite3.dll", "LIBPQ.dll",
+            "pcre2-8.dll", "arrow.dll", "parquet.dll", "iconv-2.dll",
+            "libcurl.dll", "openjp2.dll", "spatialite.dll", "minizip.dll",
+            "OsiClp-0.dll", "OsiGlpk-0.dll", "Clp-0.dll", "Osi-0.dll", "CoinUtils-0.dll",
+            "highs.dll",
+            "boost_filesystem-vc143-mt-x64-1_84.dll",
+            "boost_serialization-vc143-mt-x64-1_84.dll",
+            "boost_thread-vc143-mt-x64-1_84.dll",
+            "dbgeng.dll",
+            "gtest.dll", "gtest_main.dll"
+          )
+
+          foreach ($name in $names) {
+            $file = Get-ChildItem @($bin, $vcpkgBin) -Filter $name -File -ErrorAction SilentlyContinue |
+              Select-Object -First 1
+            if (-not $file) {
+              Write-Host "MISSING $name in build and vcpkg runtime directories"
+              continue
+            }
+            Write-Host "Isolated LoadLibrary test: $name"
+            & (Join-Path $PSHOME "pwsh.exe") -NoProfile -File $probe $file.FullName
+            Write-Host "Probe process exit code: $LASTEXITCODE"
+          }
+
+          # The direct GDAL dependencies all load individually. Check whether
+          # one of them changes GDAL's initialization when it is already loaded
+          # in the same process (DLL load-order / process-global state conflict).
+          $gdal = Get-ChildItem @($bin, $vcpkgBin) -Filter "gdal.dll" -File -ErrorAction SilentlyContinue |
+            Select-Object -First 1
+          if ($gdal) {
+            $gdalDependencies = @(
+              "zlib1.dll", "json-c.dll", "libxml2.dll",
+              "libcrypto-3-x64.dll", "libssl-3-x64.dll", "zstd.dll",
+              "liblzma.dll", "geos_c.dll", "proj.dll", "qhull_r.dll",
+              "libexpat.dll", "jpeg62.dll", "tiff.dll", "geotiff.dll",
+              "Lerc.dll", "libpng16.dll", "gif.dll", "netcdf.dll",
+              "hdf5.dll", "libwebp.dll", "sqlite3.dll", "LIBPQ.dll",
+              "pcre2-8.dll", "arrow.dll", "parquet.dll", "iconv-2.dll",
+              "libcurl.dll", "openjp2.dll", "spatialite.dll", "minizip.dll"
+            )
+            foreach ($dependency in $gdalDependencies) {
+              $dependencyFile = Get-ChildItem @($bin, $vcpkgBin) -Filter $dependency -File -ErrorAction SilentlyContinue |
+                Select-Object -First 1
+              if ($dependencyFile) {
+                Write-Host "GDAL load-order test: preload $dependency, then load gdal.dll"
+                & (Join-Path $PSHOME "pwsh.exe") -NoProfile -File $probe $gdal.FullName @($dependencyFile.FullName)
+                Write-Host "Load-order probe exit code: $LASTEXITCODE"
+              }
+            }
+
+            $allDependencyPaths = @(
+              foreach ($dependency in $gdalDependencies) {
+                $dependencyFile = Get-ChildItem @($bin, $vcpkgBin) -Filter $dependency -File -ErrorAction SilentlyContinue |
+                  Select-Object -First 1
+                if ($dependencyFile) { $dependencyFile.FullName }
+              }
+            )
+            Write-Host "GDAL load-order test: preload all $($allDependencyPaths.Count) direct dependencies, then load gdal.dll"
+            & (Join-Path $PSHOME "pwsh.exe") -NoProfile -File $probe -Path $gdal.FullName -Preload $allDependencyPaths
+            Write-Host "All-dependencies preload exit code: $LASTEXITCODE"
+          }
+
+          # Loader snaps can identify the exact DLL whose process-attach routine
+          # fails. Use the Windows SDK debugger tools when the runner image has them.
+          $debuggerDirs = @(
+            "${env:ProgramFiles(x86)}\Windows Kits\10\Debuggers\x64",
+            "${env:ProgramFiles}\Windows Kits\10\Debuggers\x64"
+          )
+          foreach ($tool in @("gflags.exe", "cdb.exe")) {
+            $found = Get-Command $tool -ErrorAction SilentlyContinue
+            if ($found) { Write-Host "Found $tool at $($found.Source)" }
+            foreach ($directory in $debuggerDirs) {
+              $candidate = Join-Path $directory $tool
+              if (Test-Path $candidate) { Write-Host "Found $tool at $candidate" }
+            }
+          }
+
+          # Enable Windows loader snaps for the probe process and capture the
+          # exact DLL whose process-attach routine returns failure.
+          $gflagsPath = (Get-Command gflags.exe -ErrorAction SilentlyContinue).Source
+          $cdbPath = (Get-Command cdb.exe -ErrorAction SilentlyContinue).Source
+          if (-not $gflagsPath) {
+            foreach ($directory in $debuggerDirs) {
+              $candidate = Join-Path $directory "gflags.exe"
+              if (Test-Path $candidate) { $gflagsPath = $candidate; break }
+            }
+          }
+          if (-not $cdbPath) {
+            foreach ($directory in $debuggerDirs) {
+              $candidate = Join-Path $directory "cdb.exe"
+              if (Test-Path $candidate) { $cdbPath = $candidate; break }
+            }
+          }
+          if ($gflagsPath -and $cdbPath -and $gdal) {
+            $loaderLog = Join-Path $env:RUNNER_TEMP "gdal-loader-snaps.log"
+            & $gflagsPath /i pwsh.exe +sls
+            try {
+              & $cdbPath -logo $loaderLog -g -G (Join-Path $PSHOME "pwsh.exe") -NoProfile -File $probe -Path $gdal.FullName
+              Write-Host "GDAL loader-snap debugger exit code: $LASTEXITCODE"
+            }
+            finally {
+              & $gflagsPath /i pwsh.exe -sls
+            }
+            if (Test-Path $loaderLog) {
+              Write-Host "Relevant Windows loader-snap diagnostics:"
+              Select-String -Path $loaderLog -Pattern "gdal\.dll|LdrpCallInitRoutine|DllMain|STATUS_DLL_INIT_FAILED|ERROR_DLL_INIT_FAILED|failed" |
+                Select-Object -Last 250 | ForEach-Object { Write-Host $_.Line }
+            }
+          } else {
+            Write-Host "Windows SDK gflags/cdb unavailable; skipping loader snaps."
+          }
+
+          foreach ($name in @("UnitCore", "IntegrationHiGHS")) {
+            $exe = Join-Path $bin "$name.exe"
+            if (Test-Path $exe) {
+              Write-Host "Running $name.exe --gtest_list_tests"
+              & $exe --gtest_list_tests
+              Write-Host "$name exit code: $LASTEXITCODE"
+            }
+          }
+
+          $dumpbin = Get-Command dumpbin.exe -ErrorAction SilentlyContinue
+          if ($dumpbin) {
+            foreach ($name in @("FMTlib.dll", "onnxruntime.dll", "gdal.dll", "highs.dll")) {
+              $file = Join-Path $bin $name
+              if (Test-Path $file) {
+                Write-Host "Static dependencies of $name"
+                & $dumpbin.Source /DEPENDENTS $file
+              }
+            }
+          }
 
       - name: Measure coverage
         id: measure

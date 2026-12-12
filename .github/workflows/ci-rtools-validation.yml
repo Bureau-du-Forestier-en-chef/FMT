@@ -104,6 +104,25 @@ jobs:
             mklink /J "..\..\x86_64-w64-mingw32.static.posix" "C:\rtools45\x86_64-w64-mingw32.static.posix"
           )
 
+      - name: Build GoogleTest with the Rtools toolchain
+        env:
+          MSYSTEM: MINGW64
+          CHERE_INVOKING: 1
+        shell: C:\rtools45\usr\bin\bash.exe --login -eo pipefail "{0}"
+        run: |
+          export MINGW_MOUNT_POINT="/x86_64-w64-mingw32.static.posix"
+          export PATH="/x86_64-w64-mingw32.static.posix/bin:/usr/local/bin:/usr/bin:$PATH"
+
+          git clone --depth 1 --branch v1.14.0 https://github.com/google/googletest.git build/googletest
+          cmake -S build/googletest -B build/googletest-build \
+            -G "MSYS Makefiles" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$(pwd)/build/ci/googletest-install" \
+            -DBUILD_GMOCK=OFF \
+            -DINSTALL_GTEST=ON
+          cmake --build build/googletest-build --config Release -j 4
+          cmake --install build/googletest-build --config Release
+
       - name: Configure
         env:
           MSYSTEM: MINGW64
@@ -135,7 +154,14 @@ jobs:
             -DPARALLEL_TESTS=4 \
             -DENV_PREFIX="x86_64-w64-mingw32.static.posix" \
             -DGENERATE_RELEASE_PACKAGE=false \
-            -DWITHOUT_TESTS=false
+            -DWITHOUT_TESTS=false \
+            -DFMT_HIGHS_ONLY_TESTS=ON
+
+          if ! grep -q '^FMT_WITH_HIGHS:INTERNAL=TRUE$' build/ci/CMakeCache.txt; then
+            echo "HiGHS was not discovered from the existing Rtools dependency prefix" >&2
+            grep 'FMT_WITH_HIGHS' build/ci/CMakeCache.txt || true
+            exit 1
+          fi
 
       - name: Build
         env:

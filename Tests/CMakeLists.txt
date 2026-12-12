@@ -34,10 +34,20 @@ set_tests_properties(ExamplesModelsUnchanged PROPERTIES FIXTURES_CLEANUP Example
 
 # The unit and integration tests run on GoogleTest, which vcpkg.json provides. Without it, as in the MSYS2
 # build of the R package, these two levels are not registered, and every other test is.
-find_package(GTest CONFIG QUIET)
+find_package(GTest CONFIG QUIET HINTS
+	"${CMAKE_BINARY_DIR}/googletest-install/lib/cmake/GTest"
+	"${OSI_DIR}/lib/cmake/GTest")
 if (GTest_FOUND)
-	include("${CMAKE_CURRENT_LIST_DIR}/Unit/CMakeLists.txt")
-	include("${CMAKE_CURRENT_LIST_DIR}/Integration/CMakeLists.txt")
+	if(FMT_HIGHS_ONLY_TESTS AND FMT_WITH_HIGHS)
+		# Rtools validates the optional HiGHS integration without enabling every
+		# unrelated GoogleTest component in the R package build.
+		include("${CMAKE_CURRENT_LIST_DIR}/Integration/HiGHS/CMakeLists.txt")
+	else()
+		include("${CMAKE_CURRENT_LIST_DIR}/Unit/CMakeLists.txt")
+		include("${CMAKE_CURRENT_LIST_DIR}/Integration/CMakeLists.txt")
+	endif()
+elseif(FMT_HIGHS_ONLY_TESTS AND FMT_WITH_HIGHS)
+	message(FATAL_ERROR "Rtools HiGHS validation requires GoogleTest to register the HiGHS integration tests")
 else()
 	message(WARNING "GoogleTest was not found: the unit and integration tests are not registered")
 endif()

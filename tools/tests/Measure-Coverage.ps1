@@ -312,11 +312,21 @@ foreach ($level in $Levels)
 {
     $previous = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
-    $json = (& $ctest --test-dir $BuildDir -C Release --show-only=json-v1 @(Get-LevelSelection $level) 2>$null) -join "`n"
-    $ErrorActionPreference = $previous
-    if ($LASTEXITCODE -ne 0)
+    try
     {
-        throw "ctest could not list the $level tests of $BuildDir."
+        $listing = & $ctest --test-dir $BuildDir -C Release --show-only=json-v1 @(Get-LevelSelection $level) 2>&1
+        $ctestExitCode = $LASTEXITCODE
+    }
+    finally
+    {
+        $ErrorActionPreference = $previous
+    }
+    $json = ($listing | ForEach-Object {
+        if ($_ -is [System.Management.Automation.ErrorRecord]) { $_.Exception.Message } else { "$_" }
+    }) -join "`n"
+    if ($ctestExitCode -ne 0)
+    {
+        throw "ctest could not list the $level tests of $BuildDir (exit code $ctestExitCode). Output:" + [Environment]::NewLine + $json
     }
     foreach ($test in (ConvertFrom-Json $json).tests)
     {
