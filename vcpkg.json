@@ -6,13 +6,13 @@
       "name": "python3",
       "version>=": "3.10.7"
     },
-	"zlib",
+    "zlib",
     "boost",
-	"onnxruntime-gpu",
+    "onnxruntime-gpu",
     "coin-or-cbc",
-	"mimalloc",
-	"gtest",
-	{
+    "mimalloc",
+    "gtest",
+    {
       "name": "arrow",
       "features": [
         "parquet",
@@ -21,7 +21,7 @@
     },
     {
       "name": "gdal",
-      "version>=": "3.12.4",
+      "version>=": "3.12.4#4",
       "features": [
         "parquet"
       ]
@@ -29,8 +29,14 @@
   ],
   "builtin-baseline": "13766fcd1292a973fea53fba731a0fb90c7ee310",
   "overrides": [
-   {"name":"coin-or-osi","version":"2023-02-01"},
-    {"name":"coinutils","version":"2023-02-02"},
+    {
+      "name": "coin-or-osi",
+      "version": "2023-02-01"
+    },
+    {
+      "name": "coinutils",
+      "version": "2023-02-02"
+    },
     {
       "name": "thrift",
       "version": "0.23.0"
@@ -51,9 +57,9 @@
       "name": "libffi",
       "version": "3.4.4#2"
     },
-	{
-	  "name": "zlib",
-	  "version": "1.2.13"
-	}
+    {
+      "name": "zlib",
+      "version": "1.2.13"
+    }
   ]
 }
