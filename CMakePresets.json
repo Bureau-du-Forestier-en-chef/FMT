@@ -76,7 +76,7 @@
     },
     {
       "name": "linux-gcc",
-      "displayName": "Linux GCC (C++ tests)",
+      "displayName": "Linux GCC (C++ tests, without GDAL)",
       "description": "Portable Ubuntu build of FMTlib and the public C++ unit and integration tests. Optional platform integrations remain disabled.",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/build/linux-gcc",
@@ -88,6 +88,27 @@
         "WITHOUT_TESTS": "OFF",
         "INSTALL_TEST_SUITE": "none",
         "FMT_WITH_HIGHS": "OFF"
+      }
+    },
+    {
+      "name": "linux-gcc-gdal",
+      "displayName": "Linux GCC (C++ tests, GDAL enabled)",
+      "description": "Ubuntu build of FMTlib and the public C++ unit and integration tests with GDAL enabled.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/linux-gcc-gdal",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "WITHOUT_PYTHONLIB": "ON",
+        "WITHOUT_TESTS": "OFF",
+        "INSTALL_TEST_SUITE": "none",
+        "FMT_WITH_HIGHS": "OFF"
+      },
+      "environment": {
+        "GDAL_DIR": "/usr/",
+        "GDAL_DATA": "/usr/share/gdal",
+        "PROJ_LIB": "/usr/share/proj"
       }
     }
   ],
@@ -110,6 +131,10 @@
     {
       "name": "linux-gcc",
       "configurePreset": "linux-gcc"
+    },
+    {
+      "name": "linux-gcc-gdal",
+      "configurePreset": "linux-gcc-gdal"
     }
   ],
   "testPresets": [
@@ -182,6 +207,35 @@
       "name": "linux-public",
       "inherits": "linux-base",
       "displayName": "Linux public C++ tests",
+      "filter": {
+        "include": { "label": "^(unit|integration)$" },
+        "exclude": { "name": "T:/" }
+      }
+    },
+    {
+      "name": "linux-gdal-base",
+      "hidden": true,
+      "configurePreset": "linux-gcc-gdal",
+      "configuration": "Release",
+      "output": { "outputOnFailure": true, "shortProgress": true },
+      "execution": { "jobs": 8 }
+    },
+    {
+      "name": "linux-gdal-unit",
+      "inherits": "linux-gdal-base",
+      "displayName": "Linux GDAL C++ unit tests",
+      "filter": { "include": { "label": "^unit$" } }
+    },
+    {
+      "name": "linux-gdal-integration",
+      "inherits": "linux-gdal-base",
+      "displayName": "Linux GDAL C++ integration tests",
+      "filter": { "include": { "label": "^integration$" } }
+    },
+    {
+      "name": "linux-gdal-public",
+      "inherits": "linux-gdal-base",
+      "displayName": "Linux GDAL public C++ tests",
       "filter": {
         "include": { "label": "^(unit|integration)$" },
         "exclude": { "name": "T:/" }

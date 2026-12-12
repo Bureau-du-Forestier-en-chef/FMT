@@ -22,7 +22,7 @@ jobs:
   linux-cpp-tests:
     name: Ubuntu 24.04 / GCC
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 90
 
     steps:
       - name: Checkout
@@ -42,11 +42,18 @@ jobs:
             libboost-thread-dev \
             libbz2-dev \
             libgtest-dev \
+            gdal-data \
+            libgdal-dev \
+            libgeos-dev \
+            libproj-dev \
             ninja-build \
             zlib1g-dev
 
-      - name: Configure, build and run public C++ tests
+      - name: Configure, build and run public C++ tests (without GDAL)
         run: ./tools/build/linux-test.sh public
+
+      - name: Configure, build and run public C++ tests (with GDAL)
+        run: ./tools/build/linux-test.sh public --gdal
 
       - name: Upload CMake and CTest logs on failure
         if: failure()
@@ -56,5 +63,7 @@ jobs:
           path: |
             build/linux-gcc/logs/**
             build/linux-gcc/Testing/Temporary/**
+            build/linux-gcc-gdal/logs/**
+            build/linux-gcc-gdal/Testing/Temporary/**
           if-no-files-found: ignore
           retention-days: 14
