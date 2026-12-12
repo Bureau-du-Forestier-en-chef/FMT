@@ -200,7 +200,7 @@ jobs:
               }
             )
             Write-Host "GDAL load-order test: preload all $($allDependencyPaths.Count) direct dependencies, then load gdal.dll"
-            & (Join-Path $PSHOME "pwsh.exe") -NoProfile -File $probe $gdal.FullName $allDependencyPaths
+            & (Join-Path $PSHOME "pwsh.exe") -NoProfile -File $probe -Path $gdal.FullName -Preload $allDependencyPaths
             Write-Host "All-dependencies preload exit code: $LASTEXITCODE"
           }
 
@@ -217,6 +217,41 @@ jobs:
               $candidate = Join-Path $directory $tool
               if (Test-Path $candidate) { Write-Host "Found $tool at $candidate" }
             }
+          }
+
+          # Enable Windows loader snaps for the probe process and capture the
+          # exact DLL whose process-attach routine returns failure.
+          $gflags = Get-Command gflags.exe -ErrorAction SilentlyContinue
+          $cdb = Get-Command cdb.exe -ErrorAction SilentlyContinue
+          if (-not $gflags) {
+            foreach ($directory in $debuggerDirs) {
+              $candidate = Join-Path $directory "gflags.exe"
+              if (Test-Path $candidate) { $gflags = Get-Item $candidate; break }
+            }
+          }
+          if (-not $cdb) {
+            foreach ($directory in $debuggerDirs) {
+              $candidate = Join-Path $directory "cdb.exe"
+              if (Test-Path $candidate) { $cdb = Get-Item $candidate; break }
+            }
+          }
+          if ($gflags -and $cdb -and $gdal) {
+            $loaderLog = Join-Path $env:RUNNER_TEMP "gdal-loader-snaps.log"
+            & $gflags.Source /i pwsh.exe +sls
+            try {
+              & $cdb.Source -logo $loaderLog -g -G (Join-Path $PSHOME "pwsh.exe") -NoProfile -File $probe -Path $gdal.FullName
+              Write-Host "GDAL loader-snap debugger exit code: $LASTEXITCODE"
+            }
+            finally {
+              & $gflags.Source /i pwsh.exe -sls
+            }
+            if (Test-Path $loaderLog) {
+              Write-Host "Relevant Windows loader-snap diagnostics:"
+              Select-String -Path $loaderLog -Pattern "gdal\.dll|LdrpCallInitRoutine|DllMain|STATUS_DLL_INIT_FAILED|ERROR_DLL_INIT_FAILED|failed" |
+                Select-Object -Last 250 | ForEach-Object { Write-Host $_.Line }
+            }
+          } else {
+            Write-Host "Windows SDK gflags/cdb unavailable; skipping loader snaps."
           }
 
           foreach ($name in @("UnitCore", "IntegrationHiGHS")) {
