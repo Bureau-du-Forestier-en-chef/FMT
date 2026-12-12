@@ -69,5 +69,8 @@ run_logged() {
 run_logged "${LOG_DIR}/configure.log" cmake --preset linux-gcc
 run_logged "${LOG_DIR}/build-${SUITE}.log" \
     cmake --build --preset linux-gcc --parallel "${BUILD_JOBS}" --target "${TARGETS[@]}"
+
+# Deploy runtime assets (including Templates/YieldPredModels) before running CTest.
+run_logged "${LOG_DIR}/install.log" cmake --install "${BUILD_DIR}"
 run_logged "${LOG_DIR}/ctest-${SUITE}.log" \
     ctest --preset "${TEST_PRESET}" --output-log "${LOG_DIR}/ctest-output-${SUITE}.log"
