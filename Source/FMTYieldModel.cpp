@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -73,7 +73,17 @@ namespace Core {
 		std::string value = "";
 		try {
 			const std::string completename = getModelName();
-			const boost::filesystem::path modelpath(completename);
+			// Model paths are stored with Windows separators in the shipped JSON files.
+			// Normalize them before parsing so parent_path() also works on POSIX systems.
+			std::string portableModelName = completename;
+			for (char& character : portableModelName)
+			{
+				if (character == '\\')
+				{
+					character = '/';
+				}
+			}
+			const boost::filesystem::path modelpath(portableModelName);
 			const boost::filesystem::path dir = modelpath.parent_path();
 			const std::string shortmodelname = dir.stem().string();
 			std::string data(shortmodelname);
