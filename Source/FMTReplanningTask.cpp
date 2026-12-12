@@ -11,6 +11,10 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTOutput.h"
 #include "FMTLpModel.h"
 #include "FMTExceptionHandler.h"
+
+#ifdef FMTWITHOSI
+#include "FMTSrModel.h"
+#endif
 #include <boost/filesystem.hpp>
 
 
@@ -103,6 +107,7 @@ namespace Parallel
 			m_outputlocation = outputlocation;
 			//m_outputlocation.pop_back();
 			m_primaryName = boost::filesystem::path(m_outputlocation).stem().string();
+#ifdef FMTWITHOSI
 			const size_t LENGTH = static_cast<size_t>(global->getParameter(Models::FMTintmodelparameters::LENGTH));
 			const size_t AREA_SIZE = global->getArea().size();
 			const size_t SCALE_FACTOR = 10;
@@ -114,6 +119,7 @@ namespace Parallel
 			LocalPtr->setNodeCacheSize(BASE_RESERVE);
 			Models::FMTSrModel* StochasticPtr = dynamic_cast<Models::FMTSrModel*>(m_stochastic.get());
 			StochasticPtr->setNodeCacheSize(BASE_RESERVE);
+#endif // FMTWITHOSI
 			std::vector<Models::FMTModel*>modelsptr;
 			modelsptr.push_back(global.get());
 			modelsptr.push_back(m_stochastic.get());

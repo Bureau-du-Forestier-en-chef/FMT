@@ -108,7 +108,7 @@ if (MSVC)
 		string(APPEND CMAKE_CXX_FLAGS " /Zc:__cplusplus")
 	endif(MSVC_VERSION GREATER_EQUAL 1914)
 	string(REPLACE "/EHsc" "/EHa" CMAKE_CXX_FLAGS ${CMAKE_CXX_FLAGS})
-else()
+elseif(MINGW OR CYGWIN)
 	add_definitions("-Wa,-mbig-obj")
 endif(MSVC)
 
@@ -212,7 +212,9 @@ if (DEFINED PYTHON_DIR OR DEFINED R_DIR)
 endif(DEFINED PYTHON_DIR OR DEFINED R_DIR)
 
 
-SetBinaryLocation(FMT)
+if (TARGET FMT)
+	SetBinaryLocation(FMT)
+endif()
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}/Modules")
 

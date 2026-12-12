@@ -14,6 +14,7 @@ console.
 | `build/` | `CMakeFMTVS2022vcpkg_release.bat` | Release package, without tests. |
 | `build/` | `CMakeFMT_MAM_NEW.bat` | Release package, with tests. |
 | `build/` | `CMakeFMTMSYS2rcran45.sh`, `CMakeFMTMSYS2rcran45_release.sh` | MSYS2 builds of the R package, run in the Rtools shell from `/home/FMT`. |
+| `build/` | `linux-test.sh` | Configures, builds and runs the public C++ unit and integration tests with the Linux GCC preset. |
 | `tests/` | `RunTests.bat` | Runs a test preset (`all-public` by default) and prints the summary by level. |
 | `tests/` | `RunPrivateTests.bat` | Checks that `T:\` is reachable, then runs `RunTests.bat system-private`. |
 | `testMigration/` | `Update_PrivateTests.bat` | Renames the test executables in the private copy of `BFECtests.csv` of a worktree, after their renaming under #350, and moves a copy left in `Examples/C++/tests` to `Tests/System/Cpp`. |
@@ -112,3 +113,7 @@ for its own options: `-DryRun` shows the plan and stops, `-Push:$false` keeps th
 the branch local.
 
 Running the tests, the presets and the summary: [AGENTS.md, Testing](../AGENTS.md#testing).
+
+## 3. Linux development
+
+The reproducible Ubuntu development environment, dependencies, presets and local test commands are documented in [LinuxDevelopment.md](../Documentation/LinuxDevelopment.md). The Linux script and workflow are additive: the Visual Studio, MSYS2/Rtools and Windows batch entry points above are unchanged.
