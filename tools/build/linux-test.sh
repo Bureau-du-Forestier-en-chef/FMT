@@ -33,7 +33,7 @@ case "${PROFILE}" in
         BUILD_DIR="${REPO_ROOT}/build/linux-gcc-gdal-osi"
         ;;
     *)
-        printf 'Unknown profile: %s\\n' "${PROFILE}" >&2
+        printf 'Unknown profile: %s\n' "${PROFILE}" >&2
         exit 2
         ;;
 esac
@@ -47,8 +47,8 @@ Usage: tools/build/linux-test.sh [unit|integration|public] [--gdal|--osi|--gdal-
 Configures the selected Linux GCC preset, builds the selected C++ test targets,
 and runs the matching CTest preset. The default suite is public.
 Use --gdal, --osi, or --gdal-osi to enable the corresponding optional dependencies.
- 
 
+Set FMT_BUILD_JOBS to override the number of parallel build jobs.
 USAGE
 }
 
@@ -98,22 +98,22 @@ run_logged "${LOG_DIR}/configure.log" cmake --preset "${CONFIGURE_PRESET}"
 
 if [[ "${PROFILE}" == "--gdal" || "${PROFILE}" == "--gdal-osi" ]]; then
     if ! grep -Fq "Found GDAL include here:" "${LOG_DIR}/configure.log"; then
-        printf 'GDAL was requested but CMake did not find it.\\n' >&2
+        printf 'GDAL was requested but CMake did not find it.\n' >&2
         exit 1
     fi
     if ! grep -Fq "DFMTWITHGDAL" "${BUILD_DIR}/compile_commands.json"; then
-        printf 'GDAL was found but FMTWITHGDAL is absent from the compile commands.\\n' >&2
+        printf 'GDAL was found but FMTWITHGDAL is absent from the compile commands.\n' >&2
         exit 1
     fi
 fi
 
 if [[ "${PROFILE}" == "--osi" || "${PROFILE}" == "--gdal-osi" ]]; then
     if ! grep -Fq "Found OSI include here:" "${LOG_DIR}/configure.log"; then
-        printf 'OSI was requested but CMake did not find it.\\n' >&2
+        printf 'OSI was requested but CMake did not find it.\n' >&2
         exit 1
     fi
     if ! grep -Fq "DFMTWITHOSI" "${BUILD_DIR}/compile_commands.json"; then
-        printf 'OSI was found but FMTWITHOSI is absent from the compile commands.\\n' >&2
+        printf 'OSI was found but FMTWITHOSI is absent from the compile commands.\n' >&2
         exit 1
     fi
 fi
