@@ -110,6 +110,47 @@
         "GDAL_DATA": "/usr/share/gdal",
         "PROJ_LIB": "/usr/share/proj"
       }
+    },
+    {
+      "name": "linux-gcc-osi",
+      "displayName": "Linux GCC (C++ tests, OSI enabled)",
+      "description": "Ubuntu build of FMTlib and the public C++ unit and integration tests with COIN-OR OSI enabled.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/linux-gcc-osi",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "WITHOUT_PYTHONLIB": "ON",
+        "WITHOUT_TESTS": "OFF",
+        "INSTALL_TEST_SUITE": "none",
+        "FMT_WITH_HIGHS": "OFF"
+      },
+      "environment": {
+        "OSI_DIR": "/usr"
+      }
+    },
+    {
+      "name": "linux-gcc-gdal-osi",
+      "displayName": "Linux GCC (C++ tests, GDAL and OSI enabled)",
+      "description": "Ubuntu build of FMTlib and the public C++ unit and integration tests with both GDAL and COIN-OR OSI enabled.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/linux-gcc-gdal-osi",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "WITHOUT_PYTHONLIB": "ON",
+        "WITHOUT_TESTS": "OFF",
+        "INSTALL_TEST_SUITE": "none",
+        "FMT_WITH_HIGHS": "OFF"
+      },
+      "environment": {
+        "GDAL_DIR": "/usr/",
+        "GDAL_DATA": "/usr/share/gdal",
+        "PROJ_LIB": "/usr/share/proj",
+        "OSI_DIR": "/usr"
+      }
     }
   ],
   "buildPresets": [
@@ -135,6 +176,14 @@
     {
       "name": "linux-gcc-gdal",
       "configurePreset": "linux-gcc-gdal"
+    },
+    {
+      "name": "linux-gcc-osi",
+      "configurePreset": "linux-gcc-osi"
+    },
+    {
+      "name": "linux-gcc-gdal-osi",
+      "configurePreset": "linux-gcc-gdal-osi"
     }
   ],
   "testPresets": [
@@ -143,73 +192,125 @@
       "hidden": true,
       "configurePreset": "release-gl",
       "configuration": "Release",
-      "output": { "outputOnFailure": true, "shortProgress": true },
-      "execution": { "jobs": 8 }
+      "output": {
+        "outputOnFailure": true,
+        "shortProgress": true
+      },
+      "execution": {
+        "jobs": 8
+      }
     },
     {
       "name": "unit",
       "inherits": "base",
       "displayName": "Tests unitaires (GoogleTest)",
-      "filter": { "include": { "label": "^unit$" } }
+      "filter": {
+        "include": {
+          "label": "^unit$"
+        }
+      }
     },
     {
       "name": "integration",
       "inherits": "base",
       "displayName": "Tests d'intégration (GoogleTest)",
-      "filter": { "include": { "label": "^integration$" } }
+      "filter": {
+        "include": {
+          "label": "^integration$"
+        }
+      }
     },
     {
       "name": "system",
       "inherits": "base",
       "displayName": "Tests système publics",
-      "filter": { "include": { "label": "^system$" }, "exclude": { "name": "T:/" } }
+      "filter": {
+        "include": {
+          "label": "^system$"
+        },
+        "exclude": {
+          "name": "T:/"
+        }
+      }
     },
     {
       "name": "system-private",
       "inherits": "base",
       "displayName": "Tests système privés, sur les modèles de T:/",
-      "filter": { "include": { "label": "^system$", "name": "T:/" } }
+      "filter": {
+        "include": {
+          "label": "^system$",
+          "name": "T:/"
+        }
+      }
     },
     {
       "name": "performance",
       "inherits": "base",
       "displayName": "Benchmarks de performance, un à la fois",
-      "filter": { "include": { "label": "^performance$" } },
-      "execution": { "jobs": 1 }
+      "filter": {
+        "include": {
+          "label": "^performance$"
+        }
+      },
+      "execution": {
+        "jobs": 1
+      }
     },
     {
       "name": "all-public",
       "inherits": "base",
       "displayName": "Tout sauf les tests privés de T:/",
-      "filter": { "exclude": { "name": "T:/" } }
+      "filter": {
+        "exclude": {
+          "name": "T:/"
+        }
+      }
     },
     {
       "name": "linux-base",
       "hidden": true,
       "configurePreset": "linux-gcc",
       "configuration": "Release",
-      "output": { "outputOnFailure": true, "shortProgress": true },
-      "execution": { "jobs": 8 }
+      "output": {
+        "outputOnFailure": true,
+        "shortProgress": true
+      },
+      "execution": {
+        "jobs": 8
+      }
     },
     {
       "name": "linux-unit",
       "inherits": "linux-base",
       "displayName": "Linux C++ unit tests",
-      "filter": { "include": { "label": "^unit$" } }
+      "filter": {
+        "include": {
+          "label": "^unit$"
+        }
+      }
     },
     {
       "name": "linux-integration",
       "inherits": "linux-base",
       "displayName": "Linux C++ integration tests",
-      "filter": { "include": { "label": "^integration$" } }
+      "filter": {
+        "include": {
+          "label": "^integration$"
+        }
+      }
     },
     {
       "name": "linux-public",
       "inherits": "linux-base",
       "displayName": "Linux public C++ tests",
       "filter": {
-        "include": { "label": "^(unit|integration)$" },
-        "exclude": { "name": "T:/" }
+        "include": {
+          "label": "^(unit|integration)$"
+        },
+        "exclude": {
+          "name": "T:/"
+        }
       }
     },
     {
@@ -217,28 +318,137 @@
       "hidden": true,
       "configurePreset": "linux-gcc-gdal",
       "configuration": "Release",
-      "output": { "outputOnFailure": true, "shortProgress": true },
-      "execution": { "jobs": 8 }
+      "output": {
+        "outputOnFailure": true,
+        "shortProgress": true
+      },
+      "execution": {
+        "jobs": 8
+      }
     },
     {
       "name": "linux-gdal-unit",
       "inherits": "linux-gdal-base",
       "displayName": "Linux GDAL C++ unit tests",
-      "filter": { "include": { "label": "^unit$" } }
+      "filter": {
+        "include": {
+          "label": "^unit$"
+        }
+      }
     },
     {
       "name": "linux-gdal-integration",
       "inherits": "linux-gdal-base",
       "displayName": "Linux GDAL C++ integration tests",
-      "filter": { "include": { "label": "^integration$" } }
+      "filter": {
+        "include": {
+          "label": "^integration$"
+        }
+      }
     },
     {
       "name": "linux-gdal-public",
       "inherits": "linux-gdal-base",
       "displayName": "Linux GDAL public C++ tests",
       "filter": {
-        "include": { "label": "^(unit|integration)$" },
-        "exclude": { "name": "T:/" }
+        "include": {
+          "label": "^(unit|integration)$"
+        },
+        "exclude": {
+          "name": "T:/"
+        }
+      }
+    },
+    {
+      "name": "linux-osi-base",
+      "hidden": true,
+      "configurePreset": "linux-gcc-osi",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true,
+        "shortProgress": true
+      },
+      "execution": {
+        "jobs": 8
+      }
+    },
+    {
+      "name": "linux-osi-unit",
+      "inherits": "linux-osi-base",
+      "displayName": "Linux OSI C++ unit tests",
+      "filter": {
+        "include": {
+          "label": "^unit$"
+        }
+      }
+    },
+    {
+      "name": "linux-osi-integration",
+      "inherits": "linux-osi-base",
+      "displayName": "Linux OSI C++ integration tests",
+      "filter": {
+        "include": {
+          "label": "^integration$"
+        }
+      }
+    },
+    {
+      "name": "linux-osi-public",
+      "inherits": "linux-osi-base",
+      "displayName": "Linux OSI public C++ tests",
+      "filter": {
+        "include": {
+          "label": "^(unit|integration)$"
+        },
+        "exclude": {
+          "name": "T:/"
+        }
+      }
+    },
+    {
+      "name": "linux-gdal-osi-base",
+      "hidden": true,
+      "configurePreset": "linux-gcc-gdal-osi",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true,
+        "shortProgress": true
+      },
+      "execution": {
+        "jobs": 8
+      }
+    },
+    {
+      "name": "linux-gdal-osi-unit",
+      "inherits": "linux-gdal-osi-base",
+      "displayName": "Linux GDAL + OSI C++ unit tests",
+      "filter": {
+        "include": {
+          "label": "^unit$"
+        }
+      }
+    },
+    {
+      "name": "linux-gdal-osi-integration",
+      "inherits": "linux-gdal-osi-base",
+      "displayName": "Linux GDAL + OSI C++ integration tests",
+      "filter": {
+        "include": {
+          "label": "^integration$"
+        }
+      }
+    },
+    {
+      "name": "linux-gdal-osi-public",
+      "inherits": "linux-gdal-osi-base",
+      "displayName": "Linux GDAL + OSI public C++ tests",
+      "filter": {
+        "include": {
+          "label": "^(unit|integration)$"
+        },
+        "exclude": {
+          "name": "T:/"
+        }
       }
     }
   ]

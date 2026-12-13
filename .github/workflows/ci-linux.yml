@@ -42,6 +42,9 @@ jobs:
             libboost-thread-dev \
             libbz2-dev \
             libgtest-dev \
+            coinor-libclp-dev \
+            coinor-libcoinutils-dev \
+            coinor-libosi-dev \
             gdal-data \
             libgdal-dev \
             libgeos-dev \
@@ -55,6 +58,12 @@ jobs:
       - name: Configure, build and run public C++ tests (with GDAL)
         run: ./tools/build/linux-test.sh public --gdal
 
+      - name: Configure, build and run public C++ tests (with OSI)
+        run: ./tools/build/linux-test.sh public --osi
+
+      - name: Configure, build and run public C++ tests (with GDAL and OSI)
+        run: ./tools/build/linux-test.sh public --gdal-osi
+
       - name: Upload CMake and CTest logs on failure
         if: failure()
         uses: actions/upload-artifact@v4
@@ -65,5 +74,9 @@ jobs:
             build/linux-gcc/Testing/Temporary/**
             build/linux-gcc-gdal/logs/**
             build/linux-gcc-gdal/Testing/Temporary/**
+            build/linux-gcc-osi/logs/**
+            build/linux-gcc-osi/Testing/Temporary/**
+            build/linux-gcc-gdal-osi/logs/**
+            build/linux-gcc-gdal-osi/Testing/Temporary/**
           if-no-files-found: ignore
           retention-days: 14
