@@ -611,8 +611,7 @@ class FMTEXPORT FMTGraph : public Core::FMTObject
 				boost::tie(vertex_iterator, vertex_iterator_end) = developments.back();
 				if (!std::is_pointer<FMTvertex_descriptor>::value)
 				{
-					FMTvertex_iterator vertex_begin;
-					boost::tie(vertex_begin, lastoperated) = boost::vertices(data);
+					lastoperated = vertex_iterator_end;
 				}
 				else {
 					lastoperated = vertex_iterator_end;
