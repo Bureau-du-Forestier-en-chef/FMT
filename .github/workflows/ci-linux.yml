@@ -53,15 +53,19 @@ jobs:
             zlib1g-dev
 
       - name: Configure, build and run public C++ tests (without GDAL)
+        if: always()
         run: ./tools/build/linux-test.sh public
 
       - name: Configure, build and run public C++ tests (with GDAL)
+        if: always()
         run: ./tools/build/linux-test.sh public --gdal
 
       - name: Configure, build and run public C++ tests (with OSI)
+        if: always()
         run: ./tools/build/linux-test.sh public --osi
 
       - name: Configure, build and run public C++ tests (with GDAL and OSI)
+        if: always()
         run: ./tools/build/linux-test.sh public --gdal-osi
 
       - name: Upload CMake and CTest logs on failure
