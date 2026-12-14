@@ -607,16 +607,11 @@ class FMTEXPORT FMTGraph : public Core::FMTObject
 		{
 			try {
 				boost::unordered_set<Core::FMTLookup<FMTvertex_descriptor, Core::FMTDevelopment>> nextperiods;
-				FMTvertex_iterator vertex_iterator, vertex_iterator_end, lastoperated;
-				boost::tie(vertex_iterator, vertex_iterator_end) = developments.back();
-				if (!std::is_pointer<FMTvertex_descriptor>::value)
-				{
-					lastoperated = vertex_iterator_end;
-				}
-				else {
-					lastoperated = vertex_iterator_end;
-					--lastoperated;
-				}
+				FMTvertex_iterator vertex_begin, vertex_iterator, vertex_iterator_end;
+				boost::tie(vertex_begin, vertex_iterator_end) = boost::vertices(data);
+				boost::tie(vertex_iterator, std::ignore) = developments.back();
+				const auto first_vertex_index = std::distance(vertex_begin, vertex_iterator);
+				const auto next_period_index = boost::num_vertices(data);
 
 
 				while (!actives.empty())
@@ -642,16 +637,12 @@ class FMTEXPORT FMTGraph : public Core::FMTObject
 					++stats.edges;
 				}
 
-				if (!std::is_pointer<FMTvertex_descriptor>::value)
-				{
-					FMTvertex_iterator vertex_begin;
-					boost::tie(vertex_begin, vertex_iterator_end) = boost::vertices(data);
-				}
-				else {
-					++lastoperated;
-				}
-				developments.back() = FMTvertex_pair(vertex_iterator, lastoperated);
-				developments.push_back(FMTvertex_pair(lastoperated, vertex_iterator_end));
+				boost::tie(vertex_begin, vertex_iterator_end) = boost::vertices(data);
+				FMTvertex_iterator previous_period_end = vertex_begin;
+				std::advance(vertex_begin, first_vertex_index);
+				std::advance(previous_period_end, next_period_index);
+				developments.back() = FMTvertex_pair(vertex_begin, previous_period_end);
+				developments.push_back(FMTvertex_pair(previous_period_end, vertex_iterator_end));
 				rebaseCache();
 			}
 			catch (...)
