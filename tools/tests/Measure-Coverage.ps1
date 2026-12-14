@@ -21,8 +21,10 @@ link. Delete setup.py before the install, otherwise the install builds the Pytho
 and installs it with pip in the Python that the configuration found.
 
 The script instruments FMTlib.dll, FMTWrapperCore.dll and the executables of the tests of each level
-(Microsoft.CodeCoverage.Console instrument), runs each level under the tool with ctest (collect), never
-the private tests, then gives every binary back as it was (uninstrument), even after a failure. Only
+(Microsoft.CodeCoverage.Console instrument), except IntegrationHiGHS.exe: its cases still run under
+coverage collection, but its test runner is left uninstrumented to isolate a coverage-tool stall. It
+runs each level under the tool with ctest (collect), never the private tests, then gives every binary
+back as it was (uninstrument), even after a failure. Only
 the sources of Source\ and Include\ count. A line is counted once, covered when any module ran it,
 and a function once, by file, class, name and first line.
 
@@ -337,7 +339,13 @@ foreach ($level in $Levels)
         $program = [System.IO.Path]::GetFullPath($test.command[0])
         if ((Split-Path $program -Parent) -eq $binDir.TrimEnd("\"))
         {
-            [void]$modules.Add((Split-Path $program -Leaf))
+            $module = Split-Path $program -Leaf
+            # The HiGHS cases pass without instrumentation. Excluding only their test runner
+            # isolates the coverage-tool stall while keeping FMTlib.dll instrumented.
+            if ($module -ine "IntegrationHiGHS.exe")
+            {
+                [void]$modules.Add($module)
+            }
         }
     }
 }
