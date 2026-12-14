@@ -609,8 +609,7 @@ class FMTEXPORT FMTGraph : public Core::FMTObject
 				boost::unordered_set<Core::FMTLookup<FMTvertex_descriptor, Core::FMTDevelopment>> nextperiods;
 				FMTvertex_iterator vertex_begin, vertex_iterator, vertex_iterator_end;
 				boost::tie(vertex_begin, vertex_iterator_end) = boost::vertices(data);
-				boost::tie(vertex_iterator, std::ignore) = developments.back();
-				const auto first_vertex_index = std::distance(vertex_begin, vertex_iterator);
+				const auto first_vertex_index = std::distance(vertex_begin, developments.back().first);
 				const auto next_period_index = boost::num_vertices(data);
 
 
