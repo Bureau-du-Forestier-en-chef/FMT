@@ -63,7 +63,7 @@ case "${SUITE}" in
         ;;
     public)
         TEST_PRESET="${TEST_PRESET_PREFIX}-public"
-        TARGETS=(FMTlib UnitCore IntegrationParser IntegrationModels IntegrationSerialization IntegrationParallel)
+        TARGETS=(FMTlib UnitCore IntegrationParser IntegrationModels IntegrationSerialization)
         ;;
     -h|--help)
         usage
@@ -74,6 +74,11 @@ case "${SUITE}" in
         exit 2
         ;;
 esac
+
+# Parallel integration tests require both the GDAL CSV driver and an OSI solver.
+if [[ "${PROFILE}" == "--gdal-osi" && "${SUITE}" != "unit" ]]; then
+    TARGETS+=(IntegrationParallel)
+fi
 
 for tool in cmake ctest ninja g++; do
     if ! command -v "${tool}" >/dev/null 2>&1; then
