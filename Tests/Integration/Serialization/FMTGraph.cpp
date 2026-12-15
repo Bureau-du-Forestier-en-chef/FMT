@@ -7,11 +7,15 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 #include "FMTGraph.hpp"
 #include "FMTFuturDevelopment.h"
+#include "FMTActualDevelopment.h"
+#include "FMTDevelopment.h"
 #include "FMTLookup.h"
+#include "PickleArchive.h"
 
 #include <gtest/gtest.h>
 
 #include <cstddef>
+#include <string>
 #include <type_traits>
 
 static_assert(std::is_nothrow_move_constructible<Graph::FMTBaseVertexProperties>::value,
@@ -56,4 +60,44 @@ TEST(FMTBaseVertexProperties, GivenDefaultConstructedPropertiesWhenCopiedThenKee
     // Assert: both copy operations complete and produce distinct property objects.
     EXPECT_NE(&copy, &empty);
     EXPECT_NE(&assigned, &empty);
+}
+
+
+TEST(FMTBaseVertexProperties, GivenFutureDevelopmentWhenPickledThenPreservesAllDevelopmentFields)
+{
+    // Arrange
+    const Core::FMTDevelopment development(Core::FMTMask(), 17, 3, 4);
+    const Core::FMTFuturDevelopment future(development);
+    const Graph::FMTBaseVertexProperties vertex(future);
+
+    // Act
+    const Graph::FMTBaseVertexProperties restored = Testing::pickleAndUnpickle(vertex);
+
+    // Assert
+    EXPECT_EQ(std::string(restored.get()), std::string(vertex.get()))
+        << "Development before pickle: " << std::string(vertex.get())
+        << "; after unpickle: " << std::string(restored.get());
+    EXPECT_EQ(restored.get().getPeriod(), 4);
+    EXPECT_EQ(restored.get().getAge(), 17);
+    EXPECT_EQ(restored.get().getLock(), 3);
+}
+
+TEST(FMTBaseVertexProperties, GivenActualDevelopmentWhenPickledThenPreservesAllDevelopmentFields)
+{
+    // Arrange
+    const Core::FMTDevelopment development(Core::FMTMask(), 17, 3, 4);
+    const Core::FMTActualDevelopment actual(development, 12.5);
+    const Graph::FMTBaseVertexProperties vertex(actual);
+
+    // Act
+    const Graph::FMTBaseVertexProperties restored = Testing::pickleAndUnpickle(vertex);
+
+    // Assert
+    EXPECT_EQ(std::string(restored.get()), std::string(vertex.get()))
+        << "Development before pickle: " << std::string(vertex.get())
+        << "; after unpickle: " << std::string(restored.get());
+    EXPECT_EQ(restored.get().getPeriod(), 4);
+    EXPECT_EQ(restored.get().getAge(), 17);
+    EXPECT_EQ(restored.get().getLock(), 3);
+    EXPECT_DOUBLE_EQ(restored.get().getArea(), 12.5);
 }
