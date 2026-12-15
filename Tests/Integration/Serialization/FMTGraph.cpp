@@ -12,7 +12,6 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include <gtest/gtest.h>
 
 #include <cstddef>
-#include <cstddef>
 #include <type_traits>
 
 static_assert(std::is_nothrow_move_constructible<Graph::FMTBaseVertexProperties>::value,
