@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -50,7 +50,12 @@ namespace
     {
         Models::FMTLpModel model = getModel("LP");
         model.build();
+        const std::size_t graph_size_after_build = model.getGraphSize();
+        EXPECT_EQ(graph_size_after_build, static_cast<std::size_t>(LENGTH + 2))
+            << "Graph period ranges after build";
         model.solve();
+        EXPECT_EQ(model.getGraphSize(), graph_size_after_build)
+            << "Solving must not alter graph period ranges";
         return model;
     }
 
@@ -100,6 +105,10 @@ TEST(FMTLpModel, GivenAnLpModelOfTWDLandSolvedWhenPickledThenSolvingItAgainGives
     // Arrange
     const Models::FMTLpModel model = getSolvedModel();
     Models::FMTLpModel unpickled = Testing::pickleAndUnpickle(model);
+    EXPECT_EQ(model.getGraphSize(), unpickled.getGraphSize())
+        << "Pickling must preserve the graph period ranges";
+    EXPECT_EQ(unpickled.getGraphSize(), static_cast<std::size_t>(LENGTH + 2))
+        << "Restored graph period ranges";
 
     // Act
     unpickled.initialSolve();
@@ -121,6 +130,10 @@ TEST(FMTLpModel, GivenAnLpModelOfTWDLandSolvedWhenPickledThenKeepsTheOutputsOfIt
 
     // Act
     const Models::FMTLpModel unpickled = Testing::pickleAndUnpickle(model);
+    EXPECT_EQ(model.getGraphSize(), unpickled.getGraphSize())
+        << "Pickling must preserve the graph period ranges";
+    EXPECT_EQ(unpickled.getGraphSize(), static_cast<std::size_t>(LENGTH + 2))
+        << "Restored graph period ranges";
 
 
     // Assert
