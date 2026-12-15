@@ -32,9 +32,32 @@ void expectOptimalUnitSolution(const FMTLpSolver& solver, double expected) {
   EXPECT_NEAR(solver.getColSolution()[0], expected, 1.0e-8);
 }
 
-TEST(FMTHiGHS, SolvesLinearProgramAndResolvesAfterBoundChange) {
-  FMTLpSolver solver = makeSolver();
+class ScopedSolverLogLevel {
+public:
+  explicit ScopedSolverLogLevel(Logging::FMTSolverLogger& logger, int level)
+      : logger_(logger), originalLevel_(logger.logLevel()) {
+    logger_.setLogLevel(level);
+  }
 
+  ~ScopedSolverLogLevel() { logger_.setLogLevel(originalLevel_); }
+
+private:
+  Logging::FMTSolverLogger& logger_;
+  int originalLevel_;
+};
+
+TEST(FMTHiGHS, SolvesLinearProgramAndResolvesAfterBoundChange) {
+  // Arrange
+  Logging::FMTLogger* logger = Core::FMTObject::getLogger();
+  ASSERT_NE(logger, nullptr);
+  Logging::FMTSolverLogger* solverLogger = logger->getSolverLogger();
+  ASSERT_NE(solverLogger, nullptr);
+  ScopedSolverLogLevel logLevel(*solverLogger, 2);
+
+  FMTLpSolver solver = makeSolver();
+  solver.passInMessageHandler(*logger);
+
+  // Act
   ASSERT_TRUE(solver.initialSolve());
   expectOptimalUnitSolution(solver, 1.0);
 
@@ -42,6 +65,8 @@ TEST(FMTHiGHS, SolvesLinearProgramAndResolvesAfterBoundChange) {
   const double changedBounds[] = {2.0, 10.0};
   solver.setColSetBounds(&changedColumn, &changedColumn + 1, changedBounds);
   ASSERT_TRUE(solver.resolve());
+
+  // Assert
   expectOptimalUnitSolution(solver, 2.0);
 }
 
