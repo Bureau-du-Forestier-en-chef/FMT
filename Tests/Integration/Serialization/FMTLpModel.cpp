@@ -19,6 +19,8 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 #include <algorithm>
 #include <cmath>
+#include <iostream>
+#include <sstream>
 #include <string>
 #include <utility>
 
@@ -47,6 +49,24 @@ namespace
         std::size_t graphSize() const
         {
             return Models::FMTSrModel::getGraphSize();
+        }
+
+        // Prints each vertex's FMTDevelopment (mask, age, lock and period) grouped by
+        // the ranges reconstructed by FMTGraph::load().
+        std::string graphDevelopments() const
+        {
+            std::ostringstream diagnostics;
+            diagnostics << "Graph period ranges: " << graphSize() << '\\n';
+            for (std::size_t period = 0; period < graphSize(); ++period)
+            {
+                const auto& vertices = m_graph->getPeriodVertices(static_cast<int>(period));
+                for (auto vertex = vertices.first; vertex != vertices.second; ++vertex)
+                {
+                    diagnostics << "range " << period << ", vertex " << *vertex << ": "
+                        << std::string(m_graph->getDevelopment(*vertex)) << '\\n';
+                }
+            }
+            return diagnostics.str();
         }
     };
 
@@ -126,9 +146,10 @@ TEST(FMTLpModel, GivenAnLpModelOfTWDLandSolvedWhenPickledThenSolvingItAgainGives
         static_cast<const Models::FMTLpModel&>(model));
     InspectableLpModel unpickled(std::move(unpickledBase));
     EXPECT_EQ(model.graphSize(), unpickled.graphSize())
-        << "Pickling must preserve the graph period ranges";
+        << "Pickling must preserve the graph period ranges. Before unpickling:\\n"
+        << model.graphDevelopments() << "After unpickling:\\n" << unpickled.graphDevelopments();
     EXPECT_EQ(unpickled.graphSize(), static_cast<std::size_t>(LENGTH + 2))
-        << "Restored graph period ranges";
+        << "Restored graph period ranges. Restored vertices:\\n" << unpickled.graphDevelopments();
 
     // Act
     unpickled.initialSolve();
