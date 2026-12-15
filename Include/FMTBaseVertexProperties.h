@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -49,6 +49,12 @@ namespace Graph
 		@param[in] rhs the FMTBaseVertexProperties to copy.
 		*/
 		FMTBaseVertexProperties(const FMTBaseVertexProperties& rhs);
+		// DocString: FMTBaseVertexProperties::FMTBaseVertexProperties(FMTBaseVertexProperties&&)
+		/**
+		@brief Move constructor for FMTBaseVertexProperties, transferring ownership of its development.
+		@param[in,out] rhs the vertex properties to move from.
+		*/
+		FMTBaseVertexProperties(FMTBaseVertexProperties&& rhs) noexcept = default;
 		// DocString: FMTBaseVertexProperties::operator=
 		/**
 		@brief Copy assignment operator for FMTBaseVertexProperties.
@@ -56,6 +62,13 @@ namespace Graph
 		@return a reference to this FMTBaseVertexProperties.
 		*/
 		FMTBaseVertexProperties& operator = (const FMTBaseVertexProperties& rhs);
+		// DocString: FMTBaseVertexProperties::operator=(FMTBaseVertexProperties&&)
+		/**
+		@brief Move assignment for FMTBaseVertexProperties, transferring ownership of its development.
+		@param[in,out] rhs the vertex properties to move from.
+		@return a reference to this FMTBaseVertexProperties.
+		*/
+		FMTBaseVertexProperties& operator = (FMTBaseVertexProperties&& rhs) noexcept = default;
 		// DocString: FMTBaseVertexProperties::FMTBaseVertexProperties(const Core::FMTFuturDevelopment&)
 		/**
 		@brief Construct a FMTBaseVertexProperties from a futur development.
