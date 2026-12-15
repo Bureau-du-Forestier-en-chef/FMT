@@ -8,8 +8,11 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 # These tests are deliberately registered only after CMake has discovered
 # both HiGHS and the Osi stack.
 if(FMT_WITH_HIGHS AND FMTWITHOSI)
+  # Coverage collection stalls when CTest launches these separate test processes
+  # concurrently, so keep the cases from this executable under one resource lock.
   registergoogletests(IntegrationHiGHS Integration highs
-    "${CMAKE_CURRENT_LIST_DIR}/../HiGHS.cpp")
+    "${CMAKE_CURRENT_LIST_DIR}/../HiGHS.cpp"
+    PROPERTIES RESOURCE_LOCK FMT_HIGHS)
   target_include_directories(IntegrationHiGHS PRIVATE
     ${OSI_INCLUDE_DIRS}
     ${_FMT_HIGHS_INCLUDE_DIRS})

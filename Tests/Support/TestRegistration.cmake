@@ -261,7 +261,7 @@ endfunction(registercsvtests csvfiles sharedoutputs)
 
 #Creates the GoogleTest executable <target> from the sources that follow, the tests of the level <level>, Unit
 #or Integration, on the component <component>, such as core, and registers each of its cases with ctest:
-#registergoogletests(<target> <level> <component> [EXAMPLES_MODELS] <sources>...).
+#registergoogletests(<target> <level> <component> [EXAMPLES_MODELS] <sources>... [PROPERTIES <property> <value>...]).
 #- The executable links to FMTlib and to GoogleTest, which gives it its main, and is written to the folder of
 #  the other test executables, bin/<build type>, where it finds its DLLs (createnamedexecutable).
 #- With EXAMPLES_MODELS, the cases read the models of Examples/Models: like the system tests, they require the
@@ -277,7 +277,7 @@ endfunction(registercsvtests csvfiles sharedoutputs)
 #  <target>_names.cmake in the build folder, stops ctest when one of them has the name of a case of another
 #  GoogleTest executable, naming both executables.
 function(registergoogletests target level component)
-	cmake_parse_arguments(PARSE_ARGV 3 FMTTESTS "EXAMPLES_MODELS" "" "")
+	cmake_parse_arguments(PARSE_ARGV 3 FMTTESTS "EXAMPLES_MODELS" "" "PROPERTIES")
 	createnamedexecutable(${target} ${FMTTESTS_UNPARSED_ARGUMENTS})
 	target_link_libraries(${target} PRIVATE GTest::gtest GTest::gtest_main)
 	string(TOLOWER "${level}" levellabel)
@@ -292,7 +292,7 @@ function(registergoogletests target level component)
 			DISCOVERY_TIMEOUT 60
 			TEST_PREFIX "${level}."
 			WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/bin/${BUILD_TYPE}"
-			PROPERTIES LABELS "${levellabel}\\;${component}" ${fixtureproperties}
+			PROPERTIES LABELS "${levellabel}\\;${component}" ${fixtureproperties} ${FMTTESTS_PROPERTIES}
 			)
 	#gtest_discover_tests lists the names of the cases in <target>_TESTS, once ctest has read them.
 	string(CONFIGURE [=[
