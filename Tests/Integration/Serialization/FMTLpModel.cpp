@@ -19,7 +19,6 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 #include <algorithm>
 #include <cmath>
-#include <iostream>
 #include <sstream>
 #include <string>
 #include <utility>
@@ -56,14 +55,14 @@ namespace
         std::string graphDevelopments() const
         {
             std::ostringstream diagnostics;
-            diagnostics << "Graph period ranges: " << graphSize() << '\\n';
+            diagnostics << "Graph period ranges: " << graphSize() << '\n';
             for (std::size_t period = 0; period < graphSize(); ++period)
             {
                 const auto& vertices = m_graph->getPeriodVertices(static_cast<int>(period));
                 for (auto vertex = vertices.first; vertex != vertices.second; ++vertex)
                 {
                     diagnostics << "range " << period << ", vertex " << *vertex << ": "
-                        << std::string(m_graph->getDevelopment(*vertex)) << '\\n';
+                        << std::string(m_graph->getDevelopment(*vertex)) << '\n';
                 }
             }
             return diagnostics.str();
