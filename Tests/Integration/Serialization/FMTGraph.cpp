@@ -5,15 +5,15 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
+#include "FMTGraph.hpp"
 #include "FMTFuturDevelopment.h"
 #include "FMTLookup.h"
-#include "FMTVertexProperties.h"
 
 #include <gtest/gtest.h>
 
 #include <cstddef>
+#include <cstddef>
 #include <type_traits>
-#include <vector>
 
 static_assert(std::is_nothrow_move_constructible<Graph::FMTBaseVertexProperties>::value,
     "Base graph vertex properties must move without throwing");
@@ -24,22 +24,24 @@ static_assert(std::is_nothrow_move_constructible<Graph::FMTVertexProperties>::va
 static_assert(std::is_nothrow_move_assignable<Graph::FMTVertexProperties>::value,
     "Graph vertex properties must be move-assignable without throwing");
 
-TEST(FMTVertexProperties, GivenGraphVertexStorageReallocatesWhenDevelopmentIsLookedUpThenKeepsItsAddress)
+TEST(FMTVertexProperties, GivenGraphStorageGrowsWhenDevelopmentIsLookedUpThenKeepsItsAddress)
 {
     // Arrange
+    using TestGraph = Graph::FMTGraph<Graph::FMTVertexProperties, Graph::FMTEdgeProperties>;
+    TestGraph graph;
     Core::FMTFuturDevelopment development;
-    std::vector<Graph::FMTVertexProperties> vertices;
-    vertices.reserve(1);
-    vertices.emplace_back(development, -1);
-    const Core::FMTLookup<std::size_t, Core::FMTDevelopment> lookup(0, vertices.front().get());
-    const Core::FMTDevelopment* const original_development = lookup.pointerobject;
+    const TestGraph::FMTvertex_descriptor first_vertex = graph.addDevelopment(development);
+    const Core::FMTLookup<TestGraph::FMTvertex_descriptor, Core::FMTDevelopment> lookup(
+        first_vertex, graph.getDevelopment(first_vertex));
 
-    // Act: reserve a capacity larger than the current one to force vector reallocation.
-    vertices.reserve(vertices.capacity() + 1);
+    // Act: adding enough vertices forces the vecS-backed vertex storage to reallocate.
+    for (std::size_t vertex = 0; vertex < 256; ++vertex)
+    {
+        graph.addDevelopment(development);
+    }
 
     // Assert
-    ASSERT_EQ(vertices.size(), 1U);
-    EXPECT_EQ(original_development, &vertices.front().get());
+    EXPECT_EQ(lookup.pointerobject, &graph.getDevelopment(first_vertex));
 }
 
 TEST(FMTBaseVertexProperties, GivenDefaultConstructedPropertiesWhenCopiedThenKeepsAnEmptyDevelopment)
