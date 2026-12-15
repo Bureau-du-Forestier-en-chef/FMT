@@ -11,6 +11,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 #include <gtest/gtest.h>
 
+#include <cstddef>
 #include <type_traits>
 #include <vector>
 
@@ -51,6 +52,7 @@ TEST(FMTBaseVertexProperties, GivenDefaultConstructedPropertiesWhenCopiedThenKee
     const Graph::FMTBaseVertexProperties copy(empty);
     assigned = empty;
 
-    // Assert: copying an empty property is valid; neither copy owns a development.
-    SUCCEED();
+    // Assert: both copy operations complete and produce distinct property objects.
+    EXPECT_NE(&copy, &empty);
+    EXPECT_NE(&assigned, &empty);
 }
