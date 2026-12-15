@@ -12,7 +12,7 @@ if(FMT_WITH_HIGHS AND FMTWITHOSI)
   # concurrently, so keep the cases from this executable under one resource lock.
   registergoogletests(IntegrationHiGHS Integration highs
     "${CMAKE_CURRENT_LIST_DIR}/../HiGHS.cpp"
-    PROPERTIES RESOURCE_LOCK FMT_HIGHS)
+    PROPERTIES RESOURCE_LOCK FMT_HIGHS TIMEOUT 120)
   target_include_directories(IntegrationHiGHS PRIVATE
     ${OSI_INCLUDE_DIRS}
     ${_FMT_HIGHS_INCLUDE_DIRS})

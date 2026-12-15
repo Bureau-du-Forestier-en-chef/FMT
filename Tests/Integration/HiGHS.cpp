@@ -6,6 +6,7 @@
 
 #include <gtest/gtest.h>
 
+#include <iostream>
 #include <memory>
 
 #include "FMTObject.h"
@@ -17,12 +18,16 @@ namespace Models {
 namespace {
 
 FMTLpSolver makeSolver() {
+  std::cerr << "[HiGHS diagnostic] before FMTLpSolver construction" << std::endl;
   FMTLpSolver solver(FMTSolverInterface::HIGHS, "", "", "HiGHS integration");
+  std::cerr << "[HiGHS diagnostic] after FMTLpSolver construction" << std::endl;
   solver.addCol(0, nullptr, nullptr, 0.0, 10.0, 1.0);
+  std::cerr << "[HiGHS diagnostic] after addCol" << std::endl;
 
   const int column = 0;
   const double coefficient = 1.0;
   solver.addRow(1, &column, &coefficient, 1.0, 10.0);
+  std::cerr << "[HiGHS diagnostic] after addRow" << std::endl;
   return solver;
 }
 
@@ -54,17 +59,26 @@ TEST(FMTHiGHS, SolvesLinearProgramAndResolvesAfterBoundChange) {
   ASSERT_NE(solverLogger, nullptr);
   ScopedSolverLogLevel logLevel(*solverLogger, 2);
 
+  std::cerr << "[HiGHS diagnostic] before makeSolver" << std::endl;
   FMTLpSolver solver = makeSolver();
+  std::cerr << "[HiGHS diagnostic] after makeSolver" << std::endl;
   solver.passInMessageHandler(*logger);
+  std::cerr << "[HiGHS diagnostic] after passInMessageHandler" << std::endl;
 
   // Act
+  std::cerr << "[HiGHS diagnostic] before initialSolve" << std::endl;
   ASSERT_TRUE(solver.initialSolve());
+  std::cerr << "[HiGHS diagnostic] after initialSolve" << std::endl;
   expectOptimalUnitSolution(solver, 1.0);
 
   const int changedColumn = 0;
   const double changedBounds[] = {2.0, 10.0};
+  std::cerr << "[HiGHS diagnostic] before setColSetBounds" << std::endl;
   solver.setColSetBounds(&changedColumn, &changedColumn + 1, changedBounds);
+  std::cerr << "[HiGHS diagnostic] after setColSetBounds" << std::endl;
+  std::cerr << "[HiGHS diagnostic] before resolve" << std::endl;
   ASSERT_TRUE(solver.resolve());
+  std::cerr << "[HiGHS diagnostic] after resolve" << std::endl;
 
   // Assert
   expectOptimalUnitSolution(solver, 2.0);
