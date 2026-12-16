@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-coverage-${{ github.ref }}
+  group: ci-coverage-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 
 jobs:
