@@ -31,13 +31,30 @@ for /R Source %%f in (*.cpp) do (
 
 
 for /R Tests\Integration %%f in (*.cpp) do (
- echo.
- echo ===== %%f =====
- clang-tidy "%%f" -p "%BUILD_DIR%" --quiet
- if errorlevel 1 (
+ if /I "%%~nxf"=="unitTestHiGHS.cpp" (
+  findstr /I /C:"unitTestHiGHS.cpp" "%BUILD_DIR%\compile_commands.json" >nul
+  if errorlevel 1 (
+   echo.
+   echo Skipping %%f because the optional Osi conformance target is not configured.
+  ) else (
+   echo.
+   echo ===== %%f =====
+   clang-tidy "%%f" -p "%BUILD_DIR%" --quiet
+   if errorlevel 1 (
+    echo.
+    echo ERROR while processing %%f
+    set FAILED=1
+   )
+  )
+ ) else (
   echo.
-  echo ERROR while processing %%f
-  set FAILED=1
+  echo ===== %%f =====
+  clang-tidy "%%f" -p "%BUILD_DIR%" --quiet
+  if errorlevel 1 (
+   echo.
+   echo ERROR while processing %%f
+   set FAILED=1
+  )
  )
 )
 

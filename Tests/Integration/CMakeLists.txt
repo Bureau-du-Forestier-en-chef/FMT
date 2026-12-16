@@ -18,5 +18,9 @@ include("${CMAKE_CURRENT_LIST_DIR}/Serialization/CMakeLists.txt")
 include("${CMAKE_CURRENT_LIST_DIR}/Parallel/CMakeLists.txt")
 
 if(FMTWITHONNXR)
-	include("${CMAKE_CURRENT_LIST_DIR}/ONNXRuntime/CMakeLists.txt")
+  include("${CMAKE_CURRENT_LIST_DIR}/ONNXRuntime/CMakeLists.txt")
+endif()
+
+if(FMT_WITH_HIGHS AND FMTWITHOSI)
+  include("${CMAKE_CURRENT_LIST_DIR}/HiGHS/CMakeLists.txt")
 endif()
