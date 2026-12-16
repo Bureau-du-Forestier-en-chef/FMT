@@ -563,6 +563,10 @@ class FMTEXPORT FMTOutput: public FMTObject
 		@return a string with more than one output.
 		*/
 		std::string _operatorFormat() const;
+		static std::vector<std::string> _getUnique(
+			std::vector<std::string> p_Value1,
+			const std::vector<std::string>& p_Value2);
+
     };
 // DocString: FMTOutputComparator
 /**

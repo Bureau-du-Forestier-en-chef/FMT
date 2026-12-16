@@ -1134,11 +1134,21 @@ std::vector<std::string> FMTOutput::getDecomposition(const std::vector<FMTTheme>
 	return validdecomp;
 	}
 
+std::vector<std::string> FMTOutput::_getUnique(std::vector<std::string> p_Value1,
+	const std::vector<std::string>& p_Value2) {
+	p_Value1.insert(p_Value1.end(), p_Value2.begin(), p_Value2.end());
+
+	std::sort(p_Value1.begin(), p_Value1.end());
+
+	auto last = std::unique(p_Value1.begin(), p_Value1.end());
+	p_Value1.erase(last, p_Value1.end());
+	return p_Value1;
+}
+
 std::vector<std::string> FMTOutput::getThemeDecomposition(const FMTTheme& theme) const
 {
 	std::vector<std::string>validdecomp;
 	try {
-		int srcid = 0;
 		for (const FMTOutputSource& source : m_sources)
 		{
 			if (source.isVariable())
@@ -1150,20 +1160,7 @@ std::vector<std::string> FMTOutput::getThemeDecomposition(const FMTTheme& theme)
 				{
 					unique_selection[Id] = ALL_MASKS[Id].get(theme);
 				}
-				if (srcid == 0)
-				{
-					validdecomp = unique_selection;
-				}
-				else {
-					std::vector<std::string>newvalid;
-					newvalid.reserve(validdecomp.size());
-					std::sort(validdecomp.begin(), validdecomp.end());
-					std::sort(unique_selection.begin(), unique_selection.end());
-					std::set_intersection(validdecomp.begin(), validdecomp.end(),
-						unique_selection.begin(), unique_selection.end(), back_inserter(newvalid));
-					validdecomp = newvalid;
-				}
-				++srcid;
+				validdecomp = _getUnique(validdecomp, unique_selection);
 			}
 		}
 	}

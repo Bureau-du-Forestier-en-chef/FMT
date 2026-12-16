@@ -1838,7 +1838,7 @@ class FMTEXPORT FMTGraph : public Core::FMTObject
 		@param[in] period the period.
 		@return the matching vertices.
 		*/
-		std::vector<FMTvertex_descriptor> getNode(
+		const std::vector<FMTvertex_descriptor> getNode(
 			const Models::FMTModel& model, 
 			Core::FMTOutputNode& output_node, 
 			int period) const

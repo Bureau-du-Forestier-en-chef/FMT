@@ -52,10 +52,10 @@ int main(int argc, char* argv[])
 		boost::split(spatialOutputs, std::string(argv[1]), boost::is_any_of("|"));
 		length = std::stoi(argv[3]);
 	}else {
-		modellocation = "T:/Donnees/02_Courant/07_Outil_moyen_methode/01_Entretien_developpement/Interne/FMT/Entretien/Modeles_test/TEST_CARBONES/PC_9964_U08451_2028_MODB01/";
-		primarylocation = modellocation + "PC_9964_U08451_2028_MODB01.pri";
-		scenario = "400_Carbone_apsp";
-		length = 30;
+		modellocation = "D:/03_Carbone_06471/03_Carbone_06471/";
+		primarylocation = modellocation + "PC_9981_U06471_2028_MODB01.pri";
+		scenario = "200_StratReg_apsp_Carbone_TBE";
+		length = 1;
 		spatialOutputs = { "OVOLTOTREC"};
 		/*modellocation = "T:/Donnees/02_Courant/07_Outil_moyen_methode/01_Entretien_developpement/Interne/FMT/Entretien/Modeles_test/CC_V2/20251016/";
 		primarylocation = modellocation + "Mod_cc_v2.pri";

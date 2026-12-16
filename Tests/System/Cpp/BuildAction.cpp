@@ -53,8 +53,8 @@ int main(int argc, char* argv[])
 			ACTION_NAME = argv[3];
 		}
 		else {
-			PRIMARYm_location = "T:/Donnees/02_Courant/01_CPF/01_UA/_2028_2033/05151/40_Phase3/43_ModeleWS/03_Carbone/PC_10116_U05151_2028_MODB01.pri";
-			SCENARIO = "200_StratReg_apsp";
+			PRIMARYm_location = "D:/03_Carbone_05151/03_Carbone_05151/PC_10116_U05151_2028_MODB01.pri";
+			SCENARIO = "200_StratReg_apsp_Carbone";
 			TARGET_YIELD = "YV_S_MORT";
 			ACTION_NAME = "TBE";
 
