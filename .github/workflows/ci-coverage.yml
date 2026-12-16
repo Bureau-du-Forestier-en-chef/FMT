@@ -282,7 +282,7 @@ jobs:
           if (-not (Test-Path $script)) { throw "$script not found" }
 
           $out = Join-Path $env:GITHUB_WORKSPACE "coverage-reports"
-          & $script -Root $env:GITHUB_WORKSPACE -Output $out -Levels unit,integration,system
+          & $script -Root $env:GITHUB_WORKSPACE -Output $out -Jobs 1 -Levels unit,integration,system
           $code = $LASTEXITCODE
 
           $run = Get-ChildItem $out -Directory -ErrorAction SilentlyContinue |
