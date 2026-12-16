@@ -351,24 +351,31 @@ namespace Models
 		msksolver->freeCachedData();
 		MSKtask_t task = msksolver->getMutableLpPtr();
 
-		// 3. Configure MOSEK for primal improvement with light cut guidance
+		// 3. Configure MOSEK for Model II + URM schedule improvement over warm start
 		MSK_putintparam(task, MSK_IPAR_MIO_MODE, MSK_MIO_MODE_IGNORED);
 		MSK_putintparam(task, MSK_IPAR_OPTIMIZER, MSK_OPTIMIZER_MIXED_INT);
 		MSK_putintparam(task, MSK_IPAR_MIO_CONSTRUCT_SOL, MSK_ON);
 		MSK_putdouparam(task, MSK_DPAR_MIO_TOL_FEAS, 1e-4);
 		MSK_putdouparam(task, MSK_DPAR_MIO_TOL_REL_GAP, 1e-4);
 
+		// Strengthen URM adjacency & schedule cliques in presolve
 		MSK_putintparam(task, MSK_IPAR_MIO_PROBING_LEVEL, 2);
-		MSK_putintparam(task, MSK_IPAR_MIO_CUT_SELECTION_LEVEL, 1);
-		MSK_putintparam(task, MSK_IPAR_MIO_MAX_NUM_ROOT_CUT_ROUNDS, 2);
-		MSK_putdouparam(task, MSK_DPAR_MIO_TOL_REL_DUAL_BOUND_IMPROVEMENT, 0.005);
 
+		// Surgical cuts: Clique + Knapsack Cover + Implied Bound (for Big-M gating)
+		MSK_putintparam(task, MSK_IPAR_MIO_CUT_SELECTION_LEVEL, 0);
+		MSK_putintparam(task, MSK_IPAR_MIO_CUT_CLIQUE, MSK_ON);
+		MSK_putintparam(task, MSK_IPAR_MIO_CUT_KNAPSACK_COVER, MSK_ON);
+		MSK_putintparam(task, MSK_IPAR_MIO_CUT_IMPLIED_BOUND, MSK_ON);
+		MSK_putintparam(task, MSK_IPAR_MIO_MAX_NUM_ROOT_CUT_ROUNDS, 1);
+
+		// Frequent RINS neighborhood search around the warm start
 		MSK_putintparam(task, MSK_IPAR_MIO_HEURISTIC_LEVEL, 2);
 		MSK_putintparam(task, MSK_IPAR_MIO_FEASPUMP_LEVEL, 0);
 		MSK_putintparam(task, MSK_IPAR_MIO_RINS_MAX_NODES, 250);
 
+		// Branch UP first to lock in block schedules & propagate URM cliques
+		MSK_putintparam(task, MSK_IPAR_MIO_BRANCH_DIR, MSK_BRANCH_DIR_UP);
 		MSK_putintparam(task, MSK_IPAR_MIO_NODE_SELECTION, MSK_MIO_NODE_SELECTION_FREE);
-		MSK_putintparam(task, MSK_IPAR_MIO_BRANCH_DIR, MSK_BRANCH_DIR_FREE);
 		MSK_putintparam(task, MSK_IPAR_MIO_ROOT_OPTIMIZER, MSK_OPTIMIZER_INTPNT);
 		MSK_putintparam(task, MSK_IPAR_MIO_NODE_OPTIMIZER, MSK_OPTIMIZER_DUAL_SIMPLEX);
 
@@ -404,9 +411,6 @@ namespace Models
 
 		return error;
 	}
-
-
-
 
 
 

@@ -36,7 +36,7 @@ int main(int argc, char* argv[])
     Parser::FMTModelParser modelParser;
     modelParser.setDefaultExceptionHandler();
     const std::vector<Models::FMTModel> models = modelParser.readproject(primaryLocation, scenarios);
-    Models::FMTLpModel optimizationModel(models.at(0), Models::FMTSolverInterface::MOSEK);
+    Models::FMTLpModel optimizationModel(models.at(0), Models::FMTSolverInterface::CLP);
     optimizationModel.setParameter(Models::FMTintmodelparameters::LENGTH, 5);
     optimizationModel.setParameter(Models::FMTintmodelparameters::NUMBER_OF_THREADS, 1);
     optimizationModel.setParameter(Models::FMTboolmodelparameters::STRICTLY_POSITIVE, true);
