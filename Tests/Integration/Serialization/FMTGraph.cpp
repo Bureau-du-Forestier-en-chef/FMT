@@ -145,3 +145,20 @@ TEST(FMTVertexProperties, GivenActualDevelopmentWhenPickledThenPreservesDevelopm
     EXPECT_DOUBLE_EQ(restored_actual->getArea(), 12.5);
     EXPECT_EQ(restored.getConstraintId(), 29);
 }
+
+TEST(FMTGraph, GivenTrailingDefaultDevelopmentWhenGettingPeriodThenReturnsLastValidPeriod)
+{
+    // Arrange: graph storage order must not make a trailing empty development
+    // hide the highest period represented by the graph.
+    using TestGraph = Graph::FMTGraph<Graph::FMTVertexProperties, Graph::FMTEdgeProperties>;
+    TestGraph graph;
+    Core::FMTDevelopment development(Core::FMTMask(), 17, 3, 4);
+    const Core::FMTFuturDevelopment period_four(development);
+    graph.addDevelopment(period_four);
+
+    const Core::FMTFuturDevelopment empty_development;
+    graph.addDevelopment(empty_development);
+
+    // Act / Assert
+    EXPECT_EQ(graph.getPeriod(), 4);
+}
