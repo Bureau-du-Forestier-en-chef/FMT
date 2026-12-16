@@ -222,13 +222,7 @@ namespace Heuristics
 		@return true if the adjacency constraints are set else false.
 		*/
 		bool setAdjacencyConstraints();
-		// DocString: FMTOperatingAreaScheduler::setDraw
-		/**
-		@brief Return the potential operating areas that have no schedule set yet, based on the dual or primal solution.
-		@details When randomness is disabled the draw is sorted starting from the best operating area, otherwise it is shuffled.
-		@return the potential operating areas.
-		*/
-		std::vector<std::vector<FMTOperatingAreaScheme>::const_iterator> setDraw();
+		std::vector<std::vector<FMTOperatingAreaScheme>::const_iterator> setDraw(std::vector<bool>& p_processed);
 		// DocString: FMTOperatingAreaScheduler::draw
 		/**
 		@brief Return the selected operating areas from a vector of potential ones.
@@ -246,7 +240,8 @@ namespace Heuristics
 		@param[in] keeploose if true keeps the bounds loose.
 		@return the number of bounded operating areas.
 		*/
-		size_t setBounds(const std::vector<std::vector<FMTOperatingAreaScheme>::const_iterator>& tobound,const std::vector<int>& schemestoskip=std::vector<int>(), bool keeploose=true);
+		size_t setBounds(const std::vector<std::vector<FMTOperatingAreaScheme>::const_iterator>& tobound,
+			const std::vector<int>& schemestoskip=std::vector<int>(), bool keeploose=true);
 		// DocString: FMTOperatingAreaScheduler::selectScheme
 		/**
 		@brief Select a scheme in the potential schemes that is different from the scheme id to skip.
@@ -287,11 +282,7 @@ namespace Heuristics
 		@brief Set all the binary variables of all the operating areas to 0 by fixing their primal bounds.
 		*/
 		void closePrimalBounds();
-		// DocString: FMTOperatingAreaScheduler::setAllInteger
-		/**
-		@brief Set all the scheme variables of each operating area as integer variables in the solver interface and prepare the matrix for branch and bound when the solve was in dual.
-		*/
-		void setAllInteger();
+		void _setAllInteger();
 		// DocString: FMTOperatingAreaScheduler::resolveModel
 		/**
 		@brief Call solverinterface->resolve, using different algorithms or parameters depending on the solver type for a fast resolve.
@@ -377,6 +368,12 @@ namespace Heuristics
 		@brief Get back to the base form of the formulation by releasing all the bounds and resolving when setting the initial solution fails.
 		*/
 		void resetBaseInitialSolution();
+		void _setAsProcessed(const std::vector<std::vector<FMTOperatingAreaScheme>::const_iterator>& selected,
+						std::vector<bool>& p_processed);
+		static void _updateUpperBounds(std::vector<double>& p_toUpdate,
+			const std::vector<int>& p_index,
+			const std::vector<double>& p_bounds);
+		
 	};
 }
 BOOST_CLASS_EXPORT_KEY(Heuristics::FMTOperatingAreaScheduler)

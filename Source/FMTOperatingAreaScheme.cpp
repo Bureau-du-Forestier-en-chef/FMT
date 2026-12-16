@@ -918,8 +918,6 @@ std::vector<size_t> FMTOperatingAreaScheme::getPotentialDualSchemes(
 			std::vector<int> potentials = this->openingbinaries;
 			for (const FMTOperatingAreaScheme& neighbor : m_neighbors)
 			{
-				if (neighbor.isDualBounded(upperbound))
-				{
 					size_t neighborsolution = 0;
 					if (neighbor.getDualSolutionIndex(upperbound, neighborsolution))
 					{
@@ -933,7 +931,6 @@ std::vector<size_t> FMTOperatingAreaScheme::getPotentialDualSchemes(
 							}
 						}
 					}
-				}
 			}
 			// On itère sur les différentes cédules potentielles pour un seul COS
 			std::vector<double> potentialValues;
@@ -1001,6 +998,8 @@ std::vector<size_t> FMTOperatingAreaScheme::getPotentialDualSchemes(
 		}
 	return potentialIndexes;
 	}
+
+	
 
 
 size_t FMTOperatingAreaScheme::boundAllPrimalSchemes(std::vector<int>& targets, std::vector<double>& bounds, double boundvalue) const
@@ -1233,10 +1232,6 @@ bool FMTOperatingAreaScheme::isPrimalBounded(const double* lowerbounds, const do
 
 bool FMTOperatingAreaScheme::isDualBounded(const double* upperbounds) const
 	{
-	if (openingconstraints.size()==1)//need to considered it selected because theirs only one choice!
-		{
-		return true;
-		}
 
 	for (const std::vector<int>& constraints : openingconstraints)
 		{

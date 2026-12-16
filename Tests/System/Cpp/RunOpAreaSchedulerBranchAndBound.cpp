@@ -143,7 +143,7 @@ int main(int argc, char* argv[])
         1,
         120));
     Parallel::FMTTaskHandler handler(mainTask, 2);
-    //handler.setTaskLogger();
+
     handler.conccurentRun();
 
 

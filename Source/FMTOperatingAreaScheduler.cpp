@@ -112,50 +112,50 @@ namespace Heuristics
             }
 		}
 
-	void FMTOperatingAreaScheduler::setAllInteger()
+	void FMTOperatingAreaScheduler::_setAllInteger()
 		{
         try{
-		if (!useprimal)//need to turn back the formulation to primal to make it work ith MIP
-			{
-				this->clearRowCache();
-				const double* rowupper = this->getRowUpper();
-				std::vector<int>rowsitems;
-				std::vector<double>rowsbounds;
-				std::vector<int>colsitems;
-				std::vector<double>colsbounds;
-				for (std::vector<FMTOperatingAreaScheme>::const_iterator operatingareait = operatingareas.begin();
-					operatingareait != operatingareas.end(); ++operatingareait)
-					{
-					size_t selected = 0;
-					if (operatingareait->getDualSolutionIndex(rowupper, selected))
-						{
-						operatingareait->boundPrimalScheme(colsitems, colsbounds, selected);
-						}
-					operatingareait->unboundAllDualSchemes(rowsitems,rowsbounds);
-					}
-				//Need to bring it back to initial state!
-				for (double& bound : rowsbounds)
-					{
-					if (bound!= std::numeric_limits<double>::lowest())
-						{
-						bound = 0;
-						}
-					}
-				this->setRowSetBounds(&rowsitems[0], &rowsitems.back() + 1, &rowsbounds[0]);
-				this->setColSetBounds(&colsitems[0], &colsitems.back() + 1, &colsbounds[0]);
-				this->stockResolve();
-			}
-		std::vector<int>integervariables;
-		for (std::vector<FMTOperatingAreaScheme>::const_iterator operatingareait = operatingareas.begin();
-			operatingareait != operatingareas.end(); ++operatingareait)
+			if (!useprimal)//need to turn back the formulation to primal to make it work ith MIP
 				{
-				operatingareait->pushBinaries(integervariables);
+					this->clearRowCache();
+					std::vector<int>colsitems;
+					const double* rowupper = this->getRowUpper();
+					std::vector<int>rowsitems;
+					std::vector<double>rowsbounds;
+					std::vector<double>colsbounds;
+					for (std::vector<FMTOperatingAreaScheme>::const_iterator operatingareait = operatingareas.begin();
+						operatingareait != operatingareas.end(); ++operatingareait)
+						{
+						size_t selected = 0;
+						if (operatingareait->getDualSolutionIndex(rowupper, selected))
+							{
+							operatingareait->boundPrimalScheme(colsitems, colsbounds, selected);
+							}
+						operatingareait->unboundAllDualSchemes(rowsitems,rowsbounds);
+						}
+					//Need to bring it back to initial state!
+					for (double& bound : rowsbounds)
+						{
+						if (bound!= std::numeric_limits<double>::lowest())
+							{
+							bound = 0;
+							}
+						}
+					this->setRowSetBounds(&rowsitems[0], &rowsitems.back() + 1, &rowsbounds[0]);
+					this->setColSetBounds(&colsitems[0], &colsitems.back() + 1, &colsbounds[0]);
+					this->stockResolve();
 				}
-		this->setInteger(&integervariables[0], static_cast<int>(integervariables.size()));
-        }catch(...)
-            {
-            _exhandler->raiseFromCatch("","FMTOperatingAreaScheduler::setAllInteger",__LINE__, __FILE__);
-            }
+			std::vector<int>integervariables;
+			for (std::vector<FMTOperatingAreaScheme>::const_iterator operatingareait = operatingareas.begin();
+				operatingareait != operatingareas.end(); ++operatingareait)
+					{
+					operatingareait->pushBinaries(integervariables);
+					}
+			this->setInteger(&integervariables[0], static_cast<int>(integervariables.size()));
+			}catch(...)
+				{
+				_exhandler->raiseFromCatch("","FMTOperatingAreaScheduler::setAllInteger",__LINE__, __FILE__);
+				}
 		}
 
 	int FMTOperatingAreaScheduler::resolveModel()
@@ -194,7 +194,8 @@ namespace Heuristics
 	}
 
 
-	int FMTOperatingAreaScheduler::initialMoveSolution(const std::vector<std::vector<FMTOperatingAreaScheme>::const_iterator>& selected)
+	int FMTOperatingAreaScheduler::initialMoveSolution(
+		const std::vector<std::vector<FMTOperatingAreaScheme>::const_iterator>& selected)
 	{
 		int iterations = 0;
 		try {
@@ -239,16 +240,19 @@ namespace Heuristics
 					problemsolved = "dual";
 				}
 				std::vector<std::vector<FMTOperatingAreaScheme>::const_iterator> selected;
+				std::vector<bool>processed(operatingareas.size(), false);
 				do {
 					this->clearRowCache();
-					selected = this->setDraw();
+					selected = this->setDraw(processed);
 					const int iterations = initialMoveSolution(selected);
+					_setAsProcessed(selected, processed);
 					opareaprocessed += selected.size();
 					if (!selected.empty())
 					{
 						int setratio = static_cast<int>(((static_cast<double>(opareaprocessed)) / (static_cast<double>(this->operatingareas.size()))) * 100);
 						(*_logger) << "Thread : " + getThreadId() + " Solution generation phase (" + std::to_string(setratio) + "%) took " + std::to_string(iterations) + " iterations on " + problemsolved + " formulation" << "\n";
 					}
+
 				} while (!selected.empty());
 				if (this->isProvenOptimal())
 				{
@@ -292,19 +296,14 @@ namespace Heuristics
 	bool FMTOperatingAreaScheduler::branchNBoundSolve()
 		{
         try{
-			if (this->isProvenOptimal())
-			{
-				//In that order it seems to work...
-				this->setAllInteger();
-				this->branchAndBound();
-			}
-			this->mipParameters();
+			_setAllInteger();
 			this->unboundAll(true);
 			this->branchAndBound();
-        	}catch(...)
-            	{
-        		_exhandler->printExceptions("", "FMTOperatingAreaScheduler::branchNBoundSolve", __LINE__, __FILE__);
-            	}
+        }catch(...)
+            {
+        	_exhandler->printExceptions("", 
+				"FMTOperatingAreaScheduler::branchNBoundSolve", __LINE__, __FILE__);
+            }
         useprimal=true;
 		return this->isProvenOptimal();
 		}
@@ -790,7 +789,7 @@ for (const Core::FMTAction* actptr : actions)
 			}
 		}
 
-	std::vector<std::vector<FMTOperatingAreaScheme>::const_iterator> FMTOperatingAreaScheduler::setDraw()
+	std::vector<std::vector<FMTOperatingAreaScheme>::const_iterator> FMTOperatingAreaScheduler::setDraw(std::vector<bool>& p_processed)
 		{
         std::vector<std::vector<FMTOperatingAreaScheme>::const_iterator>selected;
         try{
@@ -804,50 +803,29 @@ for (const Core::FMTAction* actptr : actions)
             std::vector<FMTOperatingAreaScheme>::const_iterator areait = operatingareas.begin();
             while (areait != operatingareas.end())
                 {
-                if (!areait->empty() 
-					&& ((useprimal 
-					&& !areait->isPrimalBounded(lowerbounds, upperbounds) 
-					&& !areait->isAllPrimalBounded(lowerbounds, upperbounds))
-						||
-                    (!useprimal && !areait->isDualBounded(rhsupper)   
-					&& areait->isThresholdActivity(rhsupper))))
-                    {
-                    //Make sure it's sorted!
-                    double value = 0;
-                    if (useprimal)
-                        {
-                        value = areait->getBinariesSum(primalsolution);
-                    }else {
-                        value = areait->getActivitySum(dualsolution);
-                        }
-					potentials.push_back(areait);
-					potentialValues.push_back(value);
-					/*if (!potentials.empty() && !userandomness)
-                        {
-                        std::vector<std::vector<FMTOperatingAreaScheme>::const_iterator>::iterator vit = potentials.begin();
-						size_t oldsize = potentials.size();
-                        while (potentials.size() == oldsize)
-                            {
-                            double potentialvalue = 0;
-                            if (vit != potentials.end())
-                                {
-                                if (useprimal)
-                                    {
-                                        potentialvalue = (*vit)->getBinariesSum(primalsolution);
-                                    }else {
-                                        potentialvalue = (*vit)->getActivitySum(dualsolution);
-                                    }
-                                }
-                            if (vit == potentials.end()  || (value - potentialvalue)>FMT_DBL_TOLERANCE)
-                                {
-                                potentials.insert(vit, areait);
-                                }
-							++vit;
-                            }
-                        }else {
-                            potentials.push_back(areait);
-                            }*/
-                    }
+				if (!p_processed.at(std::distance(operatingareas.cbegin(), areait)))
+					{
+						if (!areait->empty()
+							&& ((useprimal
+								&& !areait->isPrimalBounded(lowerbounds, upperbounds)
+								&& !areait->isAllPrimalBounded(lowerbounds, upperbounds))
+								||
+								(!useprimal && !areait->isDualBounded(rhsupper)
+									&& areait->isThresholdActivity(rhsupper))))
+						{
+							//Make sure it's sorted!
+							double value = 0;
+							if (useprimal)
+							{
+								value = areait->getBinariesSum(primalsolution);
+							}
+							else {
+								value = areait->getActivitySum(dualsolution);
+							}
+							potentials.push_back(areait);
+							potentialValues.push_back(value);
+						}
+					}
                 ++areait;
                 }
 			if (!userandomness)
@@ -871,18 +849,7 @@ for (const Core::FMTAction* actptr : actions)
                 {
                 _exhandler->raise(Exception::FMTexc::FMTrangeerror,"Proportion of selected operating area equal 0","FMTOperatingAreaScheduler::setDraw",__LINE__,__FILE__);
                 }
-            selected = draw(potentials);
-            /*const size_t maxareatopick = static_cast<size_t>(std::ceil(static_cast<double>(operatingareas.size()) * proportionofset));
-            if (userandomness)
-                {
-                std::shuffle(potentials.begin(), potentials.end(), this->m_generator);
-                }
-			std::vector<std::vector<FMTOperatingAreaScheme>::const_iterator>::iterator randomit = potentials.begin();
-			while ((selected.size() < maxareatopick) && randomit != potentials.end())
-				{
-				selected.push_back(*randomit);
-				++randomit;
-				}*/
+			selected = draw(potentials);
         }catch(...)
             {
                 _exhandler->raiseFromCatch("","FMTOperatingAreaScheduler::setDraw", __LINE__, __FILE__);
@@ -942,7 +909,8 @@ for (const Core::FMTAction* actptr : actions)
 				}
 				else {
 					const double* dualsolution = this->getRowActivity();
-					bool emptyness = operatingareaiterator->unboundDualScheme(dualsolution,targeteditems, bounds,schemeid, keeploose);
+					bool emptyness = operatingareaiterator->unboundDualScheme(dualsolution,targeteditems,
+						bounds,schemeid, keeploose);
 				}
 				return true;
 			}
@@ -963,7 +931,8 @@ for (const Core::FMTAction* actptr : actions)
 		return false;
 	}
 
-	size_t FMTOperatingAreaScheduler::setBounds(const std::vector<std::vector<FMTOperatingAreaScheme>::const_iterator>& tobound,
+	size_t FMTOperatingAreaScheduler::setBounds(
+				const std::vector<std::vector<FMTOperatingAreaScheme>::const_iterator>& tobound,
 				const std::vector<int>& schemestoskip,bool keeploose)
 		{
 			size_t gotschedule = 0;
@@ -972,8 +941,8 @@ for (const Core::FMTAction* actptr : actions)
 			const double* dualsolution = this->getRowActivity();
 			const double* lowerprimalbounds = this->getColLower();
 			const double* upperprimalbounds = this->getColUpper();
-			const double* rowupperbound = this->getRowUpper();
-			
+			std::vector<double>rowUpperBounds(this->getRowUpper(), 
+						this->getRowUpper() + this->getNumRows());
 			std::vector<int>ltargeteditems;
 			std::vector<double>lbounds;
 			size_t opat = 0;
@@ -995,18 +964,15 @@ for (const Core::FMTAction* actptr : actions)
 					potentialschemes = opit->getPotentialPrimalSchemes(primalsolution, lowerprimalbounds, upperprimalbounds, allneighbors);
 				}
 				else {
+					_updateUpperBounds(rowUpperBounds, ltargeteditems, lbounds);
 					potentialschemes = opit->getPotentialDualSchemes(dualsolution,
-								rowupperbound, allneighbors);
+						&rowUpperBounds[0], allneighbors);
 				}
 
 				bool boundallscheme = true;
 				size_t schemeid;
 				if(!potentialschemes.empty())
 				{
-					//if (userandomness)
-					//{
-					//std::shuffle(potentialschemes.begin(), potentialschemes.end(), generator);
-					//}
 					boundallscheme = false;
 					schemeid = *potentialschemes.begin();
 					if (!schemestoskip.empty())
@@ -1018,12 +984,13 @@ for (const Core::FMTAction* actptr : actions)
 						}
 					}
 				}
-				const bool opgotschedule = getBounds(opit, ltargeteditems, lbounds, boundallscheme, schemeid, keeploose);
+				const bool opgotschedule = getBounds(opit, ltargeteditems, 
+					lbounds, boundallscheme, schemeid, keeploose);
 				if (!opgotschedule && schemestoskip.empty())
 				{
-					_exhandler->raise(Exception::FMTexc::FMTignore,
-						"No schedule found for Operating area " + std::string(opit->getMask()),
-						"FMTOperatingAreaScheduler::setBounds", __LINE__, __FILE__);
+					_logger->logWithLevel("Thread : " + getThreadId() + 
+						" No schedule found for Operating area " + std::string(opit->getMask()) +"\n",
+						1);
 				}
 				gotschedule += opgotschedule;
 				++opat;
@@ -1046,6 +1013,29 @@ for (const Core::FMTAction* actptr : actions)
 	            }
 			return gotschedule;
 			}
+
+	void FMTOperatingAreaScheduler::_setAsProcessed(
+		const std::vector<std::vector<FMTOperatingAreaScheme>::const_iterator>& selected,
+		std::vector<bool>& p_processed)
+	{
+		for (const auto& PROCESS : selected)
+		{
+			p_processed[std::distance(operatingareas.cbegin(), PROCESS)] = true;
+		}
+
+	}
+
+	void FMTOperatingAreaScheduler::_updateUpperBounds(std::vector<double>& p_toUpdate,
+		const std::vector<int>& p_index,
+		const std::vector<double>& p_bounds)
+	{
+		size_t boundId = 0;
+		for (int index : p_index)
+			{
+			p_toUpdate[index] = p_bounds[(boundId * 2) + 1];
+			++boundId;
+			}
+	}
 
 
 	std::vector<Core::FMTTimeYieldHandler> FMTOperatingAreaScheduler::getSolution(const std::string& yldname) const
