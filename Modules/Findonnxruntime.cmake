@@ -244,6 +244,16 @@ else()
 	endif(NOT DEFINED VCPKG_TARGET_TRIPLET)
 endif(DEFINED VCPKG_TARGET_TRIPLET)
 
-find_package_handle_standard_args(onnxruntime DEFAULT_MSG onnxruntime_LIBRARIES onnxruntime_INCLUDE_DIRS onnxruntime_DLLs)
+# Runtime DLLs are deployment artifacts on Windows, not a prerequisite for linking.
+# Linux and other Unix platforms use the shared library returned by find_library().
+set(_onnxruntime_required_vars onnxruntime_LIBRARIES onnxruntime_INCLUDE_DIRS)
+if(WIN32)
+    list(APPEND _onnxruntime_required_vars onnxruntime_DLLs)
+endif()
+
+find_package_handle_standard_args(onnxruntime
+    DEFAULT_MSG
+    REQUIRED_VARS ${_onnxruntime_required_vars}
+)
 
 mark_as_advanced(onnxruntime_FOUND onnxruntime_LIBRARIES onnxruntime_INCLUDE_DIRS onnxruntime_CXX_FLAGS onnxruntime_DLLs)
