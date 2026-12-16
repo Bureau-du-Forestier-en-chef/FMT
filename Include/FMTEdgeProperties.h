@@ -81,7 +81,12 @@ namespace Graph
 		*/
 		FMTEdgeProperties(const int& laction,
 			const int& lvariableID,
-			const double& lproportion);
+			const double& lproportion)
+			: FMTBaseEdgeProperties(laction),
+			  variableID(lvariableID),
+			  proportion(static_cast<float>(lproportion))
+		{
+		}
 		// DocString: FMTEdgeProperties::operator==
 		/**
 		@brief Comparison operator for FMTEdgeProperties.
