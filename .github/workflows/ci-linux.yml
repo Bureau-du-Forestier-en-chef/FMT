@@ -84,3 +84,88 @@ jobs:
             build/linux-gcc-gdal-osi/Testing/Temporary/**
           if-no-files-found: ignore
           retention-days: 14
+
+  linux-onnxruntime-tests:
+    name: Ubuntu 24.04 / GCC / ONNX Runtime
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            build-essential \
+            cmake \
+            libboost-filesystem-dev \
+            libboost-iostreams-dev \
+            libboost-regex-dev \
+            libboost-serialization-dev \
+            libboost-system-dev \
+            libboost-thread-dev \
+            libbz2-dev \
+            libgtest-dev \
+            coinor-libclp-dev \
+            coinor-libcoinutils-dev \
+            coinor-libosi-dev \
+            gdal-data \
+            libgdal-dev \
+            libgeos-dev \
+            libproj-dev \
+            ninja-build \
+            zlib1g-dev
+
+      - name: Bootstrap vcpkg
+        run: |
+          git clone https://github.com/microsoft/vcpkg.git "${{ runner.temp }}/vcpkg"
+          "${{ runner.temp }}/vcpkg/bootstrap-vcpkg.sh" -disableMetrics
+
+      - name: Install ONNX Runtime
+        run: |
+          "${{ runner.temp }}/vcpkg/vcpkg" install onnxruntime:x64-linux \
+            --x-install-root="${{ runner.temp }}/vcpkg-installed"
+
+      - name: Configure FMT with ONNX Runtime
+        run: |
+          cmake -S . -B build/linux-gcc-onnx -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_COMPILER=g++ \
+            -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+            -DCMAKE_TOOLCHAIN_FILE="${{ runner.temp }}/vcpkg/scripts/buildsystems/vcpkg.cmake" \
+            -DVCPKG_INSTALLED_DIR="${{ runner.temp }}/vcpkg-installed" \
+            -DVCPKG_TARGET_TRIPLET=x64-linux \
+            -DVCPKG_MANIFEST_MODE=OFF \
+            -DWITHOUT_PYTHONLIB=ON \
+            -DWITHOUT_TESTS=OFF \
+            -DINSTALL_TEST_SUITE=none
+
+          if ! grep -Fq "DFMTWITHONNXR" build/linux-gcc-onnx/compile_commands.json; then
+            echo "ONNX Runtime was found but FMTWITHONNXR is absent from the compile commands."
+            exit 1
+          fi
+
+      - name: Build ONNX Runtime integration tests
+        run: |
+          cmake --build build/linux-gcc-onnx --parallel "$(nproc)" \
+            --target FMTlib IntegrationONNXRuntime
+
+      - name: Run ONNX Runtime integration tests
+        run: |
+          ctest --test-dir build/linux-gcc-onnx \
+            --output-on-failure \
+            -R IntegrationONNXRuntime
+
+      - name: Upload ONNX Runtime CMake and CTest logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-onnxruntime-logs
+          path: |
+            build/linux-gcc-onnx/CMakeFiles/CMakeOutput.log
+            build/linux-gcc-onnx/CMakeFiles/CMakeError.log
+            build/linux-gcc-onnx/Testing/Temporary/**
+          if-no-files-found: ignore
+          retention-days: 14
