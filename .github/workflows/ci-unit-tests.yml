@@ -46,7 +46,7 @@ jobs:
             vcpkg-msvc-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**') }}-
             vcpkg-msvc-${{ runner.os }}-
       - name: Setup sccache
-        uses: mozilla-actions/sccache-action@v0.0.7
+        uses: mozilla-actions/sccache-action@v0.0.11
       - name: Configure
         shell: cmd
         run: |
