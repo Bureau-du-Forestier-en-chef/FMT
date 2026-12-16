@@ -19,11 +19,11 @@ if(DEFINED VCPKG_TARGET_TRIPLET)
     # Vcpkg centralise tout. Pas besoin de lier les dépendances internes (protobuf, re2, etc.)
     # car elles sont déjà fusionnées ou gérées de manière transitive.
 
-    set(_onnx_search_include "${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/include")
-    set(_onnx_search_lib "${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/lib")
-    set(_onnx_search_debug_lib "${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/debug/lib")
-    set(_onnx_search_bin "${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/bin")
-    set(_onnx_search_debug_bin "${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/debug/bin")
+    set(_onnx_search_include "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/include")
+    set(_onnx_search_lib "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/lib")
+    set(_onnx_search_debug_lib "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/debug/lib")
+    set(_onnx_search_bin "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/bin")
+    set(_onnx_search_debug_bin "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/debug/bin")
 
     find_path(onnxruntime_INCLUDE_DIR
         NAMES onnxruntime_c_api.h core/session/onnxruntime_c_api.h
