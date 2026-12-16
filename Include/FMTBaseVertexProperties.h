@@ -145,17 +145,23 @@ namespace Graph
 		template<class Archive>
 		void serialize(Archive& ar, unsigned int version)
 			{
-			Core::FMTDevelopment baseDevelopment;
-			double area = 0.0;
 			if constexpr (Archive::is_saving::value)
 				{
-				_getDevelopment(baseDevelopment,
-					area);
+				// Serialize the development at its stable per-vertex address.
+				// FMTDevelopment is exported and tracked by Boost. A stack-local
+				// copy here reuses the same address for every vertex, causing
+				// later developments to be written as references to the first.
+				Core::FMTDevelopment& baseDevelopment = *m_development;
+				double area = m_development->getArea();
+				ar& BOOST_SERIALIZATION_NVP(baseDevelopment);
+				ar& BOOST_SERIALIZATION_NVP(area);
 				}
-			ar& BOOST_SERIALIZATION_NVP(baseDevelopment);
-			ar& BOOST_SERIALIZATION_NVP(area);
-			if constexpr (Archive::is_loading::value)
+			else
 				{
+				Core::FMTDevelopment baseDevelopment;
+				double area = 0.0;
+				ar& BOOST_SERIALIZATION_NVP(baseDevelopment);
+				ar& BOOST_SERIALIZATION_NVP(area);
 				_assignDevelopment(baseDevelopment,
 					area);
 				}
