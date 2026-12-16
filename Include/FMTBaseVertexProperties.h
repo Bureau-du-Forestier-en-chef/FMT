@@ -171,8 +171,6 @@ namespace Graph
 		std::unique_ptr<Core::FMTDevelopment> m_development;
 		void _assignDevelopment(Core::FMTDevelopment& p_development,
 						double& p_area);
-		void _getDevelopment(Core::FMTDevelopment& p_development,
-			double& p_area) const;
 
 	};
 }
