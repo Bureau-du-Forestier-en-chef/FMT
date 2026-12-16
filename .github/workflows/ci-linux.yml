@@ -126,6 +126,7 @@ jobs:
       - name: Install ONNX Runtime
         run: |
           "${{ runner.temp }}/vcpkg/vcpkg" install onnxruntime:x64-linux \
+            --classic \
             --x-install-root="${{ runner.temp }}/vcpkg-installed"
 
       - name: Configure FMT with ONNX Runtime
