@@ -108,15 +108,6 @@ namespace Graph
 				new Core::FMTFuturDevelopment(p_development));
 			}
 	}
-	void FMTBaseVertexProperties::_getDevelopment(
-		Core::FMTDevelopment& p_development,
-		double& p_area) const
-	{
-		p_development = *m_development;
-		p_area = m_development->getArea();
-	}
-
-
 }
 
 BOOST_CLASS_EXPORT_IMPLEMENT(Graph::FMTBaseVertexProperties)
