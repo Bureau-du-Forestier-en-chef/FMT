@@ -67,6 +67,47 @@ jobs:
 
       - name: Build
         run: cmake --build build/tests --config Release --parallel
+
+      - name: Diagnose Python extension import
+        if: always()
+        shell: pwsh
+        run: |
+          $bin = Join-Path $env:GITHUB_WORKSPACE "build/tests/bin/Release"
+          $vcpkgBin = Join-Path $env:GITHUB_WORKSPACE "build/tests/vcpkg_installed/x64-windows/bin"
+          $python = Join-Path $env:GITHUB_WORKSPACE "build/tests/vcpkg_installed/x64-windows/tools/python3/python.exe"
+          if (-not (Test-Path $python) -or -not (Test-Path (Join-Path $bin "FMT.pyd"))) {
+            Write-Host "Python interpreter or FMT.pyd is not available; skipping import diagnostic."
+            exit 0
+          }
+
+          Push-Location $bin
+          try {
+            Write-Host "Python: $python"
+            Write-Host "FMT extension: $(Join-Path $bin 'FMT.pyd')"
+            Write-Host "Runtime DLL directories:"
+            Get-ChildItem $bin -Filter "*.dll" | Select-Object -ExpandProperty Name
+            Write-Host "vcpkg DLL directories:"
+            if (Test-Path $vcpkgBin) {
+              Get-ChildItem $vcpkgBin -Filter "*.dll" | Select-Object -ExpandProperty Name
+            }
+
+            Write-Host "Import probe with the inherited PATH:"
+            & $python -c "import FMT; print('FMT import succeeded')"
+            Write-Host "Inherited PATH import exit code: $LASTEXITCODE"
+
+            $env:PATH = "$bin;$vcpkgBin;$env:PATH"
+            Write-Host "Import probe with build and vcpkg DLL directories on PATH:"
+            & $python -c "import FMT; print('FMT import succeeded')"
+            Write-Host "PATH import exit code: $LASTEXITCODE"
+
+            $script = "import os, sys; dirs = [r'$bin', r'$vcpkgBin']; handles = [os.add_dll_directory(p) for p in dirs if os.path.isdir(p)]; import FMT; print('FMT import succeeded with explicit DLL directories')"
+            Write-Host "Import probe with explicit AddDllDirectory:"
+            & $python -c $script
+            Write-Host "AddDllDirectory import exit code: $LASTEXITCODE"
+          }
+          finally {
+            Pop-Location
+          }
       # The CMake install step runs the test suite, so this step is the test
       # step: it must fail the job when a test fails.
       - name: Install and Run Tests
