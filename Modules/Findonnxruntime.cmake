@@ -49,9 +49,20 @@ if(DEFINED VCPKG_TARGET_TRIPLET)
         endif()
 
         find_package(PkgConfig QUIET)
-        if(PkgConfig_FOUND)
+        if(PkgConfig_FOUND OR PKG_CONFIG_FOUND)
+            message(STATUS "ONNX Runtime: pkg-config executable: ${PKG_CONFIG_EXECUTABLE}")
+            message(STATUS "ONNX Runtime: pkg-config search path: $ENV{PKG_CONFIG_PATH}")
             pkg_check_modules(ONNXRUNTIME QUIET IMPORTED_TARGET libonnxruntime)
+        else()
+            message(STATUS "ONNX Runtime: pkg-config was not found")
         endif()
+
+        message(STATUS "ONNX Runtime: vcpkg pkg-config file: ${_onnx_pkgconfig_dir}/libonnxruntime.pc")
+        message(STATUS "ONNX Runtime: vcpkg pkg-config file exists: ${EXISTS ${_onnx_pkgconfig_dir}/libonnxruntime.pc}")
+        message(STATUS "ONNX Runtime: pkg-config module found: ${ONNXRUNTIME_FOUND}")
+        message(STATUS "ONNX Runtime: pkg-config include directories: ${ONNXRUNTIME_INCLUDE_DIRS}")
+        message(STATUS "ONNX Runtime: pkg-config library directories: ${ONNXRUNTIME_LIBRARY_DIRS}")
+        message(STATUS "ONNX Runtime: pkg-config libraries: ${ONNXRUNTIME_LINK_LIBRARIES}")
 
         if(TARGET PkgConfig::ONNXRUNTIME)
             set(onnxruntime_LIBRARIES PkgConfig::ONNXRUNTIME)
@@ -65,47 +76,47 @@ if(DEFINED VCPKG_TARGET_TRIPLET)
             # Keep a filesystem fallback for vcpkg triplets/versions that do
             # not provide either the imported CMake target or pkg-config file.
             set(_onnx_search_include "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/include")
-        set(_onnx_search_lib "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/lib")
-        set(_onnx_search_debug_lib "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/debug/lib")
-        set(_onnx_search_bin "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/bin")
-        set(_onnx_search_debug_bin "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/debug/bin")
+            set(_onnx_search_lib "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/lib")
+            set(_onnx_search_debug_lib "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/debug/lib")
+            set(_onnx_search_bin "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/bin")
+            set(_onnx_search_debug_bin "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/debug/bin")
 
-        find_path(onnxruntime_INCLUDE_DIR
-            NAMES onnxruntime_c_api.h core/session/onnxruntime_c_api.h
-            PATHS ${_onnx_search_include}
-            PATH_SUFFIXES onnxruntime
-        )
-        set(onnxruntime_INCLUDE_DIRS "${onnxruntime_INCLUDE_DIR}")
-
-        find_library(onnxruntime_RELEASE_LIBRARY
-            NAMES onnxruntime
-            PATHS ${_onnx_search_lib}
-            NO_DEFAULT_PATH
-        )
-        find_library(onnxruntime_DEBUG_LIBRARY
-            NAMES onnxruntime onnxruntimed
-            PATHS ${_onnx_search_debug_lib}
-            NO_DEFAULT_PATH
-        )
-
-        set(onnxruntime_LIBRARIES "")
-        if(onnxruntime_RELEASE_LIBRARY AND onnxruntime_DEBUG_LIBRARY)
-            list(APPEND onnxruntime_LIBRARIES
-                optimized "${onnxruntime_RELEASE_LIBRARY}"
-                debug "${onnxruntime_DEBUG_LIBRARY}")
-        elseif(onnxruntime_RELEASE_LIBRARY)
-            list(APPEND onnxruntime_LIBRARIES "${onnxruntime_RELEASE_LIBRARY}")
-        elseif(onnxruntime_DEBUG_LIBRARY)
-            list(APPEND onnxruntime_LIBRARIES "${onnxruntime_DEBUG_LIBRARY}")
-        endif()
-
-        set(onnxruntime_DLLs "")
-        if(WIN32)
-            file(GLOB _release_dlls "${_onnx_search_bin}/*.dll")
-            file(GLOB _debug_dlls "${_onnx_search_debug_bin}/*.dll")
-            list(APPEND onnxruntime_DLLs ${_release_dlls} ${_debug_dlls})
-        endif()
-        endif()
+            find_path(onnxruntime_INCLUDE_DIR
+                NAMES onnxruntime_c_api.h core/session/onnxruntime_c_api.h
+                PATHS ${_onnx_search_include}
+                PATH_SUFFIXES onnxruntime
+            )
+            set(onnxruntime_INCLUDE_DIRS "${onnxruntime_INCLUDE_DIR}")
+    
+            find_library(onnxruntime_RELEASE_LIBRARY
+                NAMES onnxruntime
+                PATHS ${_onnx_search_lib}
+                NO_DEFAULT_PATH
+            )
+            find_library(onnxruntime_DEBUG_LIBRARY
+                NAMES onnxruntime onnxruntimed
+                PATHS ${_onnx_search_debug_lib}
+                NO_DEFAULT_PATH
+            )
+    
+            set(onnxruntime_LIBRARIES "")
+            if(onnxruntime_RELEASE_LIBRARY AND onnxruntime_DEBUG_LIBRARY)
+                list(APPEND onnxruntime_LIBRARIES
+                    optimized "${onnxruntime_RELEASE_LIBRARY}"
+                    debug "${onnxruntime_DEBUG_LIBRARY}")
+            elseif(onnxruntime_RELEASE_LIBRARY)
+                list(APPEND onnxruntime_LIBRARIES "${onnxruntime_RELEASE_LIBRARY}")
+            elseif(onnxruntime_DEBUG_LIBRARY)
+                list(APPEND onnxruntime_LIBRARIES "${onnxruntime_DEBUG_LIBRARY}")
+            endif()
+    
+            set(onnxruntime_DLLs "")
+            if(WIN32)
+                file(GLOB _release_dlls "${_onnx_search_bin}/*.dll")
+                file(GLOB _debug_dlls "${_onnx_search_debug_bin}/*.dll")
+                list(APPEND onnxruntime_DLLs ${_release_dlls} ${_debug_dlls})
+            endif()
+            endif()
     endif()
 else()
 
