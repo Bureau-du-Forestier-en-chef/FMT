@@ -116,6 +116,7 @@ jobs:
             libgeos-dev \
             libproj-dev \
             ninja-build \
+            pkg-config \
             zlib1g-dev
 
       - name: Bootstrap vcpkg
