@@ -27,7 +27,11 @@ if(DEFINED VCPKG_TARGET_TRIPLET)
         # Some vcpkg ONNX Runtime config packages export the library target
         # without propagating its installed headers. Recover the actual header
         # directory while retaining the imported target for transitive linking.
-        if(NOT onnxruntime_INCLUDE_DIRS)
+        # get_target_property() returns a *-NOTFOUND sentinel when the
+        # imported target does not publish this property. That sentinel is a
+        # non-empty string, so a plain NOT check does not catch it.
+        if(NOT onnxruntime_INCLUDE_DIRS
+            OR onnxruntime_INCLUDE_DIRS MATCHES "-NOTFOUND$")
             set(_onnx_vcpkg_include
                 "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/include")
             find_path(_onnx_vcpkg_include_dir
