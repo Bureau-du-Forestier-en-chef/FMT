@@ -322,6 +322,35 @@ Create work branches from `dev` and target pull requests to `dev`.
 This branch convention complements the commit-message convention below; it does not
 replace it. See [issue #478](https://github.com/Bureau-du-Forestier-en-chef/FMT/issues/478).
 
+## Pull request titles
+
+Name every pull request with its change type, the GitHub issue number and a short
+description, in this form:
+
+```text
+<type>(<issue-number>): <short description>
+```
+
+Use the same lowercase types as Conventional Commits: `feat`, `fix`, `docs`,
+`style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` and
+`revert`. Include the issue number in parentheses and write a short, imperative
+description in French, in keeping with the language convention above. Describe the
+change actually made rather than merely copying the issue title.
+
+Examples:
+
+- `feat(467): ajouter la sérialisation du graphe`
+- `fix(469): stabiliser la mesure de couverture`
+- `chore(474): nettoyer la configuration CI`
+- `refactor(433): simplifier l’intégration de HiGHS`
+- `docs(480): documenter le nommage des titres de pull requests`
+
+For a breaking change, put `!` after the type, before the issue number:
+`feat!(467): modifier le format de sérialisation du graphe`.
+
+This convention applies to the pull request title; keep the pull request description
+in French as well. See [issue #480](https://github.com/Bureau-du-Forestier-en-chef/FMT/issues/480).
+
 ## Pull request descriptions and agent updates
 
 The first line of every pull request description must be the GitHub closing
