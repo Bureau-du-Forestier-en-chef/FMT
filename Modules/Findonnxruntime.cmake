@@ -23,8 +23,28 @@ if(DEFINED VCPKG_TARGET_TRIPLET)
         set(onnxruntime_LIBRARIES onnxruntime::onnxruntime)
         get_target_property(onnxruntime_INCLUDE_DIRS
             onnxruntime::onnxruntime INTERFACE_INCLUDE_DIRECTORIES)
+
+        # Some vcpkg ONNX Runtime config packages export the library target
+        # without propagating its installed headers. Recover the actual header
+        # directory while retaining the imported target for transitive linking.
         if(NOT onnxruntime_INCLUDE_DIRS)
-            set(onnxruntime_INCLUDE_DIRS "")
+            set(_onnx_vcpkg_include
+                "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/include")
+            find_path(_onnx_vcpkg_include_dir
+                NAMES onnxruntime_c_api.h
+                PATHS "${_onnx_vcpkg_include}"
+                PATH_SUFFIXES onnxruntime/core/session onnxruntime
+                NO_DEFAULT_PATH
+            )
+            if(_onnx_vcpkg_include_dir)
+                set(onnxruntime_INCLUDE_DIRS "${_onnx_vcpkg_include_dir}")
+                message(STATUS
+                    "ONNX Runtime: recovered include directory: ${onnxruntime_INCLUDE_DIRS}")
+            else()
+                set(onnxruntime_INCLUDE_DIRS "")
+                message(STATUS
+                    "ONNX Runtime target exists, but its headers were not found under ${_onnx_vcpkg_include}")
+            endif()
         endif()
 
         set(onnxruntime_DLLs "")
