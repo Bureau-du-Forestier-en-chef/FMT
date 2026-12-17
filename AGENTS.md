@@ -293,6 +293,35 @@ The changelog follows Keep a Changelog and SemVer, produced by
 Do not create commits unless you are asked to. Describe what changed and leave the commit to the
 maintainer.
 
+## Branch naming
+
+Name every work branch with the type of change, the GitHub issue number and a short
+description, in this form:
+
+```text
+<type>-<issue-number>-<short-kebab-case-description>
+```
+
+Use the same change type as Conventional Commits, written in lowercase and separated
+with hyphens rather than the punctuation used in commit messages. Common types are
+`feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`,
+`chore` and `revert`.
+
+Examples:
+
+- `feat-467-graph-serialization`
+- `fix-469-coverage`
+- `chore-474-ci-cleanup`
+- `refactor-433-highs-interface`
+- `docs-478-branch-convention`
+
+Keep the description short, lowercase and in kebab-case. Always include the issue's
+number; create an issue before creating a work branch if the task does not have one.
+Create work branches from `dev` and target pull requests to `dev`.
+
+This branch convention complements the commit-message convention below; it does not
+replace it. See [issue #478](https://github.com/Bureau-du-Forestier-en-chef/FMT/issues/478).
+
 ## Work that spans several sessions
 
 For a campaign that runs over several sessions, such as a migration, a large rename or a test
