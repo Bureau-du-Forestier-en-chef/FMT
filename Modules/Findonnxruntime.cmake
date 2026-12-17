@@ -57,8 +57,14 @@ if(DEFINED VCPKG_TARGET_TRIPLET)
             message(STATUS "ONNX Runtime: pkg-config was not found")
         endif()
 
-        message(STATUS "ONNX Runtime: vcpkg pkg-config file: ${_onnx_pkgconfig_dir}/libonnxruntime.pc")
-        message(STATUS "ONNX Runtime: vcpkg pkg-config file exists: ${EXISTS ${_onnx_pkgconfig_dir}/libonnxruntime.pc}")
+        set(_onnx_pkgconfig_file "${_onnx_pkgconfig_dir}/libonnxruntime.pc")
+        if(EXISTS "${_onnx_pkgconfig_file}")
+            set(_onnx_pkgconfig_file_exists TRUE)
+        else()
+            set(_onnx_pkgconfig_file_exists FALSE)
+        endif()
+        message(STATUS "ONNX Runtime: vcpkg pkg-config file: ${_onnx_pkgconfig_file}")
+        message(STATUS "ONNX Runtime: vcpkg pkg-config file exists: ${_onnx_pkgconfig_file_exists}")
         message(STATUS "ONNX Runtime: pkg-config module found: ${ONNXRUNTIME_FOUND}")
         message(STATUS "ONNX Runtime: pkg-config include directories: ${ONNXRUNTIME_INCLUDE_DIRS}")
         message(STATUS "ONNX Runtime: pkg-config library directories: ${ONNXRUNTIME_LIBRARY_DIRS}")
@@ -87,7 +93,6 @@ if(DEFINED VCPKG_TARGET_TRIPLET)
                 PATH_SUFFIXES onnxruntime
             )
             set(onnxruntime_INCLUDE_DIRS "${onnxruntime_INCLUDE_DIR}")
-    
             find_library(onnxruntime_RELEASE_LIBRARY
                 NAMES onnxruntime
                 PATHS ${_onnx_search_lib}
@@ -98,7 +103,6 @@ if(DEFINED VCPKG_TARGET_TRIPLET)
                 PATHS ${_onnx_search_debug_lib}
                 NO_DEFAULT_PATH
             )
-    
             set(onnxruntime_LIBRARIES "")
             if(onnxruntime_RELEASE_LIBRARY AND onnxruntime_DEBUG_LIBRARY)
                 list(APPEND onnxruntime_LIBRARIES
@@ -109,7 +113,6 @@ if(DEFINED VCPKG_TARGET_TRIPLET)
             elseif(onnxruntime_DEBUG_LIBRARY)
                 list(APPEND onnxruntime_LIBRARIES "${onnxruntime_DEBUG_LIBRARY}")
             endif()
-    
             set(onnxruntime_DLLs "")
             if(WIN32)
                 file(GLOB _release_dlls "${_onnx_search_bin}/*.dll")
