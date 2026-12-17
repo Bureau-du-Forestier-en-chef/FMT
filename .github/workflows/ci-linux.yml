@@ -131,6 +131,8 @@ jobs:
 
       - name: Configure FMT with ONNX Runtime
         run: |
+          mkdir -p build/linux-gcc-onnx/logs
+          set -o pipefail
           cmake -S . -B build/linux-gcc-onnx -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_CXX_COMPILER=g++ \
@@ -141,10 +143,11 @@ jobs:
             -DVCPKG_MANIFEST_MODE=OFF \
             -DWITHOUT_PYTHONLIB=ON \
             -DWITHOUT_TESTS=OFF \
-            -DINSTALL_TEST_SUITE=none
+            -DINSTALL_TEST_SUITE=none 2>&1 | tee build/linux-gcc-onnx/logs/cmake-configure.log
 
           if ! grep -Fq "DFMTWITHONNXR" build/linux-gcc-onnx/compile_commands.json; then
-            echo "ONNX Runtime was found but FMTWITHONNXR is absent from the compile commands."
+            echo "ONNX Runtime configuration completed, but FMTWITHONNXR is absent from compile_commands.json."
+            echo "Check the ONNX Runtime discovery diagnostics in cmake-configure.log."
             exit 1
           fi
 
@@ -165,8 +168,9 @@ jobs:
         with:
           name: linux-onnxruntime-logs
           path: |
-            build/linux-gcc-onnx/CMakeFiles/CMakeOutput.log
-            build/linux-gcc-onnx/CMakeFiles/CMakeError.log
+            build/linux-gcc-onnx/logs/**
+            build/linux-gcc-onnx/CMakeCache.txt
+            build/linux-gcc-onnx/CMakeFiles/**
             build/linux-gcc-onnx/Testing/Temporary/**
           if-no-files-found: ignore
           retention-days: 14
