@@ -105,6 +105,7 @@ if(DEFINED VCPKG_TARGET_TRIPLET)
             file(GLOB _debug_dlls "${_onnx_search_debug_bin}/*.dll")
             list(APPEND onnxruntime_DLLs ${_release_dlls} ${_debug_dlls})
         endif()
+        endif()
     endif()
 else()
 
