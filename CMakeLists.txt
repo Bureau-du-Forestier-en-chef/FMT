@@ -224,8 +224,13 @@ if (DEFINED ONNXR_DIR)
 		message("Found Onnxruntime")
 		target_lib("${onnxruntime_LIBRARIES}")
 		target_include("${onnxruntime_INCLUDE_DIRS}")
-		set(FMTWITHONNXR "-DFMTWITHONNXR")
-		add_definitions("${FMTWITHONNXR}")
+		# ONNX Runtime is used by FMTlib sources. The library target is
+		# created before dependency discovery, so attach the definition directly
+		# to the target instead of relying on the directory-level add_definitions().
+		target_compile_definitions(FMTlib PRIVATE FMTWITHONNXR)
+		if(TARGET FMT)
+			target_compile_definitions(FMT PRIVATE FMTWITHONNXR)
+		endif()
 		list (APPEND FMTDEPENDENCIES ${onnxruntime_DLLs})
 		foreach(onnx_DLL ${onnxruntime_DLLs})
 			get_filename_component(ONNX_DLLm_location "${onnx_DLL}" DIRECTORY)
