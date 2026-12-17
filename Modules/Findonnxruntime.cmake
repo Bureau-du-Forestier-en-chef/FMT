@@ -34,9 +34,37 @@ if(DEFINED VCPKG_TARGET_TRIPLET)
             file(GLOB onnxruntime_DLLs "${_onnx_vcpkg_bin}/*.dll")
         endif()
     else()
-        # Keep a filesystem fallback for vcpkg triplets/versions that do not
-        # provide the imported target for some reason.
-        set(_onnx_search_include "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/include")
+        # Some vcpkg ONNX Runtime config packages fail while resolving their
+        # optional/transitive CMake dependencies. The port also installs an
+        # authoritative pkg-config module; use it before the legacy fallback.
+        set(_onnx_pkgconfig_dir
+            "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/lib/pkgconfig")
+        if(EXISTS "${_onnx_pkgconfig_dir}/libonnxruntime.pc")
+            if(DEFINED ENV{PKG_CONFIG_PATH} AND NOT "$ENV{PKG_CONFIG_PATH}" STREQUAL "")
+                set(ENV{PKG_CONFIG_PATH}
+                    "${_onnx_pkgconfig_dir}:$ENV{PKG_CONFIG_PATH}")
+            else()
+                set(ENV{PKG_CONFIG_PATH} "${_onnx_pkgconfig_dir}")
+            endif()
+        endif()
+
+        find_package(PkgConfig QUIET)
+        if(PkgConfig_FOUND)
+            pkg_check_modules(ONNXRUNTIME QUIET IMPORTED_TARGET libonnxruntime)
+        endif()
+
+        if(TARGET PkgConfig::ONNXRUNTIME)
+            set(onnxruntime_LIBRARIES PkgConfig::ONNXRUNTIME)
+            set(onnxruntime_INCLUDE_DIRS "${ONNXRUNTIME_INCLUDE_DIRS}")
+            set(onnxruntime_DLLs "")
+            if(WIN32)
+                file(GLOB onnxruntime_DLLs
+                    "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/bin/*.dll")
+            endif()
+        else()
+            # Keep a filesystem fallback for vcpkg triplets/versions that do
+            # not provide either the imported CMake target or pkg-config file.
+            set(_onnx_search_include "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/include")
         set(_onnx_search_lib "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/lib")
         set(_onnx_search_debug_lib "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/debug/lib")
         set(_onnx_search_bin "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/bin")
