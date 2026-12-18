@@ -119,16 +119,16 @@ jobs:
             pkg-config \
             zlib1g-dev
 
-      - name: Bootstrap vcpkg
+      - name: Install prebuilt ONNX Runtime
         run: |
-          git clone https://github.com/microsoft/vcpkg.git "${{ runner.temp }}/vcpkg"
-          "${{ runner.temp }}/vcpkg/bootstrap-vcpkg.sh" -disableMetrics
-
-      - name: Install ONNX Runtime
-        run: |
-          "${{ runner.temp }}/vcpkg/vcpkg" install onnxruntime:x64-linux \
-            --classic \
-            --x-install-root="${{ runner.temp }}/vcpkg-installed"
+          archive="${{ runner.temp }}/onnxruntime-linux-x64-1.32.0.tgz"
+          install_dir="${{ runner.temp }}/onnxruntime"
+          curl --fail --location --retry 3 \
+            "https://github.com/colmap/colmap/releases/download/deps-onnxruntime-v1.32.0/onnxruntime-linux-x64-1.32.0.tgz" \
+            --output "$archive"
+          echo "b7fa2a77d6781ebc9aca9efd90fd8efe7729fbefd3f484a9ba9a09f22ac4cc38  $archive" | sha256sum --check
+          mkdir -p "$install_dir"
+          tar --extract --gzip --file "$archive" --strip-components=1 --directory "$install_dir"
 
       - name: Configure FMT with ONNX Runtime
         run: |
@@ -138,11 +138,8 @@ jobs:
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_CXX_COMPILER=g++ \
             -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
-            -DCMAKE_TOOLCHAIN_FILE="${{ runner.temp }}/vcpkg/scripts/buildsystems/vcpkg.cmake" \
-            -DVCPKG_INSTALLED_DIR="${{ runner.temp }}/vcpkg-installed" \
-            -DVCPKG_TARGET_TRIPLET=x64-linux \
-            -DVCPKG_MANIFEST_MODE=OFF \
-            -DONNXR_DIR="${{ runner.temp }}/vcpkg-installed/x64-linux" \
+            -DONNXR_DIR="${{ runner.temp }}/onnxruntime" \
+            -DFMT_ONNXRUNTIME_ROOT="${{ runner.temp }}/onnxruntime" \
             -DWITHOUT_PYTHONLIB=ON \
             -DWITHOUT_TESTS=OFF \
             -DINSTALL_TEST_SUITE=none 2>&1 | tee build/linux-gcc-onnx/logs/cmake-configure.log
