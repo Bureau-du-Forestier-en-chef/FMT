@@ -136,15 +136,30 @@ namespace Graph
 		return paths.size();
 	}
 
-	void FMTLineGraph::grow(int p_Length)
+	bool FMTLineGraph::grow(
+		const Core::FMTAction& p_DeathAction,
+		const Core::FMTTransition& p_DeathTransition,
+		const std::vector<Core::FMTTheme>& p_themes,
+		const Core::FMTYields& p_yields,
+		int p_Length)
 	{
+		bool gotADeath = true;
 		try {
+			
 			while (p_Length>0)
 			{
 				FMTvertex_descriptor active = getActiveVertex();
 				const Core::FMTDevelopment& active_development = getDevelopment(active);
-				const Core::FMTFuturDevelopment grown_up = active_development.grow();
-				FMTGraph<FMTBaseVertexProperties, FMTBaseEdgeProperties>::FMTvertex_descriptor next_period = addDevelopment(grown_up);
+				Core::FMTFuturDevelopment grownUp = active_development.grow();
+				if (active_development.operable(p_DeathAction, p_yields))
+					{
+					grownUp = Core::FMTFuturDevelopment(active_development.operate(p_DeathAction, p_DeathTransition,
+																p_yields, p_themes).begin()->getDevelopment());
+					gotADeath = false;
+					grownUp = grownUp.grow();
+					}
+				FMTGraph<FMTBaseVertexProperties, FMTBaseEdgeProperties>::FMTvertex_descriptor next_period = 
+											addDevelopment(grownUp);
 				const Graph::FMTBaseEdgeProperties newEdge(-1);
 				boost::add_edge(active, next_period, newEdge, data);
 				++stats.edges;
@@ -161,12 +176,12 @@ namespace Graph
 				rebaseCache();
 				--p_Length;
 			}
-			
-
 		}catch (...)
 			{
-			_exhandler->raiseFromCatch("", "FMTLineGraph::grow", __LINE__, __FILE__);
+			_exhandler->raiseFromCatch("", 
+				"FMTLineGraph::grow", __LINE__, __FILE__);
 			}
+		return gotADeath;
 	}
 	FMTGraph<FMTBaseVertexProperties, FMTBaseEdgeProperties>::FMTvertex_descriptor FMTLineGraph::getActiveVertex() const
 	{
@@ -471,7 +486,7 @@ namespace Graph
 				const std::vector<Core::FMTDevelopmentPath> paths = active_development.operate(model.actions.at(action_id), model.transitions.at(action_id), model.yields, model.themes);
 				std::queue<FMTvertex_descriptor>actives;
 				addAction(action_id,stats,actives,vertex, paths);
-				if (!actives.empty() && model.actions.at(action_id).getName() != "_DEATH")
+				if (!actives.empty() && !model.actions.at(action_id).isDeath())
 					{
 					front_vertex = actives.front();
 					}
@@ -479,7 +494,8 @@ namespace Graph
 			}
 			else
 			{
-				grow();
+				grow(model.actions.back(),model.transitions.back(),
+								model.themes,model.yields);
 				return -1;
 			}
 		}catch (...)

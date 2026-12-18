@@ -490,7 +490,7 @@ class FMTEXPORT FMTGraph : public Core::FMTObject
 						if (active_development.operable(action, model.yields, &vertexinfo) &&
 							active_development.getAge() % compressageoperability == 0)
 						{
-							DoGrow =  action.getName() == "_DEATH" ? false : true;
+							DoGrow =  !action.isDeath();
 							if (GOT_SERIES && _keepForSerie(front_vertex,
 								(model.actions.cbegin() + action_id),
 								maxseriesize,
@@ -2387,7 +2387,7 @@ class FMTEXPORT FMTGraph : public Core::FMTObject
 								const Graph::FMTGraphVertexToYield vertexinfo = getVertexToYieldInfo(model, front_vertex);
 								if (active_development.operable(action, model.yields, &vertexinfo))
 								{
-									if (action.getName() == "_DEATH")
+									if (action.isDeath())
 									{
 										death = true;
 									}
@@ -3286,57 +3286,13 @@ class FMTEXPORT FMTGraph : public Core::FMTObject
 								
 								if (*(actual_solution + variable_iterator.second) > FMT_DBL_TOLERANCE) //basis solution only!!!
 								{
-									//if (dev.getAge() == 9 
-									//	&& dev.getPeriod() == 7 
-									//	&& (actions.at(variable_iterator.first).getName() == "ATBE" 
-									//	|| actions.at(variable_iterator.first).getName() == "AFEU"
-									//	|| actions.at(variable_iterator.first).getName() == "_DEATH")
-									//	&& *(actual_solution + variable_iterator.second) >= 74.39 
-									//	&& *(actual_solution + variable_iterator.second) <= 74.41)
-									//{
-									//	std::cout << inArea(vertex, actual_solution) << "\n";
-									//	std::cout << std::string(dev) << "\n";
-									//}
-									//if (dev.getAge() == 9
-									//	&& dev.getPeriod() == 7
-									//	&& (actions.at(variable_iterator.first).getName() == "_DEATH")
-									//	&& *(actual_solution + variable_iterator.second) >= 148.79
-									//	&& *(actual_solution + variable_iterator.second) <= 148.81)
-									//{
-									//	std::cout << inArea(vertex, actual_solution) << "\n";
-									//	std::cout << std::string(dev) << "\n";
-									//}
-									/*if (schedule_solution.find(actions[variable_iterator.first]) == schedule_solution.end())
-									{
-										schedule_solution[actions[variable_iterator.first]] = std::map<Core::FMTDevelopment, std::map<int, double>>();
-									}
-									const Core::FMTDevelopment& basedev = getDevelopment(deviterator.memoryobject);*/
 									newSchedule.addEvent(dev, *(actual_solution + variable_iterator.second), actions.at(variable_iterator.first));
-									/*Core::FMTDevelopment lockout = basedev.clearLock();
-									int leveltarget = basedev.lock;
-									if (withlock)
-										{
-										lockout = basedev;
-										leveltarget = 0;
-										}
-									if (schedule_solution[actions[variable_iterator.first]].find(lockout) == schedule_solution[actions[variable_iterator.first]].end())
-									{
-										schedule_solution[actions[variable_iterator.first]][lockout] = std::map<int, double>();
-									}
-									schedule_solution[actions[variable_iterator.first]][lockout][leveltarget] = (*(actual_solution + variable_iterator.second));*/
 								}
 							}
 
 						}
 					}
 					newSchedule.clean();
-					/*Core::FMTSchedule newSchedule(lperiod, schedule_solution);
-					newSchedule.passinobject(*this);
-					if (withlock)
-						{
-						newSchedule.setUseLock(true);
-						}*/
-						//return newSchedule;
 				}
 			}
 			catch (...)
