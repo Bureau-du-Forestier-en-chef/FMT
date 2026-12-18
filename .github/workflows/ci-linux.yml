@@ -142,6 +142,7 @@ jobs:
             -DVCPKG_INSTALLED_DIR="${{ runner.temp }}/vcpkg-installed" \
             -DVCPKG_TARGET_TRIPLET=x64-linux \
             -DVCPKG_MANIFEST_MODE=OFF \
+            -DONNXR_DIR="${{ runner.temp }}/vcpkg-installed/x64-linux" \
             -DWITHOUT_PYTHONLIB=ON \
             -DWITHOUT_TESTS=OFF \
             -DINSTALL_TEST_SUITE=none 2>&1 | tee build/linux-gcc-onnx/logs/cmake-configure.log
