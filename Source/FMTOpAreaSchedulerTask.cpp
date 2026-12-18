@@ -160,7 +160,6 @@ namespace Parallel
 			Models::FMTLpModel modelcopy(model);
 			//Force postSolve to keep logic with the FMTOperatingAreaScheme
 			modelcopy.FMTModel::setParameter(Models::FMTboolmodelparameters::POSTSOLVE,true);
-			modelcopy.FMTModel::setParameter(Models::FMTboolmodelparameters::USE_BRANCH_AND_BOUND, true); //to change
 
 			//Keep the non build modelcopy.
 			basemodel = std::move(std::unique_ptr<Models::FMTLpModel>(new Models::FMTLpModel(modelcopy)));
