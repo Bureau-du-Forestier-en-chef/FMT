@@ -12,7 +12,27 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 include(FindPackageHandleStandardArgs)
 
-if(DEFINED VCPKG_TARGET_TRIPLET)
+if(DEFINED FMT_ONNXRUNTIME_ROOT)
+    # Use a prebuilt ONNX Runtime distribution without requiring vcpkg to
+    # compile the runtime from source. The Linux release archive contains the
+    # public C/C++ headers and the shared library under include/ and lib/.
+    find_path(onnxruntime_INCLUDE_DIR
+        NAMES onnxruntime_cxx_api.h
+        PATHS
+            "${FMT_ONNXRUNTIME_ROOT}/include/onnxruntime/core/session"
+            "${FMT_ONNXRUNTIME_ROOT}/include/onnxruntime"
+            "${FMT_ONNXRUNTIME_ROOT}/include"
+        NO_DEFAULT_PATH
+    )
+    find_library(onnxruntime_LIBRARY
+        NAMES onnxruntime
+        PATHS "${FMT_ONNXRUNTIME_ROOT}/lib"
+        NO_DEFAULT_PATH
+    )
+    set(onnxruntime_INCLUDE_DIRS "${onnxruntime_INCLUDE_DIR}")
+    set(onnxruntime_LIBRARIES "${onnxruntime_LIBRARY}")
+    set(onnxruntime_DLLs "")
+elseif(DEFINED VCPKG_TARGET_TRIPLET)
     # vcpkg exports ONNX Runtime as an imported CMake target. Prefer that
     # package interface so its include paths and transitive link requirements
     # are preserved (the package may not install a bare libonnxruntime name
