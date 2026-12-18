@@ -48,13 +48,13 @@ int main(int argc, char* argv[])
 	}
 	else
 	{
-		pathPri = "T:\\Donnees\\Usagers\\GIALO1\\carbone_12171\\sc_carbone\\PC_9933_U12171_2028_MODB01.pri";
+		pathPri = "T:/Donnees/02_Courant/07_Outil_moyen_methode/02_Innovation/01_Carbone/999_Transfert/UA_4352/600_Determination_apsp_Carbone_TBE/PC_10090_U04352_2028_MODB04.pri";
 		scenarioName = "ROOT";
 		periods = 30;
 		writeOnDisk = true;
-		outputFilePath = "T:\\Donnees\\Usagers\\GIALO1\\carbone_12171\\sc_carbone\\get_all_mask_output.txt";
+		outputFilePath = "T:\\Donnees\\Usagers\\CYRGU3\\get_all_mask_output.txt";
 		resultSize = 19607;
-		themesNumbers = {3, 5, 6, 12, 21};
+		themesNumbers = {3,5,6,12,21};
 		rastpath = "";
 	}
 

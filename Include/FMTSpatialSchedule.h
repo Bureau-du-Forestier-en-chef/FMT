@@ -236,11 +236,6 @@ class FMTEXPORT FMTSpatialSchedule : public FMTLayer<FMTVirtualLineGraph>
 		*/
 		void operateCoord(const FMTCoordinate& coord,const Core::FMTAction& action, const int& action_id, const FMTBindingSpatialAction& bindingspaction, const Core::FMTTransition& Transition,
 					 const Core::FMTYields& ylds, const std::vector<Core::FMTTheme>& themes);
-		// DocString: FMTSpatialSchedule::grow
-		/**
-		@brief Grow every graph of the schedule by one period.
-		*/
-		void grow();
 		// DocString: FMTSpatialSchedule::setNewPeriod
 		/**
 		@brief Set a new period in the schedule.
@@ -683,6 +678,20 @@ class FMTEXPORT FMTSpatialSchedule : public FMTLayer<FMTVirtualLineGraph>
 		@brief Disable the non spatial solution tracker.
 		*/
 		void disableSolutionTracker();
+		// DocString: FMTSpatialSchedule::grow
+		/**
+		@brief Grow the solution using the results of a non spatial solution.
+		@param[in] p_targets the area targets.
+		@param[in] p_DeathAction the death action.
+		@param[in] p_DeathTransition the death transition.
+		@param[in] p_themes the themes.
+		@param[in] p_yields the yields.
+		*/
+		double grow(std::vector<double>& p_targets,
+			const Core::FMTAction& p_DeathAction,
+			const Core::FMTTransition& p_DeathTransition,
+			const std::vector<Core::FMTTheme>& p_themes,
+			const Core::FMTYields& p_yields);
 	protected:
 		// DocString: FMTSpatialSchedule::_getFromEvents(const Core::FMTConstraint&, const std::vector<Core::FMTAction>&, const int&, const int&)
 		/**
@@ -908,6 +917,8 @@ class FMTEXPORT FMTSpatialSchedule : public FMTLayer<FMTVirtualLineGraph>
 			const std::vector<Spatial::FMTBindingSpatialAction>& p_bindings,
 			const Models::FMTModel& p_model,
 			std::vector<double>& p_targets);
+
+		
 
 		
 

@@ -345,6 +345,18 @@ class FMTEXPORT FMTAction : public FMTList<FMTSpec>
 		@return true if first else false
 		*/
 		bool isInSeries() const;
+		// DocString: FMTAction::isDeath
+		/**
+		@brief return true if action is _DEATH
+		@return true or false
+		*/
+		bool isDeath() const;
+		// DocString: FMTAction::getDeathName
+		/**
+		@brief get death action name
+		@return death name
+		*/
+		static const std::string& getDeathName();
 	protected:
 		// DocString: FMTAction::m_aggregates
 		///An action can be part of a aggregate so this data member gets the name of all aggregate the action is being part of.
@@ -413,6 +425,8 @@ class FMTEXPORT FMTAction : public FMTList<FMTSpec>
 				_exhandler->printExceptions("", "FMTAction::serialize", __LINE__, __FILE__);
 			}
 		}
+		inline static const std::string m_deathName = "_DEATH";
+
     };
 
 // DocString: FMTActionComparator

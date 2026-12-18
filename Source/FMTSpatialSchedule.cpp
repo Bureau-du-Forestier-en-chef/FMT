@@ -500,20 +500,36 @@ namespace Spatial
 		}
 	}
 
-	void FMTSpatialSchedule::grow()
+
+	double FMTSpatialSchedule::grow(
+		std::vector<double>&p_targets,
+		const Core::FMTAction& p_DeathAction,
+		const Core::FMTTransition& p_DeathTransition,
+		const std::vector<Core::FMTTheme>& p_themes,
+		const Core::FMTYields& p_yields)
 	{
+		double totalArea = 0;
 		try {
-			for (std::map<FMTCoordinate, FMTVirtualLineGraph>::iterator graphit = this->m_mapping.begin(); graphit != this->m_mapping.end(); ++graphit)
+
+			for (std::map<FMTCoordinate, FMTVirtualLineGraph>::iterator it = this->m_mapping.begin(); 
+				it != this->m_mapping.end(); ++it)
 			{
-				Graph::FMTLineGraph local_graph = graphit->second.getLineGraph();
-				local_graph.grow();
-				graphit->second.setLineGraph(local_graph, m_Tracker);
+				Graph::FMTLineGraph cellGraph = it->second.getLineGraph();
+				if (!cellGraph.grow(p_DeathAction, p_DeathTransition,
+					p_themes, p_yields))
+				{
+					totalArea+=getCellSize();
+					p_targets.back() -= getCellSize();
+				}
+				it->second.setLineGraph(cellGraph, m_Tracker);
 			}
 		}
 		catch (...)
 		{
-			_exhandler->raiseFromCatch("", "FMTSpatialSchedule::grow", __LINE__, __FILE__);
+			_exhandler->raiseFromCatch("", 
+				"FMTSpatialSchedule::grow", __LINE__, __FILE__);
 		}
+		return totalArea;
 	}
 
 
@@ -1824,12 +1840,16 @@ std::vector<Spatial::FMTBindingSpatialAction> FMTSpatialSchedule::getBindingActi
 			int actionid = 0;
 			for (const Core::FMTAction& action : model.actions)
 			{
-				const double actionArea = schedule.actionArea(action.getName());
+				const std::string ACTION_NAME = action.getName();
+				const double actionArea = schedule.actionArea(ACTION_NAME);
 				if (actionArea > 0)
 				{
 					originaltargets[actionid] = actionArea;
 					targets[actionid] = actionArea;
-					actiontargets.push_back(actionid);
+					if (!action.isDeath())//if you got _death
+						{
+						actiontargets.push_back(actionid);
+						}
 					total_area += actionArea;
 				}
 				++actionid;
@@ -1912,7 +1932,16 @@ std::vector<Spatial::FMTBindingSpatialAction> FMTSpatialSchedule::getBindingActi
 				targets,
 				bindingactions,
 				model);
-			this->grow();
+			const double DEATH_AREA =  this->grow(targets,
+									model.actions.back(), 
+									model.transitions.back(),
+								model.themes,model.yields);
+			allocated_area += DEATH_AREA;
+
+			if (originaltargets.back()>FMT_DBL_TOLERANCE)//If you find death in schedule then compile it
+				{
+				basetargets.push_back(static_cast<int>(originaltargets.size() - 1));
+				}
 			results["Total"] = allocated_area / total_area;
 			for (const int& action_id : basetargets)
 			{
@@ -2270,7 +2299,8 @@ Graph::FMTGraphStats FMTSpatialSchedule::randomBuild(const Models::FMTModel& mod
 				}
 			}
 			else { 
-				local_graph.grow();
+				local_graph.grow(model.actions.back(),model.transitions.back(),
+										model.themes,model.yields);
 			}
 			periodstats += local_graph.getStats();
 			graphit->second.setLineGraph(local_graph, m_Tracker);

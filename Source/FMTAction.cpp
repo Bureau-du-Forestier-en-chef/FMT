@@ -454,6 +454,16 @@ std::unordered_set<int>FMTActionComparator::getAllAggregatesSet(
 	return actionsptr;
 }
 
+bool FMTAction::isDeath() const
+{
+	return getName() == m_deathName;
+}
+
+const std::string& FMTAction::getDeathName()
+{
+	return m_deathName;
+}
+
 std::vector<std::string>FMTAction::_getGCBMActionDef() const
 {
 	std::vector<std::string> allvalues;

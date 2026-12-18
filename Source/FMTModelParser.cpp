@@ -751,10 +751,12 @@ void FMTModelParser::write(const Models::FMTModel& model,const std::string& fold
 				FMTActionParser actparser;
 				//actparser.passinobject(*this);
 				actions = actparser.read(themes, yields, constants, act);
-				if (find_if(actions.begin(), actions.end(), Core::FMTActionComparator("_DEATH")) == actions.end())
+				if (find_if(actions.begin(), actions.end(), 
+					Core::FMTActionComparator(Core::FMTAction::getDeathName())) == actions.end())
 				{
 					_exhandler->raise(Exception::FMTexc::FMTundefineddeathaction,
-						"_DEATH", "FMTModelParser::referenceRead", __LINE__, __FILE__, Core::FMTsection::Action);
+						Core::FMTAction::getDeathName(), 
+						"FMTModelParser::referenceRead", __LINE__, __FILE__, Core::FMTsection::Action);
 					actions.push_back(Models::FMTModel::defaultDeathAction(lifespan, themes));
 				}
 				m_MostRecentFile = std::max(actparser.getMostRecentFiletime(), m_MostRecentFile);
@@ -765,10 +767,12 @@ void FMTModelParser::write(const Models::FMTModel& model,const std::string& fold
 				FMTTransitionParser trnparser;
 				//trnparser.passinobject(*this);
 				transitions = trnparser.read(themes, actions, yields, constants, tr);
-				if (find_if(transitions.begin(), transitions.end(), Core::FMTTransitionComparator("_DEATH")) == transitions.end())
+				if (find_if(transitions.begin(), transitions.end(), 
+					Core::FMTTransitionComparator(Core::FMTAction::getDeathName())) == transitions.end())
 				{
 					_exhandler->raise(Exception::FMTexc::FMTundefineddeathtransition,
-						"_DEATH", "FMTModelParser::referenceRead", __LINE__, __FILE__, Core::FMTsection::Transition);
+						Core::FMTAction::getDeathName(), 
+						"FMTModelParser::referenceRead", __LINE__, __FILE__, Core::FMTsection::Transition);
 					transitions.push_back(Models::FMTModel::defaultDeathTransition(lifespan, themes));
 				}
 				m_MostRecentFile = std::max(trnparser.getMostRecentFiletime(), m_MostRecentFile);

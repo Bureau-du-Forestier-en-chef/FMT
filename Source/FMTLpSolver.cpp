@@ -351,7 +351,7 @@ namespace Models
 		msksolver->freeCachedData();
 		MSKtask_t task = msksolver->getMutableLpPtr();
 
-		// 3. Configure MOSEK for Model II + URM schedule improvement over warm start
+		// 3. Configure MOSEK for Model II + URM primal improvement over warm start
 		MSK_putintparam(task, MSK_IPAR_MIO_MODE, MSK_MIO_MODE_IGNORED);
 		MSK_putintparam(task, MSK_IPAR_OPTIMIZER, MSK_OPTIMIZER_MIXED_INT);
 		MSK_putintparam(task, MSK_IPAR_MIO_CONSTRUCT_SOL, MSK_ON);
@@ -368,14 +368,14 @@ namespace Models
 		MSK_putintparam(task, MSK_IPAR_MIO_CUT_IMPLIED_BOUND, MSK_ON);
 		MSK_putintparam(task, MSK_IPAR_MIO_MAX_NUM_ROOT_CUT_ROUNDS, 1);
 
-		// Frequent RINS neighborhood search around the warm start
-		MSK_putintparam(task, MSK_IPAR_MIO_HEURISTIC_LEVEL, 2);
+		// Aggressive primal & neighborhood search around the warm start
+		MSK_putintparam(task, MSK_IPAR_MIO_HEURISTIC_LEVEL, 1);
 		MSK_putintparam(task, MSK_IPAR_MIO_FEASPUMP_LEVEL, 0);
-		MSK_putintparam(task, MSK_IPAR_MIO_RINS_MAX_NODES, 250);
+		MSK_putintparam(task, MSK_IPAR_MIO_RINS_MAX_NODES, 25);
 
-		// Branch UP first to lock in block schedules & propagate URM cliques
-		MSK_putintparam(task, MSK_IPAR_MIO_BRANCH_DIR, MSK_BRANCH_DIR_UP);
-		MSK_putintparam(task, MSK_IPAR_MIO_NODE_SELECTION, MSK_MIO_NODE_SELECTION_FREE);
+		// Pseudocost node selection & free branching direction
+		MSK_putintparam(task, MSK_IPAR_MIO_BRANCH_DIR, MSK_BRANCH_DIR_FREE);
+		MSK_putintparam(task, MSK_IPAR_MIO_NODE_SELECTION, MSK_MIO_NODE_SELECTION_PSEUDO);
 		MSK_putintparam(task, MSK_IPAR_MIO_ROOT_OPTIMIZER, MSK_OPTIMIZER_INTPNT);
 		MSK_putintparam(task, MSK_IPAR_MIO_NODE_OPTIMIZER, MSK_OPTIMIZER_DUAL_SIMPLEX);
 
@@ -411,6 +411,7 @@ namespace Models
 
 		return error;
 	}
+
 
 
 
