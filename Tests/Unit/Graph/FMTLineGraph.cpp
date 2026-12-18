@@ -209,16 +209,19 @@ namespace
         Graph::FMTLineGraph graph(10, DEVELOPMENT);
         const std::vector<Core::FMTAction> ACTIONS = p_model.getActions();
         const std::vector<Core::FMTTransition> TRANSITIONS = p_model.getTransitions();
+		const Core::FMTYields YIELDS = p_model.getYields();
+		const std::vector<Core::FMTTheme> THEMES = p_model.getThemes();
         for (const std::string& step : p_history)
         {
             if (step == "GROW")
             {
-                graph.grow();
+                graph.grow(ACTIONS.back(), 
+                    TRANSITIONS.back(), THEMES, YIELDS);
             }
             else
             {
                 const int ID = getActionId(p_model, step);
-                graph.operate(ACTIONS.at(ID), ID, TRANSITIONS.at(ID), p_model.getYields(), getThemes());
+                graph.operate(ACTIONS.at(ID), ID, TRANSITIONS.at(ID), YIELDS, THEMES);
             }
         }
         return graph;

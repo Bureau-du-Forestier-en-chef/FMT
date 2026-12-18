@@ -104,9 +104,18 @@ class FMTEXPORT FMTLineGraph : public FMTGraph<FMTBaseVertexProperties,FMTBaseEd
 		// DocString: FMTLineGraph::grow
 		/**
 		@brief Grow the last active vertex of the line graph, generating a new edge and vertex.
+		@param[in] p_DeathAction the death action.
+		@param[in] p_DeathTransition the death transition.
+		@param[in] p_themes the themes.
+		@param[in] p_yields the yields.
 		@param[in] p_Length the number of periods to grow.
+		@return true if the growth was successful, false if the active vertex is dead.
 		*/
-		void grow(int p_Length=1);
+		bool grow(const Core::FMTAction& p_DeathAction,
+			const Core::FMTTransition& p_DeathTransition,
+			const std::vector<Core::FMTTheme>& p_themes,
+			const Core::FMTYields& p_yields,
+			int p_Length=1);
 		// DocString: FMTLineGraph::getActiveVertex
 		/**
 		@brief Return the last active vertex of the graph.

@@ -634,9 +634,13 @@ namespace Models
     {
         try {
             int modellength = getParameter(Models::FMTintmodelparameters::LENGTH);
+			std::vector<double>targets(actions.size(), 0.0);
             while (modellength>0)
                 {
-                m_BestSolution.grow();
+                m_BestSolution.grow(targets,
+                                actions.back(),
+                            transitions.back(),
+                            themes,yields);
                 --modellength;
                 }
         }catch (...)

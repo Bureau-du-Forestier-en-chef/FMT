@@ -918,8 +918,6 @@ std::vector<size_t> FMTOperatingAreaScheme::getPotentialDualSchemes(
 			std::vector<int> potentials = this->openingbinaries;
 			for (const FMTOperatingAreaScheme& neighbor : m_neighbors)
 			{
-				if (neighbor.isDualBounded(upperbound))
-				{
 					size_t neighborsolution = 0;
 					if (neighbor.getDualSolutionIndex(upperbound, neighborsolution))
 					{
@@ -933,7 +931,6 @@ std::vector<size_t> FMTOperatingAreaScheme::getPotentialDualSchemes(
 							}
 						}
 					}
-				}
 			}
 			// On itère sur les différentes cédules potentielles pour un seul COS
 			std::vector<double> potentialValues;
@@ -943,7 +940,8 @@ std::vector<size_t> FMTOperatingAreaScheme::getPotentialDualSchemes(
 				
 				if (isThresholdActivityRows(openingconstraints.at(indexLocation), dualsolution))
 				{
-					_addPotentialResults(indexLocation, potentialIndexes, potentialValues, dualsolution);
+					_addPotentialResults(indexLocation, potentialIndexes, 
+							potentialValues, dualsolution);
 				}
 			}
 
@@ -969,7 +967,8 @@ std::vector<size_t> FMTOperatingAreaScheme::getPotentialDualSchemes(
 
 					if (isThresholdActivityRows(openingconstraints.at(indexLocation), dualsolution, tempThresholds[index]))
 					{
-						_addPotentialResults(indexLocation, potentialIndexes, potentialValues, dualsolution);
+						_addPotentialResults(indexLocation, potentialIndexes, 
+							potentialValues, dualsolution);
 						_exhandler->raise(Exception::FMTexc::FMTunreachable_threshold,
 							"Initial threshold of " + std::to_string(threshold) +
 							". New threshold set at " + std::to_string(tempThresholds[index]) +
@@ -999,6 +998,8 @@ std::vector<size_t> FMTOperatingAreaScheme::getPotentialDualSchemes(
 		}
 	return potentialIndexes;
 	}
+
+	
 
 
 size_t FMTOperatingAreaScheme::boundAllPrimalSchemes(std::vector<int>& targets, std::vector<double>& bounds, double boundvalue) const
@@ -1128,11 +1129,26 @@ void FMTOperatingAreaScheme::_addPotentialResults(
 	const double* dualsolution) const
 {
 	const double VALUE = getRowsActivitySum(openingconstraints.at(indexlocation), dualsolution);
-	if (VALUE > FMT_DBL_TOLERANCE)
+	if (VALUE > FMT_DBL_TOLERANCE || 
+		VALUE < -FMT_DBL_TOLERANCE)
 	{
 		potentialindexes.push_back(indexlocation);
 		potentialValues.push_back(VALUE);
 	}
+}
+
+double  FMTOperatingAreaScheme::_getObjValue(
+	const std::vector<int>& objVariables,
+	const double* objCoefs, 
+	const double* primalsolution,
+	double p_sense)
+{
+	double value = 0;
+	for (int varId : objVariables)
+		{
+		value += (*(primalsolution + varId)) * (*(objCoefs + varId));
+		}
+	return value * (-p_sense);
 }
 
 bool FMTOperatingAreaScheme::_checkDoubleIncludes(const std::vector<std::vector<int>>& p_openingconstraints)
@@ -1216,10 +1232,6 @@ bool FMTOperatingAreaScheme::isPrimalBounded(const double* lowerbounds, const do
 
 bool FMTOperatingAreaScheme::isDualBounded(const double* upperbounds) const
 	{
-	if (openingconstraints.size()==1)//need to considered it selected because theirs only one choice!
-		{
-		return true;
-		}
 
 	for (const std::vector<int>& constraints : openingconstraints)
 		{

@@ -12,16 +12,13 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTCoordinate.h"
 #include "FMTForest.h"
 #include "FMTSpatialSchedule.h"
-//#include "FMTspatialaction.h"
 #include "FMTSaSchedule.h"
 #include "FMTGraph.hpp"
 #include "FMTLineGraph.h"
-//#include "FMTSaSolution.h"
 #include "Rdefinitions.h"
 #include "FMTEvent.h"
 #include "FMTDevelopment.h"
 
-//RCPP_EXPOSED_ENUM_NODECL(Spatial::FMTsamovetype);
 
 RCPP_EXPOSED_WRAP(Spatial::FMTCoordinate);
 RCPP_EXPOSED_AS(Spatial::FMTCoordinate);
@@ -36,23 +33,12 @@ RCPP_DEFINEVECTOR(Spatial::FMTForest);// For vector
 
 RCPP_EXPOSED_WRAP(Spatial::FMTSpatialSchedule);
 RCPP_EXPOSED_AS(Spatial::FMTSpatialSchedule);
-/*
-RCPP_EXPOSED_WRAP(Spatial::FMTspatialaction);
-RCPP_EXPOSED_AS(Spatial::FMTspatialaction);
-RCPP_DEFINEVECTOR(Spatial::FMTspatialaction);//For vector
-*/
+
 RCPP_EXPOSED_WRAP(Graph::FMTLineGraph);
 RCPP_EXPOSED_AS(Graph::FMTLineGraph);
 RCPP_DEFINEMAP(Spatial::FMTCoordinate,Graph::FMTLineGraph);//For FMTLayer
 
 
-//RCPP_EXPOSED_WRAP(Spatial::FMTExponentialSchedule); / Comment Gab 2026-02-09
-// RCPP_EXPOSED_AS(Spatial::FMTExponentialSchedule); / Comment Gab 2026-02-09
-/*
-RCPP_EXPOSED_WRAP(Spatial::FMTSaSolution);
-RCPP_EXPOSED_AS(Spatial::FMTSaSolution);
-RCPP_DEFINEVECTOR(Spatial::FMTSaSolution);//For vector
-*/
 RCPP_EXPOSED_WRAP(Spatial::FMTEvent);
 RCPP_EXPOSED_AS(Spatial::FMTEvent);
 
@@ -91,49 +77,11 @@ void exportSpatial()
 	Rcpp::class_<Spatial::FMTSpatialSchedule>("FMTSpatialSchedule", "@DocString(FMTSpatialSchedule)")
 		.constructor("@DocString(FMTSpatialSchedule())");
 
-	/*
-	Rcpp::class_<Spatial::FMTspatialaction>("FMTspatialaction", "@DocString(FMTspatialaction)")
-		.constructor("@DocString(FMTspatialaction())")
-		.derives<Core::FMTAction> ("FMTaction")
-		.constructor<Core::FMTAction>("@DocString(FMTspatialaction(FMTAction))")
-        .field("neighbors",&Spatial::FMTspatialaction::neighbors,
-			"@DocString(FMTspatialaction(FMTspatialaction::neighbors))")
-        .field("green_up",&Spatial::FMTspatialaction::green_up,
-			"@DocString(FMTspatialaction(FMTspatialaction::green_up))")
-        .field("adjacency",&Spatial::FMTspatialaction::adjacency,
-			"@DocString(FMTspatialaction(FMTspatialaction::adjacency))")
-        .field("minimal_size",&Spatial::FMTspatialaction::minimal_size,
-			"@DocString(FMTspatialaction(FMTspatialaction::minimal_size))")
-        .field("maximal_size",&Spatial::FMTspatialaction::maximal_size,
-			"@DocString(FMTspatialaction(FMTspatialaction::maximal_size))")
-        .field("neighbors_size",&Spatial::FMTspatialaction::neighbors_size,
-			"@DocString(FMTspatialaction(FMTspatialaction::neighbors_size))")
-        .field("greenup_weight",&Spatial::FMTspatialaction::greenup_weight,
-			"@DocString(FMTspatialaction(FMTspatialaction::greenup_weight))")
-        .field("adjacency_weight",&Spatial::FMTspatialaction::adjacency_weight,
-			"@DocString(FMTspatialaction(FMTspatialaction::adjacency_weight))")
-        .field("size_weight",&Spatial::FMTspatialaction::size_weight);
-		*/
 
-// comment Gab 2026-02-09
-//	Rcpp::class_<Spatial::FMTExponentialSchedule>("FMTexponentialschedule", "@DocString(FMTExponentialSchedule)")
-//		.constructor("@DocString(FMTExponentialSchedule())")
-//       .constructor<double>("@DocString(FMTExponentialSchedule(double))");
-		
 
 	define_FMTlayer<Graph::FMTLineGraph>("FMTgraphlayer");
 
-	/*
-    Rcpp::class_<Spatial::FMTSaSolution>("FMTsasolution", "@DocString(FMTSaSolution)")
-		.constructor("@DocString(FMTSaSolution())")
-		.derives<Spatial::FMTLayer<Graph::FMTLineGraph>>("FMTgraphlayer")
-        .method("get_stats",&Spatial::FMTSaSolution::getsolution_stats,
-			"@DocString(FMTSaSolution::getsolution_stats)")
-        .method("getobjfvalue",&Spatial::FMTSaSolution::getobjfvalue,
-			"@DocString(FMTSaSolution::getobjfvalue)")
-        .method("get_forest_at_period",&Spatial::FMTSaSolution::getForestPeriod,
-			"@DocString(FMTSaSolution::getForestPeriod)");
-	*/
+
     }
 }
 

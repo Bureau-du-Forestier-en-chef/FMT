@@ -293,6 +293,108 @@ The changelog follows Keep a Changelog and SemVer, produced by
 Do not create commits unless you are asked to. Describe what changed and leave the commit to the
 maintainer.
 
+## Branch naming
+
+Name every work branch with the type of change, the GitHub issue number and a short
+description, in this form:
+
+```text
+<type>-<issue-number>-<short-kebab-case-description>
+```
+
+Use the same change type as Conventional Commits, written in lowercase and separated
+with hyphens rather than the punctuation used in commit messages. Common types are
+`feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`,
+`chore` and `revert`.
+
+Examples:
+
+- `feat-467-graph-serialization`
+- `fix-469-coverage`
+- `chore-474-ci-cleanup`
+- `refactor-433-highs-interface`
+- `docs-478-branch-convention`
+
+Keep the description short, lowercase and in kebab-case. Always include the issue's
+number; create an issue before creating a work branch if the task does not have one.
+Create work branches from `dev` and target pull requests to `dev`.
+
+This branch convention complements the commit-message convention below; it does not
+replace it. See [issue #478](https://github.com/Bureau-du-Forestier-en-chef/FMT/issues/478).
+
+## Pull request titles
+
+Name every pull request with its change type, the GitHub issue number and a short
+description, in this form:
+
+```text
+<type>(<issue-number>): <short description>
+```
+
+Use the same lowercase types as Conventional Commits: `feat`, `fix`, `docs`,
+`style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` and
+`revert`. Include the issue number in parentheses and write a short, imperative
+description in French, in keeping with the language convention above. Describe the
+change actually made rather than merely copying the issue title.
+
+Examples:
+
+- `feat(467): ajouter la sérialisation du graphe`
+- `fix(469): stabiliser la mesure de couverture`
+- `chore(474): nettoyer la configuration CI`
+- `refactor(433): simplifier l’intégration de HiGHS`
+- `docs(480): documenter le nommage des titres de pull requests`
+
+For a breaking change, put `!` after the type, before the issue number:
+`feat!(467): modifier le format de sérialisation du graphe`.
+
+This convention applies to the pull request title; keep the pull request description
+in French as well. See [issue #480](https://github.com/Bureau-du-Forestier-en-chef/FMT/issues/480).
+
+## Pull request descriptions and agent updates
+
+The first line of every pull request description must be the GitHub closing
+keyword for its issue, with no heading, blank line or other text before it:
+
+```markdown
+Closes #<issue-number>
+```
+
+Then describe the change in French, with a concise summary and the relevant
+verification results or known limitations. Keep the closing keyword on the
+first line even when the description contains headings. A typical description
+has this shape:
+
+```markdown
+Closes #482
+
+## Résumé
+- Décrire les changements réalisés.
+
+## Vérification
+- Indiquer les vérifications effectuées et leurs résultats.
+```
+
+GitHub automatically closes an issue when the pull request is merged into the
+repository's default branch. Keep the `Closes #<issue-number>` line in every
+PR as required, but do not claim that it guarantees automatic closure when
+the PR targets `dev`: confirm that `dev` is configured as the default branch.
+If it is not, the issue must be closed separately after the PR is merged into
+`dev`, or the repository's default-branch configuration must be changed.
+
+Every agent-authored comment in a pull request must contain at most 10 lines.
+Use comments to record concrete actions taken and relevant decisions, not to
+repeat the PR description or publish a sequence of trivial progress updates.
+Group related information into one concise comment. Clearly distinguish:
+
+- **Actions de l’agent :** work actually performed.
+- **Décision de l’agent :** choices made by the agent, with a brief rationale.
+- **Décision humaine :** choices explicitly made by a human.
+
+Never attribute an agent's proposal or decision to a human. Do not label an
+agent choice as a human approval. Keep PR comments in French, like the PR
+description and the rest of the repository's issue and PR discussion.
+
 ## Work that spans several sessions
 
 For a campaign that runs over several sessions, such as a migration, a large rename or a test
