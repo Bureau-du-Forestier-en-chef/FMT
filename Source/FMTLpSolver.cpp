@@ -191,21 +191,7 @@ namespace Models
 				case FMTSolverInterface::MOSEK:
 				{
 					MSKrescodee error = static_cast<MSKrescodee>(_mskOptimizeWithParameters());
-
-					if (error == MSK_RES_TRM_NUMERICAL_PROBLEM) //100025 Numéro pour MSK_RES_TRM_NUMERICAL_PROBLEM
-					{
-						_exhandler->raise(Exception::FMTexc::FMTMSKnumerical_problem,
-							getMskErrorDesc(error), "FMTLpSolver::resolve", __LINE__, __FILE__);
-						MSKrescodee error = static_cast<MSKrescodee>(_mskOptimizeWithDefaultParameters());
-					}
-					if (error > 0)
-					{
-						_exhandler->raise(Exception::FMTexc::FMTmskerror,
-							getMskErrorDesc(error), "FMTLpSolver::resolve", __LINE__, __FILE__);
-						//In case set to warning
-						solverinterface->resolve();
-						erroroccured = true;
-					}
+					erroroccured = _handleMosekError(error, true);
 					_clearCachedData();
 				}
 				break;
@@ -287,43 +273,6 @@ namespace Models
 		}
 	}
 
-	void FMTLpSolver::mipParameters()
-		{
-			try {
-				switch (solvertype)
-				{
-				#ifdef  FMTWITHMOSEK
-				case FMTSolverInterface::MOSEK:
-					{
-						OsiMskSolverInterface* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get());
-						MSKtask_t task = msksolver->getMutableLpPtr();
-						MSK_putintparam(task, MSK_IPAR_MIO_FEASPUMP_LEVEL, 1);
-						MSK_putintparam(task, MSK_IPAR_MIO_HEURISTIC_LEVEL, 100);
-						//MSK_putintparam(task, MSK_IPAR_MIO_MAX_NUM_ROOT_CUT_ROUNDS, 1);
-						MSK_putintparam(task, MSK_IPAR_MIO_CUT_SELECTION_LEVEL, 0);
-						MSK_putintparam(task, MSK_IPAR_MIO_RINS_MAX_NODES, 1000);
-						MSK_putintparam(task, MSK_IPAR_MIO_CUT_CLIQUE, MSK_OFF);
-						MSK_putintparam(task, MSK_IPAR_MIO_CUT_CMIR, MSK_OFF);
-						MSK_putintparam(task, MSK_IPAR_MIO_CUT_GMI, MSK_OFF);
-						MSK_putintparam(task, MSK_IPAR_MIO_CUT_IMPLIED_BOUND, MSK_OFF);
-						MSK_putintparam(task, MSK_IPAR_MIO_CUT_KNAPSACK_COVER, MSK_OFF);
-						MSK_putintparam(task, MSK_IPAR_MIO_ROOT_OPTIMIZER, MSK_OPTIMIZER_INTPNT);
-						MSK_putintparam(task, MSK_IPAR_MIO_NODE_OPTIMIZER, MSK_MIO_NODE_SELECTION_FIRST);
-
-						break;
-					}
-				#endif
-				default:
-					_exhandler->raise(Exception::FMTexc::FMTignore, "Cannot set gap feasible pump level for " + getSolverName(),
-						"FMTLpSolver::mipParameters", __LINE__, __FILE__);
-					break;
-				}
-			}
-			catch (...)
-			{
-				_exhandler->raiseFromCatch("", "FMTLpSolver::setMipGapTolerance", __LINE__, __FILE__);
-			}
-		}
 
 
 	void FMTLpSolver::setOptimizerMaxTime(const double& time)
@@ -383,6 +332,120 @@ namespace Models
 		
 		return error;
 	}
+
+	int FMTLpSolver::_mskOptimizeMIPWithParameters()
+	{
+		OsiMskSolverInterface* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get());
+		if (!msksolver)
+		{
+			return -1;
+		}
+
+		// 1. Capture integer variables before flushing OSI's cache
+		const int NumVars = solverinterface->getNumCols();
+		const double* colSolution = solverinterface->getColSolution();
+		std::vector<double> warmStart(NumVars, 0.0);
+		std::vector<MSKstakeye> skx(NumVars, MSK_SK_UNK);
+		for (int col = 0; col < NumVars; ++col)
+		{
+			if (solverinterface->isInteger(col))
+			{
+				warmStart[col] = colSolution[col];
+				skx[col] = MSK_SK_BAS;
+			}
+		}
+
+		// 2. Flush OSI's cached data and retrieve the raw MOSEK task pointer
+		msksolver->freeCachedData();
+		MSKtask_t task = msksolver->getMutableLpPtr();
+
+		// 3. Configure MOSEK for Model II + URM primal improvement over warm start
+		MSK_putintparam(task, MSK_IPAR_MIO_MODE, MSK_MIO_MODE_IGNORED);
+		MSK_putintparam(task, MSK_IPAR_OPTIMIZER, MSK_OPTIMIZER_MIXED_INT);
+		MSK_putintparam(task, MSK_IPAR_MIO_CONSTRUCT_SOL, MSK_ON);
+		MSK_putdouparam(task, MSK_DPAR_MIO_TOL_FEAS, 1e-4);
+		MSK_putdouparam(task, MSK_DPAR_MIO_TOL_REL_GAP, 1e-4);
+
+		// Strengthen URM adjacency & schedule cliques in presolve
+		MSK_putintparam(task, MSK_IPAR_MIO_PROBING_LEVEL, 2);
+
+		// Surgical cuts: Clique + Knapsack Cover + Implied Bound (for Big-M gating)
+		MSK_putintparam(task, MSK_IPAR_MIO_CUT_SELECTION_LEVEL, 0);
+		MSK_putintparam(task, MSK_IPAR_MIO_CUT_CLIQUE, MSK_ON);
+		MSK_putintparam(task, MSK_IPAR_MIO_CUT_KNAPSACK_COVER, MSK_ON);
+		MSK_putintparam(task, MSK_IPAR_MIO_CUT_IMPLIED_BOUND, MSK_ON);
+		MSK_putintparam(task, MSK_IPAR_MIO_MAX_NUM_ROOT_CUT_ROUNDS, 1);
+
+		// Aggressive primal & neighborhood search around the warm start
+		MSK_putintparam(task, MSK_IPAR_MIO_HEURISTIC_LEVEL, 1);
+		MSK_putintparam(task, MSK_IPAR_MIO_FEASPUMP_LEVEL, 0);
+		MSK_putintparam(task, MSK_IPAR_MIO_RINS_MAX_NODES, 25);
+
+		// Pseudocost node selection & free branching direction
+		MSK_putintparam(task, MSK_IPAR_MIO_BRANCH_DIR, MSK_BRANCH_DIR_FREE);
+		MSK_putintparam(task, MSK_IPAR_MIO_NODE_SELECTION, MSK_MIO_NODE_SELECTION_PSEUDO);
+		MSK_putintparam(task, MSK_IPAR_MIO_ROOT_OPTIMIZER, MSK_OPTIMIZER_INTPNT);
+		MSK_putintparam(task, MSK_IPAR_MIO_NODE_OPTIMIZER, MSK_OPTIMIZER_DUAL_SIMPLEX);
+
+		// 4. Load the partial integer warm start into MSK_SOL_ITG
+		MSK_deletesolution(task, MSK_SOL_ITG);
+		MSKrescodee resSkx = MSK_putskxslice(task, MSK_SOL_ITG, 0, NumVars, skx.data());
+		MSKrescodee resXx = MSK_putxxslice(task, MSK_SOL_ITG, 0, NumVars, warmStart.data());
+
+		if (resSkx != MSK_RES_OK || resXx != MSK_RES_OK)
+		{
+			char sym[MSK_MAX_STR_LEN], desc[MSK_MAX_STR_LEN];
+			MSK_getcodedesc(resSkx != MSK_RES_OK ? resSkx : resXx, sym, desc);
+			*_logger << "WarmStart slice FAILED: " << sym << " -> " << desc << "\n";
+		}
+
+		// 5. Optimize directly via MOSEK C API
+		MSKrescodee error = MSK_optimize(task);
+
+		// 6. Log whether MOSEK accepted and reconstructed the warm start
+		MSKint32t construct_status = -1;
+		MSK_getintinf(task, MSK_IINF_MIO_CONSTRUCT_SOLUTION, &construct_status);
+		*_logger << "MIO_CONSTRUCT_SOLUTION status: " << construct_status << "\n";
+
+		// 7. Sync the best integer solution back into OSI
+		MSKbooleant hasItgSol = 0;
+		MSK_solutiondef(task, MSK_SOL_ITG, &hasItgSol);
+		if (hasItgSol)
+		{
+			std::vector<double> bestSol(NumVars, 0.0);
+			MSK_getxxslice(task, MSK_SOL_ITG, 0, NumVars, bestSol.data());
+			solverinterface->setColSolution(bestSol.data());
+		}
+
+		return error;
+	}
+
+
+
+
+	bool FMTLpSolver::_handleMosekError(int p_error, bool p_retry)
+	{
+		bool gotFatal = false;
+		if (p_error == MSK_RES_TRM_NUMERICAL_PROBLEM) //100025 Numéro pour MSK_RES_TRM_NUMERICAL_PROBLEM
+		{
+			_exhandler->raise(Exception::FMTexc::FMTMSKnumerical_problem,
+				getMskErrorDesc(p_error), "FMTLpSolver::initialSolve", __LINE__, __FILE__);
+			if (p_retry)
+			{
+				p_error = static_cast<MSKrescodee>(_mskOptimizeWithDefaultParameters());
+			}
+			
+		}
+
+		if (p_error > 0)
+		{
+			gotFatal = true;
+			_exhandler->raise(Exception::FMTexc::FMTmskerror,
+				getMskErrorDesc(p_error), "FMTLpSolver::_handleMosekError", __LINE__, __FILE__);
+		}
+		return gotFatal;
+	}
+
 #endif
 
 	void FMTLpSolver::_setClpOptions()
@@ -481,19 +544,7 @@ namespace Models
 				case FMTSolverInterface::MOSEK:
 				{
 					MSKrescodee error = static_cast<MSKrescodee>(_mskOptimizeWithParameters());
-
-					if (error == MSK_RES_TRM_NUMERICAL_PROBLEM) //100025 Numéro pour MSK_RES_TRM_NUMERICAL_PROBLEM
-					{
-						_exhandler->raise(Exception::FMTexc::FMTMSKnumerical_problem,
-							getMskErrorDesc(error), "FMTLpSolver::initialSolve", __LINE__, __FILE__);
-						error = static_cast<MSKrescodee>(_mskOptimizeWithDefaultParameters());
-					}
-
-					if (error > 0)
-					{
-						_exhandler->raise(Exception::FMTexc::FMTmskerror,
-							getMskErrorDesc(error),"FMTLpSolver::initialSolve", __LINE__, __FILE__);
-					}
+					erroroccured = _handleMosekError(error, true);
 				}
 				break;
 				#endif
@@ -1165,14 +1216,28 @@ namespace Models
 
 	void FMTLpSolver::branchAndBound()
 		{
-		try{
 		matrixcache.synchronize(solverinterface);
-		solverinterface->branchAndBound();
-		}
-		catch (...)
-		{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::branchAndBound", __LINE__, __FILE__);
-		}
+		switch (solvertype)
+			{
+			#ifdef  FMTWITHMOSEK
+					case FMTSolverInterface::MOSEK:
+					{
+						
+						int error = _mskOptimizeMIPWithParameters();
+						bool gotError = _handleMosekError(error, false);
+						if (gotError && !gotLicense())
+						{
+							_exhandler->raise(Exception::FMTexc::FMTmissinglicense,
+								" Missing solver " + getSolverName() + " License ",
+								"FMTLpSolver::branchAndBound", __LINE__, __FILE__);
+						}
+						break;
+					}
+			#endif
+			default:
+				solverinterface->branchAndBound();
+				break;
+			}
 		}
 
 	void FMTLpSolver::synchronize()
@@ -1181,7 +1246,8 @@ namespace Models
 			matrixcache.synchronize(solverinterface);
 		}catch (...)
 			{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::synchronize", __LINE__, __FILE__);
+			_exhandler->raiseFromCatch("", 
+				"FMTLpSolver::synchronize", __LINE__, __FILE__);
 			}
 		}
 
