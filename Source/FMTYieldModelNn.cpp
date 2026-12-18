@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -98,9 +98,14 @@ namespace Core {
 	void FMTYieldModelNn::_buildOrtSession()
 		{
 		#ifdef FMTWITHONNXR
-			std::wstring wideModelName = std::wstring(m_modelName.begin(), m_modelName.end());
-			m_sessionPtr = std::unique_ptr<Ort::Session>(
-				new Ort::Session(*m_envPtr.get(), wideModelName.c_str(), Ort::SessionOptions{}));
+			#ifdef _WIN32
+			std::wstring wideModelName(m_modelName.begin(), m_modelName.end());
+			const ORTCHAR_T* modelPath = wideModelName.c_str();
+			#else
+			const ORTCHAR_T* modelPath = m_modelName.c_str();
+			#endif
+			m_sessionPtr = std::make_unique<Ort::Session>(
+				*m_envPtr, modelPath, Ort::SessionOptions{});
 		#endif
 		}
 
@@ -254,78 +259,84 @@ namespace Core {
 			}
 			else if (fullgraph != nullptr)//Im a full graph
 			{
-				const Graph::FMTGraph<Graph::FMTVertexProperties, Graph::FMTEdgeProperties>::FMTvertex_descriptor* vertex = fullgraph->getVertexFromVertexInfo(graphinfo);
-				const std::vector<Graph::FMTPredictor>predictors = fullgraph->getPredictors(*vertex, *modelptr, m_modelYields, 3);
-				if (predictors.empty())
-					{
-					_exhandler->raise(Exception::FMTexc::FMTrangeerror, "Empty predictors",
-						"FMTYieldModel::predict", __LINE__, __FILE__);
-					}
-				//Dans un fullgraph il existe plusieurs predicteurs pour chaque noeud predictors.size() >= 1 <= a beaucoup
-				//On peut faire du blackmagic pour aller chercher la solution existante de chaque predictor...
-				const Models::FMTSrModel* srmodelptr = dynamic_cast<const Models::FMTSrModel*>(modelptr); //cast to a srmodel
-				const Models::FMTLpSolver* solverptr = srmodelptr->getConstSolverPtr(); //getsolver
-				bool withoutsolution = false;
-				if ((fullgraph->getBuildType() == Graph::FMTgraphbuild::fullbuild) &&
-					(!solverptr->isProvenOptimal()))
-				{
-					//Si le lpsolver n'est pas optimal faudrait trouver une autre solution...
-					//C'est le cas qu'on veut optimiser du carbone
-					//Peut-etre faire un "solution" avec des 1 partout pour representer chaque edge de façon equivalente?
-					withoutsolution = true;
-					//Pour l'instant on va mettre un message d'erreur
-					//_exhandler->raise(Exception::FMTexc::FMTfunctionfailed, "Cannot use " + mdlName + " without solution",
-					//	"FMTYieldModel::predict", __LINE__, __FILE__, Core::FMTsection::Yield);
-				}
-				const double* solution = solverptr->getColSolution();
-				const std::vector<int>invariables = fullgraph->getInVariables(*vertex);
-				const std::vector<double>inproportions = fullgraph->getInProportions(*vertex);
-				double totalarea = 0;
-				if (!withoutsolution)
-				{
-					totalarea = fullgraph->inArea(*vertex, solution);
-					/*for (size_t inedgeid = 0; inedgeid < invariables.size(); ++inedgeid)
-					{
-						totalarea += *(solution + invariables.at(inedgeid));
-					}*/
-				}else {
-					if (invariables.size()>1)//Avertissement sur les valeurs de prédite car on applique un weight équivalent
-					{
-						_exhandler->raise(Exception::FMTexc::FMTyieldmodelprediction,"using "+ mdlName+
-							" Multiple in edges for "+ std::string(request.getDevelopment()) ,
-								"FMTYieldModel::predict", __LINE__, __FILE__, Core::FMTsection::Yield);
-					}
-					totalarea = static_cast<double>(invariables.size()); // we consider a solution of 1 everywhere
-					}
-				
-				if (totalarea > 0)
-				{
-					for (size_t inedgeid = 0; inedgeid < invariables.size(); ++inedgeid)
-					{
-						const Graph::FMTPredictor& predictor = predictors.at(inedgeid);
-						std::vector<double> inputsDbl = getInputValues(predictor);
-						std::vector<float> inputs(inputsDbl.begin(), inputsDbl.end());
-						removeNans(inputs);
-						std::vector<int64_t> inputShape = m_sessionPtr->GetInputTypeInfo(0).GetTensorTypeAndShapeInfo().GetShape();
-						std::vector<float> stdInput = _standardize(inputs, _getStandardParamMeans(), _getStandardParamVars());
-						const Ort::Value input_tensor = Ort::Value::CreateTensor<float>(memoryInfo, stdInput.data(), stdInput.size(), inputShape.data(), inputShape.size());
-						std::vector<Ort::Value> output_tensors = m_sessionPtr->Run(Ort::RunOptions{ nullptr }, inputNames.data(), &input_tensor, inputNames.size(), outputNames.data(), outputNames.size());
-						std::vector<int64_t> outputShape = output_tensors[0].GetTensorTypeAndShapeInfo().GetShape();
-						const float* outputValues = output_tensors[0].GetTensorMutableData<float>();
-						std::vector<float> result_flt(outputValues, outputValues + ((int)outputShape.data()[1]));
-						std::vector<double>edgeresults = std::vector<double>(result_flt.begin(), result_flt.end());
-						double edgevalue = (1 / totalarea);
-						if (!withoutsolution)
-							{
-							edgevalue = ((* (solution + invariables.at(inedgeid)) * (inproportions.at(inedgeid)/100)) / totalarea);
-							}
-						for (size_t yldid = 0; yldid < edgeresults.size(); ++yldid)
+				#ifdef FMTWITHOSI
+					const Graph::FMTGraph<Graph::FMTVertexProperties, Graph::FMTEdgeProperties>::FMTvertex_descriptor* vertex = fullgraph->getVertexFromVertexInfo(graphinfo);
+					const std::vector<Graph::FMTPredictor>predictors = fullgraph->getPredictors(*vertex, *modelptr, m_modelYields, 3);
+					if (predictors.empty())
 						{
-							result[yldid] += (edgeresults.at(yldid) * edgevalue);
-							
+						_exhandler->raise(Exception::FMTexc::FMTrangeerror, "Empty predictors",
+							"FMTYieldModel::predict", __LINE__, __FILE__);
+						}
+					//Dans un fullgraph il existe plusieurs predicteurs pour chaque noeud predictors.size() >= 1 <= a beaucoup
+					//On peut faire du blackmagic pour aller chercher la solution existante de chaque predictor...
+					const Models::FMTSrModel* srmodelptr = dynamic_cast<const Models::FMTSrModel*>(modelptr); //cast to a srmodel
+					const Models::FMTLpSolver* solverptr = srmodelptr->getConstSolverPtr(); //getsolver
+					bool withoutsolution = false;
+					if ((fullgraph->getBuildType() == Graph::FMTgraphbuild::fullbuild) &&
+						(!solverptr->isProvenOptimal()))
+					{
+						//Si le lpsolver n'est pas optimal faudrait trouver une autre solution...
+						//C'est le cas qu'on veut optimiser du carbone
+						//Peut-etre faire un "solution" avec des 1 partout pour representer chaque edge de faÃ§on equivalente?
+						withoutsolution = true;
+						//Pour l'instant on va mettre un message d'erreur
+						//_exhandler->raise(Exception::FMTexc::FMTfunctionfailed, "Cannot use " + mdlName + " without solution",
+						//	"FMTYieldModel::predict", __LINE__, __FILE__, Core::FMTsection::Yield);
+					}
+					const double* solution = solverptr->getColSolution();
+					const std::vector<int>invariables = fullgraph->getInVariables(*vertex);
+					const std::vector<double>inproportions = fullgraph->getInProportions(*vertex);
+					double totalarea = 0;
+					if (!withoutsolution)
+					{
+						totalarea = fullgraph->inArea(*vertex, solution);
+						/*for (size_t inedgeid = 0; inedgeid < invariables.size(); ++inedgeid)
+						{
+							totalarea += *(solution + invariables.at(inedgeid));
+						}*/
+					}else {
+						if (invariables.size()>1)//Avertissement sur les valeurs de prÃ©dite car on applique un weight Ã©quivalent
+						{
+							_exhandler->raise(Exception::FMTexc::FMTyieldmodelprediction,"using "+ mdlName+
+								" Multiple in edges for "+ std::string(request.getDevelopment()) ,
+									"FMTYieldModel::predict", __LINE__, __FILE__, Core::FMTsection::Yield);
+						}
+						totalarea = static_cast<double>(invariables.size()); // we consider a solution of 1 everywhere
+						}
+					
+					if (totalarea > 0)
+					{
+						for (size_t inedgeid = 0; inedgeid < invariables.size(); ++inedgeid)
+						{
+							const Graph::FMTPredictor& predictor = predictors.at(inedgeid);
+							std::vector<double> inputsDbl = getInputValues(predictor);
+							std::vector<float> inputs(inputsDbl.begin(), inputsDbl.end());
+							removeNans(inputs);
+							std::vector<int64_t> inputShape = m_sessionPtr->GetInputTypeInfo(0).GetTensorTypeAndShapeInfo().GetShape();
+							std::vector<float> stdInput = _standardize(inputs, _getStandardParamMeans(), _getStandardParamVars());
+							const Ort::Value input_tensor = Ort::Value::CreateTensor<float>(memoryInfo, stdInput.data(), stdInput.size(), inputShape.data(), inputShape.size());
+							std::vector<Ort::Value> output_tensors = m_sessionPtr->Run(Ort::RunOptions{ nullptr }, inputNames.data(), &input_tensor, inputNames.size(), outputNames.data(), outputNames.size());
+							std::vector<int64_t> outputShape = output_tensors[0].GetTensorTypeAndShapeInfo().GetShape();
+							const float* outputValues = output_tensors[0].GetTensorMutableData<float>();
+							std::vector<float> result_flt(outputValues, outputValues + ((int)outputShape.data()[1]));
+							std::vector<double>edgeresults = std::vector<double>(result_flt.begin(), result_flt.end());
+							double edgevalue = (1 / totalarea);
+							if (!withoutsolution)
+								{
+								edgevalue = ((* (solution + invariables.at(inedgeid)) * (inproportions.at(inedgeid)/100)) / totalarea);
+								}
+							for (size_t yldid = 0; yldid < edgeresults.size(); ++yldid)
+							{
+								result[yldid] += (edgeresults.at(yldid) * edgevalue);
+								
+							}
 						}
 					}
-				}
+				#else
+				_exhandler->raise(Exception::FMTexc::FMTfunctionfailed,
+					"Full-graph neural-network yield prediction requires OSI support",
+					"FMTYieldModel::predict", __LINE__, __FILE__, Core::FMTsection::Yield);
+				#endif
 			}
 			else {//Im nothing
 				_exhandler->raise(Exception::FMTexc::FMTfunctionfailed, "Cannot use " + mdlName + " yield model without graph info",
