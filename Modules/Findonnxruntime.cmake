@@ -335,7 +335,6 @@ if(WIN32)
 endif()
 
 find_package_handle_standard_args(onnxruntime
-    DEFAULT_MSG
     REQUIRED_VARS ${_onnxruntime_required_vars}
 )
 
