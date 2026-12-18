@@ -221,6 +221,9 @@ list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}/Modules")
 if (DEFINED ONNXR_DIR)
 	find_package(onnxruntime)
 	if (onnxruntime_FOUND)
+		# The integration-test CMakeLists checks this variable to register the ONNX tests.
+		# Keep it distinct from the compiler definition applied to the library targets.
+		set(FMTWITHONNXR TRUE)
 		message("Found Onnxruntime")
 		target_lib("${onnxruntime_LIBRARIES}")
 		target_include("${onnxruntime_INCLUDE_DIRS}")
