@@ -483,10 +483,30 @@ namespace Heuristics
 		return m_hasPrimalObjective && getRelativeGapPercent() <= GAP_TOLERANCE_PERCENT;
 	}
 
+<<<<<<< ours
+=======
+	std::vector<int> FMTLagrangianHeuristic::_getIntegerColumns() const
+	{
+		std::vector<int> integerColumns;
+		for (int column = 0; column < getNumCols(); ++column)
+		{
+			if (isInteger(column))
+			{
+				integerColumns.push_back(column);
+			}
+		}
+		return integerColumns;
+	}
+
+>>>>>>> theirs
 	void FMTLagrangianHeuristic::_logResult() const
 	{
 		(*_logger) << "Lagrangian dual bound: " + std::to_string(getBestDualBound()) +
 			" after " + std::to_string(m_iterations) + " iterations." << "\n";
 	}
 }
+<<<<<<< ours
+=======
+BOOST_CLASS_EXPORT_IMPLEMENT(Heuristics::FMTLagrangianHeuristic)
+>>>>>>> theirs
 #endif

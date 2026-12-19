@@ -14,6 +14,15 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTLagrangianPartition.h"
 #include "FMTLpHeuristic.h"
 
+<<<<<<< ours
+=======
+#include <boost/serialization/base_object.hpp>
+#include <boost/serialization/export.hpp>
+#include <boost/serialization/nvp.hpp>
+#include <boost/serialization/serialization.hpp>
+#include <boost/serialization/vector.hpp>
+
+>>>>>>> theirs
 #include <cstddef>
 #include <vector>
 
@@ -228,7 +237,80 @@ namespace Heuristics
 		double _getTargetValue() const;
 		bool _isGapClosed() const;
 		void _logResult() const;
+<<<<<<< ours
 	};
 }
+=======
+		std::vector<int> _getIntegerColumns() const;
+
+		// DocString: FMTLagrangianHeuristic::save
+		/**
+		@brief Save function used for serialization to do multiprocessing across multiple cpus (pickle in Python).
+		@details The parameters, the given primal objective and the results are saved. The partition and the multipliers are not:
+		every computeDualBound builds them again. The objective sense (defect 31, #414) and the integer columns are saved too, because
+		the pickle of FMTLpSolver does not restore them.
+		@tparam Archive the archive type.
+		@param[in,out] ar the archive to save to.
+		@param[in] version the serialization version.
+		*/
+		friend class boost::serialization::access;
+		template<class Archive>
+		void save(Archive& ar, const unsigned int /*version*/) const
+		{
+			ar & boost::serialization::make_nvp("lpheuristic", boost::serialization::base_object<FMTLpHeuristic>(*this));
+			const double objectiveSense = getObjSense();
+			ar & boost::serialization::make_nvp("objectivesense", objectiveSense);
+			const std::vector<int> integerColumns = _getIntegerColumns();
+			ar & boost::serialization::make_nvp("integercolumns", integerColumns);
+			ar & boost::serialization::make_nvp("maxiterations", m_maxIterations);
+			ar & boost::serialization::make_nvp("iterations", m_iterations);
+			ar & boost::serialization::make_nvp("recoveryperiod", m_recoveryPeriod);
+			ar & boost::serialization::make_nvp("concurrent", m_concurrent);
+			ar & boost::serialization::make_nvp("hasdualbound", m_hasDualBound);
+			ar & boost::serialization::make_nvp("bestlowerbound", m_bestLowerBound);
+			ar & boost::serialization::make_nvp("hasgivenprimalobjective", m_hasGivenPrimalObjective);
+			ar & boost::serialization::make_nvp("givenprimalobjective", m_givenPrimalObjective);
+			ar & boost::serialization::make_nvp("hasprimalobjective", m_hasPrimalObjective);
+			ar & boost::serialization::make_nvp("primalobjective", m_primalObjective);
+			ar & boost::serialization::make_nvp("bestsolution", m_bestSolution);
+		}
+
+		// DocString: FMTLagrangianHeuristic::load
+		/**
+		@brief Load function used for serialization to do multiprocessing across multiple cpus (pickle in Python).
+		@tparam Archive the archive type.
+		@param[in,out] ar the archive to load from.
+		@param[in] version the serialization version.
+		*/
+		template<class Archive>
+		void load(Archive& ar, const unsigned int /*version*/)
+		{
+			ar & boost::serialization::make_nvp("lpheuristic", boost::serialization::base_object<FMTLpHeuristic>(*this));
+			double objectiveSense = 1.0;
+			ar & boost::serialization::make_nvp("objectivesense", objectiveSense);
+			setObjSense(objectiveSense);
+			std::vector<int> integerColumns;
+			ar & boost::serialization::make_nvp("integercolumns", integerColumns);
+			if (!integerColumns.empty())
+			{
+				setInteger(integerColumns.data(), static_cast<int>(integerColumns.size()));
+			}
+			ar & boost::serialization::make_nvp("maxiterations", m_maxIterations);
+			ar & boost::serialization::make_nvp("iterations", m_iterations);
+			ar & boost::serialization::make_nvp("recoveryperiod", m_recoveryPeriod);
+			ar & boost::serialization::make_nvp("concurrent", m_concurrent);
+			ar & boost::serialization::make_nvp("hasdualbound", m_hasDualBound);
+			ar & boost::serialization::make_nvp("bestlowerbound", m_bestLowerBound);
+			ar & boost::serialization::make_nvp("hasgivenprimalobjective", m_hasGivenPrimalObjective);
+			ar & boost::serialization::make_nvp("givenprimalobjective", m_givenPrimalObjective);
+			ar & boost::serialization::make_nvp("hasprimalobjective", m_hasPrimalObjective);
+			ar & boost::serialization::make_nvp("primalobjective", m_primalObjective);
+			ar & boost::serialization::make_nvp("bestsolution", m_bestSolution);
+		}
+		BOOST_SERIALIZATION_SPLIT_MEMBER()
+	};
+}
+BOOST_CLASS_EXPORT_KEY(Heuristics::FMTLagrangianHeuristic)
+>>>>>>> theirs
 #endif
 #endif

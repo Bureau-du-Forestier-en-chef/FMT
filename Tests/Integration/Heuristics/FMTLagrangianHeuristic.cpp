@@ -6,6 +6,10 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
 #ifdef FMTWITHOSI
+<<<<<<< ours
+=======
+    #include "CoupledProblem.h"
+>>>>>>> theirs
     #include "FMTLagrangianHeuristic.h"
     #include "FMTLpSolver.h"
     #include "FMTsolverinterface.h"
@@ -14,6 +18,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include <gtest/gtest.h>
 
 #include <cmath>
+<<<<<<< ours
 #include <limits>
 #include <vector>
 
@@ -28,10 +33,18 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 // objective is the opposite of the one above.
 // The primal recovery fixes the sites that the integer subproblem opens and solves the flows that remain. With a minimum total flow
 // of 1 the first attempts, which open no site, are infeasible.
+=======
+#include <vector>
+
+// Heuristics::FMTLagrangianHeuristic with the real solver of the build: the dual bound, the primal recovery and the concurrent solve of a
+// Lagrangian relaxation of the big-M rows, on the problem of CoupledProblem.h, whose optimum is 33 and whose linear relaxation gives 35.
+// The dual bound of the minimization of the opposite objective is the opposite of the one of the maximization.
+>>>>>>> theirs
 
 #ifdef FMTWITHOSI
 namespace
 {
+<<<<<<< ours
     const double TOLERANCE = 1e-6;
     const double NO_UPPER_BOUND = (std::numeric_limits<double>::max)();
     const double NO_LOWER_BOUND = -(std::numeric_limits<double>::max)();
@@ -158,6 +171,20 @@ namespace
         }
         return feasible;
     }
+=======
+    const double TOLERANCE = Testing::COUPLED_TOLERANCE;
+    const double OPTIMUM = Testing::COUPLED_OPTIMUM;
+    const double WEAKEST_USEFUL_BOUND = 38.0;
+    const unsigned int ITERATIONS = 60;
+
+    using Testing::addCapacityAndAdjacencyRows;
+    using Testing::addColumns;
+    using Testing::addRowWithTwoColumns;
+    using Testing::canBranchAndBound;
+    using Testing::getCoupledProblem;
+    using Testing::getEmptySolver;
+    using Testing::isCoupledSolutionFeasible;
+>>>>>>> theirs
 }
 
 TEST(FMTLagrangianHeuristic, GivenAMaximizationWhenComputeDualBoundThenTheBoundIsNotBelowTheOptimum)
@@ -222,7 +249,11 @@ TEST(FMTLagrangianHeuristic, GivenAMaximizationWhenComputeDualBoundThenRecoversT
 
     // Assert: the solution opens the sites 0 and 2, and the primal objective never exceeds the dual bound of a maximization.
     ASSERT_TRUE(heuristic.hasPrimalSolution());
+<<<<<<< ours
     EXPECT_TRUE(isFeasible(heuristic.getBestSolution()));
+=======
+    EXPECT_TRUE(isCoupledSolutionFeasible(heuristic.getBestSolution()));
+>>>>>>> theirs
     EXPECT_NEAR(heuristic.getPrimalObjective(), OPTIMUM, TOLERANCE);
     EXPECT_LE(heuristic.getPrimalObjective(), heuristic.getBestDualBound() + TOLERANCE);
 }
@@ -239,7 +270,11 @@ TEST(FMTLagrangianHeuristic, GivenAMinimizationWhenComputeDualBoundThenRecoversT
 
     // Assert: the primal objective of a minimization never falls below its dual bound.
     ASSERT_TRUE(heuristic.hasPrimalSolution());
+<<<<<<< ours
     EXPECT_TRUE(isFeasible(heuristic.getBestSolution()));
+=======
+    EXPECT_TRUE(isCoupledSolutionFeasible(heuristic.getBestSolution()));
+>>>>>>> theirs
     EXPECT_NEAR(heuristic.getPrimalObjective(), -OPTIMUM, TOLERANCE);
     EXPECT_GE(heuristic.getPrimalObjective(), heuristic.getBestDualBound() - TOLERANCE);
 }
@@ -256,7 +291,11 @@ TEST(FMTLagrangianHeuristic, GivenAnInfeasibleFirstRecoveryWhenComputeDualBoundT
 
     // Assert
     ASSERT_TRUE(heuristic.hasPrimalSolution());
+<<<<<<< ours
     EXPECT_TRUE(isFeasible(heuristic.getBestSolution()));
+=======
+    EXPECT_TRUE(isCoupledSolutionFeasible(heuristic.getBestSolution()));
+>>>>>>> theirs
     EXPECT_NEAR(heuristic.getPrimalObjective(), OPTIMUM, TOLERANCE);
 }
 
