@@ -119,13 +119,24 @@ jobs:
             pkg-config \
             zlib1g-dev
 
+      - name: Prepare ONNX Runtime archive cache
+        run: mkdir -p .cache/onnxruntime
+
+      - name: Restore ONNX Runtime archive
+        uses: actions/cache@v4
+        with:
+          path: .cache/onnxruntime
+          key: onnxruntime-linux-x64-1.32.0-b7fa2a77d6781ebc9aca9efd90fd8efe7729fbefd3f484a9ba9a09f22ac4cc38
+
       - name: Install prebuilt ONNX Runtime
         run: |
-          archive="${{ runner.temp }}/onnxruntime-linux-x64-1.32.0.tgz"
+          archive=".cache/onnxruntime/onnxruntime-linux-x64-1.32.0.tgz"
           install_dir="${{ runner.temp }}/onnxruntime"
-          curl --fail --location --retry 3 \
-            "https://github.com/colmap/colmap/releases/download/deps-onnxruntime-v1.32.0/onnxruntime-linux-x64-1.32.0.tgz" \
-            --output "$archive"
+          if [ ! -f "$archive" ]; then
+            curl --fail --location --retry 3 \
+              "https://github.com/colmap/colmap/releases/download/deps-onnxruntime-v1.32.0/onnxruntime-linux-x64-1.32.0.tgz" \
+              --output "$archive"
+          fi
           echo "b7fa2a77d6781ebc9aca9efd90fd8efe7729fbefd3f484a9ba9a09f22ac4cc38  $archive" | sha256sum --check
           mkdir -p "$install_dir"
           tar --extract --gzip --file "$archive" --strip-components=1 --directory "$install_dir"
