@@ -435,6 +435,13 @@ class FMTEXPORT FMTLpSolver: public Core::FMTObject
 		@param[in] len the number of indices.
 		*/
 		void setInteger(const int* indices,int len);
+		// DocString: FMTLpSolver::isInteger
+		/**
+		@brief Synchronize the matrix and tell if a given column is an integer variable.
+		@param[in] p_colIndex the column index.
+		@return true if the column is an integer variable else false.
+		*/
+		bool isInteger(const int& p_colIndex) const;
 		// DocString: FMTLpSolver::updateMatrixNaming
 		/**
 		@brief Update the constraints and variables names.

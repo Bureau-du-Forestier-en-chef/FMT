@@ -995,6 +995,18 @@ namespace Models
 		return solverinterface->isProvenOptimal();
 		}
 
+	bool FMTLpSolver::isInteger(const int& p_colIndex) const
+		{
+		try {
+			matrixcache.synchronize(solverinterface);
+			return solverinterface->isInteger(p_colIndex);
+		}catch (...)
+			{
+			_exhandler->raiseFromCatch("at column index " + std::to_string(p_colIndex), "FMTLpSolver::isInteger", __LINE__, __FILE__);
+			}
+		return false;
+		}
+
 	void FMTLpSolver::setInteger(const int* indices, int len)
 		{
 		try {
