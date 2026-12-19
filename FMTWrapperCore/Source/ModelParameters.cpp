@@ -199,23 +199,23 @@ namespace FMTWrapper::Backend
     {
         switch (p_parameter)
         {
-        case IntegerModelParameter::Length: return "LENGTH";
-        case IntegerModelParameter::Seed: return "SEED";
-        case IntegerModelParameter::NumberOfIterations: return "NUMBER_OF_ITERATIONS";
-        case IntegerModelParameter::PresolveIterations: return "PRESOLVE_ITERATIONS";
-        case IntegerModelParameter::NumberOfThreads: return "NUMBER_OF_THREADS";
-        case IntegerModelParameter::MatrixType: return "MATRIX_TYPE";
-        case IntegerModelParameter::Update: return "UPDATE";
-        case IntegerModelParameter::MaxMoves: return "MAX_MOVES";
-        case IntegerModelParameter::MaxAcceptedCycleMoves: return "MAX_ACCEPTED_CYCLE_MOVES";
-        case IntegerModelParameter::MaxCycleMoves: return "MAX_CYCLE_MOVES";
-        case IntegerModelParameter::WarmUpIterations: return "WARM_UP_ITERATIONS";
-        case IntegerModelParameter::MinimalAcceptedMoves: return "MINIMAL_ACCEPTED_MOVES";
-        case IntegerModelParameter::UpdatePeriodFactor: return "UPDATE_PERIOD_FACTOR";
-        case IntegerModelParameter::SolutionMergeIterations: return "SOLUTION_MERGE_ITERATIONS";
-        case IntegerModelParameter::MaxNonAcceptedMovesForTabou: return "MAX_NON_ACCEPTED_MOVES_FOR_TABOU";
-        case IntegerModelParameter::TabouFlush: return "TABOU_FLUSH";
-        case IntegerModelParameter::MoveSizeFactor: return "MOVE_SIZE_FACTOR";
+        case IntegerModelParameter::Length: return "Length";
+        case IntegerModelParameter::Seed: return "Seed";
+        case IntegerModelParameter::NumberOfIterations: return "Number of iterations";
+        case IntegerModelParameter::PresolveIterations: return "Presolve iterations";
+        case IntegerModelParameter::NumberOfThreads: return "Number of threads";
+        case IntegerModelParameter::MatrixType: return "Matrix type";
+        case IntegerModelParameter::Update: return "Update period";
+        case IntegerModelParameter::MaxMoves: return "Maximum moves";
+        case IntegerModelParameter::MaxAcceptedCycleMoves: return "Maximum accepted cycle moves";
+        case IntegerModelParameter::MaxCycleMoves: return "Maximum cycle moves";
+        case IntegerModelParameter::WarmUpIterations: return "Warm-up iterations";
+        case IntegerModelParameter::MinimalAcceptedMoves: return "Minimum accepted moves";
+        case IntegerModelParameter::UpdatePeriodFactor: return "Update period factor";
+        case IntegerModelParameter::SolutionMergeIterations: return "Solution merge iterations";
+        case IntegerModelParameter::MaxNonAcceptedMovesForTabou: return "Maximum non-accepted tabu moves";
+        case IntegerModelParameter::TabouFlush: return "Tabu flush interval";
+        case IntegerModelParameter::MoveSizeFactor: return "Move size factor";
         default: throw std::invalid_argument("Unknown model parameter.");
         }
     }
@@ -230,7 +230,7 @@ namespace FMTWrapper::Backend
         case IntegerModelParameter::PresolveIterations: return p_french ? "Nombre d’itérations utilisées lors du prétraitement du modèle." : "Number of iterations used during model presolve.";
         case IntegerModelParameter::NumberOfThreads: return p_french ? "Nombre de fils d’exécution utilisés par le solveur d’optimisation." : "Number of threads used by the optimization solver.";
         case IntegerModelParameter::MatrixType: return p_french ? "Type de matrice du modèle forestier (I, II ou III)." : "Forest model matrix type (I, II or III).";
-        case IntegerModelParameter::Update: return p_french ? "Première période exclue de l’horizon de mise à jour de l’optimisation." : "First period excluded from the optimization update horizon.";
+        case IntegerModelParameter::Update: return p_french ? "Première période exclue de l’horizon de mise à jour de l’optimisation." : "Period at which model updating stops; that period remains in the optimization horizon.";
         case IntegerModelParameter::MaxMoves: return p_french ? "Nombre maximal de mouvements permis par le recuit simulé." : "Maximum number of moves allowed by simulated annealing.";
         case IntegerModelParameter::MaxAcceptedCycleMoves: return p_french ? "Nombre maximal de mouvements acceptés par cycle." : "Maximum number of accepted moves per cycle.";
         case IntegerModelParameter::MaxCycleMoves: return p_french ? "Nombre maximal de mouvements permis par cycle." : "Maximum number of moves allowed per cycle.";
@@ -249,10 +249,10 @@ namespace FMTWrapper::Backend
     {
         switch (p_parameter)
         {
-        case RealModelParameter::Tolerance: return "TOLERANCE";
-        case RealModelParameter::GoalingScheduleWeight: return "GOALING_SCHEDULE_WEIGHT";
-        case RealModelParameter::InitialAcceptanceProbability: return "INITIAL_ACCEPTANCE_PROBABILITY";
-        case RealModelParameter::AnnealingRate: return "ANNEALING_RATE";
+        case RealModelParameter::Tolerance: return "Tolerance";
+        case RealModelParameter::GoalingScheduleWeight: return "Goaling schedule weight";
+        case RealModelParameter::InitialAcceptanceProbability: return "Initial acceptance probability";
+        case RealModelParameter::AnnealingRate: return "Annealing rate";
         default: throw std::invalid_argument("Unknown model parameter.");
         }
     }
@@ -273,14 +273,14 @@ namespace FMTWrapper::Backend
     {
         switch (p_parameter)
         {
-        case BooleanModelParameter::ForcePartialBuild: return "FORCE_PARTIAL_BUILD";
-        case BooleanModelParameter::StrictlyPositive: return "STRICTLY_POSITIVE";
-        case BooleanModelParameter::Postsolve: return "POSTSOLVE";
-        case BooleanModelParameter::ShowLockInSchedules: return "SHOW_LOCK_IN_SCHEDULES";
-        case BooleanModelParameter::PresolveCanRemoveStaticThemes: return "PRESOLVE_CAN_REMOVE_STATIC_THEMES";
-        case BooleanModelParameter::DebugMatrix: return "DEBUG_MATRIX";
-        case BooleanModelParameter::SetSolutionThrow: return "SETSOLUTION_THROW";
-        case BooleanModelParameter::QuietLogging: return "QUIET_LOGGING";
+        case BooleanModelParameter::ForcePartialBuild: return "Force partial build";
+        case BooleanModelParameter::StrictlyPositive: return "Strictly positive";
+        case BooleanModelParameter::Postsolve: return "Postsolve";
+        case BooleanModelParameter::ShowLockInSchedules: return "Show lock-in schedules";
+        case BooleanModelParameter::PresolveCanRemoveStaticThemes: return "Presolve can remove static themes";
+        case BooleanModelParameter::DebugMatrix: return "Debug matrix";
+        case BooleanModelParameter::SetSolutionThrow: return "Set solution throws";
+        case BooleanModelParameter::QuietLogging: return "Quiet logging";
         default: throw std::invalid_argument("Unknown model parameter.");
         }
     }
@@ -305,9 +305,9 @@ namespace FMTWrapper::Backend
     {
         switch (p_parameter)
         {
-        case TextModelParameter::SolverColdStart: return "SOLVER_COLD_START";
-        case TextModelParameter::SolverWarmStart: return "SOLVER_WARM_START";
-        case TextModelParameter::WorkingDirectory: return "WORKING_DIRECTORY";
+        case TextModelParameter::SolverColdStart: return "Solver cold start";
+        case TextModelParameter::SolverWarmStart: return "Solver warm start";
+        case TextModelParameter::WorkingDirectory: return "Working directory";
         default: throw std::invalid_argument("Unknown model parameter.");
         }
     }
