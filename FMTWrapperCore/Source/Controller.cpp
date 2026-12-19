@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -9,6 +9,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 #include "Environment.h"
 #include "ModelParameterUseCases.h"
+#include "ModelParameters.h"
 #include "PlanningUseCases.h"
 #include "QueryUseCases.h"
 #include "ScenarioUseCases.h"
@@ -317,4 +318,44 @@ namespace FMTWrapper::Backend
         PlanningUseCases::replan(
             p_params, p_strategicModelIndex, p_stochasticModelIndex, p_tacticalModelIndex);
     }
+    std::string Controller::getModelParameterName(IntegerModelParameter p_parameter)
+    {
+        return ModelParameters::getParameterName(p_parameter);
+    }
+
+    std::string Controller::getModelParameterDescription(IntegerModelParameter p_parameter, bool p_french)
+    {
+        return ModelParameters::getParameterDescription(p_parameter, p_french);
+    }
+
+    std::string Controller::getModelParameterName(RealModelParameter p_parameter)
+    {
+        return ModelParameters::getParameterName(p_parameter);
+    }
+
+    std::string Controller::getModelParameterDescription(RealModelParameter p_parameter, bool p_french)
+    {
+        return ModelParameters::getParameterDescription(p_parameter, p_french);
+    }
+
+    std::string Controller::getModelParameterName(BooleanModelParameter p_parameter)
+    {
+        return ModelParameters::getParameterName(p_parameter);
+    }
+
+    std::string Controller::getModelParameterDescription(BooleanModelParameter p_parameter, bool p_french)
+    {
+        return ModelParameters::getParameterDescription(p_parameter, p_french);
+    }
+
+    std::string Controller::getModelParameterName(TextModelParameter p_parameter)
+    {
+        return ModelParameters::getParameterName(p_parameter);
+    }
+
+    std::string Controller::getModelParameterDescription(TextModelParameter p_parameter, bool p_french)
+    {
+        return ModelParameters::getParameterDescription(p_parameter, p_french);
+    }
+
 }
