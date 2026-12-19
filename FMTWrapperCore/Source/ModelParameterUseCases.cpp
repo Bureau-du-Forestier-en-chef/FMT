@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -67,4 +67,44 @@ namespace FMTWrapper::Backend
         return ModelParameters::getParameter(
             ModelCache::GetInstance()->getModel(p_modelIndex), p_parameter);
     }
+    std::string ModelParameterUseCases::getModelParameterName(IntegerModelParameter p_parameter)
+    {
+        return ModelParameters::getParameterName(p_parameter);
+    }
+
+    std::string ModelParameterUseCases::getModelParameterDescription(IntegerModelParameter p_parameter, bool p_french)
+    {
+        return ModelParameters::getParameterDescription(p_parameter, p_french);
+    }
+
+    std::string ModelParameterUseCases::getModelParameterName(RealModelParameter p_parameter)
+    {
+        return ModelParameters::getParameterName(p_parameter);
+    }
+
+    std::string ModelParameterUseCases::getModelParameterDescription(RealModelParameter p_parameter, bool p_french)
+    {
+        return ModelParameters::getParameterDescription(p_parameter, p_french);
+    }
+
+    std::string ModelParameterUseCases::getModelParameterName(BooleanModelParameter p_parameter)
+    {
+        return ModelParameters::getParameterName(p_parameter);
+    }
+
+    std::string ModelParameterUseCases::getModelParameterDescription(BooleanModelParameter p_parameter, bool p_french)
+    {
+        return ModelParameters::getParameterDescription(p_parameter, p_french);
+    }
+
+    std::string ModelParameterUseCases::getModelParameterName(TextModelParameter p_parameter)
+    {
+        return ModelParameters::getParameterName(p_parameter);
+    }
+
+    std::string ModelParameterUseCases::getModelParameterDescription(TextModelParameter p_parameter, bool p_french)
+    {
+        return ModelParameters::getParameterDescription(p_parameter, p_french);
+    }
+
 }
