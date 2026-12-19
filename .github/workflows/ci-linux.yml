@@ -1,0 +1,176 @@
+name: Linux Build and Tests
+
+on:
+  push:
+    branches:
+      - dev
+      - master
+  pull_request:
+    branches:
+      - dev
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-linux-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux-cpp-tests:
+    name: Ubuntu 24.04 / GCC
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            build-essential \
+            cmake \
+            libboost-filesystem-dev \
+            libboost-iostreams-dev \
+            libboost-regex-dev \
+            libboost-serialization-dev \
+            libboost-system-dev \
+            libboost-thread-dev \
+            libbz2-dev \
+            libgtest-dev \
+            coinor-libclp-dev \
+            coinor-libcoinutils-dev \
+            coinor-libosi-dev \
+            gdal-data \
+            libgdal-dev \
+            libgeos-dev \
+            libproj-dev \
+            ninja-build \
+            zlib1g-dev
+
+      - name: Configure, build and run public C++ tests (without GDAL)
+        if: always()
+        run: ./tools/build/linux-test.sh public
+
+      - name: Configure, build and run public C++ tests (with GDAL)
+        if: always()
+        run: ./tools/build/linux-test.sh public --gdal
+
+      - name: Configure, build and run public C++ tests (with OSI)
+        if: always()
+        run: ./tools/build/linux-test.sh public --osi
+
+      - name: Configure, build and run public C++ tests (with GDAL and OSI)
+        if: always()
+        run: ./tools/build/linux-test.sh public --gdal-osi
+
+      - name: Upload CMake and CTest logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-ctest-logs
+          path: |
+            build/linux-gcc/logs/**
+            build/linux-gcc/Testing/Temporary/**
+            build/linux-gcc-gdal/logs/**
+            build/linux-gcc-gdal/Testing/Temporary/**
+            build/linux-gcc-osi/logs/**
+            build/linux-gcc-osi/Testing/Temporary/**
+            build/linux-gcc-gdal-osi/logs/**
+            build/linux-gcc-gdal-osi/Testing/Temporary/**
+          if-no-files-found: ignore
+          retention-days: 14
+
+  linux-onnxruntime-tests:
+    name: Ubuntu 24.04 / GCC / ONNX Runtime
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            build-essential \
+            cmake \
+            libboost-filesystem-dev \
+            libboost-iostreams-dev \
+            libboost-regex-dev \
+            libboost-serialization-dev \
+            libboost-system-dev \
+            libboost-thread-dev \
+            libbz2-dev \
+            libgtest-dev \
+            coinor-libclp-dev \
+            coinor-libcoinutils-dev \
+            coinor-libosi-dev \
+            gdal-data \
+            libgdal-dev \
+            libgeos-dev \
+            libproj-dev \
+            ninja-build \
+            pkg-config \
+            zlib1g-dev
+
+      - name: Install prebuilt ONNX Runtime
+        run: |
+          archive="${{ runner.temp }}/onnxruntime-linux-x64-1.32.0.tgz"
+          install_dir="${{ runner.temp }}/onnxruntime"
+          curl --fail --location --retry 3 \
+            "https://github.com/colmap/colmap/releases/download/deps-onnxruntime-v1.32.0/onnxruntime-linux-x64-1.32.0.tgz" \
+            --output "$archive"
+          echo "b7fa2a77d6781ebc9aca9efd90fd8efe7729fbefd3f484a9ba9a09f22ac4cc38  $archive" | sha256sum --check
+          mkdir -p "$install_dir"
+          tar --extract --gzip --file "$archive" --strip-components=1 --directory "$install_dir"
+
+      - name: Configure FMT with ONNX Runtime
+        run: |
+          mkdir -p build/linux-gcc-onnx/logs
+          set -o pipefail
+          cmake -S . -B build/linux-gcc-onnx -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_COMPILER=g++ \
+            -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+            -DONNXR_DIR="${{ runner.temp }}/onnxruntime" \
+            -DFMT_ONNXRUNTIME_ROOT="${{ runner.temp }}/onnxruntime" \
+            -DWITHOUT_PYTHONLIB=ON \
+            -DWITHOUT_TESTS=OFF \
+            -DINSTALL_TEST_SUITE=none 2>&1 | tee build/linux-gcc-onnx/logs/cmake-configure.log
+
+          if ! grep -Fq "DFMTWITHONNXR" build/linux-gcc-onnx/compile_commands.json; then
+            echo "ONNX Runtime configuration completed, but FMTWITHONNXR is absent from compile_commands.json."
+            echo "Check the ONNX Runtime discovery diagnostics in cmake-configure.log."
+            exit 1
+          fi
+
+      - name: Build ONNX Runtime integration tests
+        run: |
+          cmake --build build/linux-gcc-onnx --parallel "$(nproc)" \
+            --target FMTlib IntegrationONNXRuntime
+
+      - name: Run ONNX Runtime integration tests
+        run: |
+          LD_LIBRARY_PATH="${{ runner.temp }}/onnxruntime/lib:${LD_LIBRARY_PATH}" \
+            ctest --test-dir build/linux-gcc-onnx \
+              --output-on-failure \
+              -R IntegrationONNXRuntime
+
+      - name: Upload ONNX Runtime CMake and CTest logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-onnxruntime-logs
+          path: |
+            build/linux-gcc-onnx/logs/**
+            build/linux-gcc-onnx/CMakeCache.txt
+            build/linux-gcc-onnx/CMakeFiles/**
+            build/linux-gcc-onnx/Testing/Temporary/**
+          if-no-files-found: ignore
+          retention-days: 14

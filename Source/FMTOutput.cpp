@@ -14,7 +14,6 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include <memory>
 #include "FMTAction.h"
 #include <algorithm>
-#include <cpl_port.h>
 #include <queue>
 #include <boost/regex/config.hpp>
 #include <array>

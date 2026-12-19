@@ -12,56 +12,159 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 include(FindPackageHandleStandardArgs)
 
-if(DEFINED VCPKG_TARGET_TRIPLET)
-    # =========================================================================
-    # LOGIQUE MODERNE (Pour installation vcpkg)
-    # =========================================================================
-    # Vcpkg centralise tout. Pas besoin de lier les dépendances internes (protobuf, re2, etc.)
-    # car elles sont déjà fusionnées ou gérées de manière transitive.
-
-    set(_onnx_search_include "${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/include")
-    set(_onnx_search_lib "${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/lib")
-    set(_onnx_search_debug_lib "${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/debug/lib")
-    set(_onnx_search_bin "${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/bin")
-    set(_onnx_search_debug_bin "${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/debug/bin")
-
+if(DEFINED FMT_ONNXRUNTIME_ROOT)
+    # Use a prebuilt ONNX Runtime distribution without requiring vcpkg to
+    # compile the runtime from source. The Linux release archive contains the
+    # public C/C++ headers and the shared library under include/ and lib/.
     find_path(onnxruntime_INCLUDE_DIR
-        NAMES onnxruntime_c_api.h core/session/onnxruntime_c_api.h
-        PATHS ${_onnx_search_include}
-        PATH_SUFFIXES onnxruntime
+        NAMES onnxruntime_cxx_api.h
+        PATHS
+            "${FMT_ONNXRUNTIME_ROOT}/include/onnxruntime/core/session"
+            "${FMT_ONNXRUNTIME_ROOT}/include/onnxruntime"
+            "${FMT_ONNXRUNTIME_ROOT}/include"
+        NO_DEFAULT_PATH
+    )
+    find_library(onnxruntime_LIBRARY
+        NAMES onnxruntime
+        PATHS "${FMT_ONNXRUNTIME_ROOT}/lib"
+        NO_DEFAULT_PATH
     )
     set(onnxruntime_INCLUDE_DIRS "${onnxruntime_INCLUDE_DIR}")
-
-    find_library(onnxruntime_RELEASE_LIBRARY
-        NAMES onnxruntime
-        PATHS ${_onnx_search_lib}
-        NO_DEFAULT_PATH
-    )
-
-    find_library(onnxruntime_DEBUG_LIBRARY
-        NAMES onnxruntime onnxruntimed
-        PATHS ${_onnx_search_debug_lib}
-        NO_DEFAULT_PATH
-    )
-
-    set(onnxruntime_LIBRARIES "")
-    if(onnxruntime_RELEASE_LIBRARY AND onnxruntime_DEBUG_LIBRARY)
-        list(APPEND onnxruntime_LIBRARIES "optimized" "${onnxruntime_RELEASE_LIBRARY}" "debug" "${onnxruntime_DEBUG_LIBRARY}")
-    elseif(onnxruntime_RELEASE_LIBRARY)
-        list(APPEND onnxruntime_LIBRARIES "${onnxruntime_RELEASE_LIBRARY}")
-    elseif(onnxruntime_DEBUG_LIBRARY)
-        list(APPEND onnxruntime_LIBRARIES "${onnxruntime_DEBUG_LIBRARY}")
-    endif()
-
+    set(onnxruntime_LIBRARIES "${onnxruntime_LIBRARY}")
     set(onnxruntime_DLLs "")
-    if(WIN32)
-        # The CPU NuGet package ships release DLLs only. Keep them available
-        # for Debug and multi-configuration generators as well.
-        file(GLOB _release_dlls "${_onnx_search_bin}/*.dll")
-        file(GLOB _debug_dlls "${_onnx_search_debug_bin}/*.dll")
-        list(APPEND onnxruntime_DLLs ${_release_dlls} ${_debug_dlls})
-    endif()
+elseif(DEFINED VCPKG_TARGET_TRIPLET)
+    # vcpkg exports ONNX Runtime as an imported CMake target. Prefer that
+    # package interface so its include paths and transitive link requirements
+    # are preserved (the package may not install a bare libonnxruntime name
+    # in the layout expected by the legacy finder).
+    find_package(onnxruntime CONFIG QUIET NO_MODULE)
 
+    if(TARGET onnxruntime::onnxruntime)
+        set(onnxruntime_LIBRARIES onnxruntime::onnxruntime)
+        get_target_property(onnxruntime_INCLUDE_DIRS
+            onnxruntime::onnxruntime INTERFACE_INCLUDE_DIRECTORIES)
+
+        # Some vcpkg ONNX Runtime config packages export the library target
+        # without propagating its installed headers. Recover the actual header
+        # directory while retaining the imported target for transitive linking.
+        # get_target_property() returns a *-NOTFOUND sentinel when the
+        # imported target does not publish this property. That sentinel is a
+        # non-empty string, so a plain NOT check does not catch it.
+        if(NOT onnxruntime_INCLUDE_DIRS
+            OR onnxruntime_INCLUDE_DIRS MATCHES "-NOTFOUND$")
+            set(_onnx_vcpkg_include
+                "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/include")
+            find_path(_onnx_vcpkg_include_dir
+                NAMES onnxruntime_c_api.h
+                PATHS "${_onnx_vcpkg_include}"
+                PATH_SUFFIXES onnxruntime/core/session onnxruntime
+                NO_DEFAULT_PATH
+            )
+            if(_onnx_vcpkg_include_dir)
+                set(onnxruntime_INCLUDE_DIRS "${_onnx_vcpkg_include_dir}")
+                message(STATUS
+                    "ONNX Runtime: recovered include directory: ${onnxruntime_INCLUDE_DIRS}")
+            else()
+                set(onnxruntime_INCLUDE_DIRS "")
+                message(STATUS
+                    "ONNX Runtime target exists, but its headers were not found under ${_onnx_vcpkg_include}")
+            endif()
+        endif()
+
+        set(onnxruntime_DLLs "")
+        if(WIN32)
+            set(_onnx_vcpkg_bin
+                "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/bin")
+            file(GLOB onnxruntime_DLLs "${_onnx_vcpkg_bin}/*.dll")
+        endif()
+    else()
+        # Some vcpkg ONNX Runtime config packages fail while resolving their
+        # optional/transitive CMake dependencies. The port also installs an
+        # authoritative pkg-config module; use it before the legacy fallback.
+        set(_onnx_pkgconfig_dir
+            "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/lib/pkgconfig")
+        if(EXISTS "${_onnx_pkgconfig_dir}/libonnxruntime.pc")
+            if(DEFINED ENV{PKG_CONFIG_PATH} AND NOT "$ENV{PKG_CONFIG_PATH}" STREQUAL "")
+                set(ENV{PKG_CONFIG_PATH}
+                    "${_onnx_pkgconfig_dir}:$ENV{PKG_CONFIG_PATH}")
+            else()
+                set(ENV{PKG_CONFIG_PATH} "${_onnx_pkgconfig_dir}")
+            endif()
+        endif()
+
+        find_package(PkgConfig QUIET)
+        if(PkgConfig_FOUND OR PKG_CONFIG_FOUND)
+            message(STATUS "ONNX Runtime: pkg-config executable: ${PKG_CONFIG_EXECUTABLE}")
+            message(STATUS "ONNX Runtime: pkg-config search path: $ENV{PKG_CONFIG_PATH}")
+            pkg_check_modules(ONNXRUNTIME QUIET IMPORTED_TARGET libonnxruntime)
+        else()
+            message(STATUS "ONNX Runtime: pkg-config was not found")
+        endif()
+
+        set(_onnx_pkgconfig_file "${_onnx_pkgconfig_dir}/libonnxruntime.pc")
+        if(EXISTS "${_onnx_pkgconfig_file}")
+            set(_onnx_pkgconfig_file_exists TRUE)
+        else()
+            set(_onnx_pkgconfig_file_exists FALSE)
+        endif()
+        message(STATUS "ONNX Runtime: vcpkg pkg-config file: ${_onnx_pkgconfig_file}")
+        message(STATUS "ONNX Runtime: vcpkg pkg-config file exists: ${_onnx_pkgconfig_file_exists}")
+        message(STATUS "ONNX Runtime: pkg-config module found: ${ONNXRUNTIME_FOUND}")
+        message(STATUS "ONNX Runtime: pkg-config include directories: ${ONNXRUNTIME_INCLUDE_DIRS}")
+        message(STATUS "ONNX Runtime: pkg-config library directories: ${ONNXRUNTIME_LIBRARY_DIRS}")
+        message(STATUS "ONNX Runtime: pkg-config libraries: ${ONNXRUNTIME_LINK_LIBRARIES}")
+
+        if(TARGET PkgConfig::ONNXRUNTIME)
+            set(onnxruntime_LIBRARIES PkgConfig::ONNXRUNTIME)
+            set(onnxruntime_INCLUDE_DIRS "${ONNXRUNTIME_INCLUDE_DIRS}")
+            set(onnxruntime_DLLs "")
+            if(WIN32)
+                file(GLOB onnxruntime_DLLs
+                    "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/bin/*.dll")
+            endif()
+        else()
+            # Keep a filesystem fallback for vcpkg triplets/versions that do
+            # not provide either the imported CMake target or pkg-config file.
+            set(_onnx_search_include "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/include")
+            set(_onnx_search_lib "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/lib")
+            set(_onnx_search_debug_lib "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/debug/lib")
+            set(_onnx_search_bin "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/bin")
+            set(_onnx_search_debug_bin "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/debug/bin")
+
+            find_path(onnxruntime_INCLUDE_DIR
+                NAMES onnxruntime_c_api.h core/session/onnxruntime_c_api.h
+                PATHS ${_onnx_search_include}
+                PATH_SUFFIXES onnxruntime
+            )
+            set(onnxruntime_INCLUDE_DIRS "${onnxruntime_INCLUDE_DIR}")
+            find_library(onnxruntime_RELEASE_LIBRARY
+                NAMES onnxruntime
+                PATHS ${_onnx_search_lib}
+                NO_DEFAULT_PATH
+            )
+            find_library(onnxruntime_DEBUG_LIBRARY
+                NAMES onnxruntime onnxruntimed
+                PATHS ${_onnx_search_debug_lib}
+                NO_DEFAULT_PATH
+            )
+            set(onnxruntime_LIBRARIES "")
+            if(onnxruntime_RELEASE_LIBRARY AND onnxruntime_DEBUG_LIBRARY)
+                list(APPEND onnxruntime_LIBRARIES
+                    optimized "${onnxruntime_RELEASE_LIBRARY}"
+                    debug "${onnxruntime_DEBUG_LIBRARY}")
+            elseif(onnxruntime_RELEASE_LIBRARY)
+                list(APPEND onnxruntime_LIBRARIES "${onnxruntime_RELEASE_LIBRARY}")
+            elseif(onnxruntime_DEBUG_LIBRARY)
+                list(APPEND onnxruntime_LIBRARIES "${onnxruntime_DEBUG_LIBRARY}")
+            endif()
+            set(onnxruntime_DLLs "")
+            if(WIN32)
+                file(GLOB _release_dlls "${_onnx_search_bin}/*.dll")
+                file(GLOB _debug_dlls "${_onnx_search_debug_bin}/*.dll")
+                list(APPEND onnxruntime_DLLs ${_release_dlls} ${_debug_dlls})
+            endif()
+            endif()
+    endif()
 else()
 
 	FILE(GLOB_RECURSE ONNX_POTENTIALbin $ENV{ONNXR_DIR}/onnxruntime${CMAKE_STATIC_LIBRARY_SUFFIX})
@@ -244,6 +347,15 @@ else()
 	endif(NOT DEFINED VCPKG_TARGET_TRIPLET)
 endif(DEFINED VCPKG_TARGET_TRIPLET)
 
-find_package_handle_standard_args(onnxruntime DEFAULT_MSG onnxruntime_LIBRARIES onnxruntime_INCLUDE_DIRS onnxruntime_DLLs)
+# Runtime DLLs are deployment artifacts on Windows, not a prerequisite for linking.
+# Linux and other Unix platforms use the shared library returned by find_library().
+set(_onnxruntime_required_vars onnxruntime_LIBRARIES onnxruntime_INCLUDE_DIRS)
+if(WIN32)
+    list(APPEND _onnxruntime_required_vars onnxruntime_DLLs)
+endif()
+
+find_package_handle_standard_args(onnxruntime
+    REQUIRED_VARS ${_onnxruntime_required_vars}
+)
 
 mark_as_advanced(onnxruntime_FOUND onnxruntime_LIBRARIES onnxruntime_INCLUDE_DIRS onnxruntime_CXX_FLAGS onnxruntime_DLLs)

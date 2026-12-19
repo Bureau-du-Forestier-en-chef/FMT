@@ -562,6 +562,25 @@ class FMTEXPORT FMTAreaParser : public FMTParser
 			GDALDataset* _openVectorFile(std::map<int, int>&themes_fields, int& age_field, int& lock_field, int& area_field,
 				const std::string& data_vectors, const std::string& agefield, const std::string& areafield, const std::string& lockfield,
 				const std::vector<Core::FMTTheme>& themes) const;
+			// DocString: FMTAreaParser::_isMapWithSameThemes
+			/**
+			@brief Return true if a vector map has the same themes as the model.
+			@param[in] p_themes the themes.
+			@param[in] p_VectorsMap the vector map.
+			@return true if the map has the same themes else false.
+			*/
+			bool _isMapWithSameThemes(const std::vector<Core::FMTTheme>& p_themes,
+				const std::string& p_VectorsMap) const;
+			// DocString: FMTareaparser::_GetGeometryArea
+			/**
+			 * @brief Calculates the surface area of a given geometry if it is a polygon or multipolygon, with or
+			 *        without Z or M: the area of a geometry with Z is its area in 2D.
+			 * @param[in] p_geometry Pointer to the OGRGeometry object to evaluate. Can be nullptr.
+			 * @return The calculated area as a double; returns 0.0 if the geometry is invalid,
+			 *         nullptr, or not a polygonal type.
+			 */
+			static double GetGeometryArea(const OGRGeometry* p_geometry);
+
 			#ifdef FMTWITHOSI
 			// DocString: FMTareaparser::_getMultiPolygons
 			/**
@@ -617,24 +636,6 @@ class FMTEXPORT FMTAreaParser : public FMTParser
 			*/
 			std::vector<Heuristics::FMTOperatingAreaCluster> _getClustersFromPolygons(const std::vector<OGRGeometry*>&polygons,
 																		const std::vector<Heuristics::FMTOperatingArea>& operatingareas,const double& maximaldistance) const;
-			// DocString: FMTAreaParser::_isMapWithSameThemes
-			/**
-			@brief Return true if a vector map has the same themes as the model.
-			@param[in] p_themes the themes.
-			@param[in] p_VectorsMap the vector map.
-			@return true if the map has the same themes else false.
-			*/
-			bool _isMapWithSameThemes(const std::vector<Core::FMTTheme>& p_themes,
-				const std::string& p_VectorsMap) const;
-			// DocString: FMTareaparser::_GetGeometryArea
-			/**
-			 * @brief Calculates the surface area of a given geometry if it is a polygon or multipolygon, with or
-			 *        without Z or M: the area of a geometry with Z is its area in 2D.
-			 * @param[in] p_geometry Pointer to the OGRGeometry object to evaluate. Can be nullptr.
-			 * @return The calculated area as a double; returns 0.0 if the geometry is invalid,
-			 *         nullptr, or not a polygonal type.
-			 */
-			static double GetGeometryArea(const OGRGeometry* p_geometry);
 		#endif
 			// DocString: FMTAreaParser::_getFMTforestfromlayer
 			/**

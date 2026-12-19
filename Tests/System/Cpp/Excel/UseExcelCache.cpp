@@ -10,7 +10,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTDefaultLogger.h"
 #include "FMTFreeExceptionHandler.h"
 #include "FMTVersion.h"
-#include <msclr\marshal_cppstd.h>
+#include <msclr/marshal_cppstd.h>
 #include <iostream>
 
 

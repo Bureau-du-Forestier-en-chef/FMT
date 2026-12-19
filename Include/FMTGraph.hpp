@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -29,7 +29,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTSchedule.h"
 #include "FMTConstraint.h"
 #include "FMTOutputNodeCache.h"
-#include <boost\unordered_set.hpp>
+#include <boost/unordered_set.hpp>
 #include "FMTPredictor.h"
 #include "FMTGraphVertexToYield.h"
 
@@ -607,17 +607,10 @@ class FMTEXPORT FMTGraph : public Core::FMTObject
 		{
 			try {
 				boost::unordered_set<Core::FMTLookup<FMTvertex_descriptor, Core::FMTDevelopment>> nextperiods;
-				FMTvertex_iterator vertex_iterator, vertex_iterator_end, lastoperated;
-				boost::tie(vertex_iterator, vertex_iterator_end) = developments.back();
-				if (!std::is_pointer<FMTvertex_descriptor>::value)
-				{
-					FMTvertex_iterator vertex_begin;
-					boost::tie(vertex_begin, lastoperated) = boost::vertices(data);
-				}
-				else {
-					lastoperated = vertex_iterator_end;
-					--lastoperated;
-				}
+				FMTvertex_iterator vertex_begin, vertex_iterator, vertex_iterator_end;
+				boost::tie(vertex_begin, vertex_iterator_end) = boost::vertices(data);
+				const auto first_vertex_index = std::distance(vertex_begin, developments.back().first);
+				const auto next_period_index = boost::num_vertices(data);
 
 
 				while (!actives.empty())
@@ -643,16 +636,12 @@ class FMTEXPORT FMTGraph : public Core::FMTObject
 					++stats.edges;
 				}
 
-				if (!std::is_pointer<FMTvertex_descriptor>::value)
-				{
-					FMTvertex_iterator vertex_begin;
-					boost::tie(vertex_begin, vertex_iterator_end) = boost::vertices(data);
-				}
-				else {
-					++lastoperated;
-				}
-				developments.back() = FMTvertex_pair(vertex_iterator, lastoperated);
-				developments.push_back(FMTvertex_pair(lastoperated, vertex_iterator_end));
+				boost::tie(vertex_begin, vertex_iterator_end) = boost::vertices(data);
+				FMTvertex_iterator previous_period_end = vertex_begin;
+				std::advance(vertex_begin, first_vertex_index);
+				std::advance(previous_period_end, next_period_index);
+				developments.back() = FMTvertex_pair(vertex_begin, previous_period_end);
+				developments.push_back(FMTvertex_pair(previous_period_end, vertex_iterator_end));
 				rebaseCache();
 			}
 			catch (...)
@@ -3834,7 +3823,7 @@ class FMTEXPORT FMTGraph : public Core::FMTObject
 				const int& EdgeId = Edge.getActionID();
 				FMTvertex_descriptor nextDev = boost::target(*edge_pair.first, data);
 				const size_t DEV_ID = static_cast<size_t>(nextDev);
-				if (EdgeId < 0) // évolution naturelle si actionid < 0
+				if (EdgeId < 0) // Ã©volution naturelle si actionid < 0
 				{
 					if (p_LastPeriod == p_period - 1 &&
 						m_visitedVerticies[DEV_ID]!= m_VerticiesGeneration)
@@ -3870,7 +3859,7 @@ class FMTEXPORT FMTGraph : public Core::FMTObject
 			{
 				const FMTBaseEdgeProperties& Edge = data[*edge_pair.first];
 				const int& EdgeId = Edge.getActionID();
-				if (EdgeId < 0) // évolution naturelle si actionid < 0
+				if (EdgeId < 0) // Ã©volution naturelle si actionid < 0
 				{
 					NextPeriod = boost::target(*edge_pair.first, data);
 				}

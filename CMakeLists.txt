@@ -108,7 +108,7 @@ if (MSVC)
 		string(APPEND CMAKE_CXX_FLAGS " /Zc:__cplusplus")
 	endif(MSVC_VERSION GREATER_EQUAL 1914)
 	string(REPLACE "/EHsc" "/EHa" CMAKE_CXX_FLAGS ${CMAKE_CXX_FLAGS})
-else()
+elseif(MINGW OR CYGWIN)
 	add_definitions("-Wa,-mbig-obj")
 endif(MSVC)
 
@@ -212,18 +212,28 @@ if (DEFINED PYTHON_DIR OR DEFINED R_DIR)
 endif(DEFINED PYTHON_DIR OR DEFINED R_DIR)
 
 
-SetBinaryLocation(FMT)
+if (TARGET FMT)
+	SetBinaryLocation(FMT)
+endif()
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}/Modules")
 
 if (DEFINED ONNXR_DIR)
 	find_package(onnxruntime)
 	if (onnxruntime_FOUND)
+		# The integration-test CMakeLists checks this variable to register the ONNX tests.
+		# Keep it distinct from the compiler definition applied to the library targets.
+		set(FMTWITHONNXR TRUE)
 		message("Found Onnxruntime")
 		target_lib("${onnxruntime_LIBRARIES}")
 		target_include("${onnxruntime_INCLUDE_DIRS}")
-		set(FMTWITHONNXR "-DFMTWITHONNXR")
-		add_definitions("${FMTWITHONNXR}")
+		# ONNX Runtime is used by FMTlib sources. The library target is
+		# created before dependency discovery, so attach the definition directly
+		# to the target instead of relying on the directory-level add_definitions().
+		target_compile_definitions(FMTlib PRIVATE FMTWITHONNXR)
+		if(TARGET FMT)
+			target_compile_definitions(FMT PRIVATE FMTWITHONNXR)
+		endif()
 		list (APPEND FMTDEPENDENCIES ${onnxruntime_DLLs})
 		foreach(onnx_DLL ${onnxruntime_DLLs})
 			get_filename_component(ONNX_DLLm_location "${onnx_DLL}" DIRECTORY)
