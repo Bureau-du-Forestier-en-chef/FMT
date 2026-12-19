@@ -21,7 +21,7 @@ namespace Models
 namespace FMTWrapper::Backend
 {
     /**
-     * @brief Reads and writes typed parameters on one model.
+     * @brief Reads, writes and describes typed model parameters.
      *
      * This service has no cache or session dependency. Its interface exposes only wrapper
      * DTOs; FMTlib enum conversion is kept in the implementation.
