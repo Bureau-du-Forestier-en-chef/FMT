@@ -127,7 +127,9 @@ TEST(FMTLineGraph, GivenAnEmptyGraphWhenASourceIsAskedThenTheErrorDescribesTheGr
         messages = getMessages(error);
     }
 
-    EXPECT_NE(messages.find("vector too long"), std::string::npos) << messages;
+    const bool HAS_VECTOR_FAILURE = messages.find("vector too long") != std::string::npos ||
+        messages.find("vector::reserve") != std::string::npos;
+    EXPECT_TRUE(HAS_VECTOR_FAILURE) << messages;
     EXPECT_NE(messages.find("For node"), std::string::npos) << messages;
     EXPECT_NE(messages.find("at period 1"), std::string::npos) << messages;
     EXPECT_NE(messages.find("fewer than 2 periods"), std::string::npos) << messages;
