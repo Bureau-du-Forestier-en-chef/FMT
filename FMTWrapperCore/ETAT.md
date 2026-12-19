@@ -121,8 +121,6 @@ OperatingAreaResults Controller::scheduleOperatingAreas(const OperatingAreaParam
 | `Environment` | Capacités de FMT, sans modèle : solveurs, pilotes GDAL, changelog, exceptions |
 | `ModelQuery` | Interrogation d'un modèle : yields, masques, thèmes, actions, cédules, écriture de projet |
 | `ModelParameters` | Lecture et modification typées des paramètres d'un modèle, sans dépendance au cache |
-
-Le service fournit aussi, pour chaque paramètre typé, son identifiant FMT en anglais (`getParameterName`) et une description d'une ligne en anglais par défaut ou en français (`getParameterDescription(..., true)`). Ces métadonnées sont accessibles sans scénario et sont exposées par `Controller`.
 | `Selection` | Filtrage des contraintes et outputs par nom |
 | `Transformation` | Agrégation, séparation et construction d'actions |
 | `SES` | Simulation spatiale explicite et optimisation par recuit simulé |
@@ -130,6 +128,8 @@ Le service fournit aussi, pour chaque paramètre typé, son identifiant FMT en a
 | `OperatingArea` | Planification des aires d'opération (calendrier de COS) |
 | `AreaVariability` | Variabilité de l'aire initiale selon des proportions par masque |
 | `Planning` | Planification et replanification de scénarios, par les tâches parallèles de FMT |
+
+Le service fournit aussi, pour chaque paramètre typé, son identifiant FMT en anglais (`getParameterName`) et une description d'une ligne en anglais par défaut ou en français (`getParameterDescription(..., true)`). Ces métadonnées sont accessibles sans scénario et sont exposées par `Controller`.
 
 `Tools` a été éclaté au lot 2 en `Environment` + `ModelQuery` et n'existe plus. Depuis le
 lot 5b, les DTO de chaque domaine sont dans `<Domaine>Types.h`, et
