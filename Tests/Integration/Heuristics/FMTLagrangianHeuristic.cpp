@@ -314,6 +314,82 @@ TEST(FMTLagrangianHeuristic, GivenARecoveredSolutionWhenBranchNBoundSolveThenRet
     }
 }
 
+TEST(FMTLagrangianHeuristic, GivenConcurrentSubproblemsWhenComputeDualBoundThenGivesTheSameResultAsSequentialOnes)
+{
+    // Arrange
+    if (!canBranchAndBound()) { GTEST_SKIP() << "The solver of this build cannot branch and bound"; }
+    Models::FMTLpSolver sequentialSolver = getCoupledProblem(-1.0);
+    Heuristics::FMTLagrangianHeuristic sequential(sequentialSolver, 0, true, ITERATIONS);
+    Models::FMTLpSolver concurrentSolver = getCoupledProblem(-1.0);
+    Heuristics::FMTLagrangianHeuristic concurrent(concurrentSolver, 0, true, ITERATIONS);
+    concurrent.setConcurrent(true);
+    ASSERT_TRUE(concurrent.isConcurrent());
+
+    // Act
+    sequential.computeDualBound();
+    concurrent.computeDualBound();
+
+    // Assert
+    EXPECT_DOUBLE_EQ(concurrent.getBestDualBound(), sequential.getBestDualBound());
+    EXPECT_DOUBLE_EQ(concurrent.getPrimalObjective(), sequential.getPrimalObjective());
+    EXPECT_EQ(concurrent.getIterations(), sequential.getIterations());
+    EXPECT_EQ(concurrent.getBestSolution(), sequential.getBestSolution());
+}
+
+TEST(FMTLagrangianHeuristic, GivenConcurrentSubproblemsWhenComputeDualBoundRepeatedlyThenAlwaysGivesTheSameBound)
+{
+    // Arrange
+    if (!canBranchAndBound()) { GTEST_SKIP() << "The solver of this build cannot branch and bound"; }
+    Models::FMTLpSolver solver = getCoupledProblem(-1.0);
+    Heuristics::FMTLagrangianHeuristic heuristic(solver, 0, true, ITERATIONS);
+    heuristic.setConcurrent(true);
+    heuristic.computeDualBound();
+    const double firstBound = heuristic.getBestDualBound();
+
+    // Act / Assert
+    for (int run = 0; run < 10; ++run)
+    {
+        heuristic.computeDualBound();
+        EXPECT_DOUBLE_EQ(heuristic.getBestDualBound(), firstBound);
+    }
+}
+
+TEST(FMTLagrangianHeuristic, GivenNoRequestWhenIsConcurrentThenIsFalse)
+{
+    // Arrange
+    Models::FMTLpSolver solver = getCoupledProblem(-1.0);
+    const Heuristics::FMTLagrangianHeuristic heuristic(solver, 0, true, ITERATIONS);
+
+    // Act / Assert
+    EXPECT_FALSE(heuristic.isConcurrent());
+}
+
+TEST(FMTLagrangianHeuristic, GivenAThreadSafeSolverWhenSetConcurrentThenIsConcurrent)
+{
+    // Arrange: the solver of the build, MOSEK, HiGHS or CLP, is thread safe.
+    Models::FMTLpSolver solver = getCoupledProblem(-1.0);
+    Heuristics::FMTLagrangianHeuristic heuristic(solver, 0, true, ITERATIONS);
+
+    // Act
+    heuristic.setConcurrent(true);
+
+    // Assert
+    EXPECT_TRUE(heuristic.isConcurrent());
+}
+
+TEST(FMTLagrangianHeuristic, GivenSolversWhenIsThreadSafeThenOnlyTheKnownThreadSafeOnesAre)
+{
+    // Arrange / Act / Assert
+    EXPECT_TRUE(Heuristics::FMTLagrangianHeuristic::isThreadSafe(Models::FMTSolverInterface::CLP));
+    EXPECT_TRUE(Heuristics::FMTLagrangianHeuristic::isThreadSafe(Models::FMTSolverInterface::MOSEK));
+    EXPECT_FALSE(Heuristics::FMTLagrangianHeuristic::isThreadSafe(Models::FMTSolverInterface::GLPK));
+    EXPECT_FALSE(Heuristics::FMTLagrangianHeuristic::isThreadSafe(Models::FMTSolverInterface::CPLEX));
+    EXPECT_FALSE(Heuristics::FMTLagrangianHeuristic::isThreadSafe(Models::FMTSolverInterface::GUROBI));
+    #ifdef FMTWITHHIGHS
+        EXPECT_TRUE(Heuristics::FMTLagrangianHeuristic::isThreadSafe(Models::FMTSolverInterface::HIGHS));
+    #endif
+}
+
 TEST(FMTLagrangianHeuristic, GivenNoPrimalObjectiveWhenGetRelativeGapPercentThenIsInfinite)
 {
     // Arrange

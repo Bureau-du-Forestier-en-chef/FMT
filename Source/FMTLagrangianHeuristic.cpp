@@ -16,6 +16,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 #include <algorithm>
 #include <cmath>
+#include <future>
 #include <limits>
 #include <string>
 #include <type_traits>
@@ -80,6 +81,22 @@ namespace Heuristics
 			setColSolution(m_bestSolution.data());
 		}
 		return hasPrimalSolution();
+	}
+
+	bool FMTLagrangianHeuristic::isThreadSafe(Models::FMTSolverInterface p_solver) noexcept
+	{
+		#ifdef FMTWITHHIGHS
+			if (p_solver == Models::FMTSolverInterface::HIGHS)
+			{
+				return true;
+			}
+		#endif
+		return p_solver == Models::FMTSolverInterface::CLP || p_solver == Models::FMTSolverInterface::MOSEK;
+	}
+
+	bool FMTLagrangianHeuristic::isConcurrent() const
+	{
+		return m_concurrent && isThreadSafe(solvertype);
 	}
 
 	void FMTLagrangianHeuristic::setPrimalObjective(double p_objective) noexcept
@@ -162,7 +179,9 @@ namespace Heuristics
 		const std::string& p_name) const
 	{
 		Models::FMTLpSolver subproblem(solvertype, std::string(), std::string(), p_name);
-		subproblem.passInMessageHandler(*_logger);
+		// A clone of the logger for each subproblem: the message handler of a solver is not thread safe, so the
+		// subproblems that run at the same time cannot share the handler of the heuristic.
+		subproblem.passInLogger(_logger);
 		subproblem.setObjSense(1.0);
 		const std::vector<double> lower(getValuesOfColumns(std::vector<double>(getColLower(), getColLower() + getNumCols()), p_columns));
 		const std::vector<double> upper(getValuesOfColumns(std::vector<double>(getColUpper(), getColUpper() + getNumCols()), p_columns));
@@ -266,9 +285,34 @@ namespace Heuristics
 
 	bool FMTLagrangianHeuristic::_solveSubproblems(Subproblems& p_subproblems, bool p_firstIteration)
 	{
-		const bool continuousSolved = p_firstIteration ? p_subproblems.continuous.initialSolve() : p_subproblems.continuous.resolve();
+		if (isConcurrent())
+		{
+			return _solveConcurrently(p_subproblems, p_firstIteration);
+		}
+		const bool continuousSolved = _solveContinuous(p_subproblems, p_firstIteration);
 		p_subproblems.integer.branchAndBound();
-		return continuousSolved && p_subproblems.continuous.isProvenOptimal() && p_subproblems.integer.isProvenOptimal();
+		return _areOptimal(p_subproblems, continuousSolved);
+	}
+
+	bool FMTLagrangianHeuristic::_solveConcurrently(Subproblems& p_subproblems, bool p_firstIteration)
+	{
+		// The task only touches the integer subproblem and this thread only touches the others. An exception of the task
+		// comes out of get().
+		Models::FMTLpSolver& integer = p_subproblems.integer;
+		std::future<void> integerSolve = std::async(std::launch::async, [&integer]() { integer.branchAndBound(); });
+		const bool continuousSolved = _solveContinuous(p_subproblems, p_firstIteration);
+		integerSolve.get();
+		return _areOptimal(p_subproblems, continuousSolved);
+	}
+
+	bool FMTLagrangianHeuristic::_solveContinuous(Subproblems& p_subproblems, bool p_firstIteration)
+	{
+		return p_firstIteration ? p_subproblems.continuous.initialSolve() : p_subproblems.continuous.resolve();
+	}
+
+	bool FMTLagrangianHeuristic::_areOptimal(const Subproblems& p_subproblems, bool p_continuousSolved)
+	{
+		return p_continuousSolved && p_subproblems.continuous.isProvenOptimal() && p_subproblems.integer.isProvenOptimal();
 	}
 
 	std::vector<double> FMTLagrangianHeuristic::_getMinimizationObjective() const

@@ -32,6 +32,8 @@ namespace Heuristics
 	Every few iterations the integer part of the integer subproblem is fixed and the linear program of the continuous columns is
 	solved with the linking rows, which gives a feasible solution when it is feasible: the primal recovery. The best feasible
 	solution is the target of the step size and gives the gap.
+	The linear and the integer subproblems are independent: setConcurrent solves them at the same time, which gives the same
+	result as solving them one after the other. It only runs with a solver whose independent instances are thread safe.
 	The objective constant of the base problem is not supported.
 	*/
 	class FMTEXPORT FMTLagrangianHeuristic : public FMTLpHeuristic
@@ -80,6 +82,30 @@ namespace Heuristics
 		@param[in] p_objective the objective value, in the objective sense of the problem.
 		*/
 		void setPrimalObjective(double p_objective) noexcept;
+
+		// DocString: FMTLagrangianHeuristic::isThreadSafe
+		/**
+		@brief Tell if independent instances of a solver can be used by different threads at the same time.
+		@details Only the solvers known to allow it are accepted: CLP, MOSEK and HiGHS. The other solvers, GLPK among them, keep global state.
+		@param[in] p_solver the solver.
+		@return true if the solver is thread safe.
+		*/
+		static bool isThreadSafe(Models::FMTSolverInterface p_solver) noexcept;
+
+		// DocString: FMTLagrangianHeuristic::setConcurrent
+		/**
+		@brief Ask to solve the linear and the integer subproblems of an iteration at the same time.
+		@details The request is ignored with a solver that is not thread safe, see isConcurrent. It does not change the result.
+		@param[in] p_concurrent true to ask for concurrency, false to solve the subproblems one after the other.
+		*/
+		void setConcurrent(bool p_concurrent) noexcept { m_concurrent = p_concurrent; }
+
+		// DocString: FMTLagrangianHeuristic::isConcurrent
+		/**
+		@brief Tell if the subproblems are solved at the same time.
+		@return true if setConcurrent asked for it and the solver of the heuristic is thread safe.
+		*/
+		bool isConcurrent() const;
 
 		// DocString: FMTLagrangianHeuristic::setRecoveryPeriod
 		/**
@@ -165,6 +191,7 @@ namespace Heuristics
 		unsigned int m_iterations = 0;
 		unsigned int m_recoveryPeriod = 1;
 		unsigned int m_recoveryAttempts = 0;
+		bool m_concurrent = false;
 		bool m_hasDualBound = false;
 		double m_bestLowerBound = 0.0;
 		bool m_hasGivenPrimalObjective = false;
@@ -185,6 +212,9 @@ namespace Heuristics
 		bool _evaluateMultipliers(Subproblems& p_subproblems, bool p_firstIteration, Evaluation& p_evaluation);
 		void _applyMultipliers(Subproblems& p_subproblems);
 		bool _solveSubproblems(Subproblems& p_subproblems, bool p_firstIteration);
+		bool _solveConcurrently(Subproblems& p_subproblems, bool p_firstIteration);
+		bool _solveContinuous(Subproblems& p_subproblems, bool p_firstIteration);
+		static bool _areOptimal(const Subproblems& p_subproblems, bool p_continuousSolved);
 		std::vector<double> _getMinimizationObjective() const;
 		void _addMultiplierPrices(std::vector<double>& p_objective) const;
 		std::vector<double> _getFullSolution(const Subproblems& p_subproblems) const;
