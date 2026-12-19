@@ -190,7 +190,7 @@ namespace FMTWrapper::Backend
         static bool getModelParameter(int p_modelIndex, BooleanModelParameter p_parameter);
         static std::string getModelParameter(int p_modelIndex, TextModelParameter p_parameter);
 
-        /** @brief Returns the English identifier of a model parameter. */
+        /** @brief Returns the English display name of a model parameter. */
         static std::string getModelParameterName(IntegerModelParameter p_parameter);
         static std::string getModelParameterName(RealModelParameter p_parameter);
         static std::string getModelParameterName(BooleanModelParameter p_parameter);
