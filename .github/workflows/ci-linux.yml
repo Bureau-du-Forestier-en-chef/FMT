@@ -161,7 +161,7 @@ jobs:
             ctest --test-dir build/linux-gcc-onnx \
               --output-on-failure \
               --no-tests=error \
-              -R '^Integration\\.ONNXRuntime\\.'
+              -R '^Integration[.]ONNXRuntime[.]'
 
       - name: Upload ONNX Runtime CMake and CTest logs on failure
         if: failure()
