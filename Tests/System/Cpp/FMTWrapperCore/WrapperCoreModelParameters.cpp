@@ -87,6 +87,72 @@ int main(int argc, char* argv[])
             },
             "An unknown parameter name was accepted.");
 
+        // Every supported parameter must have a display name and both descriptions.
+        for (const IntegerModelParameter PARAMETER : {
+                 IntegerModelParameter::Length,
+                 IntegerModelParameter::Seed,
+                 IntegerModelParameter::NumberOfIterations,
+                 IntegerModelParameter::PresolveIterations,
+                 IntegerModelParameter::NumberOfThreads,
+                 IntegerModelParameter::MatrixType,
+                 IntegerModelParameter::Update,
+                 IntegerModelParameter::MaxMoves,
+                 IntegerModelParameter::MaxAcceptedCycleMoves,
+                 IntegerModelParameter::MaxCycleMoves,
+                 IntegerModelParameter::WarmUpIterations,
+                 IntegerModelParameter::MinimalAcceptedMoves,
+                 IntegerModelParameter::UpdatePeriodFactor,
+                 IntegerModelParameter::SolutionMergeIterations,
+                 IntegerModelParameter::MaxNonAcceptedMovesForTabou,
+                 IntegerModelParameter::TabouFlush,
+                 IntegerModelParameter::MoveSizeFactor })
+        {
+            require(
+                !Controller::getModelParameterName(PARAMETER).empty() &&
+                    !Controller::getModelParameterDescription(PARAMETER).empty() &&
+                    !Controller::getModelParameterDescription(PARAMETER, true).empty(),
+                "Integer parameter metadata is incomplete.");
+        }
+        for (const RealModelParameter PARAMETER : {
+                 RealModelParameter::Tolerance,
+                 RealModelParameter::GoalingScheduleWeight,
+                 RealModelParameter::InitialAcceptanceProbability,
+                 RealModelParameter::AnnealingRate })
+        {
+            require(
+                !Controller::getModelParameterName(PARAMETER).empty() &&
+                    !Controller::getModelParameterDescription(PARAMETER).empty() &&
+                    !Controller::getModelParameterDescription(PARAMETER, true).empty(),
+                "Real parameter metadata is incomplete.");
+        }
+        for (const BooleanModelParameter PARAMETER : {
+                 BooleanModelParameter::ForcePartialBuild,
+                 BooleanModelParameter::StrictlyPositive,
+                 BooleanModelParameter::Postsolve,
+                 BooleanModelParameter::ShowLockInSchedules,
+                 BooleanModelParameter::PresolveCanRemoveStaticThemes,
+                 BooleanModelParameter::DebugMatrix,
+                 BooleanModelParameter::SetSolutionThrow,
+                 BooleanModelParameter::QuietLogging })
+        {
+            require(
+                !Controller::getModelParameterName(PARAMETER).empty() &&
+                    !Controller::getModelParameterDescription(PARAMETER).empty() &&
+                    !Controller::getModelParameterDescription(PARAMETER, true).empty(),
+                "Boolean parameter metadata is incomplete.");
+        }
+        for (const TextModelParameter PARAMETER : {
+                 TextModelParameter::SolverColdStart,
+                 TextModelParameter::SolverWarmStart,
+                 TextModelParameter::WorkingDirectory })
+        {
+            require(
+                !Controller::getModelParameterName(PARAMETER).empty() &&
+                    !Controller::getModelParameterDescription(PARAMETER).empty() &&
+                    !Controller::getModelParameterDescription(PARAMETER, true).empty(),
+                "Text parameter metadata is incomplete.");
+        }
+
         // Arrange
         Controller::setErrorsToWarnings({}, 10);
         Controller::addScenarios(argv[1], { argv[2], argv[2] });
