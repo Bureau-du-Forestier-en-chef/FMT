@@ -24,6 +24,7 @@ jobs:
 
     env:
       VCPKG_ROOT: C:\vcpkg
+      VCPKG_DOWNLOADS: ${{ github.workspace }}\vcpkg-downloads
       VCPKG_BINARY_SOURCES: clear;files,${{ github.workspace }}\vcpkg-binary-cache,readwrite
 
     steps:
@@ -33,19 +34,26 @@ jobs:
       - name: Setup MSVC
         uses: ilammy/msvc-dev-cmd@v1
 
+      - name: Prepare vcpkg registry cache
+        id: vcpkg-cache-paths
+        shell: pwsh
+        run: |
+          $registries = Join-Path $env:LOCALAPPDATA "vcpkg\registries"
+          New-Item -ItemType Directory -Path $registries -Force | Out-Null
+          "registries=$registries" | Add-Content $env:GITHUB_OUTPUT
+
       - name: Restore vcpkg cache
         id: restore-vcpkg-cache
         uses: actions/cache/restore@v4
         with:
-          path: vcpkg-binary-cache
-          key: vcpkg-coverage-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**') }}
+          path: |
+            vcpkg-binary-cache
+            vcpkg-downloads
+            ${{ steps.vcpkg-cache-paths.outputs.registries }}
+          key: vcpkg-msvc-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**') }}-v2
           restore-keys: |
-            vcpkg-coverage-${{ runner.os }}-
+            vcpkg-msvc-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**') }}
             vcpkg-msvc-${{ runner.os }}-
-
-      # Options from the header of Measure-Coverage.ps1. Tests must be built,
-      # so WITHOUT_TESTS is not set. Adjust the common options (vcpkg, triplet,
-      # ...) to match tools\build\CMakeFMTVS2022vcpkg_GL.bat if they differ.
       - name: Configure (coverage build)
         shell: cmd
         run: |
@@ -77,8 +85,11 @@ jobs:
         if: always() && steps.restore-vcpkg-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
-          path: vcpkg-binary-cache
-          key: vcpkg-coverage-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**') }}
+          path: |
+            vcpkg-binary-cache
+            vcpkg-downloads
+            ${{ steps.vcpkg-cache-paths.outputs.registries }}
+          key: vcpkg-msvc-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**') }}-v2
 
       # Diagnose DLL initialization by loading each direct FMTlib dependency in a
       # fresh process. This identifies the specific DLL returning STATUS_DLL_INIT_FAILED.
