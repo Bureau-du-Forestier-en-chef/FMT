@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Qu�bec
+Copyright (c) 2019 Gouvernement du Québec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -9,6 +9,8 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 #include "FMTException.h"
 #include "FMTModel.h"
+
+#include <stdexcept>
 
 namespace FMTWrapper::Backend
 {
@@ -193,4 +195,132 @@ namespace FMTWrapper::Backend
     {
         return p_model.getParameter(toFmt(p_model, p_parameter));
     }
+    std::string ModelParameters::getParameterName(IntegerModelParameter p_parameter)
+    {
+        switch (p_parameter)
+        {
+        case IntegerModelParameter::Length: return "LENGTH";
+        case IntegerModelParameter::Seed: return "SEED";
+        case IntegerModelParameter::NumberOfIterations: return "NUMBER_OF_ITERATIONS";
+        case IntegerModelParameter::PresolveIterations: return "PRESOLVE_ITERATIONS";
+        case IntegerModelParameter::NumberOfThreads: return "NUMBER_OF_THREADS";
+        case IntegerModelParameter::MatrixType: return "MATRIX_TYPE";
+        case IntegerModelParameter::Update: return "UPDATE";
+        case IntegerModelParameter::MaxMoves: return "MAX_MOVES";
+        case IntegerModelParameter::MaxAcceptedCycleMoves: return "MAX_ACCEPTED_CYCLE_MOVES";
+        case IntegerModelParameter::MaxCycleMoves: return "MAX_CYCLE_MOVES";
+        case IntegerModelParameter::WarmUpIterations: return "WARM_UP_ITERATIONS";
+        case IntegerModelParameter::MinimalAcceptedMoves: return "MINIMAL_ACCEPTED_MOVES";
+        case IntegerModelParameter::UpdatePeriodFactor: return "UPDATE_PERIOD_FACTOR";
+        case IntegerModelParameter::SolutionMergeIterations: return "SOLUTION_MERGE_ITERATIONS";
+        case IntegerModelParameter::MaxNonAcceptedMovesForTabou: return "MAX_NON_ACCEPTED_MOVES_FOR_TABOU";
+        case IntegerModelParameter::TabouFlush: return "TABOU_FLUSH";
+        case IntegerModelParameter::MoveSizeFactor: return "MOVE_SIZE_FACTOR";
+        default: throw std::invalid_argument("Unknown model parameter.");
+        }
+    }
+
+    std::string ModelParameters::getParameterDescription(IntegerModelParameter p_parameter, bool p_french)
+    {
+        switch (p_parameter)
+        {
+        case IntegerModelParameter::Length: return p_french ? "Nombre de périodes à optimiser ou à simuler." : "Number of periods to optimize or simulate.";
+        case IntegerModelParameter::Seed: return p_french ? "Graine utilisée par les processus stochastiques." : "Seed used by stochastic processes.";
+        case IntegerModelParameter::NumberOfIterations: return p_french ? "Nombre d’itérations de la construction gloutonne de référence de la simulation spatiale." : "Number of iterations in the spatial simulation greedy reference build.";
+        case IntegerModelParameter::PresolveIterations: return p_french ? "Nombre d’itérations utilisées lors du prétraitement du modèle." : "Number of iterations used during model presolve.";
+        case IntegerModelParameter::NumberOfThreads: return p_french ? "Nombre de fils d’exécution utilisés par le solveur d’optimisation." : "Number of threads used by the optimization solver.";
+        case IntegerModelParameter::MatrixType: return p_french ? "Type de matrice du modèle forestier (I, II ou III)." : "Forest model matrix type (I, II or III).";
+        case IntegerModelParameter::Update: return p_french ? "Première période exclue de l’horizon de mise à jour de l’optimisation." : "First period excluded from the optimization update horizon.";
+        case IntegerModelParameter::MaxMoves: return p_french ? "Nombre maximal de mouvements permis par le recuit simulé." : "Maximum number of moves allowed by simulated annealing.";
+        case IntegerModelParameter::MaxAcceptedCycleMoves: return p_french ? "Nombre maximal de mouvements acceptés par cycle." : "Maximum number of accepted moves per cycle.";
+        case IntegerModelParameter::MaxCycleMoves: return p_french ? "Nombre maximal de mouvements permis par cycle." : "Maximum number of moves allowed per cycle.";
+        case IntegerModelParameter::WarmUpIterations: return p_french ? "Nombre d’itérations de la phase de réchauffement du recuit simulé." : "Number of iterations in the simulated annealing warm-up.";
+        case IntegerModelParameter::MinimalAcceptedMoves: return p_french ? "Nombre minimal de mouvements acceptés requis avant d’autoriser un autre mouvement." : "Minimum accepted moves required before another move is allowed.";
+        case IntegerModelParameter::UpdatePeriodFactor: return p_french ? "Facteur multiplicatif appliqué à la période 1." : "Multiplicative factor applied to period 1.";
+        case IntegerModelParameter::SolutionMergeIterations: return p_french ? "Nombre d’itérations utilisées pour fusionner les solutions de façon gloutonne." : "Number of iterations used to merge solutions greedily.";
+        case IntegerModelParameter::MaxNonAcceptedMovesForTabou: return p_french ? "Nombre de mouvements refusés avant qu’un mouvement devienne tabou." : "Number of rejected moves before a move becomes tabu.";
+        case IntegerModelParameter::TabouFlush: return p_french ? "Nombre d’itérations entre les vidages de la liste tabou." : "Number of iterations between tabu-list flushes.";
+        case IntegerModelParameter::MoveSizeFactor: return p_french ? "Facteur appliqué à la taille des mouvements." : "Factor applied to the move size.";
+        default: throw std::invalid_argument("Unknown model parameter.");
+        }
+    }
+
+    std::string ModelParameters::getParameterName(RealModelParameter p_parameter)
+    {
+        switch (p_parameter)
+        {
+        case RealModelParameter::Tolerance: return "TOLERANCE";
+        case RealModelParameter::GoalingScheduleWeight: return "GOALING_SCHEDULE_WEIGHT";
+        case RealModelParameter::InitialAcceptanceProbability: return "INITIAL_ACCEPTANCE_PROBABILITY";
+        case RealModelParameter::AnnealingRate: return "ANNEALING_RATE";
+        default: throw std::invalid_argument("Unknown model parameter.");
+        }
+    }
+
+    std::string ModelParameters::getParameterDescription(RealModelParameter p_parameter, bool p_french)
+    {
+        switch (p_parameter)
+        {
+        case RealModelParameter::Tolerance: return p_french ? "Tolérance numérique utilisée lors de la planification." : "Numerical tolerance used during planning.";
+        case RealModelParameter::GoalingScheduleWeight: return p_french ? "Poids utilisé pour guider un horaire vers les cibles d’un modèle stratégique." : "Weight used to guide a schedule toward a strategic model’s targets.";
+        case RealModelParameter::InitialAcceptanceProbability: return p_french ? "Probabilité initiale d’accepter un mouvement lors du recuit simulé." : "Initial probability of accepting a move in simulated annealing.";
+        case RealModelParameter::AnnealingRate: return p_french ? "Taux de refroidissement de l’horaire exponentiel du recuit simulé." : "Cooling rate of the simulated annealing exponential schedule.";
+        default: throw std::invalid_argument("Unknown model parameter.");
+        }
+    }
+
+    std::string ModelParameters::getParameterName(BooleanModelParameter p_parameter)
+    {
+        switch (p_parameter)
+        {
+        case BooleanModelParameter::ForcePartialBuild: return "FORCE_PARTIAL_BUILD";
+        case BooleanModelParameter::StrictlyPositive: return "STRICTLY_POSITIVE";
+        case BooleanModelParameter::Postsolve: return "POSTSOLVE";
+        case BooleanModelParameter::ShowLockInSchedules: return "SHOW_LOCK_IN_SCHEDULES";
+        case BooleanModelParameter::PresolveCanRemoveStaticThemes: return "PRESOLVE_CAN_REMOVE_STATIC_THEMES";
+        case BooleanModelParameter::DebugMatrix: return "DEBUG_MATRIX";
+        case BooleanModelParameter::SetSolutionThrow: return "SETSOLUTION_THROW";
+        case BooleanModelParameter::QuietLogging: return "QUIET_LOGGING";
+        default: throw std::invalid_argument("Unknown model parameter.");
+        }
+    }
+
+    std::string ModelParameters::getParameterDescription(BooleanModelParameter p_parameter, bool p_french)
+    {
+        switch (p_parameter)
+        {
+        case BooleanModelParameter::ForcePartialBuild: return p_french ? "Force la construction partielle du graphe lorsque des horaires sont fournis à la planification." : "Force a partial graph build when schedules are supplied to planning.";
+        case BooleanModelParameter::StrictlyPositive: return p_french ? "Force des bornes matricielles non négatives pour les sorties utilisées avec des coefficients négatifs dans les contraintes ou l’objectif." : "Force non-negative matrix bounds for outputs used with negative constraint or objective coefficients.";
+        case BooleanModelParameter::Postsolve: return p_french ? "Retourne un modèle post-traité après la planification." : "Return a postsolved model after planning.";
+        case BooleanModelParameter::ShowLockInSchedules: return p_french ? "Affiche l’information de verrouillage dans les horaires." : "Show lock-in information in schedules.";
+        case BooleanModelParameter::PresolveCanRemoveStaticThemes: return p_french ? "Permet au prétraitement de retirer les thèmes statiques, même lorsqu’ils sont utilisés." : "Allow presolve to remove static themes, even when they are in use.";
+        case BooleanModelParameter::DebugMatrix: return p_french ? "Écrit la matrice d’optimisation lorsque le solveur échoue à l’initialisation ou à la résolution." : "Write the optimization matrix when the solver fails during initial solve or resolve.";
+        case BooleanModelParameter::SetSolutionThrow: return p_french ? "Contrôle si setSolution lance une exception lorsqu’il échoue à définir une solution." : "Control whether setSolution throws when setting a solution fails.";
+        case BooleanModelParameter::QuietLogging: return p_french ? "Supprime les messages ordinaires du journal du modèle." : "Suppress routine model log messages.";
+        default: throw std::invalid_argument("Unknown model parameter.");
+        }
+    }
+
+    std::string ModelParameters::getParameterName(TextModelParameter p_parameter)
+    {
+        switch (p_parameter)
+        {
+        case TextModelParameter::SolverColdStart: return "SOLVER_COLD_START";
+        case TextModelParameter::SolverWarmStart: return "SOLVER_WARM_START";
+        case TextModelParameter::WorkingDirectory: return "WORKING_DIRECTORY";
+        default: throw std::invalid_argument("Unknown model parameter.");
+        }
+    }
+
+    std::string ModelParameters::getParameterDescription(TextModelParameter p_parameter, bool p_french)
+    {
+        switch (p_parameter)
+        {
+        case TextModelParameter::SolverColdStart: return p_french ? "Chemin du fichier de paramètres de démarrage à froid du solveur." : "Path to the solver cold-start parameter file.";
+        case TextModelParameter::SolverWarmStart: return p_french ? "Chemin du fichier de paramètres de démarrage à chaud du solveur." : "Path to the solver warm-start parameter file.";
+        case TextModelParameter::WorkingDirectory: return p_french ? "Répertoire de travail utilisé par le recuit simulé spatial." : "Working directory used by spatial simulated annealing.";
+        default: throw std::invalid_argument("Unknown model parameter.");
+        }
+    }
+
 }
