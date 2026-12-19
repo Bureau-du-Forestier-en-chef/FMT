@@ -55,7 +55,7 @@ USAGE
 case "${SUITE}" in
     unit)
         TEST_PRESET="${TEST_PRESET_PREFIX}-unit"
-        TARGETS=(FMTlib UnitCore)
+        TARGETS=(FMTlib UnitCore UnitGraph UnitSpatial)
         ;;
     integration)
         TEST_PRESET="${TEST_PRESET_PREFIX}-integration"
@@ -63,7 +63,7 @@ case "${SUITE}" in
         ;;
     public)
         TEST_PRESET="${TEST_PRESET_PREFIX}-public"
-        TARGETS=(FMTlib UnitCore IntegrationParser IntegrationModels IntegrationSerialization)
+        TARGETS=(FMTlib UnitCore UnitGraph UnitSpatial IntegrationParser IntegrationModels IntegrationSerialization)
         ;;
     -h|--help)
         usage
@@ -128,5 +128,18 @@ run_logged "${LOG_DIR}/build-${SUITE}.log" \
 
 # Deploy runtime assets (including Templates/YieldPredModels) before running CTest.
 run_logged "${LOG_DIR}/install.log" cmake --install "${BUILD_DIR}"
+
+# PRE_TEST GoogleTest discovery must register every unit-test executable in the selected build.
+if [[ "${SUITE}" == "unit" || "${SUITE}" == "public" ]]; then
+    run_logged "${LOG_DIR}/ctest-discovery-${SUITE}.log" \
+        ctest --test-dir "${BUILD_DIR}" --show-only=json-v1
+    for test_suite in FMTLineGraph FMTSpatialGraphs; do
+        if ! grep -Fq "Unit.${test_suite}." "${LOG_DIR}/ctest-discovery-${SUITE}.log"; then
+            printf 'CTest did not discover tests for unit suite %s.\n' "${test_suite}" >&2
+            exit 1
+        fi
+    done
+fi
+
 run_logged "${LOG_DIR}/ctest-${SUITE}.log" \
     ctest --preset "${TEST_PRESET}" --output-log "${LOG_DIR}/ctest-output-${SUITE}.log"
