@@ -8,6 +8,7 @@
 #include "AreaVariabilityTypes.h"
 #include "Events.h"
 #include "FMTWrapperCoreExport.h"
+#include "ModelParametersTypes.h"
 #include "OperatingAreaTypes.h"
 #include "PlanningTypes.h"
 #include "RasterizationTypes.h"
@@ -157,6 +158,37 @@ namespace FMTWrapper::Backend
 
         /** @brief See Environment::getErrorsToIgnore. */
         static std::vector<int> getErrorsToIgnore();
+
+        // Parameters of a cached scenario: changes are applied to the cached model itself.
+
+        /**
+         * @brief Sets a parameter on a cached scenario.
+         *
+         * The cache is not thread-safe: no task may run on this scenario while a parameter
+         * is being changed. Subsequent operations use this value except for parameters
+         * explicitly overridden on their working copy:
+         * - LENGTH: Planning, SES, OperatingArea and ModelQuery.
+         * - Planning: NUMBER_OF_THREADS, TOLERANCE and FORCE_PARTIAL_BUILD.
+         * - OperatingArea: STRICTLY_POSITIVE and UPDATE.
+         * - SES: NUMBER_OF_ITERATIONS, FORCE_PARTIAL_BUILD, POSTSOLVE, MAX_MOVES,
+         *   MAX_ACCEPTED_CYCLE_MOVES and MAX_CYCLE_MOVES.
+         *
+         * See FMTWrapperCore/ETAT.md for the complete explanation.
+         */
+        static void setModelParameter(
+            int p_modelIndex, IntegerModelParameter p_parameter, int p_value);
+        static void setModelParameter(
+            int p_modelIndex, RealModelParameter p_parameter, double p_value);
+        static void setModelParameter(
+            int p_modelIndex, BooleanModelParameter p_parameter, bool p_value);
+        static void setModelParameter(
+            int p_modelIndex, TextModelParameter p_parameter, const std::string& p_value);
+
+        /** @brief Reads a parameter from a cached scenario. */
+        static int getModelParameter(int p_modelIndex, IntegerModelParameter p_parameter);
+        static double getModelParameter(int p_modelIndex, RealModelParameter p_parameter);
+        static bool getModelParameter(int p_modelIndex, BooleanModelParameter p_parameter);
+        static std::string getModelParameter(int p_modelIndex, TextModelParameter p_parameter);
 
         // Queries on a cached scenario, designated by its index: see ModelQuery.
 

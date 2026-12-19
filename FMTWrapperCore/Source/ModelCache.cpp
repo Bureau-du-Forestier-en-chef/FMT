@@ -62,6 +62,32 @@ namespace FMTWrapper::Backend
 		return *m_Models.at(index).get();
 	}
 
+	Models::FMTModel& ModelCache::getModelForUpdate(const int& index)
+	{
+		try
+		{
+			if (index < 0 || static_cast<size_t>(index) >= m_Models.size())
+			{
+				getExceptionHandler()->raise(
+					Exception::FMTexc::FMTrangeerror,
+					"no scenario for index " + std::to_string(index) + " in cache ",
+					"ModelCache::getModelForUpdate",
+					__LINE__,
+					__FILE__);
+			}
+		}
+		catch (...)
+		{
+			getExceptionHandler()->raiseFromCatch(
+				"",
+				"ModelCache::getModelForUpdate",
+				__LINE__,
+				__FILE__);
+		}
+
+		return *m_Models.at(static_cast<size_t>(index)).get();
+	}
+
 	WarningExceptionHandler* ModelCache::GetWarningHandler()
 	{
 		WarningExceptionHandler* wwarptr =

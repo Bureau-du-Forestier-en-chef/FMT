@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du QuÃ©bec
+Copyright (c) 2019 Gouvernement du Québec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -8,6 +8,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "Controller.h"
 
 #include "Environment.h"
+#include "ModelParameterUseCases.h"
 #include "PlanningUseCases.h"
 #include "QueryUseCases.h"
 #include "ScenarioUseCases.h"
@@ -119,6 +120,54 @@ namespace FMTWrapper::Backend
     std::vector<int> Controller::getErrorsToIgnore()
     {
         return Environment::getErrorsToIgnore();
+    }
+
+    void Controller::setModelParameter(
+        int p_modelIndex, IntegerModelParameter p_parameter, int p_value)
+    {
+        ModelParameterUseCases::setModelParameter(p_modelIndex, p_parameter, p_value);
+    }
+
+    void Controller::setModelParameter(
+        int p_modelIndex, RealModelParameter p_parameter, double p_value)
+    {
+        ModelParameterUseCases::setModelParameter(p_modelIndex, p_parameter, p_value);
+    }
+
+    void Controller::setModelParameter(
+        int p_modelIndex, BooleanModelParameter p_parameter, bool p_value)
+    {
+        ModelParameterUseCases::setModelParameter(p_modelIndex, p_parameter, p_value);
+    }
+
+    void Controller::setModelParameter(
+        int p_modelIndex, TextModelParameter p_parameter, const std::string& p_value)
+    {
+        ModelParameterUseCases::setModelParameter(p_modelIndex, p_parameter, p_value);
+    }
+
+    int Controller::getModelParameter(
+        int p_modelIndex, IntegerModelParameter p_parameter)
+    {
+        return ModelParameterUseCases::getModelParameter(p_modelIndex, p_parameter);
+    }
+
+    double Controller::getModelParameter(
+        int p_modelIndex, RealModelParameter p_parameter)
+    {
+        return ModelParameterUseCases::getModelParameter(p_modelIndex, p_parameter);
+    }
+
+    bool Controller::getModelParameter(
+        int p_modelIndex, BooleanModelParameter p_parameter)
+    {
+        return ModelParameterUseCases::getModelParameter(p_modelIndex, p_parameter);
+    }
+
+    std::string Controller::getModelParameter(
+        int p_modelIndex, TextModelParameter p_parameter)
+    {
+        return ModelParameterUseCases::getModelParameter(p_modelIndex, p_parameter);
     }
 
     int Controller::getMaxAge(int p_modelIndex)

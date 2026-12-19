@@ -47,7 +47,7 @@ un objet hors de l'interface reçoit les opérations système et les délègue. 
 ne fait que cela.
 
 - **Le contrôleur** ne reçoit et ne rend que des types `std`, des DTO et des index de
-  scénario. Chacune de ses 38 méthodes tient en une délégation : aucune logique, aucune
+  scénario. Chacune de ses 46 méthodes tient en une délégation : aucune logique, aucune
   structure de contrôle, et aucun en-tête de FMT n'atteint son implémentation.
 - **Les cas d'utilisation** (`<Domaine>UseCases`) portent la coordination : résolution des
   index dans `ModelCache`, appel des services, mise à jour du cache. Internes à la
@@ -107,7 +107,7 @@ OperatingAreaResults Controller::scheduleOperatingAreas(const OperatingAreaParam
 
 | Classe | Emplacement | Statut |
 |---|---|---|
-| `ModelCache` | `FMTWrapperCore/{Include,Source}` | migré (lot 1) ; ex-`FMTFormCache`, renommé au nettoyage |
+| `ModelCache` | `FMTWrapperCore/{Include,Source}` | migré (lot 1) ; ex-`FMTFormCache`, renommé au nettoyage ; accès mutable réservé aux cas d'utilisation qui modifient un scénario |
 | `CallbackLogger` | `FMTWrapperCore/{Include,Source}` | migré (lot 1) ; ex-`FMTFormLogger`, renommé au nettoyage |
 | `WarningExceptionHandler` | `FMTWrapperCore/{Include,Source}` | migré (lot 1) ; ex-`FMTExceptionHandlerWarning`, renommé au nettoyage |
 
@@ -117,9 +117,10 @@ OperatingAreaResults Controller::scheduleOperatingAreas(const OperatingAreaParam
 |---|---|
 | `Controller` | Contrôleur façade : le seul point d'entrée du wrapper, une méthode par opération de `FMTForm`, chacune une délégation |
 | `EventPublisher` | Point de publication unique des événements : abonnement, désabonnement, diffusion (lot C) |
-| `SessionUseCases`, `ScenarioUseCases`, `QueryUseCases`, `TransformationUseCases`, `SpatialUseCases`, `PlanningUseCases` | Cas d'utilisation (lot B) : résolution des index de scénario, coordination des services, mise à jour du cache |
+| `SessionUseCases`, `ScenarioUseCases`, `QueryUseCases`, `TransformationUseCases`, `SpatialUseCases`, `PlanningUseCases`, `ModelParameterUseCases` | Cas d'utilisation : résolution des index de scénario, coordination des services, mise à jour du cache |
 | `Environment` | Capacités de FMT, sans modèle : solveurs, pilotes GDAL, changelog, exceptions |
 | `ModelQuery` | Interrogation d'un modèle : yields, masques, thèmes, actions, cédules, écriture de projet |
+| `ModelParameters` | Lecture et modification typées des paramètres d'un modèle, sans dépendance au cache |
 | `Selection` | Filtrage des contraintes et outputs par nom |
 | `Transformation` | Agrégation, séparation et construction d'actions |
 | `SES` | Simulation spatiale explicite et optimisation par recuit simulé |
@@ -1109,3 +1110,36 @@ lots A et B compris, avec les sept tests du Core inscrits au lot « Tests dans c
 - Sinon, le test tourne sur un modèle privé et reprend la forme d'arguments de son cousin
   de `BFECtests.csv` : `WrapperCoreScheduleOperatingAreas` a les mêmes arguments que
   `RunOpAreaSchedulerTask`, aucun modèle public n'ayant de yield `YOUVERT`.
+
+
+### Paramètres d'un scénario en cache — issue #471
+
+`Controller::getModelParameter` et `setModelParameter` exposent les quatre familles de
+paramètres (entier, réel, booléen, texte) avec des `enum class` DTO définis dans
+`ModelParametersTypes.h`. La conversion vers les enums FMTlib est explicite dans
+`ModelParameters`, avec des `static_assert` sur les sentinelles de chaque famille.
+
+La lecture passe par `ModelCache::getModel`. L'écriture passe par
+`ModelCache::getModelForUpdate`, réservé à `ModelParameterUseCases`. **Le cache n'est pas
+protégé pour les fils : aucun travail ne doit tourner sur le scénario pendant la modification.**
+Une modification s'applique au modèle en cache lui-même.
+
+La longueur (`Length`) doit être au moins 1 : le service refuse 0 et les valeurs négatives
+avant d'appeler FMTlib, car `FMTModelParameters::setIntParameter` peut accéder à un vecteur
+vide ou avancer avant son début. Tout refus de FMTlib (`setParameter` retourne `false`) est
+remonté comme `FMTrangeerror`.
+
+Attention : les opérations de planification, SES, aires d'opération et requêtes qui travaillent
+sur une copie peuvent écraser certains paramètres sur cette copie. Les paramètres explicitement
+posés par ces opérations ne sont donc pas remplacés par la valeur du cache ; les autres sont
+transmis. Les écrasements actuels sont :
+
+| Opération | Paramètres posés sur la copie |
+|---|---|
+| Planning | `LENGTH`, `NUMBER_OF_THREADS`, `TOLERANCE`, `FORCE_PARTIAL_BUILD` |
+| SES | `LENGTH`, `NUMBER_OF_ITERATIONS`, `FORCE_PARTIAL_BUILD`, `POSTSOLVE`, `MAX_MOVES`, `MAX_ACCEPTED_CYCLE_MOVES`, `MAX_CYCLE_MOVES` |
+| OperatingArea | `LENGTH`, `STRICTLY_POSITIVE`, `UPDATE` |
+| ModelQuery | `LENGTH` |
+
+Cette issue ne change pas ce comportement : le faire modifierait les paramètres effectifs des
+opérations et dépasse son périmètre.
