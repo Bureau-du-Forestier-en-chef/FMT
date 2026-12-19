@@ -312,25 +312,37 @@ if (Test-Path (Join-Path $binDir "FMTWrapperCore.dll"))
 }
 foreach ($level in $Levels)
 {
-    $previous = $ErrorActionPreference
-    $ErrorActionPreference = "Continue"
-    try
-    {
-        $listing = & $ctest --test-dir $BuildDir -C Release --show-only=json-v1 @(Get-LevelSelection $level) 2>&1
-        $ctestExitCode = $LASTEXITCODE
-    }
-    finally
-    {
-        $ErrorActionPreference = $previous
-    }
-    $json = ($listing | ForEach-Object {
-        if ($_ -is [System.Management.Automation.ErrorRecord]) { $_.Exception.Message } else { "$_" }
-    }) -join "`n"
+    # Keep CTest output separate: stdout is the JSON document, while stderr carries the
+    # GoogleTest discovery error when a test executable cannot start or list its cases.
+    # The coverage workflow uploads this folder even when measurement fails.
+    $listFile = Join-Path $runFolder "ctest_$level.json"
+    $errorFile = Join-Path $runFolder "ctest_$level.stderr.log"
+    $exitFile = Join-Path $runFolder "ctest_$level.exitcode"
+    & $ctest --test-dir $BuildDir -C Release --show-only=json-v1 @(Get-LevelSelection $level) 1> $listFile 2> $errorFile
+    $ctestExitCode = $LASTEXITCODE
+    [System.IO.File]::WriteAllText($exitFile, [string]$ctestExitCode)
+
+    $json = if (Test-Path $listFile) { [System.IO.File]::ReadAllText($listFile) } else { "" }
     if ($ctestExitCode -ne 0)
     {
-        throw "ctest could not list the $level tests of $BuildDir (exit code $ctestExitCode). Output:" + [Environment]::NewLine + $json
+        Write-Host "CTest test discovery failed for $level (exit code $ctestExitCode)." -ForegroundColor Red
+        if (Test-Path $listFile) { Get-Content $listFile | Out-Host }
+        if (Test-Path $errorFile) { Get-Content $errorFile | Out-Host }
+        throw "ctest could not list the $level tests of $BuildDir (exit code $ctestExitCode; see $listFile and $errorFile)."
     }
-    foreach ($test in (ConvertFrom-Json $json).tests)
+
+    try
+    {
+        $listedTests = ConvertFrom-Json $json -ErrorAction Stop
+    }
+    catch
+    {
+        Write-Host "CTest returned invalid test-list JSON for $level (exit code $ctestExitCode)." -ForegroundColor Red
+        if (Test-Path $errorFile) { Get-Content $errorFile | Out-Host }
+        throw "ctest returned invalid JSON while listing the $level tests of $BuildDir; see $listFile and $errorFile."
+    }
+
+    foreach ($test in $listedTests.tests)
     {
         if (-not $test.command)
         {
