@@ -32,7 +32,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 // The diagnostic of the layout of a line graph, written in the errors of the spatial simulation (issue vector too
 // long): a graph built by initialize is coherent, an empty graph has fewer than 2 periods, and a source asked to an
-// empty graph raises vector too long with the layout of the graph in the error.
+// empty graph reports the graph layout in the error.
 
 namespace
 {
