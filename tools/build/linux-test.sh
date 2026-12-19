@@ -134,7 +134,7 @@ if [[ "${SUITE}" == "unit" || "${SUITE}" == "public" ]]; then
     run_logged "${LOG_DIR}/ctest-discovery-${SUITE}.log" \
         ctest --test-dir "${BUILD_DIR}" --show-only=json-v1
     for test_suite in FMTLineGraph FMTSpatialGraphs; do
-        if ! grep -Fq "\"name\": \"Unit.${test_suite}." "${LOG_DIR}/ctest-discovery-${SUITE}.log"; then
+        if ! grep -Fq "Unit.${test_suite}." "${LOG_DIR}/ctest-discovery-${SUITE}.log"; then
             printf 'CTest did not discover tests for unit suite %s.\n' "${test_suite}" >&2
             exit 1
         fi
