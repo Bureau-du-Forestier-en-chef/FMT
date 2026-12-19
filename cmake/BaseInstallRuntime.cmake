@@ -158,3 +158,31 @@ foreach(FMTdep IN LISTS DEPENDENCIES)
         message(WARNING "Skipping missing runtime dependency: ${FMTdep}")
     endif()
 endforeach()
+
+# Dependency staging above can copy a same-named Debug DLL from a generator
+# output directory after the initial reconciliation. Enforce the selected vcpkg
+# Release binaries one final time, after all runtime dependencies are staged.
+if(DEFINED VCPKG_INSTALLED_DIR AND DEFINED VCPKG_TARGET_TRIPLET AND
+   EXISTS "${FMT_VCPKG_RUNTIME_DIR}")
+    foreach(FMT_VCPKG_DLL IN LISTS FMT_VCPKG_RUNTIME_DLLS)
+        get_filename_component(FMT_VCPKG_DLL_NAME "${FMT_VCPKG_DLL}" NAME)
+        set(FMT_OUTPUT_DLL "${FMT_OUTPUT_DIRECTORY}/${FMT_VCPKG_DLL_NAME}")
+        if(EXISTS "${FMT_OUTPUT_DLL}")
+            execute_process(
+                COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+                        "${FMT_VCPKG_DLL}" "${FMT_OUTPUT_DLL}"
+                RESULT_VARIABLE FMT_COPY_RESULT
+            )
+            if(NOT FMT_COPY_RESULT EQUAL 0)
+                message(FATAL_ERROR
+                    "Unable to enforce vcpkg Release DLL ${FMT_VCPKG_DLL_NAME} in runtime output")
+            endif()
+            file(SHA256 "${FMT_VCPKG_DLL}" FMT_VCPKG_DLL_SHA256)
+            file(SHA256 "${FMT_OUTPUT_DLL}" FMT_OUTPUT_DLL_SHA256)
+            if(NOT FMT_OUTPUT_DLL_SHA256 STREQUAL FMT_VCPKG_DLL_SHA256)
+                message(FATAL_ERROR
+                    "Runtime output ${FMT_VCPKG_DLL_NAME} does not match its vcpkg Release binary")
+            endif()
+        endif()
+    endforeach()
+endif()
