@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Qu�bec
+Copyright (c) 2019 Gouvernement du Québec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -52,6 +52,41 @@ int main(int argc, char* argv[])
 
     try
     {
+        // Parameter metadata is available without loading a scenario.
+        require(
+            Controller::getModelParameterName(IntegerModelParameter::Length) == "LENGTH",
+            "The integer parameter name is incorrect.");
+        require(
+            Controller::getModelParameterDescription(IntegerModelParameter::Length) ==
+                "Number of periods to optimize or simulate.",
+            "The default parameter description is not English.");
+        require(
+            Controller::getModelParameterDescription(IntegerModelParameter::Length, true) ==
+                "Nombre de périodes à optimiser ou à simuler.",
+            "The French parameter description is incorrect.");
+        require(
+            Controller::getModelParameterName(RealModelParameter::Tolerance) == "TOLERANCE" &&
+                !Controller::getModelParameterDescription(RealModelParameter::Tolerance).empty(),
+            "Real parameter metadata is missing.");
+        require(
+            Controller::getModelParameterName(BooleanModelParameter::QuietLogging) ==
+                "QUIET_LOGGING" &&
+                !Controller::getModelParameterDescription(
+                    BooleanModelParameter::QuietLogging, true).empty(),
+            "Boolean parameter metadata is missing.");
+        require(
+            Controller::getModelParameterName(TextModelParameter::WorkingDirectory) ==
+                "WORKING_DIRECTORY" &&
+                !Controller::getModelParameterDescription(
+                    TextModelParameter::WorkingDirectory).empty(),
+            "Text parameter metadata is missing.");
+        requireException(
+            [&]() {
+                static_cast<void>(Controller::getModelParameterName(
+                    static_cast<IntegerModelParameter>(999)));
+            },
+            "An unknown parameter name was accepted.");
+
         // Arrange
         Controller::setErrorsToWarnings({}, 10);
         Controller::addScenarios(argv[1], { argv[2], argv[2] });
