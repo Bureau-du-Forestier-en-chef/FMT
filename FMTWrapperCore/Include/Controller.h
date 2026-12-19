@@ -190,6 +190,17 @@ namespace FMTWrapper::Backend
         static bool getModelParameter(int p_modelIndex, BooleanModelParameter p_parameter);
         static std::string getModelParameter(int p_modelIndex, TextModelParameter p_parameter);
 
+        /** @brief Returns the English identifier of a model parameter. */
+        static std::string getModelParameterName(IntegerModelParameter p_parameter);
+        static std::string getModelParameterName(RealModelParameter p_parameter);
+        static std::string getModelParameterName(BooleanModelParameter p_parameter);
+        static std::string getModelParameterName(TextModelParameter p_parameter);
+        /** @brief Returns a one-line parameter description in English by default, or French when requested. */
+        static std::string getModelParameterDescription(IntegerModelParameter p_parameter, bool p_french = false);
+        static std::string getModelParameterDescription(RealModelParameter p_parameter, bool p_french = false);
+        static std::string getModelParameterDescription(BooleanModelParameter p_parameter, bool p_french = false);
+        static std::string getModelParameterDescription(TextModelParameter p_parameter, bool p_french = false);
+
         // Queries on a cached scenario, designated by its index: see ModelQuery.
 
         /** @brief See ModelQuery::getMaxAge. */
