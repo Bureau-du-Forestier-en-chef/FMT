@@ -8,6 +8,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "Controller.h"
 
 #include "Environment.h"
+#include "ModelParameterUseCases.h"
 #include "PlanningUseCases.h"
 #include "QueryUseCases.h"
 #include "ScenarioUseCases.h"
@@ -119,6 +120,58 @@ namespace FMTWrapper::Backend
     std::vector<int> Controller::getErrorsToIgnore()
     {
         return Environment::getErrorsToIgnore();
+    }
+
+    void Controller::setModelParameter(
+        int p_modelIndex,
+        IntegerModelParameter p_key,
+        int p_value)
+    {
+        ModelParameterUseCases::setParameter(p_modelIndex, p_key, p_value);
+    }
+
+    void Controller::setModelParameter(
+        int p_modelIndex,
+        RealModelParameter p_key,
+        double p_value)
+    {
+        ModelParameterUseCases::setParameter(p_modelIndex, p_key, p_value);
+    }
+
+    void Controller::setModelParameter(
+        int p_modelIndex,
+        BooleanModelParameter p_key,
+        bool p_value)
+    {
+        ModelParameterUseCases::setParameter(p_modelIndex, p_key, p_value);
+    }
+
+    void Controller::setModelParameter(
+        int p_modelIndex,
+        TextModelParameter p_key,
+        const std::string& p_value)
+    {
+        ModelParameterUseCases::setParameter(p_modelIndex, p_key, p_value);
+    }
+
+    int Controller::getModelParameter(int p_modelIndex, IntegerModelParameter p_key)
+    {
+        return ModelParameterUseCases::getParameter(p_modelIndex, p_key);
+    }
+
+    double Controller::getModelParameter(int p_modelIndex, RealModelParameter p_key)
+    {
+        return ModelParameterUseCases::getParameter(p_modelIndex, p_key);
+    }
+
+    bool Controller::getModelParameter(int p_modelIndex, BooleanModelParameter p_key)
+    {
+        return ModelParameterUseCases::getParameter(p_modelIndex, p_key);
+    }
+
+    std::string Controller::getModelParameter(int p_modelIndex, TextModelParameter p_key)
+    {
+        return ModelParameterUseCases::getParameter(p_modelIndex, p_key);
     }
 
     int Controller::getMaxAge(int p_modelIndex)

@@ -439,7 +439,7 @@ une ligne de plus ne coûte qu'une reconfiguration.
 | Écriture et relecture | `WriteModel` (5 scénarios, objectif après relecture), `WriteAndReadOutputTypes` (nombre d'outputs), `WrapperCoreWriteToProject` (fichiers présents) ; lot 5 : `IntegrationParser` (allers-retours de `write`, `writeToProject` et `FMTScheduleParser`, section 5.7), `WriteAndReadProject` (même optimum relu par scénario), `UpdateNonSpatialModel` (superficie et contraintes décalées relues), `CreateModel` | -- |
 | Tâches (planification, replanification) | `SumAndAverageOutputs`, `WrapperCoreRunPlanning` | `RunPlanningTask`, `ReplanConcurrently`, `ReplanWithModelAdaption`, `LogThroughCallback` |
 | Spatial (SES, cartes, rasters) | `DoSpatiallyExplicitPlanning` (une vérification valide), `WrapperCoreRasterize`, `GetGCBMTransitions` (issue #369 : attribut final majoritaire de chaque clé GCBM) | `SimulateSpatially`, `MapToForest`, `ConvertVectorFieldToRaster`, `GetCarbonPredictors` |
-| Divers | `WriteAndReadGCBMTransitions` (aller-retour), `ListGDALDrivers`, `ClusterOperatingAreas` (une solution existe), `WrapperCoreRunAreaVariability`, `WrapperCoreDescribeEnvironment`, `UseExcelCache` | `SimulateWithYieldModel`, `PlanWithLpYieldModel`, `OptimizeWithLpYieldModel` |
+| Divers | `WriteAndReadGCBMTransitions` (aller-retour), `ListGDALDrivers`, `ClusterOperatingAreas` (une solution existe), `WrapperCoreRunAreaVariability`, `WrapperCoreDescribeEnvironment`, `WrapperCoreModelParameters` (paramètres d'un scénario par `Controller`, #471), `UseExcelCache` | `SimulateWithYieldModel`, `PlanWithLpYieldModel`, `OptimizeWithLpYieldModel` |
 
 ### 2.3 Exécutables base sans vérification (13)
 

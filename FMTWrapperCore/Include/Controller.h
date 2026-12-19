@@ -8,6 +8,7 @@
 #include "AreaVariabilityTypes.h"
 #include "Events.h"
 #include "FMTWrapperCoreExport.h"
+#include "ModelParametersTypes.h"
 #include "OperatingAreaTypes.h"
 #include "PlanningTypes.h"
 #include "RasterizationTypes.h"
@@ -157,6 +158,53 @@ namespace FMTWrapper::Backend
 
         /** @brief See Environment::getErrorsToIgnore. */
         static std::vector<int> getErrorsToIgnore();
+
+        // Parameters of a cached scenario, designated by its index: see ModelParameters.
+        // A change is made in place, on the scenario that the cache holds. Every later
+        // operation on it starts from the new value, except for the parameters that the
+        // operation sets itself from its own parameters, such as the number of periods of
+        // a planning. It must not run while a task works on the scenario.
+
+        /**
+         * @brief See ModelParameters::setParameter.
+         * @param p_modelIndex Index of the scenario in the cache.
+         * @param p_key Parameter.
+         * @param p_value New value. For Length, at least 1.
+         */
+        static void setModelParameter(
+            int p_modelIndex,
+            IntegerModelParameter p_key,
+            int p_value);
+
+        /** @brief See ModelParameters::setParameter. */
+        static void setModelParameter(
+            int p_modelIndex,
+            RealModelParameter p_key,
+            double p_value);
+
+        /** @brief See ModelParameters::setParameter. */
+        static void setModelParameter(
+            int p_modelIndex,
+            BooleanModelParameter p_key,
+            bool p_value);
+
+        /** @brief See ModelParameters::setParameter. */
+        static void setModelParameter(
+            int p_modelIndex,
+            TextModelParameter p_key,
+            const std::string& p_value);
+
+        /** @brief See ModelParameters::getParameter. */
+        static int getModelParameter(int p_modelIndex, IntegerModelParameter p_key);
+
+        /** @brief See ModelParameters::getParameter. */
+        static double getModelParameter(int p_modelIndex, RealModelParameter p_key);
+
+        /** @brief See ModelParameters::getParameter. */
+        static bool getModelParameter(int p_modelIndex, BooleanModelParameter p_key);
+
+        /** @brief See ModelParameters::getParameter. */
+        static std::string getModelParameter(int p_modelIndex, TextModelParameter p_key);
 
         // Queries on a cached scenario, designated by its index: see ModelQuery.
 
