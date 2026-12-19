@@ -14,7 +14,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 namespace FMTWrapper::Backend
 {
-    /** Internal use cases that resolve a cached scenario before using ModelParameters. */
+    /** Internal use cases for typed model parameter access and metadata. */
     class ModelParameterUseCases
     {
     public:
