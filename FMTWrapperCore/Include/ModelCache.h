@@ -201,6 +201,16 @@ namespace FMTWrapper::Backend
 
 	private:
 
+		friend class ModelParameterUseCases;
+
+		/**
+		@brief Returns a mutable model for the parameter use case.
+
+		Do not run any task on this scenario while it is being modified: the cache is not
+		thread-safe.
+		*/
+		Models::FMTModel& getModelForUpdate(const int& index);
+
 		// DocString: ModelCache()
 		/**
 		@brief Default constructor.

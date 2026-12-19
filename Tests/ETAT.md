@@ -5711,3 +5711,11 @@ d'échec pour faciliter le diagnostic. La vérification se lance avec :
 ```bash
 ctest --test-dir build/release -C Release -R "^System\\.Python\\.Install$" --output-on-failure
 ```
+
+## Test du contrôleur — issue #471
+
+`WrapperCoreModelParameters` est le premier test système qui passe par l'API publique
+`Controller`, exception à la règle habituelle qui teste les entrées pures des services.
+Il charge deux copies du scénario public `LP` de `TWD_land`, vérifie la lecture et l'écriture
+des quatre types de paramètres, l'isolation entre scénarios, le refus de `Length < 1`, les
+clés inconnues et les index hors cache. Il vide le cache avant de terminer.
