@@ -162,6 +162,21 @@ endforeach()
 # Dependency staging above can copy a same-named Debug DLL from a generator
 # output directory after the initial reconciliation. Enforce the selected vcpkg
 # Release binaries one final time, after all runtime dependencies are staged.
+    # Staging may also reintroduce Debug-only DLLs with distinct filenames.
+    # Repeat the initial cleanup after all dependency copies have completed.
+    if(EXISTS "${FMT_VCPKG_DEBUG_RUNTIME_DIR}")
+        foreach(FMT_VCPKG_DEBUG_DLL IN LISTS FMT_VCPKG_DEBUG_RUNTIME_DLLS)
+            get_filename_component(FMT_VCPKG_DEBUG_DLL_NAME "${FMT_VCPKG_DEBUG_DLL}" NAME)
+            set(FMT_OUTPUT_DLL "${FMT_OUTPUT_DIRECTORY}/${FMT_VCPKG_DEBUG_DLL_NAME}")
+            set(FMT_VCPKG_RELEASE_DLL "${FMT_VCPKG_RUNTIME_DIR}/${FMT_VCPKG_DEBUG_DLL_NAME}")
+            if(EXISTS "${FMT_OUTPUT_DLL}" AND NOT EXISTS "${FMT_VCPKG_RELEASE_DLL}")
+                file(REMOVE "${FMT_OUTPUT_DLL}")
+                message(STATUS
+                    "Removed Debug-only vcpkg DLL ${FMT_VCPKG_DEBUG_DLL_NAME} from Release output after runtime staging")
+            endif()
+        endforeach()
+    endif()
+
 if(DEFINED VCPKG_INSTALLED_DIR AND DEFINED VCPKG_TARGET_TRIPLET AND
    EXISTS "${FMT_VCPKG_RUNTIME_DIR}")
     foreach(FMT_VCPKG_DLL IN LISTS FMT_VCPKG_RUNTIME_DLLS)
