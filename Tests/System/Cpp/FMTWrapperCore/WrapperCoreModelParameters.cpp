@@ -54,7 +54,7 @@ int main(int argc, char* argv[])
     {
         // Parameter metadata is available without loading a scenario.
         require(
-            Controller::getModelParameterName(IntegerModelParameter::Length) == "LENGTH",
+            Controller::getModelParameterName(IntegerModelParameter::Length) == "Length",
             "The integer parameter name is incorrect.");
         require(
             Controller::getModelParameterDescription(IntegerModelParameter::Length) ==
@@ -65,18 +65,18 @@ int main(int argc, char* argv[])
                 "Nombre de périodes à optimiser ou à simuler.",
             "The French parameter description is incorrect.");
         require(
-            Controller::getModelParameterName(RealModelParameter::Tolerance) == "TOLERANCE" &&
+            Controller::getModelParameterName(RealModelParameter::Tolerance) == "Tolerance" &&
                 !Controller::getModelParameterDescription(RealModelParameter::Tolerance).empty(),
             "Real parameter metadata is missing.");
         require(
             Controller::getModelParameterName(BooleanModelParameter::QuietLogging) ==
-                "QUIET_LOGGING" &&
+                "Quiet logging" &&
                 !Controller::getModelParameterDescription(
                     BooleanModelParameter::QuietLogging, true).empty(),
             "Boolean parameter metadata is missing.");
         require(
             Controller::getModelParameterName(TextModelParameter::WorkingDirectory) ==
-                "WORKING_DIRECTORY" &&
+                "Working directory" &&
                 !Controller::getModelParameterDescription(
                     TextModelParameter::WorkingDirectory).empty(),
             "Text parameter metadata is missing.");
