@@ -9,7 +9,6 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 #include "Environment.h"
 #include "ModelParameterUseCases.h"
-#include "ModelParameters.h"
 #include "PlanningUseCases.h"
 #include "QueryUseCases.h"
 #include "ScenarioUseCases.h"
@@ -320,42 +319,42 @@ namespace FMTWrapper::Backend
     }
     std::string Controller::getModelParameterName(IntegerModelParameter p_parameter)
     {
-        return ModelParameters::getParameterName(p_parameter);
+        return ModelParameterUseCases::getModelParameterName(p_parameter);
     }
 
     std::string Controller::getModelParameterDescription(IntegerModelParameter p_parameter, bool p_french)
     {
-        return ModelParameters::getParameterDescription(p_parameter, p_french);
+        return ModelParameterUseCases::getModelParameterDescription(p_parameter, p_french);
     }
 
     std::string Controller::getModelParameterName(RealModelParameter p_parameter)
     {
-        return ModelParameters::getParameterName(p_parameter);
+        return ModelParameterUseCases::getModelParameterName(p_parameter);
     }
 
     std::string Controller::getModelParameterDescription(RealModelParameter p_parameter, bool p_french)
     {
-        return ModelParameters::getParameterDescription(p_parameter, p_french);
+        return ModelParameterUseCases::getModelParameterDescription(p_parameter, p_french);
     }
 
     std::string Controller::getModelParameterName(BooleanModelParameter p_parameter)
     {
-        return ModelParameters::getParameterName(p_parameter);
+        return ModelParameterUseCases::getModelParameterName(p_parameter);
     }
 
     std::string Controller::getModelParameterDescription(BooleanModelParameter p_parameter, bool p_french)
     {
-        return ModelParameters::getParameterDescription(p_parameter, p_french);
+        return ModelParameterUseCases::getModelParameterDescription(p_parameter, p_french);
     }
 
     std::string Controller::getModelParameterName(TextModelParameter p_parameter)
     {
-        return ModelParameters::getParameterName(p_parameter);
+        return ModelParameterUseCases::getModelParameterName(p_parameter);
     }
 
     std::string Controller::getModelParameterDescription(TextModelParameter p_parameter, bool p_french)
     {
-        return ModelParameters::getParameterDescription(p_parameter, p_french);
+        return ModelParameterUseCases::getModelParameterDescription(p_parameter, p_french);
     }
 
 }
