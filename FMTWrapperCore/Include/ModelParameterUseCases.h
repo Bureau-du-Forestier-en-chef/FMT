@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -35,6 +35,14 @@ namespace FMTWrapper::Backend
             int p_modelIndex, BooleanModelParameter p_parameter);
         static std::string getModelParameter(
             int p_modelIndex, TextModelParameter p_parameter);
+        static std::string getModelParameterName(IntegerModelParameter p_parameter);
+        static std::string getModelParameterName(RealModelParameter p_parameter);
+        static std::string getModelParameterName(BooleanModelParameter p_parameter);
+        static std::string getModelParameterName(TextModelParameter p_parameter);
+        static std::string getModelParameterDescription(IntegerModelParameter p_parameter, bool p_french);
+        static std::string getModelParameterDescription(RealModelParameter p_parameter, bool p_french);
+        static std::string getModelParameterDescription(BooleanModelParameter p_parameter, bool p_french);
+        static std::string getModelParameterDescription(TextModelParameter p_parameter, bool p_french);
     };
 }
 
