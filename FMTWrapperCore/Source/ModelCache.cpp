@@ -40,7 +40,7 @@ namespace FMTWrapper::Backend
 	{
 		try
 		{
-			if (static_cast<size_t>(index) >= m_Models.size())
+			if (index < 0 || static_cast<size_t>(index) >= m_Models.size())
 			{
 				getExceptionHandler()->raise(
 					Exception::FMTexc::FMTrangeerror,
@@ -59,7 +59,7 @@ namespace FMTWrapper::Backend
 				__FILE__);
 		}
 
-		return *m_Models.at(index).get();
+		return *m_Models.at(static_cast<size_t>(index)).get();
 	}
 
 	Models::FMTModel& ModelCache::getModelForUpdate(const int& index)
