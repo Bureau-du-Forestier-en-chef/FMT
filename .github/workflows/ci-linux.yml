@@ -160,7 +160,8 @@ jobs:
           LD_LIBRARY_PATH="${{ runner.temp }}/onnxruntime/lib:${LD_LIBRARY_PATH}" \
             ctest --test-dir build/linux-gcc-onnx \
               --output-on-failure \
-              -R IntegrationONNXRuntime
+              --no-tests=error \
+              -R '^Integration[.]ONNXRuntime[.]'
 
       - name: Upload ONNX Runtime CMake and CTest logs on failure
         if: failure()

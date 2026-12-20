@@ -150,7 +150,7 @@ int main(int argc, char* argv[])
     // Verify that the task wrote a readable model and schedule for both parameter values.
     const std::vector<Models::FMTModel> resultModels = modelParser.readproject(
         outputLocation + ".pri", std::vector<std::string>(1, "ROOT"));
-    Models::FMTLpModel resultModel(resultModels.at(0), Models::FMTSolverInterface::MOSEK);
+    Models::FMTLpModel resultModel(resultModels.at(0), Models::FMTSolverInterface::CLP);
     resultModel.setParameter(Models::FMTintmodelparameters::LENGTH, 5);
     resultModel.setParameter(Models::FMTboolmodelparameters::STRICTLY_POSITIVE, true);
     resultModel.setParameter(Models::FMTdblmodelparameters::TOLERANCE, 0.01);
