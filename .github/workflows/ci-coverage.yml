@@ -100,6 +100,36 @@ jobs:
           $vcpkgBin = Join-Path $env:GITHUB_WORKSPACE "build/coverage/vcpkg_installed/x64-windows/bin"
           $env:PATH = "$bin;$vcpkgBin;$env:PATH"
 
+          # Compare the staged binaries with both vcpkg configurations. A DLL
+          # can load by itself yet fail during GDAL's dependency initialization;
+          # record exact binaries and independently exercise GDAL's own CLI.
+          $vcpkgRoot = Split-Path $vcpkgBin -Parent
+          $debugBin = Join-Path $vcpkgRoot "debug/bin"
+          foreach ($name in @("gdal.dll", "arrow.dll", "parquet.dll", "geos.dll", "geos_c.dll", "Lerc.dll")) {
+            foreach ($directory in @($bin, $vcpkgBin, $debugBin)) {
+              $candidate = Join-Path $directory $name
+              if (Test-Path $candidate) {
+                $item = Get-Item $candidate
+                $hash = (Get-FileHash $candidate -Algorithm SHA256).Hash
+                $version = $item.VersionInfo.FileVersion
+                Write-Host ("DLL identity: {0} | {1} bytes | FileVersion={2} | SHA256={3}" -f $candidate, $item.Length, $version, $hash)
+              }
+            }
+          }
+
+          $toolsDir = Join-Path $vcpkgRoot "tools"
+          $gdalInfo = Get-ChildItem $toolsDir -Filter "gdalinfo.exe" -File -Recurse -ErrorAction SilentlyContinue |
+            Select-Object -First 1
+          if ($gdalInfo) {
+            $env:GDAL_DATA = Join-Path $vcpkgRoot "share/gdal"
+            $env:PROJ_LIB = Join-Path $vcpkgRoot "share/proj"
+            Write-Host "Independent GDAL CLI test: $($gdalInfo.FullName)"
+            & $gdalInfo.FullName --version
+            Write-Host "gdalinfo exit code: $LASTEXITCODE"
+          } else {
+            Write-Host "gdalinfo.exe not found under $toolsDir"
+          }
+
           $probe = Join-Path $env:TEMP "probe-native-dll.ps1"
           @'
           param(
