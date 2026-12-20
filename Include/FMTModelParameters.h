@@ -73,7 +73,8 @@ namespace Models
         DEBUG_MATRIX = 5,//If true, when an error occur in lpmodel initialSolve or resolve, the matrix will be written. 
         SETSOLUTION_THROW = 6, //Fix pour setSolution pour ne pas throw lorsque c'est vrai TODO meilleur def
         QUIET_LOGGING = 7,
-        LastBoolModelParam = 8/**< End marker, used to allocate a fixed-sized array to store bool parameters. */
+        USE_BRANCH_AND_BOUND = 8,/**< Run Branch-and-Bound after the operating-area heuristic phase */
+        LastBoolModelParam = 9/**< End marker, used to allocate a fixed-sized array to store bool parameters. */
     };
     // DocString: FMTstrmodelparameters
     //

@@ -9,6 +9,8 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTOperator.h"
 #include "FMTFunctionCall.h"
 
+#include <cmath>
+
 namespace Core
 {
 
@@ -160,7 +162,7 @@ FMTExpression FMTExpression::simplify(std::map<std::string,double>& values) cons
                 new_expression.push_back(std::to_string(variable_factor));
                 }else{
                 new_expression.push_back("-");
-                new_expression.push_back(std::to_string(abs(variable_factor)));
+                new_expression.push_back(std::to_string(std::abs(variable_factor)));
                 }
             new_expression.push_back("+");
             }
@@ -179,7 +181,7 @@ FMTExpression FMTExpression::simplify(std::map<std::string,double>& values) cons
             new_expression.push_back(std::to_string(rest));
             }else{
             new_expression.push_back("-");
-            new_expression.push_back(std::to_string(abs(rest)));
+            new_expression.push_back(std::to_string(std::abs(rest)));
             }
         }
     return FMTExpression(new_expression);

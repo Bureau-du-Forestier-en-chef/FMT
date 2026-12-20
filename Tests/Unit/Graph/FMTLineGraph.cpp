@@ -32,7 +32,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 // The diagnostic of the layout of a line graph, written in the errors of the spatial simulation (issue vector too
 // long): a graph built by initialize is coherent, an empty graph has fewer than 2 periods, and a source asked to an
-// empty graph raises vector too long with the layout of the graph in the error.
+// empty graph reports the graph layout in the error.
 
 namespace
 {
@@ -127,7 +127,9 @@ TEST(FMTLineGraph, GivenAnEmptyGraphWhenASourceIsAskedThenTheErrorDescribesTheGr
         messages = getMessages(error);
     }
 
-    EXPECT_NE(messages.find("vector too long"), std::string::npos) << messages;
+    const bool HAS_VECTOR_FAILURE = messages.find("vector too long") != std::string::npos ||
+        messages.find("vector::reserve") != std::string::npos;
+    EXPECT_TRUE(HAS_VECTOR_FAILURE) << messages;
     EXPECT_NE(messages.find("For node"), std::string::npos) << messages;
     EXPECT_NE(messages.find("at period 1"), std::string::npos) << messages;
     EXPECT_NE(messages.find("fewer than 2 periods"), std::string::npos) << messages;
@@ -209,16 +211,19 @@ namespace
         Graph::FMTLineGraph graph(10, DEVELOPMENT);
         const std::vector<Core::FMTAction> ACTIONS = p_model.getActions();
         const std::vector<Core::FMTTransition> TRANSITIONS = p_model.getTransitions();
+		const Core::FMTYields YIELDS = p_model.getYields();
+		const std::vector<Core::FMTTheme> THEMES = p_model.getThemes();
         for (const std::string& step : p_history)
         {
             if (step == "GROW")
             {
-                graph.grow();
+                graph.grow(ACTIONS.back(), 
+                    TRANSITIONS.back(), THEMES, YIELDS);
             }
             else
             {
                 const int ID = getActionId(p_model, step);
-                graph.operate(ACTIONS.at(ID), ID, TRANSITIONS.at(ID), p_model.getYields(), getThemes());
+                graph.operate(ACTIONS.at(ID), ID, TRANSITIONS.at(ID), YIELDS, THEMES);
             }
         }
         return graph;

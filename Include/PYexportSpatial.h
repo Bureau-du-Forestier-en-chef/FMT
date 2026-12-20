@@ -11,11 +11,8 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTCoordinate.h"
 #include "FMTForest.h"
 #include "FMTSpatialSchedule.h"
-//#include "FMTspatialaction.h"
 #include "FMTEventContainer.h"
-//#include "FMTSaSchedule.h"
 #include "FMTGraph.hpp"
-//#include "FMTSaSolution.h"
 #include "boost/python.hpp"
 
 namespace Python 
@@ -75,49 +72,7 @@ void exportSpatial()
 
 	definePyList<Spatial::FMTEventContainer>();
 
-    /*
-	bp::class_<Spatial::FMTspatialaction, bp::bases<Core::FMTAction>>("FMTspatialaction", "@DocString(FMTspatialaction)")
-        .def(bp::init<Core::FMTAction>())
-        .add_property("neighbors", bp::make_getter(&Spatial::FMTspatialaction::neighbors, bp::return_value_policy<bp::return_by_value>()),
-                     make_setter(&Spatial::FMTspatialaction::neighbors, bp::return_value_policy<bp::return_by_value>()))
-        .def_readwrite("green_up",&Spatial::FMTspatialaction::green_up,
-			"@DocString(FMTspatialaction::green_up)")
-        .def_readwrite("adjacency",&Spatial::FMTspatialaction::adjacency,
-			"@DocString(FMTspatialaction::adjacency)")
-        .def_readwrite("minimal_size",&Spatial::FMTspatialaction::minimal_size,
-			"@DocString(FMTspatialaction::minimal_size)")
-        .def_readwrite("maximal_size",&Spatial::FMTspatialaction::maximal_size,
-			"@DocString(FMTspatialaction::maximal_size)")
-        .def_readwrite("neighbors_size",&Spatial::FMTspatialaction::neighbors_size,
-			"@DocString(FMTspatialaction::neighbors_size)")
-        .def_readwrite("greenup_weight",&Spatial::FMTspatialaction::greenup_weight,
-			"@DocString(FMTspatialaction::greenup_weight)")
-        .def_readwrite("adjacency_weight",&Spatial::FMTspatialaction::adjacency_weight,
-			"@DocString(FMTspatialaction::adjacency_weight)")
-        .def_readwrite("size_weight",&Spatial::FMTspatialaction::size_weight,
-			"@DocString(FMTspatialaction::size_weight)");
-    definePyList<Spatial::FMTspatialaction>();*/
-
-    
-	//bp::class_<Spatial::FMTSaSchedule, boost::noncopyable>("Abstract_FMTsaschedule","@DocString(FMTSaSchedule)", bp::no_init);
-
-
-	//bp::class_<Spatial::FMTExponentialSchedule, bp::bases<Spatial::FMTSaSchedule>>("FMTexponentialschedule", "@DocString(FMTExponentialSchedule)")
-     //   .def(bp::init<double>());
-
-	/*bp::enum_<Spatial::FMTsamovetype>("FMTsamovetype")
-		.value("shotgun", Spatial::FMTsamovetype::shotgun)
-		.value("cluster", Spatial::FMTsamovetype::cluster)
-		.value("opt1", Spatial::FMTsamovetype::opt1);
-
-    bp::class_<Spatial::FMTSaSolution, bp::bases<Spatial::FMTLayer<Graph::FMTLineGraph>>>("FMTsasolution", "@DocString(FMTSaSolution)")
-        .def("get_stats",&Spatial::FMTSaSolution::getsolution_stats, "@DocString(FMTSaSolution::getsolution_stats)")
-        .def("getobjfvalue",&Spatial::FMTSaSolution::getobjfvalue, "@DocString(FMTSaSolution::getobjfvalue)")
-        .def("get_forest_at_period",&Spatial::FMTSaSolution::getForestPeriod, "@DocString(FMTSaSolution::getForestPeriod)")
-		.def("get_graphs_outputs", &Spatial::FMTSaSolution::getgraphsoutputs);
-
-    definePyList<Spatial::FMTSaSolution>();
-    */
+ 
 
     define_FMTlayer<Graph::FMTLineGraph>();
 
@@ -127,8 +82,7 @@ void exportSpatial()
         .def("getoutputbycoordinate", &Spatial::FMTSpatialSchedule::getOutputByCoordinate, "@DocString(FMTSpatialSchedule::getoutputbycoordinate)")
         .def("getbindingactions", &Spatial::FMTSpatialSchedule::getBindingActions, "@DocString(FMTSpatialSchedule::getbindingactions)")
         .def("operatecoord", &Spatial::FMTSpatialSchedule::operateCoord, "@DocString(FMTSpatialSchedule::operatecoord)")
-        .def("getconstraintevaluation", &Spatial::FMTSpatialSchedule::getConstraintEvaluation, getconstraintevaluation_overloads(bp::args("constraint","model"),"@DocString(FMTSpatialSchedule::getconstraintevaluation)"))
-        .def("grow", &Spatial::FMTSpatialSchedule::grow, "@DocString(FMTSpatialSchedule::grow)");
+        .def("getconstraintevaluation", &Spatial::FMTSpatialSchedule::getConstraintEvaluation, getconstraintevaluation_overloads(bp::args("constraint","model"),"@DocString(FMTSpatialSchedule::getconstraintevaluation)"));
 	definePyList<Spatial::FMTSpatialSchedule>();
 
     bp::class_<Spatial::FMTBindingSpatialAction>("FMTbindingspatialaction", "@DocString(FMTBindingSpatialAction)")

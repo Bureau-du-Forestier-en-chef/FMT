@@ -1591,7 +1591,8 @@ std::string FMTParser::_getAbsolutePath(std::string p_Path) const
 				if (openParen != std::string::npos && closeParen != std::string::npos)
 				{
 					std::string scenarioName = p_Path.substr(openParen + 1, closeParen - openParen - 1);
-					std::string extension = new_path.extension().string().insert(1, "_");
+					std::string extension = new_path.extension().string();
+					extension.insert(1, "_");
 					std::string filename = new_path.stem().string();
 					
 					new_path = new_path.parent_path() / "Scenarios" / scenarioName / (filename + extension);

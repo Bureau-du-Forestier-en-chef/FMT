@@ -392,6 +392,12 @@ namespace Models{
 						}
 					}
 				}
+			if (ActionMask.empty())
+			{
+				_exhandler->raise(Exception::FMTexc::FMTmissingyield, 
+					"No yield to build on " + p_Targetyield,
+					"FMTModel::buildAction", __LINE__, __FILE__);
+			}
 			newModel.addNewMask(ActionMask);
 			Core::FMTYields newYields;
 			for (const auto& yield : yields)

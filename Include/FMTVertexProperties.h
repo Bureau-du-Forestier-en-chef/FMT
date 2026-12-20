@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -48,6 +48,12 @@ namespace Graph
 			@param[in] rhs the FMTVertexProperties to copy.
 			*/
 			FMTVertexProperties(const FMTVertexProperties& rhs);
+			// DocString: FMTVertexProperties::FMTVertexProperties(FMTVertexProperties&&)
+			/**
+			@brief Move constructor for FMTVertexProperties.
+			@param[in,out] rhs the vertex properties to move from.
+			*/
+			FMTVertexProperties(FMTVertexProperties&& rhs) noexcept = default;
 			// DocString: FMTVertexProperties::operator=
 			/**
 			@brief Copy assignment operator for FMTVertexProperties.
@@ -55,6 +61,13 @@ namespace Graph
 			@return a reference to this FMTVertexProperties.
 			*/
 			FMTVertexProperties& operator = (const FMTVertexProperties& rhs) = default;
+			// DocString: FMTVertexProperties::operator=(FMTVertexProperties&&)
+			/**
+			@brief Move assignment for FMTVertexProperties.
+			@param[in,out] rhs the vertex properties to move from.
+			@return a reference to this FMTVertexProperties.
+			*/
+			FMTVertexProperties& operator = (FMTVertexProperties&& rhs) noexcept = default;
 			// DocString: FMTVertexProperties(const Core::FMTFuturDevelopment&,const int&)
 			/**
 			@brief Construct a FMTVertexProperties from a futur development and a constraint id.

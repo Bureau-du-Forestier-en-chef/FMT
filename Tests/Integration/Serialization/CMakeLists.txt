@@ -16,6 +16,10 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #A function, so that its variables stay out of the variables exported to the install scripts.
 function(createserializationintegrationtests)
 	file(GLOB FMTTESTSsources "${CMAKE_CURRENT_LIST_DIR}/*.cpp")
+	# FMTOperatingArea is declared only when the optional OSI dependency is available.
+	if (NOT OSI_FOUND)
+		list(FILTER FMTTESTSsources EXCLUDE REGEX "/FMTOperatingArea[.]cpp$")
+	endif()
 	registergoogletests(IntegrationSerialization Integration serialization EXAMPLES_MODELS ${FMTTESTSsources})
 	target_include_directories(IntegrationSerialization PRIVATE "${CMAKE_CURRENT_LIST_DIR}/../Parser")
 endfunction(createserializationintegrationtests)

@@ -83,12 +83,6 @@ namespace Parallel
 		@brief Called right after the last task is done, when overridden.
 		*/
 		virtual void finalize();
-		// DocString: FMTTask::isDone()
-		/**
-		@brief Return true if the job is all done.
-		@return true if the job is done else false.
-		*/
-		//bool isDone() const;
 		// DocString: FMTTask::getThreadId()
 		/**
 		@brief Get the thread id of the task.
@@ -146,6 +140,7 @@ namespace Parallel
 		@brief Set the terminate and abort handlers before running the global function in the thread, and set the se_translator on Windows.
 		*/
 		void _setCrashHandlers();
+		static size_t _getNumberOfthreads();
 	private:
 		// DocString: FMTTask::m_workingThreads
 		///The number of threads that are working

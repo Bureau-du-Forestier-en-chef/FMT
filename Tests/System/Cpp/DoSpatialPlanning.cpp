@@ -52,10 +52,12 @@ int main(int argc, char* argv[])
 		boost::split(spatialOutputs, std::string(argv[1]), boost::is_any_of("|"));
 		length = std::stoi(argv[3]);
 	}else {
-		modellocation = "T:/Donnees/02_Courant/07_Outil_moyen_methode/01_Entretien_developpement/Interne/FMT/Entretien/Modeles_test/TEST_CARBONES/PC_9964_U08451_2028_MODB01/";
-		primarylocation = modellocation + "PC_9964_U08451_2028_MODB01.pri";
-		scenario = "400_Carbone_apsp";
+
+		modellocation = "T:/Donnees/02_Courant/07_Outil_moyen_methode/02_Innovation/01_Carbone/999_Transfert/UA_4352/600_Determination_apsp_Carbone_TBE/";
+		primarylocation = modellocation + "PC_10090_U04352_2028_MODB04.pri";
+		scenario = "ROOT";
 		length = 30;
+
 		spatialOutputs = { "OVOLTOTREC"};
 		/*modellocation = "T:/Donnees/02_Courant/07_Outil_moyen_methode/01_Entretien_developpement/Interne/FMT/Entretien/Modeles_test/CC_V2/20251016/";
 		primarylocation = modellocation + "Mod_cc_v2.pri";
@@ -85,6 +87,7 @@ int main(int argc, char* argv[])
 	const std::vector<Models::FMTModel> models = mparser.readproject(primarylocation, scenarios);
 	Models::FMTSesModel simulationmodel(models.at(0));
 	const std::vector<std::vector<Core::FMTSchedule>> schedules = mparser.readSchedules(primarylocation, models);
+
 	std::vector<Core::FMTTransition> strans;
 	for (const auto& tran : simulationmodel.getTransitions())
 	{
@@ -105,17 +108,6 @@ int main(int argc, char* argv[])
 	Parser::FMTScheduleParser scheduleParser;
 	scheduleParser.write(test, outdir + "schedules.seq");
 
-	/*Parser::FMTAreaParser areaParser;
-	for (int period = 1; period <= length; ++period)
-	{
-		const std::string NAME = outdir + "PERIOD_" + std::to_string(period) + "_";
-		std::vector<std::string> themesrast;
-		for (int i = 1; i <= simulationmodel.getthemes().size(); i++)
-		{
-			themesrast.push_back(NAME + "THEME" + std::to_string(i) + ".tif");
-		}
-		areaParser.writeForest(SPATIAL_SCHEDULE.getForestPeriod(period), simulationmodel.getthemes(), themesrast, NAME + "AGE.tif", NAME + "LOCK.tif");
-	}*/
 	Parser::FMTAreaParser areaParser;
 	std::vector<Core::FMTTheme>selected(1, simulationmodel.getThemes().at(2));
 	areaParser.writeDisturbances(outdir, SPATIAL_SCHEDULE, simulationmodel.getActions(), selected, length);
@@ -151,11 +143,6 @@ int main(int argc, char* argv[])
 						"Spatial_doplanning", __LINE__, primarylocation);
 					}
 				areaParser.writeLayer(RESULT, NAME);
-				/*const std::map<std::string, double>SAFE = SPATIAL_SCHEDULE.getSafeOutput(simulationmodel, OUTOUT, period, Core::FMToutputlevel::totalonly);
-				for (const auto& OUTPUT : SAFE)
-				{
-					std::cout << "SAFE " << OUTPUT.first << " " << OUTPUT.second << "\n";
-				}*/
 				}
 			
 			}

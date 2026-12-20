@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -19,7 +19,9 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 #include <algorithm>
 #include <cmath>
+#include <sstream>
 #include <string>
+#include <utility>
 
 // Models::FMTLpModel through the archive of the pickle of Python, as Python pickles an FMTlpmodel, with its real
 // solver: MOSEK when FMT is built with it, CLP otherwise. A model saves its sections, its solver, which keeps its matrix
@@ -32,25 +34,65 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #ifdef FMTWITHOSI
 namespace
 {
+    // Exposes the graph-size diagnostic to this integration test without widening the production API.
+    class InspectableLpModel : public Models::FMTLpModel
+    {
+    public:
+        using Models::FMTLpModel::FMTLpModel;
+
+        explicit InspectableLpModel(Models::FMTLpModel&& p_model) noexcept
+            : Models::FMTLpModel(std::move(p_model))
+        {
+        }
+
+        std::size_t graphSize() const
+        {
+            return Models::FMTSrModel::getGraphSize();
+        }
+
+        // Prints each vertex's FMTDevelopment (mask, age, lock and period) grouped by
+        // the ranges reconstructed by FMTGraph::load().
+        std::string graphDevelopments() const
+        {
+            std::ostringstream diagnostics;
+            diagnostics << "Graph period ranges: " << graphSize() << '\n';
+            for (std::size_t period = 0; period < graphSize(); ++period)
+            {
+                const auto& vertices = m_graph->getPeriodVertices(static_cast<int>(period));
+                for (auto vertex = vertices.first; vertex != vertices.second; ++vertex)
+                {
+                    diagnostics << "range " << period << ", vertex " << *vertex << ": "
+                        << std::string(m_graph->getDevelopment(*vertex)) << '\n';
+                }
+            }
+            return diagnostics.str();
+        }
+    };
+
     const int LENGTH = 5;
 
-    Models::FMTLpModel getModel(const std::string& p_scenario)
+    InspectableLpModel getModel(const std::string& p_scenario)
     {
         #ifdef FMTWITHMOSEK
-            Models::FMTLpModel model(Testing::readScenario(p_scenario), Models::FMTSolverInterface::MOSEK);
+            InspectableLpModel model(Testing::readScenario(p_scenario), Models::FMTSolverInterface::MOSEK);
         #else
-            Models::FMTLpModel model(Testing::readScenario(p_scenario), Models::FMTSolverInterface::CLP);
+            InspectableLpModel model(Testing::readScenario(p_scenario), Models::FMTSolverInterface::CLP);
         #endif
         model.setParameter(Models::FMTintmodelparameters::LENGTH, LENGTH);
         return model;
     }
 
     // The scenario LP built and solved without presolve, so that the matrix holds the variables of the model.
-    Models::FMTLpModel getSolvedModel()
+    InspectableLpModel getSolvedModel()
     {
-        Models::FMTLpModel model = getModel("LP");
+        InspectableLpModel model = getModel("LP");
         model.build();
+        const std::size_t graph_size_after_build = model.graphSize();
+        EXPECT_EQ(graph_size_after_build, static_cast<std::size_t>(LENGTH + 2))
+            << "Graph period ranges after build";
         model.solve();
+        EXPECT_EQ(model.graphSize(), graph_size_after_build)
+            << "Solving must not alter graph period ranges";
         return model;
     }
 
@@ -98,8 +140,15 @@ TEST(FMTLpModel, GivenAnLpModelOfTWDLandNotBuiltWhenPickledThenUnpicklesTheSameM
 TEST(FMTLpModel, GivenAnLpModelOfTWDLandSolvedWhenPickledThenSolvingItAgainGivesTheSameOptimumAndOutputs)
 {
     // Arrange
-    const Models::FMTLpModel model = getSolvedModel();
-    Models::FMTLpModel unpickled = Testing::pickleAndUnpickle(model);
+    const InspectableLpModel model = getSolvedModel();
+    Models::FMTLpModel unpickledBase = Testing::pickleAndUnpickle(
+        static_cast<const Models::FMTLpModel&>(model));
+    InspectableLpModel unpickled(std::move(unpickledBase));
+    EXPECT_EQ(model.graphSize(), unpickled.graphSize())
+        << "Pickling must preserve the graph period ranges. Before unpickling:\\n"
+        << model.graphDevelopments() << "After unpickling:\\n" << unpickled.graphDevelopments();
+    EXPECT_EQ(unpickled.graphSize(), static_cast<std::size_t>(LENGTH + 2))
+        << "Restored graph period ranges. Restored vertices:\\n" << unpickled.graphDevelopments();
 
     // Act
     unpickled.initialSolve();
@@ -117,10 +166,16 @@ TEST(FMTLpModel, GivenAnLpModelOfTWDLandSolvedWhenPickledThenSolvingItAgainGives
 TEST(FMTLpModel, GivenAnLpModelOfTWDLandSolvedWhenPickledThenKeepsTheOutputsOfItsSolution)
 {
     // Arrange
-    const Models::FMTLpModel model = getSolvedModel();
+    const InspectableLpModel model = getSolvedModel();
 
     // Act
-    const Models::FMTLpModel unpickled = Testing::pickleAndUnpickle(model);
+    Models::FMTLpModel unpickledBase = Testing::pickleAndUnpickle(
+        static_cast<const Models::FMTLpModel&>(model));
+    const InspectableLpModel unpickled(std::move(unpickledBase));
+    EXPECT_EQ(model.graphSize(), unpickled.graphSize())
+        << "Pickling must preserve the graph period ranges";
+    EXPECT_EQ(unpickled.graphSize(), static_cast<std::size_t>(LENGTH + 2))
+        << "Restored graph period ranges";
 
 
     // Assert

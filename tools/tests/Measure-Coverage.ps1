@@ -21,8 +21,10 @@ link. Delete setup.py before the install, otherwise the install builds the Pytho
 and installs it with pip in the Python that the configuration found.
 
 The script instruments FMTlib.dll, FMTWrapperCore.dll and the executables of the tests of each level
-(Microsoft.CodeCoverage.Console instrument), runs each level under the tool with ctest (collect), never
-the private tests, then gives every binary back as it was (uninstrument), even after a failure. Only
+(Microsoft.CodeCoverage.Console instrument), except IntegrationHiGHS.exe: its cases still run under
+coverage collection, but its test runner is left uninstrumented to isolate a coverage-tool stall. It
+runs each level under the tool with ctest (collect), never the private tests, then gives every binary
+back as it was (uninstrument), even after a failure. Only
 the sources of Source\ and Include\ count. A line is counted once, covered when any module ran it,
 and a function once, by file, class, name and first line.
 
@@ -310,15 +312,37 @@ if (Test-Path (Join-Path $binDir "FMTWrapperCore.dll"))
 }
 foreach ($level in $Levels)
 {
-    $previous = $ErrorActionPreference
-    $ErrorActionPreference = "Continue"
-    $json = (& $ctest --test-dir $BuildDir -C Release --show-only=json-v1 @(Get-LevelSelection $level) 2>$null) -join "`n"
-    $ErrorActionPreference = $previous
-    if ($LASTEXITCODE -ne 0)
+    # Keep CTest output separate: stdout is the JSON document, while stderr carries the
+    # GoogleTest discovery error when a test executable cannot start or list its cases.
+    # The coverage workflow uploads this folder even when measurement fails.
+    $listFile = Join-Path $runFolder "ctest_$level.json"
+    $errorFile = Join-Path $runFolder "ctest_$level.stderr.log"
+    $exitFile = Join-Path $runFolder "ctest_$level.exitcode"
+    & $ctest --test-dir $BuildDir -C Release --show-only=json-v1 @(Get-LevelSelection $level) 1> $listFile 2> $errorFile
+    $ctestExitCode = $LASTEXITCODE
+    [System.IO.File]::WriteAllText($exitFile, [string]$ctestExitCode)
+
+    $json = if (Test-Path $listFile) { [System.IO.File]::ReadAllText($listFile) } else { "" }
+    if ($ctestExitCode -ne 0)
     {
-        throw "ctest could not list the $level tests of $BuildDir."
+        Write-Host "CTest test discovery failed for $level (exit code $ctestExitCode)." -ForegroundColor Red
+        if (Test-Path $listFile) { Get-Content $listFile | Out-Host }
+        if (Test-Path $errorFile) { Get-Content $errorFile | Out-Host }
+        throw "ctest could not list the $level tests of $BuildDir (exit code $ctestExitCode; see $listFile and $errorFile)."
     }
-    foreach ($test in (ConvertFrom-Json $json).tests)
+
+    try
+    {
+        $listedTests = ConvertFrom-Json $json -ErrorAction Stop
+    }
+    catch
+    {
+        Write-Host "CTest returned invalid test-list JSON for $level (exit code $ctestExitCode)." -ForegroundColor Red
+        if (Test-Path $errorFile) { Get-Content $errorFile | Out-Host }
+        throw "ctest returned invalid JSON while listing the $level tests of $BuildDir; see $listFile and $errorFile."
+    }
+
+    foreach ($test in $listedTests.tests)
     {
         if (-not $test.command)
         {
@@ -327,7 +351,13 @@ foreach ($level in $Levels)
         $program = [System.IO.Path]::GetFullPath($test.command[0])
         if ((Split-Path $program -Parent) -eq $binDir.TrimEnd("\"))
         {
-            [void]$modules.Add((Split-Path $program -Leaf))
+            $module = Split-Path $program -Leaf
+            # The HiGHS cases pass without instrumentation. Excluding only their test runner
+            # isolates the coverage-tool stall while keeping FMTlib.dll instrumented.
+            if ($module -ine "IntegrationHiGHS.exe")
+            {
+                [void]$modules.Add($module)
+            }
         }
     }
 }

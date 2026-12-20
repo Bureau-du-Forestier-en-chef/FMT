@@ -26,11 +26,6 @@ namespace Graph
 		return (!(*this==rhs));
 		}
 
-	FMTEdgeProperties::FMTEdgeProperties(const int& laction,
-		const int& lvariableID,const double& lproportion):FMTBaseEdgeProperties(laction), variableID(lvariableID),proportion(static_cast<float>(lproportion))
-		{
-	
-		}
 	std::string FMTEdgeProperties::variableName() const
 		{
 		std::string stype = "";

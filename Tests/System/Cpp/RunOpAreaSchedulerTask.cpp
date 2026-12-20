@@ -146,14 +146,14 @@ else
     //fichierShp = "C:\\Users\\Admlocal\\Documents\\issues\\C2_02020265\\02_Travail_Realisme\\Carte\\PC_9943_UA_U08651.shp";
     //results = std::vector<std::string> (1, "323_TYFSansPre_avsp");
     //length = 20;
-    primarylocation = "T:/Donnees/02_Courant/07_Outil_moyen_methode/01_Entretien_developpement/Interne/FMT/Entretien/Modeles_test/08551_det/PC_9424_U08551_4_Vg1_2023_vSSP03.pri";
-    scenarios = std::vector<std::string>(1, "13_Sc5a_Determin_avsp_CLE_PESSIERE_rand_7m");
+    primarylocation = "T:/Donnees/Usagers/CYRGU3/de_Bruno/PC_9949_U08251_2028_MODB01.pri";
+    scenarios = std::vector<std::string>(1, "6401_Det_VolPied_avsp");
     boost::filesystem::path primpath(primarylocation);
     const boost::filesystem::path basefolder = primpath.parent_path();
-    lfichierParam = "T:/Donnees/02_Courant/07_Outil_moyen_methode/01_Entretien_developpement/Interne/FMT/Entretien/Modeles_test/08551_det/Scenarios/13_Sc5a_Determin_avsp_CLE_PESSIERE_rand_7m/parameters8551_flex_random.csv";
-    fichierShp = "T:/Donnees/02_Courant/07_Outil_moyen_methode/01_Entretien_developpement/Interne/FMT/Entretien/Modeles_test/08551_det/Carte/PC_9424_UA_U08551.shp";
+    lfichierParam = "T:/Donnees/Usagers/CYRGU3/de_Bruno/Parametres_Bfecopt.csv";
+    fichierShp = "T:/Donnees/Usagers/CYRGU3/de_Bruno/Carte/PC_9949_UA_U08251.shp";
     results = std::vector<std::string>(1, "test");
-    length = 20;
+    length = 10;
             }
             const std::string out("../../tests/RunOpAreaSchedulerTask/" + scenarios.at(0));
             Parser::FMTModelParser modelparser;
@@ -211,7 +211,7 @@ else
                         9000,
                         adm7m));//120));
                     Parallel::FMTTaskHandler handler(maintaskptr, 1);
-                    handler.setTaskLogger();
+
                     handler.conccurentRun();
                     maintaskptr->finalize(); // écrit ici le meilleur modèle sur le disque
                 }

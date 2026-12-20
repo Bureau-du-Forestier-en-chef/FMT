@@ -9,7 +9,6 @@
 	"zlib",
     "boost",
     "coin-or-cbc",
-    "highs",
 	"mimalloc",
 	"gtest",
 	{
@@ -28,6 +27,10 @@
     }
   ],
   "features": {
+    "highs": {
+      "description": "HiGHS Osi solver adapter support",
+      "dependencies": ["highs"]
+    },
     "onnx": {
       "description": "ONNX Runtime support",
       "dependencies": [

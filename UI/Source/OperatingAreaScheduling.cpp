@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include <msclr\marshal_cppstd.h>
+#include <msclr/marshal_cppstd.h>
 
 #include "FMTForm.h"
 #include "Controller.h"

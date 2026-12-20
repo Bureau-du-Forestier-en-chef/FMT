@@ -167,11 +167,6 @@ class FMTEXPORT FMTLpSolver: public Core::FMTObject
 		@param[in] time the maximum optimization time.
 		*/
 		void setOptimizerMaxTime(const double& time);
-		// DocString: FMTLpSolver::setFeasiblePumpImprovSol
-		/**
-		@brief Set the mixed-integer optimizer parameters, including the way the feasibility pump heuristic is employed to improve solution quality.
-		*/
-		void mipParameters();
 		// DocString: FMTLpSolver::getObjValue
 		/**
 		@brief Get the objective value of the solved matrix.
@@ -687,28 +682,11 @@ class FMTEXPORT FMTLpSolver: public Core::FMTObject
 		// DocString: FMTLpSolver::>m_WarmStartParameters
 		///Parameters used by the linear programming solver. First = parameter, Seconde = parameter values.
 		std::vector<std::pair<std::string, std::string>>m_WarmStartParameters;
-		// DocString: FMTLpSolver::_mskOptimizeWithParameters
-		/**
-		@brief Set the parameters of a MSK task and optimize.
-		@return the Mosek response code.
-		*/
 		int _mskOptimizeWithParameters();
-		// DocString: FMTLpSolver::_mskOptimizeWithDefaultParameters
-		/**
-		@brief Set the default parameters for Mosek and optimize.
-		@return the Mosek response code.
-		*/
 		int _mskOptimizeWithDefaultParameters();
-		// DocString: FMTLpSolver::_setGlpkLogLevel
-		/**
-		@brief Set a log level that fit with the logger to GLPK note that glpk does not support messageHandler so here is the patch
-		@param[in,out] p_logger the base logger
-		*/
+		int _mskOptimizeMIPWithParameters();
+		bool _handleMosekError(int p_error,bool p_retry);
 		void _setGlpkLogLevel(Logging::FMTLogger& p_logger);
-		// DocString: FMTLpSolver::_setClpOptions
-		/**
-		@brief Set the options of a CLP solver before optimization.
-		*/
 		void _setClpOptions();
 		void _clearCachedData();
 	};

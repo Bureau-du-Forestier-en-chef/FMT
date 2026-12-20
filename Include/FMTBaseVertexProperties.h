@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -49,6 +49,12 @@ namespace Graph
 		@param[in] rhs the FMTBaseVertexProperties to copy.
 		*/
 		FMTBaseVertexProperties(const FMTBaseVertexProperties& rhs);
+		// DocString: FMTBaseVertexProperties::FMTBaseVertexProperties(FMTBaseVertexProperties&&)
+		/**
+		@brief Move constructor for FMTBaseVertexProperties, transferring ownership of its development.
+		@param[in,out] rhs the vertex properties to move from.
+		*/
+		FMTBaseVertexProperties(FMTBaseVertexProperties&& rhs) noexcept = default;
 		// DocString: FMTBaseVertexProperties::operator=
 		/**
 		@brief Copy assignment operator for FMTBaseVertexProperties.
@@ -56,6 +62,13 @@ namespace Graph
 		@return a reference to this FMTBaseVertexProperties.
 		*/
 		FMTBaseVertexProperties& operator = (const FMTBaseVertexProperties& rhs);
+		// DocString: FMTBaseVertexProperties::operator=(FMTBaseVertexProperties&&)
+		/**
+		@brief Move assignment for FMTBaseVertexProperties, transferring ownership of its development.
+		@param[in,out] rhs the vertex properties to move from.
+		@return a reference to this FMTBaseVertexProperties.
+		*/
+		FMTBaseVertexProperties& operator = (FMTBaseVertexProperties&& rhs) noexcept = default;
 		// DocString: FMTBaseVertexProperties::FMTBaseVertexProperties(const Core::FMTFuturDevelopment&)
 		/**
 		@brief Construct a FMTBaseVertexProperties from a futur development.
@@ -132,17 +145,23 @@ namespace Graph
 		template<class Archive>
 		void serialize(Archive& ar, unsigned int version)
 			{
-			Core::FMTDevelopment baseDevelopment;
-			double area = 0.0;
 			if constexpr (Archive::is_saving::value)
 				{
-				_getDevelopment(baseDevelopment,
-					area);
+				// Serialize the development at its stable per-vertex address.
+				// FMTDevelopment is exported and tracked by Boost. A stack-local
+				// copy here reuses the same address for every vertex, causing
+				// later developments to be written as references to the first.
+				Core::FMTDevelopment& baseDevelopment = *m_development;
+				double area = m_development->getArea();
+				ar& BOOST_SERIALIZATION_NVP(baseDevelopment);
+				ar& BOOST_SERIALIZATION_NVP(area);
 				}
-			ar& BOOST_SERIALIZATION_NVP(baseDevelopment);
-			ar& BOOST_SERIALIZATION_NVP(area);
-			if constexpr (Archive::is_loading::value)
+			else
 				{
+				Core::FMTDevelopment baseDevelopment;
+				double area = 0.0;
+				ar& BOOST_SERIALIZATION_NVP(baseDevelopment);
+				ar& BOOST_SERIALIZATION_NVP(area);
 				_assignDevelopment(baseDevelopment,
 					area);
 				}
@@ -152,8 +171,6 @@ namespace Graph
 		std::unique_ptr<Core::FMTDevelopment> m_development;
 		void _assignDevelopment(Core::FMTDevelopment& p_development,
 						double& p_area);
-		void _getDevelopment(Core::FMTDevelopment& p_development,
-			double& p_area) const;
 
 	};
 }

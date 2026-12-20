@@ -337,7 +337,8 @@ namespace Spatial
 				const Core::FMTActualDevelopment* BASE = dynamic_cast<const Core::FMTActualDevelopment*>(
 					&m_AllGraphs.at(p_family).begin()->first.getBaseDevelopment());
 				Graph::FMTLineGraph NewGraph(static_cast<size_t>(LENGTH), *BASE);
-				NewGraph.grow(LENGTH);
+				NewGraph.grow(m_Model->actions.back(), m_Model->transitions.back(), 
+					m_Model->themes, m_Model->yields,LENGTH);
 				Iterator = setIterator(NewGraph, p_family);
 				}
 		}catch (...)
