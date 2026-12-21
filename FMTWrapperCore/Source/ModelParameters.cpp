@@ -299,7 +299,7 @@ namespace FMTWrapper::Backend
         case BooleanModelParameter::DebugMatrix: return p_french ? "Écrit la matrice d’optimisation lorsque le solveur échoue à l’initialisation ou à la résolution." : "Write the optimization matrix when the solver fails during initial solve or resolve.";
         case BooleanModelParameter::SetSolutionThrow: return p_french ? "Contrôle si setSolution lance une exception lorsqu’il échoue à définir une solution." : "Control whether setSolution throws when setting a solution fails.";
         case BooleanModelParameter::QuietLogging: return p_french ? "Supprime les messages ordinaires du journal du modèle." : "Suppress routine model log messages.";
-        case BooleanModelParameter::UseBranchAndBound: return p_french ? "Lance la methode par separation et evaluation apres la phase heuristique des aires d'operation." : "Run branch-and-bound after the operating-area heuristic phase.";
+        case BooleanModelParameter::UseBranchAndBound: return p_french ? "Lance la méthode par séparation et évaluation après la phase heuristique des aires d’opération." : "Run branch-and-bound after the operating-area heuristic phase.";
         default: throw std::invalid_argument("Unknown model parameter.");
         }
     }
