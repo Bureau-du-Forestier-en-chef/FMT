@@ -1,17 +1,17 @@
-Coverage of FMTlib (Source and Include), 271a8557, 2026-12-20 00:44
+Coverage of FMTlib (Source and Include), cd6f38fc, 2026-12-21 15:16
 
 Level        Lines                        Functions
 unit         8845 / 36448 (24.3 %)        1620 / 4055 (40.0 %)
 integration  13353 / 36401 (36.7 %)       1824 / 4021 (45.4 %)
-system       20740 / 36409 (57.0 %)       2526 / 4020 (62.8 %)
-total        23993 / 36466 (65.8 %)       3037 / 4057 (74.9 %)
+system       20747 / 36409 (57.0 %)       2528 / 4020 (62.9 %)
+total        23996 / 36466 (65.8 %)       3038 / 4057 (74.9 %)
 
 Namespace (total)                      Lines                        Functions
 (global)                               239 / 737 (32.4 %)           79 / 138 (57.2 %)
 boost                                  36 / 36 (100.0 %)            12 / 12 (100.0 %)
 boost::archive::detail::extra_detail   63 / 63 (100.0 %)            63 / 63 (100.0 %)
 Core                                   8042 / 9649 (83.3 %)         1267 / 1402 (90.4 %)
-Exception                              627 / 950 (66.0 %)           145 / 199 (72.9 %)
+Exception                              630 / 950 (66.3 %)           146 / 199 (73.4 %)
 Graph                                  1915 / 3315 (57.8 %)         234 / 388 (60.3 %)
 Heuristics                             1348 / 2400 (56.2 %)         145 / 230 (63.0 %)
 Logging                                141 / 290 (48.6 %)           37 / 75 (49.3 %)
