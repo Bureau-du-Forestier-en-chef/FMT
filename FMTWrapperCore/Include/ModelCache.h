@@ -60,20 +60,6 @@ namespace FMTWrapper::Backend
 		*/
 		const Models::FMTModel& getModel(const int& index) const;
 
-		// DocString: ModelCache::getModelForUpdate
-		/**
-		@brief Returns a model stored in the cache, to change it in place.
-
-		Reserved to the use cases that change a scenario of the session, such as
-		ModelParameterUseCases: every other use case reads through getModel. Not thread safe:
-		no task may run on the scenario while it is changed.
-
-		@param[in] index Index of the model.
-
-		@return The requested model.
-		*/
-		Models::FMTModel& getModelForUpdate(const int& index);
-
 		// DocString: ModelCache::GetWarningHandler
 		/**
 		@brief Returns the graphical exception handler.
@@ -214,6 +200,16 @@ namespace FMTWrapper::Backend
 		ModelCache& operator =(const ModelCache& rhs) = delete;
 
 	private:
+
+		friend class ModelParameterUseCases;
+
+		/**
+		@brief Returns a mutable model for the parameter use case.
+
+		Do not run any task on this scenario while it is being modified: the cache is not
+		thread-safe.
+		*/
+		Models::FMTModel& getModelForUpdate(const int& index);
 
 		// DocString: ModelCache()
 		/**

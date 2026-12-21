@@ -21,68 +21,68 @@ namespace Models
 namespace FMTWrapper::Backend
 {
     /**
-     * @brief Reads and changes the parameters of an FMT model.
+     * @brief Reads, writes and describes typed model parameters.
      *
-     * Each operation takes the model as a parameter and needs no cache: the C++ tests call
-     * it directly. The interface reaches it through Controller, which resolves the scenario
-     * in ModelCache from its index.
-     *
-     * The setters raise an FMTrangeerror exception when the model refuses the value, and
-     * leave the model unchanged. The getters raise it for a key that is not a parameter.
+     * This service has no cache or session dependency. Its interface exposes only wrapper
+     * DTOs; FMTlib enum conversion is kept in the implementation.
      */
     class FMT_WRAPPER_CORE_EXPORT ModelParameters
     {
     public:
-        /**
-         * @brief Changes an integer parameter.
-         * @param p_model Model to change.
-         * @param p_key Parameter.
-         * @param p_value New value. For Length it must be at least 1: FMTlib resizes the
-         *        compress time of its periods from it, which is undefined for a smaller one.
-         */
+        // DocString: ModelParameters::setParameter(IntegerModelParameter, int)
+        /** @brief Sets an integer parameter on the supplied model. */
         static void setParameter(
             Models::FMTModel& p_model,
-            IntegerModelParameter p_key,
+            IntegerModelParameter p_parameter,
             int p_value);
-
-        /** @brief Changes a real parameter. */
+        // DocString: ModelParameters::setParameter(RealModelParameter, double)
+        /** @brief Sets a real-valued parameter on the supplied model. */
         static void setParameter(
             Models::FMTModel& p_model,
-            RealModelParameter p_key,
+            RealModelParameter p_parameter,
             double p_value);
-
-        /** @brief Changes a boolean parameter. */
+        // DocString: ModelParameters::setParameter(BooleanModelParameter, bool)
+        /** @brief Sets a boolean parameter on the supplied model. */
         static void setParameter(
             Models::FMTModel& p_model,
-            BooleanModelParameter p_key,
+            BooleanModelParameter p_parameter,
             bool p_value);
-
-        /** @brief Changes a text parameter. */
+        // DocString: ModelParameters::setParameter(TextModelParameter, std::string)
+        /** @brief Sets a text parameter on the supplied model. */
         static void setParameter(
             Models::FMTModel& p_model,
-            TextModelParameter p_key,
+            TextModelParameter p_parameter,
             const std::string& p_value);
 
-        /** @brief Value of an integer parameter. */
+        // DocString: ModelParameters::getParameter(IntegerModelParameter)
+        /** @brief Returns an integer parameter from the supplied model. */
         static int getParameter(
             const Models::FMTModel& p_model,
-            IntegerModelParameter p_key);
-
-        /** @brief Value of a real parameter. */
+            IntegerModelParameter p_parameter);
+        // DocString: ModelParameters::getParameter(RealModelParameter)
+        /** @brief Returns a real-valued parameter from the supplied model. */
         static double getParameter(
             const Models::FMTModel& p_model,
-            RealModelParameter p_key);
-
-        /** @brief Value of a boolean parameter. */
+            RealModelParameter p_parameter);
+        // DocString: ModelParameters::getParameter(BooleanModelParameter)
+        /** @brief Returns a boolean parameter from the supplied model. */
         static bool getParameter(
             const Models::FMTModel& p_model,
-            BooleanModelParameter p_key);
-
-        /** @brief Value of a text parameter. */
+            BooleanModelParameter p_parameter);
+        // DocString: ModelParameters::getParameter(TextModelParameter)
+        /** @brief Returns a text parameter from the supplied model. */
         static std::string getParameter(
             const Models::FMTModel& p_model,
-            TextModelParameter p_key);
+            TextModelParameter p_parameter);
+        static std::string getParameterName(IntegerModelParameter p_parameter);
+        static std::string getParameterDescription(IntegerModelParameter p_parameter, bool p_french = false);
+        static std::string getParameterName(RealModelParameter p_parameter);
+        static std::string getParameterDescription(RealModelParameter p_parameter, bool p_french = false);
+        static std::string getParameterName(BooleanModelParameter p_parameter);
+        static std::string getParameterDescription(BooleanModelParameter p_parameter, bool p_french = false);
+        static std::string getParameterName(TextModelParameter p_parameter);
+        static std::string getParameterDescription(TextModelParameter p_parameter, bool p_french = false);
     };
 }
 
-#endif
+#endif // FMTWRAPPERCORE_MODELPARAMETERS_HEADER

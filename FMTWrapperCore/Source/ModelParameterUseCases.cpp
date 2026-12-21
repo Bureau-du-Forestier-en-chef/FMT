@@ -10,67 +10,101 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "ModelCache.h"
 #include "ModelParameters.h"
 
-#include <string>
-
 namespace FMTWrapper::Backend
 {
-    void ModelParameterUseCases::setParameter(
-        int p_modelIndex,
-        IntegerModelParameter p_key,
-        int p_value)
+    void ModelParameterUseCases::setModelParameter(
+        int p_modelIndex, IntegerModelParameter p_parameter, int p_value)
     {
         ModelParameters::setParameter(
-            ModelCache::GetInstance()->getModelForUpdate(p_modelIndex), p_key, p_value);
+            ModelCache::GetInstance()->getModelForUpdate(p_modelIndex), p_parameter, p_value);
     }
 
-    void ModelParameterUseCases::setParameter(
-        int p_modelIndex,
-        RealModelParameter p_key,
-        double p_value)
+    void ModelParameterUseCases::setModelParameter(
+        int p_modelIndex, RealModelParameter p_parameter, double p_value)
     {
         ModelParameters::setParameter(
-            ModelCache::GetInstance()->getModelForUpdate(p_modelIndex), p_key, p_value);
+            ModelCache::GetInstance()->getModelForUpdate(p_modelIndex), p_parameter, p_value);
     }
 
-    void ModelParameterUseCases::setParameter(
-        int p_modelIndex,
-        BooleanModelParameter p_key,
-        bool p_value)
+    void ModelParameterUseCases::setModelParameter(
+        int p_modelIndex, BooleanModelParameter p_parameter, bool p_value)
     {
         ModelParameters::setParameter(
-            ModelCache::GetInstance()->getModelForUpdate(p_modelIndex), p_key, p_value);
+            ModelCache::GetInstance()->getModelForUpdate(p_modelIndex), p_parameter, p_value);
     }
 
-    void ModelParameterUseCases::setParameter(
-        int p_modelIndex,
-        TextModelParameter p_key,
-        const std::string& p_value)
+    void ModelParameterUseCases::setModelParameter(
+        int p_modelIndex, TextModelParameter p_parameter, const std::string& p_value)
     {
         ModelParameters::setParameter(
-            ModelCache::GetInstance()->getModelForUpdate(p_modelIndex), p_key, p_value);
+            ModelCache::GetInstance()->getModelForUpdate(p_modelIndex), p_parameter, p_value);
     }
 
-    int ModelParameterUseCases::getParameter(int p_modelIndex, IntegerModelParameter p_key)
+    int ModelParameterUseCases::getModelParameter(
+        int p_modelIndex, IntegerModelParameter p_parameter)
     {
         return ModelParameters::getParameter(
-            ModelCache::GetInstance()->getModel(p_modelIndex), p_key);
+            ModelCache::GetInstance()->getModel(p_modelIndex), p_parameter);
     }
 
-    double ModelParameterUseCases::getParameter(int p_modelIndex, RealModelParameter p_key)
+    double ModelParameterUseCases::getModelParameter(
+        int p_modelIndex, RealModelParameter p_parameter)
     {
         return ModelParameters::getParameter(
-            ModelCache::GetInstance()->getModel(p_modelIndex), p_key);
+            ModelCache::GetInstance()->getModel(p_modelIndex), p_parameter);
     }
 
-    bool ModelParameterUseCases::getParameter(int p_modelIndex, BooleanModelParameter p_key)
+    bool ModelParameterUseCases::getModelParameter(
+        int p_modelIndex, BooleanModelParameter p_parameter)
     {
         return ModelParameters::getParameter(
-            ModelCache::GetInstance()->getModel(p_modelIndex), p_key);
+            ModelCache::GetInstance()->getModel(p_modelIndex), p_parameter);
     }
 
-    std::string ModelParameterUseCases::getParameter(int p_modelIndex, TextModelParameter p_key)
+    std::string ModelParameterUseCases::getModelParameter(
+        int p_modelIndex, TextModelParameter p_parameter)
     {
         return ModelParameters::getParameter(
-            ModelCache::GetInstance()->getModel(p_modelIndex), p_key);
+            ModelCache::GetInstance()->getModel(p_modelIndex), p_parameter);
     }
+    std::string ModelParameterUseCases::getModelParameterName(IntegerModelParameter p_parameter)
+    {
+        return ModelParameters::getParameterName(p_parameter);
+    }
+
+    std::string ModelParameterUseCases::getModelParameterDescription(IntegerModelParameter p_parameter, bool p_french)
+    {
+        return ModelParameters::getParameterDescription(p_parameter, p_french);
+    }
+
+    std::string ModelParameterUseCases::getModelParameterName(RealModelParameter p_parameter)
+    {
+        return ModelParameters::getParameterName(p_parameter);
+    }
+
+    std::string ModelParameterUseCases::getModelParameterDescription(RealModelParameter p_parameter, bool p_french)
+    {
+        return ModelParameters::getParameterDescription(p_parameter, p_french);
+    }
+
+    std::string ModelParameterUseCases::getModelParameterName(BooleanModelParameter p_parameter)
+    {
+        return ModelParameters::getParameterName(p_parameter);
+    }
+
+    std::string ModelParameterUseCases::getModelParameterDescription(BooleanModelParameter p_parameter, bool p_french)
+    {
+        return ModelParameters::getParameterDescription(p_parameter, p_french);
+    }
+
+    std::string ModelParameterUseCases::getModelParameterName(TextModelParameter p_parameter)
+    {
+        return ModelParameters::getParameterName(p_parameter);
+    }
+
+    std::string ModelParameterUseCases::getModelParameterDescription(TextModelParameter p_parameter, bool p_french)
+    {
+        return ModelParameters::getParameterDescription(p_parameter, p_french);
+    }
+
 }

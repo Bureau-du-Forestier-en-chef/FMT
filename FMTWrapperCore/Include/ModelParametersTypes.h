@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du QuÃ©bec
+Copyright (c) 2019 Gouvernement du Québec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -10,63 +10,58 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 namespace FMTWrapper::Backend
 {
-    /**
-     * @brief Integer parameters of a scenario.
-     *
-     * Each value mirrors a Models::FMTintmodelparameters of FMTlib, which the interface
-     * cannot see. The conversion lives in ModelParameters.cpp, where a static_assert fails the
-     * build when FMTlib gains a parameter that is not mirrored here.
-     */
+    /** Integer model parameters exposed without FMTlib types. */
     enum class IntegerModelParameter
     {
-        Length,                 ///< Number of periods to optimize or simulate, at least 1.
-        Seed,                   ///< Seed of the stochastic processes.
-        NumberOfIterations,     ///< Iterations of the greedy reference build.
-        PresolveIterations,     ///< Iterations of the presolve.
-        NumberOfThreads,        ///< Threads used by the solver.
-        MatrixType,             ///< Matrix type of the forest model: 1, 2 or 3.
-        Update,                 ///< Period at which the update stops (excluded).
-        MaxMoves,               ///< Maximal number of moves of the annealing.
-        MaxAcceptedCycleMoves,  ///< Maximal number of accepted moves per cycle.
-        MaxCycleMoves,          ///< Maximal number of moves per cycle.
-        WarmUpIterations,       ///< Iterations of the annealing warm up.
-        MinimalAcceptedMoves,   ///< Minimal number of accepted moves per cycle.
-        UpdatePeriodFactor,     ///< Multiplicator factor of period 1.
-        SolutionMergeIterations,///< Iterations of the greedy merge.
-        MaxNonAcceptedMovesForTabou, ///< Non accepted moves before a move becomes tabou.
-        TabouFlush,             ///< Iterations before the tabou list is flushed.
-        MoveSizeFactor          ///< Factor applied to the size of a move.
+        Length = 0,
+        Seed = 1,
+        NumberOfIterations = 2,
+        PresolveIterations = 3,
+        NumberOfThreads = 4,
+        MatrixType = 5,
+        Update = 6,
+        MaxMoves = 7,
+        MaxAcceptedCycleMoves = 8,
+        MaxCycleMoves = 9,
+        WarmUpIterations = 10,
+        MinimalAcceptedMoves = 11,
+        UpdatePeriodFactor = 12,
+        SolutionMergeIterations = 13,
+        MaxNonAcceptedMovesForTabou = 14,
+        TabouFlush = 15,
+        MoveSizeFactor = 16
     };
 
-    /** @brief Real parameters of a scenario, mirror of Models::FMTdblmodelparameters. */
+    /** Real-valued model parameters exposed without FMTlib types. */
     enum class RealModelParameter
     {
-        Tolerance,                  ///< Tolerance of the planning.
-        GoalingScheduleWeight,      ///< Weight used to goal a schedule.
-        InitialAcceptanceProbability, ///< Initial acceptance probability of the annealing.
-        AnnealingRate               ///< Cooling rate of the annealing.
+        Tolerance = 0,
+        GoalingScheduleWeight = 1,
+        InitialAcceptanceProbability = 2,
+        AnnealingRate = 3
     };
 
-    /** @brief Boolean parameters of a scenario, mirror of Models::FMTboolmodelparameters. */
+    /** Boolean model parameters exposed without FMTlib types. */
     enum class BooleanModelParameter
     {
-        ForcePartialBuild,          ///< Partial build of the graph when schedules are given.
-        StrictlyPositive,           ///< Outputs used in constraints and objective are >= 0.
-        Postsolve,                  ///< The planning returns a postsolved model.
-        ShowLockInSchedules,        ///< Shows the locks in the schedules.
-        PresolveCanRemoveStaticThemes, ///< The presolve may remove static themes in use.
-        DebugMatrix,                ///< Writes the matrix when a solve fails.
-        SetSolutionThrow,           ///< setSolution throws on an invalid solution.
-        QuietLogging                ///< Silences the logging.
+        ForcePartialBuild = 0,
+        StrictlyPositive = 1,
+        Postsolve = 2,
+        ShowLockInSchedules = 3,
+        PresolveCanRemoveStaticThemes = 4,
+        DebugMatrix = 5,
+        SetSolutionThrow = 6,
+        QuietLogging = 7,
+        UseBranchAndBound = 8
     };
 
-    /** @brief Text parameters of a scenario, mirror of Models::FMTstrmodelparameters. */
+    /** Text model parameters exposed without FMTlib types. */
     enum class TextModelParameter
     {
-        SolverColdStart,            ///< Cold start parameters, in the scenario folder.
-        SolverWarmStart,            ///< Warm start parameters, in the scenario folder.
-        WorkingDirectory            ///< Working directory of the annealing.
+        SolverColdStart = 0,
+        SolverWarmStart = 1,
+        WorkingDirectory = 2
     };
 }
 
-#endif
+#endif // FMTWRAPPERCORE_MODELPARAMETERSTYPES_HEADER

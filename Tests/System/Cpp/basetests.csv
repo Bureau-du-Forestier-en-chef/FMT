@@ -81,7 +81,6 @@ WrapperCoreRasterize;../../../../Examples/Models/TWD_land/TWD_land.pri|ROOT|1420
 WrapperCoreRunAreaVariability;;;;ValidAndInvalidParameters;RunsTheValidOnesAndRefusesTheOthers
 WrapperCoreRunPlanning;;;;ScenariosToPlanAndToReplan;WritesTheResultsAndReportsTheMissingSchedule
 WrapperCoreDescribeEnvironment;;;;TheLinkedLibrary;DescribesTheChangeLogAndTheErrors
-WrapperCoreModelParameters;../../../../Examples/Models/TWD_land/TWD_land.pri;LP;;TwoCopiesOfAScenarioInTheCache;ChangesAndReadsBackTheParametersOfOneOfThem
 LogThroughCallback;;;;ACallbackLoggerAndAReplanningTask;EndsWithoutError
 DoPlanning;../../../../Examples/Models/TWD_land/TWD_land.pri|planification_pass;5;65733;ThePlanningScenarioOfTheInterfaceBench;FindsTheKnownOptimum
 DoPlanning;../../../../Examples/Models/TWD_land/TWD_land.pri|cos_pass;3;302;TheCosScenarioOfTheInterfaceBench;FindsTheKnownOptimum
@@ -236,3 +235,4 @@ ReportSesFailures;../../../../Examples/Models/TWD_land/TWD_land.pri|SES_failingo
 ReadScenario;../../../../Examples/Models/TWD_land/TWD_land.pri|defaultdeath|OPERATE|_DEATH|UNITE1 PEUPLEMENT1 UTR1|25;UNITE1 PEUPLEMENT1 UTR1|0|0|100;;ADefaultDeathOverALifespanOnANegatedAggregate;KeepsTheThemesOfTheDeadStand
 DoPlanning;../../../../Examples/Models/TWD_land/TWD_land.pri|defaultdeath;2;10;ADefaultDeathOverALifespanOnANegatedAggregate;FindsTheKnownOptimum
 ReadInvalidScenario;../../../../Examples/Models/TWD_land/TWD_land.pri|INVALID_sourcecondition;10;;ATransitionSourceConditionInTheActionForm;RejectsIt
+WrapperCoreModelParameters;../../../../Examples/Models/TWD_land/TWD_land.pri;LP;;CachedModelParameters;ReadsAndWritesTypedValuesInPlace

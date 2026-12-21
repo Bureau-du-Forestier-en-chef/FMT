@@ -123,55 +123,51 @@ namespace FMTWrapper::Backend
     }
 
     void Controller::setModelParameter(
-        int p_modelIndex,
-        IntegerModelParameter p_key,
-        int p_value)
+        int p_modelIndex, IntegerModelParameter p_parameter, int p_value)
     {
-        ModelParameterUseCases::setParameter(p_modelIndex, p_key, p_value);
+        ModelParameterUseCases::setModelParameter(p_modelIndex, p_parameter, p_value);
     }
 
     void Controller::setModelParameter(
-        int p_modelIndex,
-        RealModelParameter p_key,
-        double p_value)
+        int p_modelIndex, RealModelParameter p_parameter, double p_value)
     {
-        ModelParameterUseCases::setParameter(p_modelIndex, p_key, p_value);
+        ModelParameterUseCases::setModelParameter(p_modelIndex, p_parameter, p_value);
     }
 
     void Controller::setModelParameter(
-        int p_modelIndex,
-        BooleanModelParameter p_key,
-        bool p_value)
+        int p_modelIndex, BooleanModelParameter p_parameter, bool p_value)
     {
-        ModelParameterUseCases::setParameter(p_modelIndex, p_key, p_value);
+        ModelParameterUseCases::setModelParameter(p_modelIndex, p_parameter, p_value);
     }
 
     void Controller::setModelParameter(
-        int p_modelIndex,
-        TextModelParameter p_key,
-        const std::string& p_value)
+        int p_modelIndex, TextModelParameter p_parameter, const std::string& p_value)
     {
-        ModelParameterUseCases::setParameter(p_modelIndex, p_key, p_value);
+        ModelParameterUseCases::setModelParameter(p_modelIndex, p_parameter, p_value);
     }
 
-    int Controller::getModelParameter(int p_modelIndex, IntegerModelParameter p_key)
+    int Controller::getModelParameter(
+        int p_modelIndex, IntegerModelParameter p_parameter)
     {
-        return ModelParameterUseCases::getParameter(p_modelIndex, p_key);
+        return ModelParameterUseCases::getModelParameter(p_modelIndex, p_parameter);
     }
 
-    double Controller::getModelParameter(int p_modelIndex, RealModelParameter p_key)
+    double Controller::getModelParameter(
+        int p_modelIndex, RealModelParameter p_parameter)
     {
-        return ModelParameterUseCases::getParameter(p_modelIndex, p_key);
+        return ModelParameterUseCases::getModelParameter(p_modelIndex, p_parameter);
     }
 
-    bool Controller::getModelParameter(int p_modelIndex, BooleanModelParameter p_key)
+    bool Controller::getModelParameter(
+        int p_modelIndex, BooleanModelParameter p_parameter)
     {
-        return ModelParameterUseCases::getParameter(p_modelIndex, p_key);
+        return ModelParameterUseCases::getModelParameter(p_modelIndex, p_parameter);
     }
 
-    std::string Controller::getModelParameter(int p_modelIndex, TextModelParameter p_key)
+    std::string Controller::getModelParameter(
+        int p_modelIndex, TextModelParameter p_parameter)
     {
-        return ModelParameterUseCases::getParameter(p_modelIndex, p_key);
+        return ModelParameterUseCases::getModelParameter(p_modelIndex, p_parameter);
     }
 
     int Controller::getMaxAge(int p_modelIndex)
@@ -321,4 +317,44 @@ namespace FMTWrapper::Backend
         PlanningUseCases::replan(
             p_params, p_strategicModelIndex, p_stochasticModelIndex, p_tacticalModelIndex);
     }
+    std::string Controller::getModelParameterName(IntegerModelParameter p_parameter)
+    {
+        return ModelParameterUseCases::getModelParameterName(p_parameter);
+    }
+
+    std::string Controller::getModelParameterDescription(IntegerModelParameter p_parameter, bool p_french)
+    {
+        return ModelParameterUseCases::getModelParameterDescription(p_parameter, p_french);
+    }
+
+    std::string Controller::getModelParameterName(RealModelParameter p_parameter)
+    {
+        return ModelParameterUseCases::getModelParameterName(p_parameter);
+    }
+
+    std::string Controller::getModelParameterDescription(RealModelParameter p_parameter, bool p_french)
+    {
+        return ModelParameterUseCases::getModelParameterDescription(p_parameter, p_french);
+    }
+
+    std::string Controller::getModelParameterName(BooleanModelParameter p_parameter)
+    {
+        return ModelParameterUseCases::getModelParameterName(p_parameter);
+    }
+
+    std::string Controller::getModelParameterDescription(BooleanModelParameter p_parameter, bool p_french)
+    {
+        return ModelParameterUseCases::getModelParameterDescription(p_parameter, p_french);
+    }
+
+    std::string Controller::getModelParameterName(TextModelParameter p_parameter)
+    {
+        return ModelParameterUseCases::getModelParameterName(p_parameter);
+    }
+
+    std::string Controller::getModelParameterDescription(TextModelParameter p_parameter, bool p_french)
+    {
+        return ModelParameterUseCases::getModelParameterDescription(p_parameter, p_french);
+    }
+
 }

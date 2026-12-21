@@ -40,7 +40,7 @@ namespace FMTWrapper::Backend
 	{
 		try
 		{
-			if (static_cast<size_t>(index) >= m_Models.size())
+			if (index < 0 || static_cast<size_t>(index) >= m_Models.size())
 			{
 				getExceptionHandler()->raise(
 					Exception::FMTexc::FMTrangeerror,
@@ -59,14 +59,33 @@ namespace FMTWrapper::Backend
 				__FILE__);
 		}
 
-		return *m_Models.at(index).get();
+		return *m_Models.at(static_cast<size_t>(index)).get();
 	}
 
 	Models::FMTModel& ModelCache::getModelForUpdate(const int& index)
 	{
-		// getModel raises the range error for an index that has no scenario.
-		getModel(index);
-		return *m_Models.at(index).get();
+		try
+		{
+			if (index < 0 || static_cast<size_t>(index) >= m_Models.size())
+			{
+				getExceptionHandler()->raise(
+					Exception::FMTexc::FMTrangeerror,
+					"no scenario for index " + std::to_string(index) + " in cache ",
+					"ModelCache::getModelForUpdate",
+					__LINE__,
+					__FILE__);
+			}
+		}
+		catch (...)
+		{
+			getExceptionHandler()->raiseFromCatch(
+				"",
+				"ModelCache::getModelForUpdate",
+				__LINE__,
+				__FILE__);
+		}
+
+		return *m_Models.at(static_cast<size_t>(index)).get();
 	}
 
 	WarningExceptionHandler* ModelCache::GetWarningHandler()

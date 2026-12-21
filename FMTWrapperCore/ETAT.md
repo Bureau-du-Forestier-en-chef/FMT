@@ -47,7 +47,7 @@ un objet hors de l'interface reçoit les opérations système et les délègue. 
 ne fait que cela.
 
 - **Le contrôleur** ne reçoit et ne rend que des types `std`, des DTO et des index de
-  scénario. Chacune de ses 38 méthodes tient en une délégation : aucune logique, aucune
+  scénario. Chacune de ses 46 méthodes tient en une délégation : aucune logique, aucune
   structure de contrôle, et aucun en-tête de FMT n'atteint son implémentation.
 - **Les cas d'utilisation** (`<Domaine>UseCases`) portent la coordination : résolution des
   index dans `ModelCache`, appel des services, mise à jour du cache. Internes à la
@@ -107,7 +107,7 @@ OperatingAreaResults Controller::scheduleOperatingAreas(const OperatingAreaParam
 
 | Classe | Emplacement | Statut |
 |---|---|---|
-| `ModelCache` | `FMTWrapperCore/{Include,Source}` | migré (lot 1) ; ex-`FMTFormCache`, renommé au nettoyage |
+| `ModelCache` | `FMTWrapperCore/{Include,Source}` | migré (lot 1) ; ex-`FMTFormCache`, renommé au nettoyage ; accès mutable réservé aux cas d'utilisation qui modifient un scénario |
 | `CallbackLogger` | `FMTWrapperCore/{Include,Source}` | migré (lot 1) ; ex-`FMTFormLogger`, renommé au nettoyage |
 | `WarningExceptionHandler` | `FMTWrapperCore/{Include,Source}` | migré (lot 1) ; ex-`FMTExceptionHandlerWarning`, renommé au nettoyage |
 
@@ -117,10 +117,10 @@ OperatingAreaResults Controller::scheduleOperatingAreas(const OperatingAreaParam
 |---|---|
 | `Controller` | Contrôleur façade : le seul point d'entrée du wrapper, une méthode par opération de `FMTForm`, chacune une délégation |
 | `EventPublisher` | Point de publication unique des événements : abonnement, désabonnement, diffusion (lot C) |
-| `SessionUseCases`, `ScenarioUseCases`, `QueryUseCases`, `ModelParameterUseCases`, `TransformationUseCases`, `SpatialUseCases`, `PlanningUseCases` | Cas d'utilisation (lot B) : résolution des index de scénario, coordination des services, mise à jour du cache |
+| `SessionUseCases`, `ScenarioUseCases`, `QueryUseCases`, `TransformationUseCases`, `SpatialUseCases`, `PlanningUseCases`, `ModelParameterUseCases` | Cas d'utilisation : résolution des index de scénario, coordination des services, mise à jour du cache |
 | `Environment` | Capacités de FMT, sans modèle : solveurs, pilotes GDAL, changelog, exceptions |
 | `ModelQuery` | Interrogation d'un modèle : yields, masques, thèmes, actions, cédules, écriture de projet |
-| `ModelParameters` | Lecture et modification des paramètres d'un modèle (entiers, réels, booléens, textes), par des `enum class` miroirs de ceux de FMTlib (#471) |
+| `ModelParameters` | Lecture et modification typées des paramètres d'un modèle, sans dépendance au cache |
 | `Selection` | Filtrage des contraintes et outputs par nom |
 | `Transformation` | Agrégation, séparation et construction d'actions |
 | `SES` | Simulation spatiale explicite et optimisation par recuit simulé |
@@ -128,6 +128,8 @@ OperatingAreaResults Controller::scheduleOperatingAreas(const OperatingAreaParam
 | `OperatingArea` | Planification des aires d'opération (calendrier de COS) |
 | `AreaVariability` | Variabilité de l'aire initiale selon des proportions par masque |
 | `Planning` | Planification et replanification de scénarios, par les tâches parallèles de FMT |
+
+Le service fournit aussi, pour chaque paramètre typé, son identifiant FMT en anglais (`getParameterName`) et une description d'une ligne en anglais par défaut ou en français (`getParameterDescription(..., true)`). Ces métadonnées sont accessibles sans scénario et sont exposées par `Controller`. Le parametre `USE_BRANCH_AND_BOUND` est expose par `BooleanModelParameter::UseBranchAndBound` et couvert par le test systeme de lecture/ecriture.
 
 `Tools` a été éclaté au lot 2 en `Environment` + `ModelQuery` et n'existe plus. Depuis le
 lot 5b, les DTO de chaque domaine sont dans `<Domaine>Types.h`, et
@@ -698,40 +700,6 @@ lignes, aucun fichier, aucun message, et le code de retour zéro. Le défaut dat
   l'interface qui la validera, en demandant plus de périodes que la cédule de `sse_pass` n'en
   couvre.
 
-### Paramètres d'un scénario par le contrôleur (2026-12-11)
-
-**Statut** : écrit, **pas compilé avec la chaîne complète** (#471).
-
-Le contrôleur ne permettait pas de lire ni de modifier les `FMTModelParameters` d'un scénario du
-cache. Ajout :
-
-- `ModelParametersTypes.h` : quatre `enum class` (`IntegerModelParameter`, `RealModelParameter`,
-  `BooleanModelParameter`, `TextModelParameter`), miroirs des enums de FMTlib. *Pourquoi* : le
-  contrôleur n'expose aucun type FMT, et la règle « Type Safety » préfère une `enum class` à un
-  `int`. La conversion est un `switch` explicite dans `ModelParameters.cpp`, et un `static_assert`
-  par famille échoue si FMTlib gagne un paramètre non reflété.
-- `ModelParameters` (service exporté, sans cache) et `ModelParameterUseCases` (interne).
-- `ModelCache::getModelForUpdate` : le premier accès non `const` du cache. *Pourquoi* : la
-  modification est **en place** (décision de Gabriel), et aucun cas d'utilisation ne modifiait un
-  scénario jusque-là. Réservé aux cas d'utilisation qui changent un scénario ; non sûr pour les fils.
-- `Controller::setModelParameter` et `getModelParameter`, surchargés par le type de la clé.
-- `Length` doit être au moins 1 : `FMTModelParameters::setIntParameter(LENGTH, v)` lit `back()` d'un
-  vecteur vide ou itère avant `begin()` sinon. Le défaut de FMTlib n'est pas corrigé ici.
-
-**Limite** : les opérations copient le modèle et posent leurs propres paramètres, qui l'emportent
-sur ceux du scénario : `LENGTH` partout, `NUMBER_OF_THREADS`, `TOLERANCE` et `FORCE_PARTIAL_BUILD`
-(`Planning`), `STRICTLY_POSITIVE` et `UPDATE` (`OperatingArea`), `NUMBER_OF_ITERATIONS`,
-`FORCE_PARTIAL_BUILD`, `POSTSOLVE`, `MAX_MOVES`, `MAX_ACCEPTED_CYCLE_MOVES` et `MAX_CYCLE_MOVES`
-(`SES`). Les autres paramètres sont transmis tels que posés.
-
-- Test : `WrapperCoreModelParameters`, premier test qui passe par `Controller` (deux copies d'un
-  scénario dans le cache). Exception assumée à la règle de la section 6.
-- Vérifié : `ModelParameters.cpp` compilé et exécuté contre un `FMTModel` factice bâti sur les
-  vraies enums (`-Wall -Wextra -Wswitch-enum`, correspondance des 32 paramètres) ; `Controller.cpp`
-  et le test compilés sans édition de liens contre les en-têtes du wrapper. `ModelParameterUseCases.cpp`
-  et `ModelCache.cpp` n'ont pas été compilés (Boost, GDAL, COIN absents).
-- Pas touché : l'interface managée (`FMTForm`), qui n'expose pas encore ces méthodes.
-
 ## 4. Prochain lot
 
 Les lots de domaine sont terminés depuis le lot 6. La revue de la PR #345 ouvre trois lots :
@@ -1134,8 +1102,6 @@ lots A et B compris, avec les sept tests du Core inscrits au lot « Tests dans c
 - Chaque lot ajoute son `testWrapperCore<Domaine>.cpp` selon ce patron. Les tests
   appellent les entrées pures des services, jamais `Controller` : ils n'ont pas à peupler
   le singleton.
-  Seule exception : `WrapperCoreModelParameters`, qui teste le contrôleur lui-même et vide
-  le cache à la fin.
 - Un test qui écrit dans un projet (planification) travaille sur une copie du jeu de
   données, jamais sur `Examples/Models` : voir `WrapperCoreRunPlanning`.
 - Quand un jeu de données public existe, le test l'utilise par défaut et reprend la forme
@@ -1146,3 +1112,44 @@ lots A et B compris, avec les sept tests du Core inscrits au lot « Tests dans c
 - Sinon, le test tourne sur un modèle privé et reprend la forme d'arguments de son cousin
   de `BFECtests.csv` : `WrapperCoreScheduleOperatingAreas` a les mêmes arguments que
   `RunOpAreaSchedulerTask`, aucun modèle public n'ayant de yield `YOUVERT`.
+
+
+### Paramètres d'un scénario en cache — issue #471
+
+`Controller::getModelParameter` et `setModelParameter` exposent les quatre familles de
+paramètres (entier, réel, booléen, texte) avec des `enum class` DTO définis dans
+`ModelParametersTypes.h`. La conversion vers les enums FMTlib est explicite dans
+`ModelParameters`, avec des `static_assert` sur les sentinelles de chaque famille.
+
+La lecture passe par `ModelCache::getModel`. L'écriture passe par
+`ModelCache::getModelForUpdate`, réservé à `ModelParameterUseCases`. **Le cache n'est pas
+protégé pour les fils : aucun travail ne doit tourner sur le scénario pendant la modification.**
+Une modification s'applique au modèle en cache lui-même.
+
+La longueur (`Length`) doit être au moins 1 : le service refuse 0 et les valeurs négatives
+avant d'appeler FMTlib, car `FMTModelParameters::setIntParameter` peut accéder à un vecteur
+vide ou avancer avant son début. Tout refus de FMTlib (`setParameter` retourne `false`) est
+remonté comme `FMTrangeerror`.
+
+Attention : les opérations de planification, SES, aires d'opération et requêtes qui travaillent
+sur une copie peuvent écraser certains paramètres sur cette copie. Les paramètres explicitement
+posés par ces opérations ne sont donc pas remplacés par la valeur du cache ; les autres sont
+transmis. Les écrasements actuels sont :
+
+| Opération | Paramètres posés sur la copie |
+|---|---|
+| Planning | `LENGTH`, `NUMBER_OF_THREADS`, `TOLERANCE`, `FORCE_PARTIAL_BUILD` |
+| SES | `LENGTH`, `NUMBER_OF_ITERATIONS`, `FORCE_PARTIAL_BUILD`, `POSTSOLVE`, `MAX_MOVES`, `MAX_ACCEPTED_CYCLE_MOVES`, `MAX_CYCLE_MOVES` |
+| OperatingArea | `LENGTH`, `STRICTLY_POSITIVE`, `UPDATE` |
+| ModelQuery | `LENGTH` |
+
+Cette issue ne change pas ce comportement : le faire modifierait les paramètres effectifs des
+opérations et dépasse son périmètre.
+
+L'interface C++/CLI expose cette API dans `Wrapper::FMTForm` avec quatre enums managés
+miroirs des DTO natifs : `IntegerModelParameter`, `RealModelParameter`,
+`BooleanModelParameter` et `TextModelParameter`. Les méthodes `SetModelParameter` et
+`GetModelParameter` délèguent à `Controller`; `GetModelParameterName` et
+`GetModelParameterDescription` rendent les métadonnées lisibles à l'interface. Les chaînes
+retournées sont décodées en UTF-8. Les valeurs numériques des enums managés doivent rester
+alignées sur `ModelParametersTypes.h`.
