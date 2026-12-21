@@ -518,44 +518,60 @@ namespace Wrapper
 
 	System::String^ FMTForm::GetModelParameterName(IntegerModelParameter p_parameter)
 	{
-		return Conversions::fromUtf8(FMTWrapper::Backend::Controller::getModelParameterName(
-			static_cast<FMTWrapper::Backend::IntegerModelParameter>(static_cast<int>(p_parameter))));
+		try { return Conversions::fromUtf8(FMTWrapper::Backend::Controller::getModelParameterName(
+			static_cast<FMTWrapper::Backend::IntegerModelParameter>(static_cast<int>(p_parameter)))); }
+		catch (...) { _raiseFromCatch("", "FMTForm::GetModelParameterName(Integer)", __LINE__, __FILE__); }
+		return System::String::Empty;
 	}
 	System::String^ FMTForm::GetModelParameterName(RealModelParameter p_parameter)
 	{
-		return Conversions::fromUtf8(FMTWrapper::Backend::Controller::getModelParameterName(
-			static_cast<FMTWrapper::Backend::RealModelParameter>(static_cast<int>(p_parameter))));
+		try { return Conversions::fromUtf8(FMTWrapper::Backend::Controller::getModelParameterName(
+			static_cast<FMTWrapper::Backend::RealModelParameter>(static_cast<int>(p_parameter)))); }
+		catch (...) { _raiseFromCatch("", "FMTForm::GetModelParameterName(Real)", __LINE__, __FILE__); }
+		return System::String::Empty;
 	}
 	System::String^ FMTForm::GetModelParameterName(BooleanModelParameter p_parameter)
 	{
-		return Conversions::fromUtf8(FMTWrapper::Backend::Controller::getModelParameterName(
-			static_cast<FMTWrapper::Backend::BooleanModelParameter>(static_cast<int>(p_parameter))));
+		try { return Conversions::fromUtf8(FMTWrapper::Backend::Controller::getModelParameterName(
+			static_cast<FMTWrapper::Backend::BooleanModelParameter>(static_cast<int>(p_parameter)))); }
+		catch (...) { _raiseFromCatch("", "FMTForm::GetModelParameterName(Boolean)", __LINE__, __FILE__); }
+		return System::String::Empty;
 	}
 	System::String^ FMTForm::GetModelParameterName(TextModelParameter p_parameter)
 	{
-		return Conversions::fromUtf8(FMTWrapper::Backend::Controller::getModelParameterName(
-			static_cast<FMTWrapper::Backend::TextModelParameter>(static_cast<int>(p_parameter))));
+		try { return Conversions::fromUtf8(FMTWrapper::Backend::Controller::getModelParameterName(
+			static_cast<FMTWrapper::Backend::TextModelParameter>(static_cast<int>(p_parameter)))); }
+		catch (...) { _raiseFromCatch("", "FMTForm::GetModelParameterName(Text)", __LINE__, __FILE__); }
+		return System::String::Empty;
 	}
 
 	System::String^ FMTForm::GetModelParameterDescription(IntegerModelParameter p_parameter, bool p_french)
 	{
-		return Conversions::fromUtf8(FMTWrapper::Backend::Controller::getModelParameterDescription(
-			static_cast<FMTWrapper::Backend::IntegerModelParameter>(static_cast<int>(p_parameter)), p_french));
+		try { return Conversions::fromUtf8(FMTWrapper::Backend::Controller::getModelParameterDescription(
+			static_cast<FMTWrapper::Backend::IntegerModelParameter>(static_cast<int>(p_parameter)), p_french)); }
+		catch (...) { _raiseFromCatch("", "FMTForm::GetModelParameterDescription(Integer)", __LINE__, __FILE__); }
+		return System::String::Empty;
 	}
 	System::String^ FMTForm::GetModelParameterDescription(RealModelParameter p_parameter, bool p_french)
 	{
-		return Conversions::fromUtf8(FMTWrapper::Backend::Controller::getModelParameterDescription(
-			static_cast<FMTWrapper::Backend::RealModelParameter>(static_cast<int>(p_parameter)), p_french));
+		try { return Conversions::fromUtf8(FMTWrapper::Backend::Controller::getModelParameterDescription(
+			static_cast<FMTWrapper::Backend::RealModelParameter>(static_cast<int>(p_parameter)), p_french)); }
+		catch (...) { _raiseFromCatch("", "FMTForm::GetModelParameterDescription(Real)", __LINE__, __FILE__); }
+		return System::String::Empty;
 	}
 	System::String^ FMTForm::GetModelParameterDescription(BooleanModelParameter p_parameter, bool p_french)
 	{
-		return Conversions::fromUtf8(FMTWrapper::Backend::Controller::getModelParameterDescription(
-			static_cast<FMTWrapper::Backend::BooleanModelParameter>(static_cast<int>(p_parameter)), p_french));
+		try { return Conversions::fromUtf8(FMTWrapper::Backend::Controller::getModelParameterDescription(
+			static_cast<FMTWrapper::Backend::BooleanModelParameter>(static_cast<int>(p_parameter)), p_french)); }
+		catch (...) { _raiseFromCatch("", "FMTForm::GetModelParameterDescription(Boolean)", __LINE__, __FILE__); }
+		return System::String::Empty;
 	}
 	System::String^ FMTForm::GetModelParameterDescription(TextModelParameter p_parameter, bool p_french)
 	{
-		return Conversions::fromUtf8(FMTWrapper::Backend::Controller::getModelParameterDescription(
-			static_cast<FMTWrapper::Backend::TextModelParameter>(static_cast<int>(p_parameter)), p_french));
+		try { return Conversions::fromUtf8(FMTWrapper::Backend::Controller::getModelParameterDescription(
+			static_cast<FMTWrapper::Backend::TextModelParameter>(static_cast<int>(p_parameter)), p_french)); }
+		catch (...) { _raiseFromCatch("", "FMTForm::GetModelParameterDescription(Text)", __LINE__, __FILE__); }
+		return System::String::Empty;
 	}
 
 	void FMTForm::CloseLogger()
