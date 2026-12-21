@@ -25,7 +25,7 @@ namespace FMTWrapper::Backend
             Models::LastDblModelParam,
             "Update RealModelParameter when FMT adds a real model parameter.");
         static_assert(
-            static_cast<int>(BooleanModelParameter::QuietLogging) + 1 ==
+            static_cast<int>(BooleanModelParameter::UseBranchAndBound) + 1 ==
             Models::LastBoolModelParam,
             "Update BooleanModelParameter when FMT adds a boolean model parameter.");
         static_assert(
@@ -101,6 +101,7 @@ namespace FMTWrapper::Backend
             case BooleanModelParameter::DebugMatrix: return Models::FMTboolmodelparameters::DEBUG_MATRIX;
             case BooleanModelParameter::SetSolutionThrow: return Models::FMTboolmodelparameters::SETSOLUTION_THROW;
             case BooleanModelParameter::QuietLogging: return Models::FMTboolmodelparameters::QUIET_LOGGING;
+            case BooleanModelParameter::UseBranchAndBound: return Models::FMTboolmodelparameters::USE_BRANCH_AND_BOUND;
             default: raiseRangeError(p_model, "Unknown boolean model parameter.", "ModelParameters::toFmt");
             }
         }
@@ -281,6 +282,7 @@ namespace FMTWrapper::Backend
         case BooleanModelParameter::DebugMatrix: return "Debug matrix";
         case BooleanModelParameter::SetSolutionThrow: return "Set solution throws";
         case BooleanModelParameter::QuietLogging: return "Quiet logging";
+        case BooleanModelParameter::UseBranchAndBound: return "Use branch and bound";
         default: throw std::invalid_argument("Unknown model parameter.");
         }
     }
@@ -297,6 +299,7 @@ namespace FMTWrapper::Backend
         case BooleanModelParameter::DebugMatrix: return p_french ? "Écrit la matrice d’optimisation lorsque le solveur échoue à l’initialisation ou à la résolution." : "Write the optimization matrix when the solver fails during initial solve or resolve.";
         case BooleanModelParameter::SetSolutionThrow: return p_french ? "Contrôle si setSolution lance une exception lorsqu’il échoue à définir une solution." : "Control whether setSolution throws when setting a solution fails.";
         case BooleanModelParameter::QuietLogging: return p_french ? "Supprime les messages ordinaires du journal du modèle." : "Suppress routine model log messages.";
+        case BooleanModelParameter::UseBranchAndBound: return p_french ? "Lance la methode par separation et evaluation apres la phase heuristique des aires d'operation." : "Run branch-and-bound after the operating-area heuristic phase.";
         default: throw std::invalid_argument("Unknown model parameter.");
         }
     }

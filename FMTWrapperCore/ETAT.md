@@ -129,7 +129,7 @@ OperatingAreaResults Controller::scheduleOperatingAreas(const OperatingAreaParam
 | `AreaVariability` | Variabilité de l'aire initiale selon des proportions par masque |
 | `Planning` | Planification et replanification de scénarios, par les tâches parallèles de FMT |
 
-Le service fournit aussi, pour chaque paramètre typé, son identifiant FMT en anglais (`getParameterName`) et une description d'une ligne en anglais par défaut ou en français (`getParameterDescription(..., true)`). Ces métadonnées sont accessibles sans scénario et sont exposées par `Controller`.
+Le service fournit aussi, pour chaque paramètre typé, son identifiant FMT en anglais (`getParameterName`) et une description d'une ligne en anglais par défaut ou en français (`getParameterDescription(..., true)`). Ces métadonnées sont accessibles sans scénario et sont exposées par `Controller`. Le parametre `USE_BRANCH_AND_BOUND` est expose par `BooleanModelParameter::UseBranchAndBound` et couvert par le test systeme de lecture/ecriture.
 
 `Tools` a été éclaté au lot 2 en `Environment` + `ModelQuery` et n'existe plus. Depuis le
 lot 5b, les DTO de chaque domaine sont dans `<Domaine>Types.h`, et

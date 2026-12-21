@@ -133,7 +133,8 @@ int main(int argc, char* argv[])
                  BooleanModelParameter::PresolveCanRemoveStaticThemes,
                  BooleanModelParameter::DebugMatrix,
                  BooleanModelParameter::SetSolutionThrow,
-                 BooleanModelParameter::QuietLogging })
+                 BooleanModelParameter::QuietLogging,
+                 BooleanModelParameter::UseBranchAndBound })
         {
             require(
                 !Controller::getModelParameterName(PARAMETER).empty() &&
@@ -166,6 +167,7 @@ int main(int argc, char* argv[])
         Controller::setModelParameter(0, IntegerModelParameter::Seed, 471);
         Controller::setModelParameter(0, RealModelParameter::Tolerance, 0.0125);
         Controller::setModelParameter(0, BooleanModelParameter::QuietLogging, true);
+        Controller::setModelParameter(0, BooleanModelParameter::UseBranchAndBound, true);
         Controller::setModelParameter(
             0, TextModelParameter::WorkingDirectory, "issue-471-working-directory");
 
@@ -179,6 +181,9 @@ int main(int argc, char* argv[])
         require(
             Controller::getModelParameter(0, BooleanModelParameter::QuietLogging),
             "The boolean parameter was not retained.");
+        require(
+            Controller::getModelParameter(0, BooleanModelParameter::UseBranchAndBound),
+            "The branch-and-bound parameter was not retained.");
         require(
             Controller::getModelParameter(0, TextModelParameter::WorkingDirectory) ==
                 "issue-471-working-directory",
