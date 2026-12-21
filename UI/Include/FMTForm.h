@@ -9,6 +9,35 @@ namespace FMTWrapper::Backend {
 }
 namespace Wrapper
 {
+	// Managed mirrors of the portable model-parameter DTOs. Values match ModelParametersTypes.h.
+	public enum class IntegerModelParameter
+	{
+		Length = 0, Seed = 1, NumberOfIterations = 2, PresolveIterations = 3,
+		NumberOfThreads = 4, MatrixType = 5, Update = 6, MaxMoves = 7,
+		MaxAcceptedCycleMoves = 8, MaxCycleMoves = 9, WarmUpIterations = 10,
+		MinimalAcceptedMoves = 11, UpdatePeriodFactor = 12, SolutionMergeIterations = 13,
+		MaxNonAcceptedMovesForTabou = 14, TabouFlush = 15, MoveSizeFactor = 16
+	};
+
+	public enum class RealModelParameter
+	{
+		Tolerance = 0, GoalingScheduleWeight = 1,
+		InitialAcceptanceProbability = 2, AnnealingRate = 3
+	};
+
+	public enum class BooleanModelParameter
+	{
+		ForcePartialBuild = 0, StrictlyPositive = 1, Postsolve = 2,
+		ShowLockInSchedules = 3, PresolveCanRemoveStaticThemes = 4,
+		DebugMatrix = 5, SetSolutionThrow = 6, QuietLogging = 7,
+		UseBranchAndBound = 8
+	};
+
+	public enum class TextModelParameter
+	{
+		SolverColdStart = 0, SolverWarmStart = 1, WorkingDirectory = 2
+	};
+
 	// DocString: FMTForm
 	/**
 	@brief Main .NET wrapper interface for the FMT framework.
@@ -660,6 +689,32 @@ namespace Wrapper
 		@return Description associated with the exception.
 		*/
 		System::String^ getExceptionDescription(int p_exceptionId);
+		// DocString: FMTForm::SetModelParameter
+		/** @brief Sets a parameter on a cached scenario. No task may run on that scenario during the change. */
+		void SetModelParameter(int p_modelIndex, IntegerModelParameter p_parameter, int p_value);
+		void SetModelParameter(int p_modelIndex, RealModelParameter p_parameter, double p_value);
+		void SetModelParameter(int p_modelIndex, BooleanModelParameter p_parameter, bool p_value);
+		void SetModelParameter(int p_modelIndex, TextModelParameter p_parameter, System::String^ p_value);
+
+		// DocString: FMTForm::GetModelParameter
+		/** @brief Reads a parameter from a cached scenario. */
+		int GetModelParameter(int p_modelIndex, IntegerModelParameter p_parameter);
+		double GetModelParameter(int p_modelIndex, RealModelParameter p_parameter);
+		bool GetModelParameter(int p_modelIndex, BooleanModelParameter p_parameter);
+		System::String^ GetModelParameter(int p_modelIndex, TextModelParameter p_parameter);
+
+		/** @brief Returns the English display name of a model parameter. */
+		System::String^ GetModelParameterName(IntegerModelParameter p_parameter);
+		System::String^ GetModelParameterName(RealModelParameter p_parameter);
+		System::String^ GetModelParameterName(BooleanModelParameter p_parameter);
+		System::String^ GetModelParameterName(TextModelParameter p_parameter);
+
+		/** @brief Returns a one-line description in English, or French when p_french is true. */
+		System::String^ GetModelParameterDescription(IntegerModelParameter p_parameter, bool p_french);
+		System::String^ GetModelParameterDescription(RealModelParameter p_parameter, bool p_french);
+		System::String^ GetModelParameterDescription(BooleanModelParameter p_parameter, bool p_french);
+		System::String^ GetModelParameterDescription(TextModelParameter p_parameter, bool p_french);
+
 	private:
 		// DocString: FMTForm::m_eventSubscription
 		/**
