@@ -1145,3 +1145,11 @@ transmis. Les écrasements actuels sont :
 
 Cette issue ne change pas ce comportement : le faire modifierait les paramètres effectifs des
 opérations et dépasse son périmètre.
+
+L'interface C++/CLI expose cette API dans `Wrapper::FMTForm` avec quatre enums managés
+miroirs des DTO natifs : `IntegerModelParameter`, `RealModelParameter`,
+`BooleanModelParameter` et `TextModelParameter`. Les méthodes `SetModelParameter` et
+`GetModelParameter` délèguent à `Controller`; `GetModelParameterName` et
+`GetModelParameterDescription` rendent les métadonnées lisibles à l'interface. Les chaînes
+retournées sont décodées en UTF-8. Les valeurs numériques des enums managés doivent rester
+alignées sur `ModelParametersTypes.h`.
