@@ -12,7 +12,9 @@
 #include <regex>
 
 #include "FMTConstraint.h"
-#include "windows.h"
+#ifdef _WIN32
+#include <windows.h>
+#endif
 #include "FMTObject.h"
 
 FMTWrapper::Backend::WarningExceptionHandler::WarningExceptionHandler(
@@ -31,6 +33,7 @@ void FMTWrapper::Backend::WarningExceptionHandler::ResetThread()
 void FMTWrapper::Backend::WarningExceptionHandler::tryfileopener(
 	const std::string& fullerrorstr) const
 {
+#ifdef _WIN32
 	const std::regex linecaper(
 		"(In)([\\s\\t]*)(.+)([\\s\\t]*)(at)([\\s\\t]*)(line)([\\s\\t]*)([\\d]*)([\\s\\t]*)(FMTsection)");
 
@@ -70,6 +73,9 @@ void FMTWrapper::Backend::WarningExceptionHandler::tryfileopener(
 
 		WinExec(call.c_str(), SW_HIDE);
 	}
+}#else
+	(void)fullerrorstr;
+#endif
 }
 
 std::string FMTWrapper::Backend::WarningExceptionHandler::geterrorstack(
