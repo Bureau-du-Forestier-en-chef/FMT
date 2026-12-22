@@ -125,7 +125,7 @@ jobs:
       - name: Create isolated Python environment
         run: |
           python3 -m venv .venv
-          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install --upgrade pip pybind11-stubgen
           echo "Python_EXECUTABLE=$PWD/.venv/bin/python" >> "$GITHUB_ENV"
           echo "PATH=$PWD/.venv/bin:$PATH" >> "$GITHUB_ENV"
 
