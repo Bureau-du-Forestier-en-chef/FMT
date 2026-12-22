@@ -31,7 +31,7 @@ if(EXISTS "${FMT_OUTPUT_DIRECTORY}/setup.py" AND NOT EXISTS "${R_DIR}")
     endif()
 
     fmtExecuteRequired("Build the FMT Python wheel" "${FMT_OUTPUT_DIRECTORY}"
-        "${PYTHON}" -m pip wheel -q .)
+        "${PYTHON}" -m pip wheel --no-build-isolation -q .)
 
     file(GLOB wheelfiles "${FMT_OUTPUT_DIRECTORY}/FMT*.whl")
     list(LENGTH wheelfiles WHEEL_COUNT)
