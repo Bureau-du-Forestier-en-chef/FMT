@@ -102,7 +102,6 @@ jobs:
             cmake \
             libboost-filesystem-dev \
             libboost-iostreams-dev \
-            libboost-python-dev \
             libboost-regex-dev \
             libboost-serialization-dev \
             libboost-system-dev \
