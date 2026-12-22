@@ -7,12 +7,12 @@
 
 Usage: python runTestFile.py <binary directory> <test file>
 
-The FMT module under test is FMT.pyd in <binary directory>, the folder of the executables, which ctest
+The FMT module under test is the native FMT extension in <binary directory>, the folder of the executables, which ctest
 puts ahead of the installed wheel through PYTHONPATH: the tests check this build, not the last wheel.
 
 Exit codes: 0 when the file passes, 77 (skipped by ctest, with a "SKIPPED: <reason>" line) when pytest
 is missing or when FMT cannot be imported from a tree that cmake --install never prepared, any other
-value when a test fails, when no test is collected, when FMT.pyd is not built, or when FMT cannot be
+value when a test fails, when no test is collected, when the FMT extension is not built, or when FMT cannot be
 imported from a prepared tree, or is imported from anywhere else.
 """
 
@@ -69,7 +69,7 @@ def main(arguments: list) -> int:
     except ImportError as error:
         if not isInstalledTree(binaryDirectory):
             # Apart from the reason: Windows words the error in its language, which the summary garbles.
-            result = skip("FMT.pyd needs the DLLs that cmake --install copies next to it")
+            result = skip("The FMT extension needs the runtime libraries that cmake --install copies next to it")
             print(f"Import error: {error}", flush=True)
             return result
         print(f"FMT cannot be imported from {binaryDirectory}: {error}", file=sys.stderr, flush=True)
