@@ -73,7 +73,7 @@ void FMTWrapper::Backend::WarningExceptionHandler::tryfileopener(
 
 		WinExec(call.c_str(), SW_HIDE);
 	}
-}#else
+#else
 	(void)fullerrorstr;
 #endif
 }
