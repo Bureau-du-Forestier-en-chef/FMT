@@ -172,7 +172,7 @@ labels = {
     if prop.get("name") == "LABELS"
     for label in prop.get("value", [])
 }
-required = {"unit", "integration", "system", "performance", "python"}
+required = {"unit", "integration", "system", "cpp", "performance", "python"}
 missing = sorted(required - labels)
 if missing:
     raise SystemExit("CTest inventory is missing required public categories: " + ", ".join(missing))
