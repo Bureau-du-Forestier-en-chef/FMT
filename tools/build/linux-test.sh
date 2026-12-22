@@ -37,7 +37,6 @@ case "${PROFILE}" in
         exit 2
         ;;
 esac
-LOG_DIR="${BUILD_DIR}/logs"
 BUILD_JOBS="${FMT_BUILD_JOBS:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || printf "1")}"
 
 usage() {
@@ -85,6 +84,8 @@ case "${SUITE}" in
         exit 2
         ;;
 esac
+
+LOG_DIR="${BUILD_DIR}/logs"
 
 # Parallel integration tests require both the GDAL CSV driver and an OSI solver.
 if [[ "${PROFILE}" == "--gdal-osi" && "${SUITE}" != "unit" ]]; then
