@@ -19,6 +19,7 @@ jobs:
 
     env:
       VCPKG_ROOT: C:\vcpkg
+      VCPKG_DOWNLOADS: ${{ github.workspace }}\vcpkg-downloads
       VCPKG_BINARY_SOURCES: clear;files,${{ github.workspace }}\vcpkg-binary-cache,readwrite
       SCCACHE_GHA_ENABLED: "true"
 
@@ -28,6 +29,14 @@ jobs:
 
       - name: Setup MSVC
         uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Prepare vcpkg registry cache
+        id: vcpkg-cache-paths
+        shell: pwsh
+        run: |
+          $registries = Join-Path $env:LOCALAPPDATA "vcpkg\registries"
+          New-Item -ItemType Directory -Path $registries -Force | Out-Null
+          "registries=$registries" | Add-Content $env:GITHUB_OUTPUT
 
       - name: Install LLVM
         uses: KyleMayes/install-llvm-action@v2
@@ -50,12 +59,14 @@ jobs:
         id: restore-vcpkg-cache
         uses: actions/cache/restore@v4
         with:
-          path: vcpkg-binary-cache
-          key: vcpkg-clang-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**') }}
+          path: |
+            vcpkg-binary-cache
+            vcpkg-downloads
+            ${{ steps.vcpkg-cache-paths.outputs.registries }}
+          key: vcpkg-clang-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**') }}-v2
           restore-keys: |
-            vcpkg-clang-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**') }}-
+            vcpkg-clang-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**') }}
             vcpkg-clang-${{ runner.os }}-
-
       - name: Configure clang build
         shell: cmd
         run: |
@@ -89,5 +100,8 @@ jobs:
         if: always() && steps.restore-vcpkg-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
-          path: vcpkg-binary-cache
-          key: vcpkg-clang-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**') }}
+          path: |
+            vcpkg-binary-cache
+            vcpkg-downloads
+            ${{ steps.vcpkg-cache-paths.outputs.registries }}
+          key: vcpkg-clang-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**') }}-v2
