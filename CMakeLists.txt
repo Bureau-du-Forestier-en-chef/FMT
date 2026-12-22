@@ -165,6 +165,8 @@ elseif(NOT DEFINED WITHOUT_PYTHONLIB)
 	add_library(FMT SHARED ${FMTPYNRSOURCEFILES})
 	target_link_libraries(FMT PRIVATE FMTlib)
 	target_compile_definitions(FMT PRIVATE "-DFMTLIBIMPORT")
+	# The Python extension also compiles Source/main.cpp, which includes public FMT headers.
+	target_include_directories(FMT PRIVATE "${FMTINCLUDEDIR}")
 endif(NOT MSVC AND DEFINED ENV{R_DIR})
 
 
