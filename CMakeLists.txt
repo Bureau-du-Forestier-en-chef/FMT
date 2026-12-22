@@ -328,7 +328,7 @@ if ((NOT DEFINED ENV{R_DIR}) AND (DEFINED ENV{PYTHON_DIR} OR DEFINED Python_EXEC
 		endif()
 	endif()
 
-	find_package(Python "${PYMAJ}" EXACT COMPONENTS Interpreter Development)
+	find_package(Python "${PYMAJ}" COMPONENTS Interpreter Development)
 	if (Python_FOUND)
 		set(PYTHONNAMING "python${Python_VERSION_MAJOR}${Python_VERSION_MINOR}")
 		set(PYTHONMAJOR "${Python_VERSION_MAJOR}")
