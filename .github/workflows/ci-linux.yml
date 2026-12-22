@@ -132,6 +132,15 @@ jobs:
       - name: Configure, build and run the full public Linux suite
         run: ./tools/build/linux-test.sh full
 
+      - name: Publish full Linux CTest inventory
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-full-public-ctest-inventory
+          path: build/linux-gcc-full/logs/ctest-discovery-full.log
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Upload full Linux CMake and CTest logs on failure
         if: failure()
         uses: actions/upload-artifact@v4
