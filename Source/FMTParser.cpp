@@ -1612,6 +1612,13 @@ std::string FMTParser::_getAbsolutePath(std::string p_Path) const
 				p_Path = new_path.string();
 			}
 		}
+		else if (boost::starts_with(p_Path, "././"))
+		{
+			// Preserve the legacy meaning of .\.\ paths: each .\ segment climbs one directory.
+			boost::replace_all(p_Path, "./", "../");
+			const boost::filesystem::path CURRENT_FILE(m_location);
+			p_Path = (CURRENT_FILE.parent_path() / boost::filesystem::path(p_Path)).lexically_normal().string();
+		}
 		else if (includedpath.is_absolute())
 		{
 			p_Path = includedpath.lexically_normal().string();
