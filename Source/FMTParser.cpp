@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du QuÃ©bec 
+Copyright (c) 2019 Gouvernement du Québec 
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -653,7 +653,7 @@ GDALDataset* FMTParser::_createVectorMemoryDs() const
 	{
 	GDALDataset* dataset = nullptr;
 	try{
-		dataset = createOGRDataset("Memoryds", "MEM");
+		dataset = createOGRDataset("Memoryds", "Memory");
 		}
 		catch (...)
 			{
@@ -1599,7 +1599,7 @@ std::string FMTParser::_getAbsolutePath(std::string p_Path) const
 				
 				size_t openParen = p_Path.find("(");
 				size_t closeParen = p_Path.find(")");
-				// Utile pour les template Ã  Louis. LANGA3 2025-11-25
+				// Utile pour les template à Louis. LANGA3 2025-11-25
 				if (openParen != std::string::npos && closeParen != std::string::npos)
 				{
 					std::string scenarioName = p_Path.substr(openParen + 1, closeParen - openParen - 1);
