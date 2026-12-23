@@ -735,7 +735,15 @@ GDALDataset* FMTParser::createOGRDataset(
 					"Cannot delete " + location, "FMTParser::createOGRDataset", __LINE__, __FILE__, m_section);
 				}
 			}
-		newdataset = newdriver->Create(location.c_str(), 0, 0, 0, GDT_Unknown,nullptr);
+		if (gdaldrivername == "MEM")
+		{
+			// GDAL 3.8+ rejects zero-sized raster dimensions, even for vector-only memory datasets.
+			newdataset = newdriver->Create(location.c_str(), 1, 1, 1, GDT_Byte, nullptr);
+		}
+		else
+		{
+			newdataset = newdriver->Create(location.c_str(), 0, 0, 0, GDT_Unknown, nullptr);
+		}
 		if (newdataset == nullptr)
 		{
 			_exhandler->raise(Exception::FMTexc::FMTinvaliddataset,
@@ -1578,6 +1586,10 @@ bool FMTParser::_isForLoopsEnd(const std::string& p_line) const
 std::string FMTParser::_getAbsolutePath(std::string p_Path) const
 	{
 	try {
+#ifndef _WIN32
+		// Model files may contain Windows-style relative paths. Treat backslashes as separators on Linux/macOS.
+		boost::replace_all(p_Path, "\\\\", "/");
+#endif
 		boost::filesystem::path includedpath(p_Path);
 		if (p_Path.find("_PRIMARY") != std::string::npos)
 		{
