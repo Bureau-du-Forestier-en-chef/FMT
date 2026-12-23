@@ -215,7 +215,7 @@ namespace Parser
 		std::vector<std::vector<double>>periodicvalues;
 		//_REPPLICATES(filename.txt) keyword?
 		try {
-			const boost::filesystem::path FILEm_location = boost::filesystem::path(m_location).parent_path() / replicateargument;
+			const boost::filesystem::path FILEm_location(_getAbsolutePath(replicateargument));
 			if (boost::filesystem::is_regular_file(FILEm_location))
 				{
 				for (const std::vector<std::string>& line : readCsv(FILEm_location.string(), ';'))
