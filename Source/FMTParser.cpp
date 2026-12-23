@@ -1785,7 +1785,6 @@ std::queue<FMTParser::FMTLineInfo> FMTParser::_tryInclude(
 				}
 			DATASET->ReleaseResultSet(SUBSET_LAYER);
 			GDALClose(DATASET);
-		}
 		}catch (...)
 			{
 			_exhandler->raiseFromCatch("Failed at line "+ std::to_string(m_line) +" in "+ m_location,
