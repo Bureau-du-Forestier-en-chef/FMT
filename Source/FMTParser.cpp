@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec 
+Copyright (c) 2019 Gouvernement du QuÃ©bec 
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -639,7 +639,7 @@ GDALDataset* FMTParser::_getVectorDataset(const std::string& location) const
 			if (dataset == nullptr)
 			{
 				_exhandler->raise(Exception::FMTexc::FMTinvaliddataset,
-					dataset->GetDescription(),"FMTParser::_getVectorDataset", __LINE__, __FILE__, m_section);
+					"Cannot open vector dataset: " + location, "FMTParser::_getVectorDataset", __LINE__, __FILE__, m_section);
 			}
 		}
 	}catch (...)
@@ -1588,7 +1588,7 @@ std::string FMTParser::_getAbsolutePath(std::string p_Path) const
 	try {
 #ifndef _WIN32
 		// Model files may contain Windows-style relative paths. Treat backslashes as separators on Linux/macOS.
-		boost::replace_all(p_Path, "\\\\", "/");
+		boost::replace_all(p_Path, "\\", "/");
 #endif
 		boost::filesystem::path includedpath(p_Path);
 		if (p_Path.find("_PRIMARY") != std::string::npos)
@@ -1599,7 +1599,7 @@ std::string FMTParser::_getAbsolutePath(std::string p_Path) const
 				
 				size_t openParen = p_Path.find("(");
 				size_t closeParen = p_Path.find(")");
-				// Utile pour les template à Louis. LANGA3 2025-11-25
+				// Utile pour les template Ã  Louis. LANGA3 2025-11-25
 				if (openParen != std::string::npos && closeParen != std::string::npos)
 				{
 					std::string scenarioName = p_Path.substr(openParen + 1, closeParen - openParen - 1);
@@ -1614,36 +1614,15 @@ std::string FMTParser::_getAbsolutePath(std::string p_Path) const
 		}
 		else if (includedpath.is_absolute())
 		{
-			const boost::filesystem::path l_ppath(m_location);
-			const boost::filesystem::path parent_path = l_ppath.parent_path();
-			p_Path = boost::filesystem::canonical(includedpath, parent_path).string();
+			p_Path = includedpath.lexically_normal().string();
 		}
-		else if (boost::starts_with(p_Path, ".\\.\\"))
+		else
 		{
-			const boost::filesystem::path FORMATED_PATH(m_location);
-			const boost::filesystem::path PARENT_PATH = FORMATED_PATH.parent_path();
-			boost::replace_all(p_Path, ".\\", "..\\");
-			const size_t FIRST_DOT = p_Path.find(".");
-			if (FIRST_DOT!=std::string::npos)
-				{
-				p_Path = p_Path.substr(0, FIRST_DOT) + PARENT_PATH.string()+"\\" + p_Path.substr(FIRST_DOT, p_Path.size());
-				}
-		}
-		else if (boost::starts_with(p_Path, "."))
-		{
-			const boost::filesystem::path l_ppath(m_location);
-			const boost::filesystem::path parent_path = l_ppath.parent_path();
-			p_Path.erase(0, 1);
-			const boost::filesystem::path full_path = parent_path / p_Path;
-			p_Path = full_path.string();
-		}
-		else if (p_Path.find('/') == std::string::npos &&
-			p_Path.find('\\') == std::string::npos)
-		{
-			const boost::filesystem::path L_PPATH(m_location);
-			const boost::filesystem::path PARENT_PATH = L_PPATH.parent_path();
-			const boost::filesystem::path FULL_PATH = PARENT_PATH / p_Path;
-			p_Path = FULL_PATH.string();
+			// Resolve every relative model resource against the file that references it.
+			// This also preserves leading ../ segments on non-Windows platforms.
+			const boost::filesystem::path CURRENT_FILE(m_location);
+			const boost::filesystem::path PARENT_PATH = CURRENT_FILE.parent_path();
+			p_Path = (PARENT_PATH / includedpath).lexically_normal().string();
 		}
 		const boost::filesystem::path basepath = boost::filesystem::path(p_Path);
 		if (!boost::filesystem::exists(p_Path))//If does not exist then try with the _ type path.
@@ -1777,20 +1756,17 @@ std::queue<FMTParser::FMTLineInfo> FMTParser::_tryInclude(
 					"No columns generated for this database " + ABSOLUTE_DATABASE_PATH + " with this query \n" + p_Query + " at line " +
 					std::to_string(m_line), "FMTParser::_queryDatabase", __LINE__, __FILE__, m_section);
 			}
-			std::vector<std::vector<std::string>>Data(FIELD_COUNT, std::vector<std::string>(FEATURE_COUNT));
+			std::vector<std::vector<std::string>>Data(FIELD_COUNT);
 			OGRFeature* feature;
-			size_t featureId = 0;
 			while ((feature = SUBSET_LAYER->GetNextFeature()) != nullptr)
 				{
 				for (int iField = 0; iField < FIELD_DEFINITIONS->GetFieldCount(); ++iField)
 					{
-					Data[iField][featureId] = getCleanLine(feature->GetFieldAsString(iField));
+					Data[iField].push_back(getCleanLine(feature->GetFieldAsString(iField)));
 					}
 				OGRFeature::DestroyFeature(feature);
-				++featureId;
 				}
 			
-			GDALClose(DATASET);
 			for (int iField = 0; iField < FIELD_DEFINITIONS->GetFieldCount(); ++iField)
 				{
 				OGRFieldDefn* FIELD_DEF = FIELD_DEFINITIONS->GetFieldDefn(iField);
@@ -1800,6 +1776,9 @@ std::queue<FMTParser::FMTLineInfo> FMTParser::_tryInclude(
 				fieldsData[FieldName] = std::vector<std::string>();
 				fieldsData[FieldName].swap(Data[iField]);
 				}
+			DATASET->ReleaseResultSet(SUBSET_LAYER);
+			GDALClose(DATASET);
+		}
 		}catch (...)
 			{
 			_exhandler->raiseFromCatch("Failed at line "+ std::to_string(m_line) +" in "+ m_location,
