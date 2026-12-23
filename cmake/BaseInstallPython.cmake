@@ -25,7 +25,7 @@ if(EXISTS "${FMT_OUTPUT_DIRECTORY}/setup.py" AND NOT EXISTS "${R_DIR}")
     fmtExecuteRequired("Install Python build dependencies" "${FMT_OUTPUT_DIRECTORY}"
         "${PYTHON}" -m pip install -q ${PYTHON_BUILD_DEPENDENCIES})
 
-    file(GLOB STALE_WHEELS "${FMT_OUTPUT_DIRECTORY}/FMT*.whl")
+    file(GLOB STALE_WHEELS "${FMT_OUTPUT_DIRECTORY}/fmt-*.whl")
     if(STALE_WHEELS)
         file(REMOVE ${STALE_WHEELS})
     endif()
@@ -33,7 +33,7 @@ if(EXISTS "${FMT_OUTPUT_DIRECTORY}/setup.py" AND NOT EXISTS "${R_DIR}")
     fmtExecuteRequired("Build the FMT Python wheel" "${FMT_OUTPUT_DIRECTORY}"
         "${PYTHON}" -m pip wheel --no-build-isolation -q .)
 
-    file(GLOB wheelfiles "${FMT_OUTPUT_DIRECTORY}/FMT*.whl")
+    file(GLOB wheelfiles "${FMT_OUTPUT_DIRECTORY}/fmt-*.whl")
     list(LENGTH wheelfiles WHEEL_COUNT)
     if(NOT WHEEL_COUNT EQUAL 1)
         message(FATAL_ERROR "Expected exactly one FMT wheel, found ${WHEEL_COUNT}: ${wheelfiles}")
