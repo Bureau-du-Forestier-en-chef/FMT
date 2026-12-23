@@ -105,7 +105,7 @@ std::string FMTVersion::getLicense(bool french)
         if (!boost::filesystem::is_directory(licenselocation))
             {
             _exhandler->raise(Exception::FMTexc::FMTinvalid_path,
-                "Cannot find LICENSES directory at "+licenselocation,"FMTVersion::getLicense",__LINE__,__FILE__);
+                "Cannot find LICENSES directory at "+licenselocation.string(),"FMTVersion::getLicense",__LINE__,__FILE__);
             }
         if (french)
             {
@@ -115,14 +115,14 @@ std::string FMTVersion::getLicense(bool french)
             licenselocation /= "EN";
             licenselocation /= "LILIQ-R11ENunicode.txt";
             }
-        if (!boost::filesystem::is_regular_file(boost::filesystem::path(licenselocation)))
+        if (!boost::filesystem::is_regular_file(licenselocation))
             {
             _exhandler->raise(Exception::FMTexc::FMTinvalid_path,
-                "Cannot find "+licenselocation,"FMTVersion::getLicense",__LINE__,__FILE__);
+                "Cannot find "+licenselocation.string(),"FMTVersion::getLicense",__LINE__,__FILE__);
             }
     Parser::FMTParser newparser;
     std::ifstream licensestream(licenselocation.string());
-    if (newparser.tryOpening(licensestream,licenselocation))
+    if (newparser.tryOpening(licensestream,licenselocation.string()))
         {
         while (licensestream.is_open())
 			{
@@ -151,7 +151,7 @@ std::string FMTVersion::getChangelog(bool french)
         if (!boost::filesystem::is_regular_file(changeloglocation))
             {
             _exhandler->raise(Exception::FMTexc::FMTinvalid_path,
-                "Cannot find "+changeloglocation,"FMTVersion::getChangelog",__LINE__,__FILE__);
+                "Cannot find "+changeloglocation.string(),"FMTVersion::getChangelog",__LINE__,__FILE__);
             return fullchangelog;
             }
         std::ifstream changelogstream(changeloglocation.string());
