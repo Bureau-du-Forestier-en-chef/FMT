@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -101,18 +101,19 @@ std::string FMTVersion::getLicense(bool french)
     {
     std::string fulllicense;
     try{
-        std::string licenselocation = getRuntimeLocation();
-        licenselocation += "\\LICENSES";
-        if (!boost::filesystem::is_directory(boost::filesystem::path(licenselocation)))
+        boost::filesystem::path licenselocation = boost::filesystem::path(getRuntimeLocation()) / "LICENSES";
+        if (!boost::filesystem::is_directory(licenselocation))
             {
             _exhandler->raise(Exception::FMTexc::FMTinvalid_path,
                 "Cannot find LICENSES directory at "+licenselocation,"FMTVersion::getLicense",__LINE__,__FILE__);
             }
         if (french)
             {
-            licenselocation+="\\FR\\LiLiQ-R11unicode.txt";
+            licenselocation /= "FR";
+            licenselocation /= "LiLiQ-R11unicode.txt";
             }else{
-            licenselocation+="\\EN\\LILIQ-R11ENunicode.txt";
+            licenselocation /= "EN";
+            licenselocation /= "LILIQ-R11ENunicode.txt";
             }
         if (!boost::filesystem::is_regular_file(boost::filesystem::path(licenselocation)))
             {
@@ -120,7 +121,7 @@ std::string FMTVersion::getLicense(bool french)
                 "Cannot find "+licenselocation,"FMTVersion::getLicense",__LINE__,__FILE__);
             }
     Parser::FMTParser newparser;
-    std::ifstream licensestream(licenselocation);
+    std::ifstream licensestream(licenselocation.string());
     if (newparser.tryOpening(licensestream,licenselocation))
         {
         while (licensestream.is_open())
@@ -140,20 +141,20 @@ std::string FMTVersion::getChangelog(bool french)
     {
     std::string fullchangelog;
     try{
-        std::string changeloglocation = getRuntimeLocation();
+        boost::filesystem::path changeloglocation = boost::filesystem::path(getRuntimeLocation());
         if (french)
             {
-            changeloglocation += "\\CHANGELOG.fr.md";
+            changeloglocation /= "CHANGELOG.fr.md";
             }else{
-            changeloglocation += "\\CHANGELOG.md";
+            changeloglocation /= "CHANGELOG.md";
             }
-        if (!boost::filesystem::is_regular_file(boost::filesystem::path(changeloglocation)))
+        if (!boost::filesystem::is_regular_file(changeloglocation))
             {
             _exhandler->raise(Exception::FMTexc::FMTinvalid_path,
                 "Cannot find "+changeloglocation,"FMTVersion::getChangelog",__LINE__,__FILE__);
             return fullchangelog;
             }
-        std::ifstream changelogstream(changeloglocation);
+        std::ifstream changelogstream(changeloglocation.string());
         if (changelogstream.is_open())
             {
             std::stringstream buffer;
