@@ -1632,6 +1632,48 @@ std::string FMTParser::_getAbsolutePath(std::string p_Path) const
 			p_Path = (PARENT_PATH / includedpath).lexically_normal().string();
 		}
 		const boost::filesystem::path basepath = boost::filesystem::path(p_Path);
+#ifndef _WIN32
+		// Windows model files may differ from on-disk resource names only by case.
+		if (!boost::filesystem::exists(basepath))
+		{
+			boost::filesystem::path candidate;
+			for (const boost::filesystem::path& component : basepath)
+			{
+				candidate /= component;
+				if (boost::filesystem::exists(candidate))
+				{
+					continue;
+				}
+				const boost::filesystem::path parent = candidate.parent_path();
+				if (!boost::filesystem::exists(parent) || !boost::filesystem::is_directory(parent))
+				{
+					break;
+				}
+				std::string wanted = component.string();
+				boost::to_lower(wanted);
+				bool matched = false;
+				for (boost::filesystem::directory_iterator it(parent); it != boost::filesystem::directory_iterator(); ++it)
+				{
+					std::string actual = it->path().filename().string();
+					boost::to_lower(actual);
+					if (actual == wanted)
+					{
+						candidate = it->path();
+						matched = true;
+						break;
+					}
+				}
+				if (!matched)
+				{
+					break;
+				}
+			}
+			if (boost::filesystem::exists(candidate))
+			{
+				p_Path = candidate.string();
+			}
+		}
+#endif
 		if (!boost::filesystem::exists(p_Path))//If does not exist then try with the _ type path.
 		{
 			const boost::filesystem::path llpath(m_location);
