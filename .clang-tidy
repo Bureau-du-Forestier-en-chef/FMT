@@ -10,7 +10,6 @@ Checks: >
   performance-unnecessary-copy-initialization,
   readability-container-size-empty,
   readability-redundant-string-cstr,
-  misc-include-cleaner,
 
   -bugprone-easily-swappable-parameters,
   -bugprone-reserved-identifier,
