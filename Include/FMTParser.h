@@ -701,7 +701,14 @@ class FMTEXPORT FMTParser: public Core::FMTObject
 		*/
 		std::string _getLine(std::queue<FMTLineInfo>& p_Lines, 
 								bool p_ToCapital = true) const;
-	private:
+		// DocString: FMTParser::_getAbsolutePath
+	/**
+	@brief Return the absolute path of a path.
+	@param[in] p_Path the path.
+	@return the absolute path.
+	*/
+	std::string _getAbsolutePath(std::string p_Path) const;
+private:
 		friend class Testing::UnitTestFMTParser;
 		// DocString: FMTParser::m_VECTOR_THEME
 		///Regex to capture theme.
@@ -772,13 +779,6 @@ class FMTEXPORT FMTParser: public Core::FMTObject
 			*/
 			static std::string _getGDALProjVersion();
 		#endif
-			// DocString: FMTParser::_getAbsolutePath
-			/**
-			@brief Return the absolute path of a path.
-			@param[in] p_Path the path.
-			@return the absolute path.
-			*/
-			std::string _getAbsolutePath(std::string p_Path) const;
 			// DocString: FMTParser::_setForLoopLines
 			/**
 			@brief Concatenate lines to form a foreach when the foreach is on multiple lines.

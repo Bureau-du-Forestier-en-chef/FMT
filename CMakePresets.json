@@ -151,6 +151,28 @@
         "PROJ_LIB": "/usr/share/proj",
         "OSI_DIR": "/usr"
       }
+    },
+    {
+      "name": "linux-gcc-full",
+      "displayName": "Linux GCC (full public test suite, GDAL, OSI and Python)",
+      "description": "Full Ubuntu public test suite, including C++ system tests, Python and performance tests.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/linux-gcc-full",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "WITHOUT_TESTS": "OFF",
+        "INSTALL_TEST_SUITE": "none",
+        "FMT_WITH_HIGHS": "OFF"
+      },
+      "environment": {
+        "GDAL_DIR": "/usr/",
+        "GDAL_DATA": "/usr/share/gdal",
+        "PROJ_LIB": "/usr/share/proj",
+        "OSI_DIR": "/usr",
+        "PYTHON_DIR": "/usr/"
+      }
     }
   ],
   "buildPresets": [
@@ -184,6 +206,10 @@
     {
       "name": "linux-gcc-gdal-osi",
       "configurePreset": "linux-gcc-gdal-osi"
+    },
+    {
+      "name": "linux-gcc-full",
+      "configurePreset": "linux-gcc-full"
     }
   ],
   "testPresets": [
@@ -347,6 +373,15 @@
         "include": { "label": "^(unit|integration)$" },
         "exclude": { "name": "T:/" }
       }
+    },
+    {
+      "name": "linux-full-public",
+      "displayName": "Linux full public test suite",
+      "configurePreset": "linux-gcc-full",
+      "configuration": "Release",
+      "output": { "outputOnFailure": true, "shortProgress": true },
+      "execution": { "jobs": 1 },
+      "filter": { "exclude": { "name": "T:/" } }
     }
   ]
 }

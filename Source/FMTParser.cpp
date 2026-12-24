@@ -639,7 +639,7 @@ GDALDataset* FMTParser::_getVectorDataset(const std::string& location) const
 			if (dataset == nullptr)
 			{
 				_exhandler->raise(Exception::FMTexc::FMTinvaliddataset,
-					dataset->GetDescription(),"FMTParser::_getVectorDataset", __LINE__, __FILE__, m_section);
+					"Cannot open vector dataset: " + location, "FMTParser::_getVectorDataset", __LINE__, __FILE__, m_section);
 			}
 		}
 	}catch (...)
@@ -653,7 +653,7 @@ GDALDataset* FMTParser::_createVectorMemoryDs() const
 	{
 	GDALDataset* dataset = nullptr;
 	try{
-		dataset = createOGRDataset("Memoryds", "MEM");
+		dataset = createOGRDataset("Memoryds", "Memory");
 		}
 		catch (...)
 			{
@@ -735,7 +735,15 @@ GDALDataset* FMTParser::createOGRDataset(
 					"Cannot delete " + location, "FMTParser::createOGRDataset", __LINE__, __FILE__, m_section);
 				}
 			}
-		newdataset = newdriver->Create(location.c_str(), 0, 0, 0, GDT_Unknown,nullptr);
+		if (gdaldrivername == "MEM")
+		{
+			// GDAL 3.8+ rejects zero-sized raster dimensions, even for vector-only memory datasets.
+			newdataset = newdriver->Create(location.c_str(), 1, 1, 1, GDT_Byte, nullptr);
+		}
+		else
+		{
+			newdataset = newdriver->Create(location.c_str(), 0, 0, 0, GDT_Unknown, nullptr);
+		}
 		if (newdataset == nullptr)
 		{
 			_exhandler->raise(Exception::FMTexc::FMTinvaliddataset,
@@ -1578,6 +1586,10 @@ bool FMTParser::_isForLoopsEnd(const std::string& p_line) const
 std::string FMTParser::_getAbsolutePath(std::string p_Path) const
 	{
 	try {
+#ifndef _WIN32
+		// Model files may contain Windows-style relative paths. Treat backslashes as separators on Linux/macOS.
+		boost::replace_all(p_Path, "\\", "/");
+#endif
 		boost::filesystem::path includedpath(p_Path);
 		if (p_Path.find("_PRIMARY") != std::string::npos)
 		{
@@ -1600,40 +1612,68 @@ std::string FMTParser::_getAbsolutePath(std::string p_Path) const
 				p_Path = new_path.string();
 			}
 		}
+		else if (boost::starts_with(p_Path, "././"))
+		{
+			// Preserve the legacy meaning of .\.\ paths: each .\ segment climbs one directory.
+			boost::replace_all(p_Path, "./", "../");
+			const boost::filesystem::path CURRENT_FILE(m_location);
+			p_Path = (CURRENT_FILE.parent_path() / boost::filesystem::path(p_Path)).lexically_normal().string();
+		}
 		else if (includedpath.is_absolute())
 		{
-			const boost::filesystem::path l_ppath(m_location);
-			const boost::filesystem::path parent_path = l_ppath.parent_path();
-			p_Path = boost::filesystem::canonical(includedpath, parent_path).string();
+			p_Path = includedpath.lexically_normal().string();
 		}
-		else if (boost::starts_with(p_Path, ".\\.\\"))
+		else
 		{
-			const boost::filesystem::path FORMATED_PATH(m_location);
-			const boost::filesystem::path PARENT_PATH = FORMATED_PATH.parent_path();
-			boost::replace_all(p_Path, ".\\", "..\\");
-			const size_t FIRST_DOT = p_Path.find(".");
-			if (FIRST_DOT!=std::string::npos)
-				{
-				p_Path = p_Path.substr(0, FIRST_DOT) + PARENT_PATH.string()+"\\" + p_Path.substr(FIRST_DOT, p_Path.size());
-				}
-		}
-		else if (boost::starts_with(p_Path, "."))
-		{
-			const boost::filesystem::path l_ppath(m_location);
-			const boost::filesystem::path parent_path = l_ppath.parent_path();
-			p_Path.erase(0, 1);
-			const boost::filesystem::path full_path = parent_path / p_Path;
-			p_Path = full_path.string();
-		}
-		else if (p_Path.find('/') == std::string::npos &&
-			p_Path.find('\\') == std::string::npos)
-		{
-			const boost::filesystem::path L_PPATH(m_location);
-			const boost::filesystem::path PARENT_PATH = L_PPATH.parent_path();
-			const boost::filesystem::path FULL_PATH = PARENT_PATH / p_Path;
-			p_Path = FULL_PATH.string();
+			// Resolve every relative model resource against the file that references it.
+			// This also preserves leading ../ segments on non-Windows platforms.
+			const boost::filesystem::path CURRENT_FILE(m_location);
+			const boost::filesystem::path PARENT_PATH = CURRENT_FILE.parent_path();
+			p_Path = (PARENT_PATH / includedpath).lexically_normal().string();
 		}
 		const boost::filesystem::path basepath = boost::filesystem::path(p_Path);
+#ifndef _WIN32
+		// Windows model files may differ from on-disk resource names only by case.
+		if (!boost::filesystem::exists(basepath))
+		{
+			boost::filesystem::path candidate;
+			for (const boost::filesystem::path& component : basepath)
+			{
+				candidate /= component;
+				if (boost::filesystem::exists(candidate))
+				{
+					continue;
+				}
+				const boost::filesystem::path parent = candidate.parent_path();
+				if (!boost::filesystem::exists(parent) || !boost::filesystem::is_directory(parent))
+				{
+					break;
+				}
+				std::string wanted = component.string();
+				boost::to_lower(wanted);
+				bool matched = false;
+				for (boost::filesystem::directory_iterator it(parent); it != boost::filesystem::directory_iterator(); ++it)
+				{
+					std::string actual = it->path().filename().string();
+					boost::to_lower(actual);
+					if (actual == wanted)
+					{
+						candidate = it->path();
+						matched = true;
+						break;
+					}
+				}
+				if (!matched)
+				{
+					break;
+				}
+			}
+			if (boost::filesystem::exists(candidate))
+			{
+				p_Path = candidate.string();
+			}
+		}
+#endif
 		if (!boost::filesystem::exists(p_Path))//If does not exist then try with the _ type path.
 		{
 			const boost::filesystem::path llpath(m_location);
@@ -1765,20 +1805,17 @@ std::queue<FMTParser::FMTLineInfo> FMTParser::_tryInclude(
 					"No columns generated for this database " + ABSOLUTE_DATABASE_PATH + " with this query \n" + p_Query + " at line " +
 					std::to_string(m_line), "FMTParser::_queryDatabase", __LINE__, __FILE__, m_section);
 			}
-			std::vector<std::vector<std::string>>Data(FIELD_COUNT, std::vector<std::string>(FEATURE_COUNT));
+			std::vector<std::vector<std::string>>Data(FIELD_COUNT);
 			OGRFeature* feature;
-			size_t featureId = 0;
 			while ((feature = SUBSET_LAYER->GetNextFeature()) != nullptr)
 				{
 				for (int iField = 0; iField < FIELD_DEFINITIONS->GetFieldCount(); ++iField)
 					{
-					Data[iField][featureId] = getCleanLine(feature->GetFieldAsString(iField));
+					Data[iField].push_back(getCleanLine(feature->GetFieldAsString(iField)));
 					}
 				OGRFeature::DestroyFeature(feature);
-				++featureId;
 				}
 			
-			GDALClose(DATASET);
 			for (int iField = 0; iField < FIELD_DEFINITIONS->GetFieldCount(); ++iField)
 				{
 				OGRFieldDefn* FIELD_DEF = FIELD_DEFINITIONS->GetFieldDefn(iField);
@@ -1788,6 +1825,8 @@ std::queue<FMTParser::FMTLineInfo> FMTParser::_tryInclude(
 				fieldsData[FieldName] = std::vector<std::string>();
 				fieldsData[FieldName].swap(Data[iField]);
 				}
+			DATASET->ReleaseResultSet(SUBSET_LAYER);
+			GDALClose(DATASET);
 		}catch (...)
 			{
 			_exhandler->raiseFromCatch("Failed at line "+ std::to_string(m_line) +" in "+ m_location,

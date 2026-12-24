@@ -165,6 +165,8 @@ elseif(NOT DEFINED WITHOUT_PYTHONLIB)
 	add_library(FMT SHARED ${FMTPYNRSOURCEFILES})
 	target_link_libraries(FMT PRIVATE FMTlib)
 	target_compile_definitions(FMT PRIVATE "-DFMTLIBIMPORT")
+	# The Python extension also compiles Source/main.cpp, which includes public FMT headers.
+	target_include_directories(FMT PRIVATE "${FMTINCLUDEDIR}")
 endif(NOT MSVC AND DEFINED ENV{R_DIR})
 
 
@@ -311,22 +313,24 @@ if (NOT MSVC AND DEFINED ENV{R_DIR})
 	endif()
 endif()
 
-if ((NOT DEFINED ENV{R_DIR}) AND (DEFINED ENV{PYTHON_DIR}) AND NOT DEFINED WITHOUT_PYTHONLIB)
-	#Check if python dir fit with found python.... in case of python2...
-	execute_process(COMMAND "$ENV{PYTHON_DIR}python.exe" --version
-          		 WORKING_DIRECTORY "$ENV{PYTHON_DIR}"
-			 OUTPUT_VARIABLE PYVER
-			 ERROR_VARIABLE PYVER
-       			 )
-	if ("${PYVER}" MATCHES "Python 2.")
-		set(Python2_FIND_STRATEGY VERSION)
-		set(Python_EXECUTABLE "$ENV{PYTHON_DIR}python.exe")
-		set(PYMAJ 2)
-	else()
-		set(PYMAJ 3)
-	endif("${PYVER}" MATCHES "Python 2.")
-	
-	find_package(Python "${PYMAJ}" EXACT COMPONENTS Interpreter Development)
+if ((NOT DEFINED ENV{R_DIR}) AND (DEFINED ENV{PYTHON_DIR} OR DEFINED Python_EXECUTABLE) AND NOT DEFINED WITHOUT_PYTHONLIB)
+	# Python 2 is supported only by the legacy Windows environment; Linux uses the selected Python 3 interpreter.
+	set(PYMAJ 3)
+	if (WIN32 AND DEFINED ENV{PYTHON_DIR} AND EXISTS "$ENV{PYTHON_DIR}python.exe")
+		execute_process(
+			COMMAND "$ENV{PYTHON_DIR}python.exe" --version
+			WORKING_DIRECTORY "$ENV{PYTHON_DIR}"
+			OUTPUT_VARIABLE PYVER
+			ERROR_VARIABLE PYVER
+			)
+		if ("${PYVER}" MATCHES "Python 2.")
+			set(Python2_FIND_STRATEGY VERSION)
+			set(Python_EXECUTABLE "$ENV{PYTHON_DIR}python.exe")
+			set(PYMAJ 2)
+		endif()
+	endif()
+
+	find_package(Python "${PYMAJ}" COMPONENTS Interpreter Development)
 	if (Python_FOUND)
 		set(PYTHONNAMING "python${Python_VERSION_MAJOR}${Python_VERSION_MINOR}")
 		set(PYTHONMAJOR "${Python_VERSION_MAJOR}")
@@ -347,9 +351,9 @@ if ((NOT DEFINED ENV{R_DIR}) AND (DEFINED ENV{PYTHON_DIR}) AND NOT DEFINED WITHO
 		else()
 			target_link_libraries(FMT PRIVATE ${Python_LIBRARIES})
 		endif()
-		if (NOT CYGWIN)
+		if (WIN32 AND NOT CYGWIN)
 			set_target_properties(FMT PROPERTIES SUFFIX ".pyd")
-		endif(NOT CYGWIN)
+		endif()
 		configure_file("${CMAKE_CURRENT_SOURCE_DIR}/Templates/__init__.py.in"
                     "${CMAKE_BINARY_DIR}/bin/${BUILD_TYPE}/__init__.py" @ONLY
                 )

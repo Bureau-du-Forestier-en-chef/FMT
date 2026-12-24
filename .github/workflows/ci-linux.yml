@@ -85,6 +85,73 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  linux-full-public-tests:
+    name: Ubuntu 24.04 / GCC / Full public suite
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            build-essential \
+            cmake \
+            libboost-filesystem-dev \
+            libboost-iostreams-dev \
+            libboost-regex-dev \
+            libboost-serialization-dev \
+            libboost-system-dev \
+            libboost-thread-dev \
+            libbz2-dev \
+            libgdal-dev \
+            libgeos-dev \
+            libproj-dev \
+            libboost-python-dev \
+            libgtest-dev \
+            coinor-libclp-dev \
+            coinor-libcoinutils-dev \
+            coinor-libosi-dev \
+            gdal-data \
+            ninja-build \
+            pybind11-dev \
+            python3-dev \
+            python3-venv \
+            zlib1g-dev
+
+      - name: Create isolated Python environment
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip setuptools pybind11-stubgen
+          echo "Python_EXECUTABLE=$PWD/.venv/bin/python" >> "$GITHUB_ENV"
+          echo "PATH=$PWD/.venv/bin:$PATH" >> "$GITHUB_ENV"
+
+      - name: Configure, build and run the full public Linux suite
+        run: ./tools/build/linux-test.sh full
+
+      - name: Publish full Linux CTest inventory
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-full-public-ctest-inventory
+          path: build/linux-gcc-full/logs/ctest-discovery-full.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Upload full Linux CMake and CTest logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-full-public-ctest-logs
+          path: |
+            build/linux-gcc-full/logs/**
+            build/linux-gcc-full/Testing/Temporary/**
+          if-no-files-found: ignore
+          retention-days: 14
+
   linux-onnxruntime-tests:
     name: Ubuntu 24.04 / GCC / ONNX Runtime
     runs-on: ubuntu-24.04
