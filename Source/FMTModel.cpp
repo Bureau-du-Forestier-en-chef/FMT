@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Qu�bec
+Copyright (c) 2019 Gouvernement du Québec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -836,7 +836,7 @@ namespace Models{
 			if (ActionCover.size() != actions.size())
 				{
 				std::string missingActions;
-				for (const Core::FMTAction Action : actions)
+				for (const Core::FMTAction& Action : actions)
 					{
 					if (ActionCover.find(Action.getName())== ActionCover.end())
 						{
@@ -849,7 +849,7 @@ namespace Models{
 				}
 
 			//Handle aggregate of the action
-			for (const Core::FMTAction ACTION : actions)
+			for (const Core::FMTAction& ACTION : actions)
 			{
 				for (const std::string& AGGREGATE : ACTION.getAggregates())
 				{
@@ -1290,7 +1290,7 @@ FMTModel& FMTModel::operator =(FMTModel&& rhs) noexcept
 	if (this != &rhs)
 	{
 		Core::FMTObject::operator = (rhs);
-		m_generator = std::move(rhs.m_generator);
+		m_generator = rhs.m_generator;
 		parameters.swap(rhs.parameters);
 		area.swap(rhs.area);
 		themes.swap(rhs.themes);
@@ -3036,7 +3036,7 @@ bool FMTModel::doPlanning(const bool& solve, std::vector<Core::FMTSchedule> sche
 		std::vector<Core::FMTSchedule> presolved_schedules;
 		if(presolve_iterations > 0 && !schedules.empty())
 		{
-			for (const Core::FMTSchedule schedule : schedules )
+			for (const Core::FMTSchedule& schedule : schedules )
 			{
 				presolved_schedules.push_back(presolved_model->preSolveSchedule(schedule,*this));
 			}
