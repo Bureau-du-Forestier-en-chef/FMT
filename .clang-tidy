@@ -5,6 +5,12 @@ Checks: >
   modernize-use-bool-literals,
   modernize-use-equals-default,
   modernize-use-equals-delete,
+  performance-move-const-arg,
+  performance-for-range-copy,
+  performance-unnecessary-copy-initialization,
+  readability-container-size-empty,
+  readability-redundant-string-cstr,
+  misc-include-cleaner,
 
   -bugprone-easily-swappable-parameters,
   -bugprone-reserved-identifier,
