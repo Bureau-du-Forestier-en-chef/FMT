@@ -57,8 +57,7 @@ useful findings with limited churn:
 - `readability-const-return-type`: largely stylistic and can create broad
   declaration churn.
 - `clang-analyzer-*`: potentially valuable, but should be evaluated as a
-  separate pass because its runtime and diagnostic volume have not yet been
-  been measured for FMT.
+  separate pass because its runtime and diagnostic volume have not yet been measured for FMT.
 
 The existing exclusions in `.clang-tidy` remain in place. In particular,
 style-only modernization checks and checks that encourage newer-than-C++17
