@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -633,7 +633,7 @@ class FMTEXPORT FMTSpatialSchedule : public FMTLayer<FMTVirtualLineGraph>
 			{
 			EventSpread(FMTLayer::const_iterator p_InIt,
 				FMTLayer::iterator p_OutIt, FMTEventContainer::iterator p_Event):
-				m_InEvent(std::move(p_InIt)), m_OutEvent(std::move(p_OutIt)), m_Event(std::move(p_Event)){}
+				m_InEvent(p_InIt), m_OutEvent(p_OutIt), m_Event(p_Event){}
 			FMTLayer::const_iterator m_InEvent;
 			FMTLayer::iterator  m_OutEvent;
 			FMTEventContainer::iterator m_Event;
