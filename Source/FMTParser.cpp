@@ -842,7 +842,7 @@ void FMTParser::_getWSFields(OGRLayer* layer, std::map<int, int>& themes, int& a
 					area = iField;
 				}
 			}
-			if (themes.size() == 0)
+			if (themes.empty())
 			{
 				_exhandler->raise(Exception::FMTexc::FMTinvalid_maskrange,
 					layer->GetDescription(),"FMTParser::_getWSFields", __LINE__, __FILE__, m_section);
@@ -1267,7 +1267,7 @@ std::vector<std::string>FMTParser::regexLoop(const boost::regex& cutregex, std::
         auto els_end = boost::sregex_iterator();
         for (boost::sregex_iterator i = els_begin; i != els_end; ++i)
             {
-			boost::smatch match = *i;
+			const boost::smatch& match = *i;
 			std::string match_str = match.str();
             result.push_back(match_str);
             }
