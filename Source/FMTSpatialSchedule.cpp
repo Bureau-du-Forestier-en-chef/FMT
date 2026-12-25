@@ -615,12 +615,16 @@ namespace Spatial
 		double returnvalue = 0;
 		try {
 			int baselookup = 0;
+			double lower = 0.0;
+			double upper = 0.0;
 			if (p_testLower)
 			{
 				baselookup = p_lowerLookup;
+				lower = static_cast<double>(p_lowerLookup);
 			}else
 			{
 				baselookup = std::max(baselookup, p_upperLookup);
+				upper = static_cast<double>(p_upperLookup);
 			}
 
 
@@ -641,6 +645,7 @@ namespace Spatial
 				double totalwithincount = 0;
 				for (int gupperiod = std::max(1, p_period - p_greenup); gupperiod <= p_period; ++gupperiod)
 				{
+					const double periodfactor = static_cast<double>((p_greenup - (p_period - gupperiod))) + 1;
 					for (const FMTEventContainer::const_iterator eventof : m_events.getEvents(gupperiod, p_actions, minimalcoord, maximalcoord))
 					{
 						if (eventit != eventof)//They will have the same address if it's the same event!
