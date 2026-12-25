@@ -491,7 +491,7 @@ GDALDataset* FMTParser::_createDataset(const std::string& location, const Spatia
 		if (poDstDS == nullptr)
 		{
 			_exhandler->raise(Exception::FMTexc::FMTinvaliddataset
-				, poDstDS->GetDescription(), "FMTParser::_createDataset", __LINE__, __FILE__, m_section);
+				, location, "FMTParser::_createDataset", __LINE__, __FILE__, m_section);
 		}
 		std::vector<double>geotrans = layer.getGeoTransform();
 		const std::string projection = layer.getProjection();
