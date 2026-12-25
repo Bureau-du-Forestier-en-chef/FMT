@@ -19,7 +19,6 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 namespace Core {
 	class FMTGCBMTransition;
 	class FMTOutput;
-	class FMTModel;
 	class FMTConstraint;
 	class FMTYields;
 	class FMTAction;
@@ -27,6 +26,7 @@ namespace Core {
 }
 
 namespace Models{
+	class FMTModel;
 	class FMTSeModel;
 }
 
