@@ -500,12 +500,8 @@ namespace Models
            {
                for (size_t actionid = 0; actionid < actions.size(); ++actionid)
                {
-                   if (!adjacency&& binding.at(actionid).isSpatiallyAreaBinding())
-                   {
-                       selectedActions[actionid] = true;
-                       gotaction = true;
-                   }
-                   else if (adjacency && binding.at(actionid).isSpatiallyAdjacencyBinding())
+                   if ((!adjacency && binding.at(actionid).isSpatiallyAreaBinding()) ||
+                       (adjacency && binding.at(actionid).isSpatiallyAdjacencyBinding()))
                    {
                        selectedActions[actionid] = true;
                        gotaction = true;
