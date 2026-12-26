@@ -5,6 +5,7 @@ on:
     branches:
       - master
       - dev
+      - ci-433-linux-highs-tests
     paths:
       - 'CMakeLists.txt'
       - 'cmake/**'
