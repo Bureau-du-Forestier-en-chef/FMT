@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Qu�bec
+Copyright (c) 2019 Gouvernement du Québec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -503,7 +503,7 @@ int FMTAction::getGCBMActionId() const
 std::string FMTAction::getGCBMActionName() const
 {
 	try {
-		return _getGCBMActionDef().at(2).c_str();
+		return _getGCBMActionDef().at(2);
 	}
 	catch (...)
 	{

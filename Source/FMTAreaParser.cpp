@@ -1491,7 +1491,7 @@ bool FMTAreaParser::_isMapWithSameThemes(const std::vector<Core::FMTTheme>& p_th
 		{
 			try {
 				std::map<double, std::string>naming;
-				return writeLayer<double>(layer, location, naming, std::move(format));
+				return writeLayer<double>(layer, location, naming, format);
 			}
 			catch (...)
 			{
@@ -1510,7 +1510,7 @@ bool FMTAreaParser::_isMapWithSameThemes(const std::vector<Core::FMTTheme>& p_th
 				try {
 					const std::vector<Core::FMTTheme>thetheme(1, theme);
 					const std::vector<Spatial::FMTLayer<std::string>> themes_layer = for_layer.getThemes(thetheme);
-					return writeLayer<std::string>(themes_layer.at(0), location, mapping,std::move(format));
+					return writeLayer<std::string>(themes_layer.at(0), location, mapping,format);
 				}catch (...)
 					{
 				_exhandler->raiseFromCatch("at " + location, "FMTAreaParser::writeForestTheme", __LINE__, __FILE__, m_section);
@@ -1827,7 +1827,7 @@ bool FMTAreaParser::_isMapWithSameThemes(const std::vector<Core::FMTTheme>& p_th
 					const std::vector<Heuristics::FMTOperatingArea>baseoparea(operatingareaparameters.begin(), operatingareaparameters.end());
 					const std::vector<OGRMultiPolygon>COLLECTIONS = this->_getMultiPolygons(baseoparea, themes, data_vectors,
 						agefield, areafield, agefactor,
-						areafactor, std::move(lockfield), minimal_area);
+						areafactor, lockfield, minimal_area);
 					std::vector<OGRGeometry*>GEOMETRIES = this->_getUnion(COLLECTIONS);
 					const std::vector<Heuristics::FMTOperatingArea>schemes = _getNeighborsFromPolygons(GEOMETRIES, baseoparea, buffersize);
 					this->_destroyGeometries(GEOMETRIES);
@@ -1856,7 +1856,7 @@ bool FMTAreaParser::_isMapWithSameThemes(const std::vector<Core::FMTTheme>& p_th
 				try {
 					std::vector<OGRMultiPolygon>multipolygons = this->_getMultiPolygons(operatingareas, themes, data_vectors,
 						agefield, areafield, agefactor,
-						areafactor, std::move(lockfield), minimal_area);
+						areafactor, lockfield, minimal_area);
 					std::vector<OGRGeometry*>mergedpolygons = this->_getUnion(multipolygons);
 					std::vector<Heuristics::FMTOperatingArea>newopareas(operatingareas.begin(), operatingareas.end());
 					const std::vector<Heuristics::FMTOperatingArea>opareawithneighbors = _getNeighborsFromPolygons(mergedpolygons, newopareas, buffersize);
@@ -1979,7 +1979,7 @@ bool FMTAreaParser::_isMapWithSameThemes(const std::vector<Core::FMTTheme>& p_th
 							std::vector<std::string>splittedline;
 							line.erase(std::remove_if(line.begin(), line.end(), isspace), line.end());
 							boost::split(splittedline,line,boost::is_any_of(";"));
-							if (splittedline.size() > 0)
+							if (!splittedline.empty())
 							{
 								if (lineid == 0)
 								{

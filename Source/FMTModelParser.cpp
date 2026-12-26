@@ -265,7 +265,7 @@ for (const auto& outvalue : outperiod.second)
 							std::string outputtype = "Total";
 							if (!std::isnan(value))
 							{
-								outputtype = toutputvalues.first.c_str();
+								outputtype = toutputvalues.first;
 							}
 							OGRFeature* newfeature = OGRFeature::CreateFeature(layer->GetLayerDefn());
 							if (newfeature == nullptr)
@@ -468,7 +468,7 @@ void FMTModelParser::write(const Models::FMTModel& model,const std::string& fold
     {
 	try {
 		//Ajout de la section pri
-		//retirer les aggr�gats de BFECgcbm et �crire les contraintes sans les 
+		//retirer les aggrégats de BFECgcbm et écrire les contraintes sans les 
 		const std::string modelname = model.getName();
 		const std::string lanname = modelname + ".lan";
 		const std::string arename = modelname + ".are";
@@ -506,7 +506,7 @@ void FMTModelParser::write(const Models::FMTModel& model,const std::string& fold
 			std::map<std::string, std::vector<int>> commons;
 			std::vector<Models::FMTModel>models;
 			return referenceRead(commons, models,
-				con, lan, lif, are, yld, act, trn, out, std::move(opt));
+				con, lan, lif, are, yld, act, trn, out, opt);
 		}
 		catch (...)
 		{
