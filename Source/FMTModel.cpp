@@ -1290,7 +1290,7 @@ FMTModel& FMTModel::operator =(FMTModel&& rhs) noexcept
 	if (this != &rhs)
 	{
 		Core::FMTObject::operator = (rhs);
-		m_generator = rhs.m_generator;
+		m_generator = std::move(rhs.m_generator);
 		parameters.swap(rhs.parameters);
 		area.swap(rhs.area);
 		themes.swap(rhs.themes);
