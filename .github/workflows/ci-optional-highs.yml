@@ -241,7 +241,7 @@ jobs:
                   + ", ".join(highs_tests)
               )
           print("Registered FMT HiGHS tests:")
-          print("\\n".join(highs_tests))
+          print("\n".join(highs_tests))
           PYTHON
 
       - name: Run FMT HiGHS integration tests
