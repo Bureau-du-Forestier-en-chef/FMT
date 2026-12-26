@@ -156,3 +156,118 @@ jobs:
             vcpkg-downloads
             ${{ steps.vcpkg-cache-paths.outputs.registries }}
           key: vcpkg-msvc-no-highs-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**') }}-v2
+
+  linux-with-highs:
+    name: Ubuntu 24.04 / GCC / Build and test with HiGHS
+    runs-on: ubuntu-24.04
+
+    env:
+      VCPKG_ROOT: ${{ runner.temp }}/vcpkg
+      VCPKG_DOWNLOADS: ${{ github.workspace }}/vcpkg-downloads
+      VCPKG_BINARY_SOURCES: clear;files,${{ github.workspace }}/vcpkg-binary-cache,readwrite
+      VCPKG_MAX_CONCURRENCY: 4
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Linux build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            build-essential \
+            cmake \
+            curl \
+            git \
+            ninja-build \
+            pkg-config \
+            tar \
+            unzip \
+            zip
+
+      - name: Bootstrap vcpkg
+        run: |
+          git clone https://github.com/microsoft/vcpkg.git "$VCPKG_ROOT"
+          "$VCPKG_ROOT/bootstrap-vcpkg.sh" -disableMetrics
+
+      - name: Restore vcpkg binary cache
+        id: restore-vcpkg-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            vcpkg-binary-cache
+            vcpkg-downloads
+          key: vcpkg-linux-highs-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**') }}-v1
+
+      - name: Configure HiGHS-enabled Linux build
+        run: |
+          cmake -S . -B build/linux-highs -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_COMPILER=g++ \
+            -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+            -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
+            -DVCPKG_TARGET_TRIPLET=x64-linux \
+            -DVCPKG_MANIFEST_MODE=ON \
+            -DVCPKG_MANIFEST_FEATURES=highs \
+            -DWITHOUT_PYTHONLIB=ON \
+            -DWITHOUT_TESTS=OFF \
+            -DINSTALL_TEST_SUITE=none
+
+          grep -Fq "FMT_WITH_HIGHS:INTERNAL=TRUE" build/linux-highs/CMakeCache.txt
+          grep -Fq "DFMTWITHHIGHS" build/linux-highs/compile_commands.json
+
+      - name: Build FMT and HiGHS integration tests
+        run: |
+          cmake --build build/linux-highs --parallel 2 \
+            --target FMTlib IntegrationHiGHS
+
+      - name: Verify HiGHS tests are registered
+        run: |
+          ctest --test-dir build/linux-highs --show-only=json-v1 > build/linux-highs/ctest-inventory.json
+          python3 - <<'PYTHON'
+          import json
+
+          with open("build/linux-highs/ctest-inventory.json", encoding="utf-8") as stream:
+              tests = json.load(stream).get("tests", [])
+
+          highs_tests = [
+              test["name"]
+              for test in tests
+              if test.get("name", "").startswith("Integration.FMTHiGHS.")
+          ]
+          if len(highs_tests) < 3:
+              raise SystemExit(
+                  "Expected the three FMT HiGHS integration tests; found: "
+                  + ", ".join(highs_tests)
+              )
+          print("Registered FMT HiGHS tests:")
+          print("\\n".join(highs_tests))
+          PYTHON
+
+      - name: Run FMT HiGHS integration tests
+        run: |
+          ctest --test-dir build/linux-highs \
+            --output-on-failure \
+            --no-tests=error \
+            -R '^Integration[.]FMTHiGHS[.]'
+
+      - name: Upload HiGHS CMake and CTest logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-highs-logs
+          path: |
+            build/linux-highs/CMakeCache.txt
+            build/linux-highs/compile_commands.json
+            build/linux-highs/Testing/Temporary/**
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Save vcpkg binary cache
+        if: always() && steps.restore-vcpkg-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            vcpkg-binary-cache
+            vcpkg-downloads
+          key: vcpkg-linux-highs-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**') }}-v1
