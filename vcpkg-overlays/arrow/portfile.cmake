@@ -42,7 +42,7 @@ vcpkg_configure_cmake(
         -DARROW_BUILD_STATIC=${ARROW_BUILD_STATIC}
         -DARROW_BUILD_TESTS=OFF
         -DARROW_DEPENDENCY_USE_SHARED=${ARROW_DEPENDENCY_USE_SHARED}
-        -DBoost_NO_BOOST_CMAKE=ON
+
 )
 
 # Rétrocompatibilité : Utilisation de vcpkg_install_cmake (ancien standard)
