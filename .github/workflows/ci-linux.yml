@@ -5,6 +5,7 @@ on:
     branches:
       - dev
       - master
+      - ci-433-linux-highs-tests
   pull_request:
     branches:
       - dev
@@ -272,7 +273,7 @@ jobs:
       - name: Install Linux build prerequisites
         run: |
           sudo apt-get update
-          sudo apt-get install --no-install-recommends -y \\
+          sudo apt-get install --no-install-recommends -y \
             build-essential cmake curl git ninja-build pkg-config tar unzip zip
 
       - name: Bootstrap vcpkg
@@ -291,16 +292,16 @@ jobs:
 
       - name: Configure HiGHS-enabled Linux build
         run: |
-          cmake -S . -B build/linux-highs -G Ninja \\
-            -DCMAKE_BUILD_TYPE=Release \\
-            -DCMAKE_CXX_COMPILER=g++ \\
-            -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \\
-            -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \\
-            -DVCPKG_TARGET_TRIPLET=x64-linux \\
-            -DVCPKG_MANIFEST_MODE=ON \\
-            -DVCPKG_MANIFEST_FEATURES=highs \\
-            -DWITHOUT_PYTHONLIB=ON \\
-            -DWITHOUT_TESTS=OFF \\
+          cmake -S . -B build/linux-highs -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_COMPILER=g++ \
+            -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+            -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
+            -DVCPKG_TARGET_TRIPLET=x64-linux \
+            -DVCPKG_MANIFEST_MODE=ON \
+            -DVCPKG_MANIFEST_FEATURES=highs \
+            -DWITHOUT_PYTHONLIB=ON \
+            -DWITHOUT_TESTS=OFF \
             -DINSTALL_TEST_SUITE=none
           grep -Fq "FMT_WITH_HIGHS:INTERNAL=TRUE" build/linux-highs/CMakeCache.txt
           grep -Fq "DFMTWITHHIGHS" build/linux-highs/compile_commands.json
@@ -330,7 +331,7 @@ jobs:
 
       - name: Run FMT HiGHS integration tests
         run: |
-          ctest --test-dir build/linux-highs --output-on-failure --no-tests=error \\
+          ctest --test-dir build/linux-highs --output-on-failure --no-tests=error \
             -R '^Integration[.]FMTHiGHS[.]'
 
       - name: Upload HiGHS logs on failure
