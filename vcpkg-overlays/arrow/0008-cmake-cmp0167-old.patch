@@ -1,7 +1,7 @@
 diff --git a/cpp/CMakeLists.txt b/cpp/CMakeLists.txt
 --- a/cpp/CMakeLists.txt
 +++ b/cpp/CMakeLists.txt
-@@ -1,7 +1,7 @@
+@@ -84,6 +84,6 @@
  # https://cmake.org/cmake/help/latest/policy/CMP0167.html
  #
 -# Use Boost's CMake packages instead of FindBoost.cmake in CMake.
