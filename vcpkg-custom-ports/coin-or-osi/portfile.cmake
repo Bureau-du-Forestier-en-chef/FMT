@@ -46,13 +46,13 @@ if (Mosek_FOUND)
 			--enable-relocatable
 			--disable-readline
 		OPTIONS_DEBUG
-			"CXXFLAGS=-Xcompiler -std:c++14 -Xcompiler -Zc:__cplusplus -Xcompiler -EHsc -Xcompiler -MDd"
+			"CXXFLAGS=-std=c++14"
 			--with-glpk-cflags=${GLPK_INCLUDE}
-			--with-glpk-lflags=-LIBPATH:${GLPK_LFLAGS_DEBUG}
+			--with-glpk-lflags=-L${CURRENT_INSTALLED_DIR}/debug/lib -lglpk
 		OPTIONS_RELEASE
-			"CXXFLAGS=-Xcompiler -std:c++14 -Xcompiler -Zc:__cplusplus -Xcompiler -EHsc -Xcompiler -MD"
+			"CXXFLAGS=-std=c++14"
 			--with-glpk-cflags=${GLPK_INCLUDE}
-			--with-glpk-lflags=-LIBPATH:${GLPK_LFLAGS_RELEASE}
+			--with-glpk-lflags=-L${CURRENT_INSTALLED_DIR}/lib -lglpk
 	)
 else()
 	vcpkg_configure_make(
