@@ -3,7 +3,8 @@
   "version-string": "25.0.0",
   "description": "Apache Arrow with targeted Boost detection fix",
   "dependencies": [
-    "boost"
+    "boost",
+    "xsimd"
   ],
   "features": {
     "parquet": {
