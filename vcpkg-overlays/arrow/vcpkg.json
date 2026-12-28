@@ -10,6 +10,7 @@
       "description": "Build Parquet support",
       "dependencies": [
 	    "thrift",
+        "rapidjson",
         "zlib"
       ]
     },
