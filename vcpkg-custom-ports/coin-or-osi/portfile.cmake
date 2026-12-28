@@ -46,15 +46,27 @@ if (Mosek_FOUND)
 			--enable-relocatable
 			--disable-readline
 		OPTIONS_DEBUG
-			"CXXFLAGS=-std=c++14"
+			"CXXFLAGS=${OSI_CXXFLAGS_DEBUG}"
 			--with-glpk-cflags=${GLPK_INCLUDE}
-			--with-glpk-lflags=-L${CURRENT_INSTALLED_DIR}/debug/lib -lglpk
+			--with-glpk-lflags=${OSI_GLPK_LFLAGS_DEBUG}
 		OPTIONS_RELEASE
 			"CXXFLAGS=-std=c++14"
 			--with-glpk-cflags=${GLPK_INCLUDE}
 			--with-glpk-lflags=-L${CURRENT_INSTALLED_DIR}/lib -lglpk
 	)
 else()
+	if(VCPKG_TARGET_IS_WINDOWS)
+		set(OSI_CXXFLAGS_DEBUG "-Xcompiler -std:c++14 -Xcompiler -Zc:__cplusplus -Xcompiler -EHsc -Xcompiler -MDd")
+		set(OSI_CXXFLAGS_RELEASE "-Xcompiler -std:c++14 -Xcompiler -Zc:__cplusplus -Xcompiler -EHsc -Xcompiler -MD")
+		set(OSI_GLPK_LFLAGS_DEBUG "-LIBPATH:${GLPK_LFLAGS_DEBUG}")
+		set(OSI_GLPK_LFLAGS_RELEASE "-LIBPATH:${GLPK_LFLAGS_RELEASE}")
+	else()
+		set(OSI_CXXFLAGS_DEBUG "-std=c++14")
+		set(OSI_CXXFLAGS_RELEASE "-std=c++14")
+		set(OSI_GLPK_LFLAGS_DEBUG "-L${CURRENT_INSTALLED_DIR}/debug/lib -lglpk")
+		set(OSI_GLPK_LFLAGS_RELEASE "-L${CURRENT_INSTALLED_DIR}/lib -lglpk")
+	endif()
+
 	vcpkg_configure_make(
 		SOURCE_PATH "${SOURCE_PATH}"
 		AUTOCONFIG
