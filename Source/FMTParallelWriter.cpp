@@ -13,7 +13,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include <utility>
 #include "FMTExceptionHandler.h"
 
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 	#include "gdal.h"
 	#include "gdal_priv.h"
 #endif
@@ -22,7 +22,7 @@ namespace Parallel
 
 	void FMTParallelWriter::close() noexcept
 	{
-	#ifdef FMTWITHGDAL
+	#ifdef FMT_WITH_GDAL
 		if (!m_resultslayer.empty())
 			{
 			m_resultslayer.clear();
@@ -46,7 +46,7 @@ namespace Parallel
 		double minimaldrift,
 		Core::FMToutputlevel outputlevel) :
 		m_outputstowrite(outputs),
-		#ifdef FMTWITHGDAL
+		#ifdef FMT_WITH_GDAL
 			m_resultsdataset(),
 			m_resultslayer(),
 			m_driftlayer(),
@@ -63,7 +63,7 @@ namespace Parallel
 		
 	{
 		try {
-		#ifdef FMTWITHGDAL
+		#ifdef FMT_WITH_GDAL
 			m_resultsdataset = createOGRDataset(location, driver);
 		#endif
 			if (outputs.empty())
@@ -76,7 +76,7 @@ namespace Parallel
 				{
 				setLayer(modelptr->getName());
 				}
-			#ifdef FMTWITHGDAL
+			#ifdef FMT_WITH_GDAL
 			m_driftlayer = createDriftLayer(m_resultsdataset);
 			#endif
 		}catch (...)
@@ -93,7 +93,7 @@ namespace Parallel
 		int lastPeriod,
 		const std::string& primaryfilelocation):
 		m_outputstowrite(),
-		#ifdef FMTWITHGDAL
+		#ifdef FMT_WITH_GDAL
 		m_resultsdataset(createOGRDataset(location, driver)),
 		m_resultslayer(),
 		m_driftlayer(),
@@ -131,7 +131,7 @@ namespace Parallel
 	void FMTParallelWriter::setLayer(const std::string& p_name)
 	{
 		try {
-			#ifdef FMTWITHGDAL
+			#ifdef FMT_WITH_GDAL
 			m_resultslayer[p_name] = createResultsLayer(p_name, m_resultsdataset,m_alllayeroptions);
 			#endif
 		}
@@ -273,7 +273,7 @@ namespace Parallel
 	{
 		boost::lock_guard<boost::recursive_mutex> lock(m_mtx);
 		try {
-		#ifdef FMTWITHGDAL
+		#ifdef FMT_WITH_GDAL
 			if (m_resultslayer.find(globalmodel)!= m_resultslayer.end()&&
 				m_resultslayer.find(localmodel) != m_resultslayer.end()&&
 				m_resultslayer.at(globalmodel) &&
@@ -314,7 +314,7 @@ namespace Parallel
 	{
 		boost::lock_guard<boost::recursive_mutex> lock(m_mtx);
 		try {
-		#ifdef FMTWITHGDAL
+		#ifdef FMT_WITH_GDAL
 			if (!results.empty())
 				{
 				writeFeatures(m_resultslayer.at(modelname), firstPeriod, iteration, m_outputstowrite, results);

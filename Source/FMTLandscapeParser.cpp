@@ -11,7 +11,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTConstants.h"
 #include <boost/algorithm/string/trim.hpp>
 #include <boost/algorithm/string.hpp>
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 	#include "ogrsf_frmts.h"
 #endif
 #include "FMTExceptionHandler.h"
@@ -316,7 +316,7 @@ namespace Parser
 		return true;
 	}
 
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 	std::vector<Core::FMTTheme>FMTLandscapeParser::readRasters(const std::vector<std::string>& locations)
         {
 		std::vector<Core::FMTTheme>themes;

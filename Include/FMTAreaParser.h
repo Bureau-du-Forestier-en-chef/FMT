@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef FMTareaparser_Hm_included
-#define FMTareaparser_Hm_included
+#ifndef FMT_AREA_PARSER_H_INCLUDED
+#define FMT_AREA_PARSER_H_INCLUDED
 
 #include "FMTParser.h"
 #include <iterator>
@@ -61,12 +61,12 @@ namespace Parser
 // DocString: FMTAreaParser
 /**
 @brief Parser dealing with the spatial aspects used in multiple FMTModel children, reading and writing the area section.
-@details Many functionalities require FMT to be compiled with FMTWITHGDAL. Also used by the model parser.
+@details Many functionalities require FMT to be compiled with FMT_WITH_GDAL. Also used by the model parser.
 */
-class FMTEXPORT FMTAreaParser : public FMTParser
+class FMT_EXPORT FMTAreaParser : public FMTParser
     {
 	public:
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 		// DocString: FMTAreaParser::readRasters
 		/**
 		@brief Generate a FMTForest layer from raster files.
@@ -192,7 +192,7 @@ class FMTEXPORT FMTAreaParser : public FMTParser
 						   const bool& writeevents = true,
 						   int periodStart=-1,
 						   int periodStop=-1) const;*/
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 						   // DocString: FMTAreaParser::getSchemeNeighbors
 						   /**
 						   @brief Return the operating area schemes with their neighbors filled from a vector file.
@@ -267,8 +267,7 @@ class FMTEXPORT FMTAreaParser : public FMTParser
 		*/
 		void writeOaSchedulerParameters(const std::string& location, const std::vector<Heuristics::FMTOperatingAreaScheme>& OAschemes,
 			std::vector<std::string> creationoptions = std::vector<std::string>()) const;
-#endif
-		// DocString: FMTAreaParser::readVectors
+#endif // FMT_AREA_PARSER_H_INCLUDED: FMTAreaParser::readVectors
 		/**
 		@brief Return the actual developments present in a vector file.
 		@param[in] themes the themes.
@@ -347,8 +346,7 @@ class FMTEXPORT FMTAreaParser : public FMTParser
 						const std::vector<Core::FMTActualDevelopment>& p_area,
 							const std::string& p_folder) const;
 
-#endif
-		// DocString: FMTAreaParser()
+#endif // FMT_AREA_PARSER_H_INCLUDED: FMTAreaParser()
 		/**
 		@brief Default constructor for FMTAreaParser.
 		*/
@@ -457,7 +455,7 @@ class FMTEXPORT FMTAreaParser : public FMTParser
 													const Spatial::FMTLayer<int>& ages,
 													const Spatial::FMTForest& newfor,
 													const std::vector<Core::FMTTheme>& themes) const;
-		#ifdef FMTWITHGDAL
+		#ifdef FMT_WITH_GDAL
 			// DocString: FMTAreaParser::_getProjectionRef
 			/**
 			@brief return the projection string of spatial reference
@@ -581,7 +579,7 @@ class FMTEXPORT FMTAreaParser : public FMTParser
 			 */
 			static double GetGeometryArea(const OGRGeometry* p_geometry);
 
-			#ifdef FMTWITHOSI
+			#ifdef FMT_WITH_OSI
 			// DocString: FMTareaparser::_getMultiPolygons
 			/**
 			@brief Extracts and groups valid multipolygons from a vector layer, indexed by operating area.
@@ -636,8 +634,7 @@ class FMTEXPORT FMTAreaParser : public FMTParser
 			*/
 			std::vector<Heuristics::FMTOperatingAreaCluster> _getClustersFromPolygons(const std::vector<OGRGeometry*>&polygons,
 																		const std::vector<Heuristics::FMTOperatingArea>& operatingareas,const double& maximaldistance) const;
-		#endif
-			// DocString: FMTAreaParser::_getFMTforestfromlayer
+		#endif // FMT_AREA_PARSER_H_INCLUDED: FMTAreaParser::_getFMTforestfromlayer
 			/**
 			@brief Rasterize a layer and return the corresponding forest.
 			@param[in] layer the layer.
@@ -664,5 +661,5 @@ class FMTEXPORT FMTAreaParser : public FMTParser
 			
     };
 }
-#endif // FMTareaparser_Hm_included
+#endif // FMT_AREA_PARSER_H_INCLUDED
 

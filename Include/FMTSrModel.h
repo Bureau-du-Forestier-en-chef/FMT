@@ -6,10 +6,10 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 
-#ifndef FMTsrmodel_Hm_included
-#define FMTsrmodel_Hm_included
+#ifndef FMT_SR_MODEL_H_INCLUDED
+#define FMT_SR_MODEL_H_INCLUDED
 
 #include "FMTModel.h"
 #include <boost/serialization/export.hpp>
@@ -20,7 +20,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTGraph.hpp"
 #include <memory>
 
-#if defined FMTWITHR
+#if defined FMT_WITH_R
 	#include <Rcpp.h>
 #endif
 
@@ -42,7 +42,7 @@ namespace Models
 	/**
 	@brief Base class holding the attributes and methods shared between the spatially referenced models (FMTLpModel and FMTNssModel).
 	*/
-	class FMTEXPORT FMTSrModel : public FMTModel
+	class FMT_EXPORT FMTSrModel : public FMTModel
 	{
 	public:
 		using FMTModel::setParameter;
@@ -240,7 +240,7 @@ namespace Models
 		*/
 		std::map<std::string, double> getOutput(const Core::FMTOutput& output,
 			int period, Core::FMToutputlevel level = Core::FMToutputlevel::standard) const override;
-		#if defined FMTWITHR
+		#if defined FMT_WITH_R
 		// DocString: FMTSrModel::getOutputsDataFrame
 		/**
 		@brief Return a dataframe filled with outputs from the first to the last period at the development level, for multiple outputs.
@@ -250,8 +250,7 @@ namespace Models
 		@return the outputs dataframe.
 		*/
 		Rcpp::DataFrame getOutputsDataFrame(const std::vector<Core::FMTOutput>& outputsdata, int firstPeriod, int lastPeriod) const;
-		#endif 
-		// DocString: FMTSrModel::buildPeriod
+		#endif // FMT_SR_MODEL_H_INCLUDED: FMTSrModel::buildPeriod
 		/**
 		@brief Main function used to build the graph and the matrix, adding a period within the graph and the matrix.
 		@details If the schedule is not empty the model is generated in partial build mode, building only the graph linked to the solution.

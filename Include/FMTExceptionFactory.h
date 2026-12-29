@@ -1,11 +1,11 @@
-#ifndef FMTExceptionFactory_included
-#define FMTExceptionFactory_included
+#ifndef FMT_EXCEPTION_FACTORY_H_INCLUDED
+#define FMT_EXCEPTION_FACTORY_H_INCLUDED
 #include "FMTException.h"
 #include <boost/graph/exception.hpp>
 #include <memory>
 #include <exception>
 
-#if defined FMTWITHOSI
+#if defined FMT_WITH_OSI
 
 class CoinError;
 
@@ -17,9 +17,7 @@ namespace Exception
 {
 #if defined _MSC_VER
 	class FMTSeException;
-#endif
-
-	// DocString: FMTExceptionFactory
+#endif // FMT_EXCEPTION_FACTORY_H_INCLUDED: FMTExceptionFactory
 	/**
 	@brief Factory class used to create FMT exception objects.
 
@@ -58,7 +56,7 @@ namespace Exception
 			const std::string& p_file,
 			int p_line);
 
-#if defined FMTWITHOSI
+#if defined FMT_WITH_OSI
 
 		// DocString: FMTExceptionFactory::createCoinException
 		/**
@@ -71,9 +69,7 @@ namespace Exception
 		static std::unique_ptr<FMTException> createCoinException(
 			const CoinError& p_CoinException);
 
-#endif
-
-		// DocString: FMTExceptionFactory::createBoostGraphException
+#endif // FMT_EXCEPTION_FACTORY_H_INCLUDED: FMTExceptionFactory::createBoostGraphException
 		/**
 		@brief Creates an FMTBoostGraphError exception from a Boost Graph exception.
 
@@ -97,9 +93,7 @@ namespace Exception
 		static std::unique_ptr<FMTException> createSeException(
 			const FMTSeException& p_SeException);
 
-#endif
-
-		// DocString: FMTExceptionFactory::createUnhandledException
+#endif // FMT_EXCEPTION_FACTORY_H_INCLUDED: FMTExceptionFactory::createUnhandledException
 		/**
 		@brief Creates an FMTUnhandledError exception from a standard exception.
 

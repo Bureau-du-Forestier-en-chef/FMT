@@ -21,7 +21,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTExceptionHandler.h"
 #include "FMTSpec.h"
 
-#if defined FMTWITHGDAL
+#if defined FMT_WITH_GDAL
 	#include "gdal_version.h"
 	#include "ogr_srs_api.h"
 	#include "gdal.h"
@@ -151,7 +151,7 @@ std::string FMTParser::createSubDirectory(const std::string& p_Directory,
 	return fullPath;
 }
 
-#if defined FMTWITHGDAL
+#if defined FMT_WITH_GDAL
 
 std::once_flag Parser::FMTParser::gdalInitFlag;
 
@@ -270,7 +270,7 @@ FMTParser::FMTParser() : Core::FMTObject(),
        m_location(),
 		m_MostRecentFile()
         {
-		#ifdef FMTWITHGDAL
+		#ifdef FMT_WITH_GDAL
 			_tryToInitializeGDAL();
 		#endif
         }
@@ -450,7 +450,7 @@ template Core::FMTBounds<int> FMTParser::bounds<int>(const Core::FMTConstants& c
 
 
 
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 
 std::unique_ptr<OGRSpatialReference> FMTParser::_getFORELSpatialRef() const
 {
@@ -1536,7 +1536,7 @@ std::map<std::string, std::vector<std::string>>  FMTParser::_getForLoops(const s
 			const std::string PATH_TO_DATABASE = std::string(kmatch[41]);
 			const std::string QUERY = _processConstants(kmatch[46], p_cons);
 			const std::string BASE_TARGET = std::string(kmatch[37]);
-			#ifdef FMTWITHGDAL
+			#ifdef FMT_WITH_GDAL
 				allValues = _queryDatabase(PATH_TO_DATABASE, BASE_TARGET, QUERY);
 			#else
 			_exhandler->raise(Exception::FMTexc::FMTGDALerror,
@@ -1756,7 +1756,7 @@ std::queue<FMTParser::FMTLineInfo> FMTParser::_tryInclude(
 	return includedm_lines;
 	}
 
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 
 	std::string FMTParser::_getGDALProjVersion()
 	{
