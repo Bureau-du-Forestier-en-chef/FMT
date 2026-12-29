@@ -10,6 +10,7 @@ vcpkg_from_github(
         0004-android-datetime.patch
         0005-cmake-msvcruntime.patch
         0007-use-vcpkg-mimalloc.patch
+        0008-cmake-cmp0167-old.patch
 )
 
 
@@ -41,8 +42,11 @@ vcpkg_configure_cmake(
 		-DARROW_BUILD_SHARED=${ARROW_BUILD_SHARED}
         -DARROW_BUILD_STATIC=${ARROW_BUILD_STATIC}
         -DARROW_BUILD_TESTS=OFF
-        -DARROW_DEPENDENCY_USE_SHARED=${ARROW_DEPENDENCY_USE_SHARED}
+        -DARROW_DEPENDENCY_SOURCE=SYSTEM
+        -DARROW_PACKAGE_KIND=vcpkg
         -DBoost_NO_BOOST_CMAKE=ON
+        -DARROW_DEPENDENCY_USE_SHARED=${ARROW_DEPENDENCY_USE_SHARED}
+
 )
 
 # Rétrocompatibilité : Utilisation de vcpkg_install_cmake (ancien standard)

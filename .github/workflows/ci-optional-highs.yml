@@ -5,6 +5,7 @@ on:
     branches:
       - master
       - dev
+      - ci-433-linux-highs-tests
     paths:
       - 'CMakeLists.txt'
       - 'cmake/**'
@@ -27,24 +28,10 @@ on:
     branches:
       - master
       - dev
-    paths:
-      - 'CMakeLists.txt'
-      - 'cmake/**'
-      - 'Modules/**'
-      - 'Include/**'
-      - 'Source/**'
-      - 'Tests/**'
-      - 'Excel/**'
-      - 'FMTWrapperCore/**'
-      - 'UI/**'
-      - 'Templates/**'
-      - 'Examples/**'
-      - 'vcpkg.json'
-      - 'vcpkg-configuration.json'
-      - 'vcpkg-custom-ports/**'
-      - 'vcpkg-overlays/**'
-      - '.github/workflows/ci-optional-highs.yml'
-      - '.github/workflows/ci-unit-tests.yml'
+    types:
+      - opened
+      - synchronize
+      - reopened
   workflow_dispatch:
 
 permissions:

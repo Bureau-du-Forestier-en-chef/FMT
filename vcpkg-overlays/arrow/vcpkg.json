@@ -3,13 +3,15 @@
   "version-string": "25.0.0",
   "description": "Apache Arrow with targeted Boost detection fix",
   "dependencies": [
-    "boost"
+    "boost",
+    "xsimd"
   ],
   "features": {
     "parquet": {
       "description": "Build Parquet support",
       "dependencies": [
 	    "thrift",
+        "rapidjson",
         "zlib"
       ]
     },
