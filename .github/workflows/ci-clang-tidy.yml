@@ -41,7 +41,13 @@ jobs:
       - name: Install LLVM
         uses: KyleMayes/install-llvm-action@v2
         with:
-          version: "20"
+          version: "20.1.8"
+
+      - name: Verify clang-tidy version and selected checks
+        shell: pwsh
+        run: |
+          clang-tidy --version
+          clang-tidy --checks="-*,misc-include-cleaner,performance-move-const-arg,performance-for-range-copy,performance-unnecessary-copy-initialization,readability-container-size-empty,readability-redundant-string-cstr" --list-checks
 
       - name: Install Ninja
         uses: seanmiddleditch/gha-setup-ninja@v5

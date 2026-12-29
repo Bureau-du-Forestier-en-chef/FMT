@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Qu�bec
+Copyright (c) 2019 Gouvernement du Québec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -109,7 +109,7 @@ namespace Parser
 
 			ctx.stop = ctx.attributes.size();
 
-			if (ctx.attributes.size() == 0)
+			if (ctx.attributes.empty())
 			{
 				_exhandler->raise(Exception::FMTexc::FMTempty_theme,
 					"Theme " + std::to_string(ctx.id + 1),
@@ -210,7 +210,7 @@ namespace Parser
 		{
 			size_t aggIndex = std::distance(ctx.aggregates.begin(),
 				std::find(ctx.aggregates.begin(), ctx.aggregates.end(), ctx.aggregatename));
-			if (ctx.aggregatenames.at(aggIndex).size() == 0)
+			if (ctx.aggregatenames.at(aggIndex).empty())
 			{
 				_exhandler->raise(Exception::FMTexc::FMTignore,
 					ctx.aggregatename + " empty at line " + std::to_string(m_line) + " in " + m_location,
@@ -435,7 +435,7 @@ namespace Parser
 						}
 					}
 				}
-				if (ctx.attributes.size() == 0)
+				if (ctx.attributes.empty())
 				{
 					_exhandler->raise(
 						Exception::FMTexc::FMTempty_theme, "Theme " + std::to_string(ctx.id + 1),

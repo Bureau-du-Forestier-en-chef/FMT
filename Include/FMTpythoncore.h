@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -382,9 +382,9 @@ namespace Python
 			for (int i = 0; i < boost::python::len(keys); ++i)
 			{
 				boost::python::extract<k> extractedKey(keys[i]);
-				k newkey = extractedKey;
+				const k& newkey = extractedKey;
 				boost::python::extract<e> extractedVal(mapping[newkey]);
-				e value = extractedVal;
+				const e& value = extractedVal;
 				v[newkey] = value;
 			}
 

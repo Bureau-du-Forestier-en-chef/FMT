@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -1563,7 +1563,7 @@ void FMTSpatialSchedule::postSolve(const Core::FMTMaskFilter& p_Filter,
 		const std::vector<Core::FMTAction> postsolveactions = p_Graphs.getModel().getActions();
 		std::vector<int>actionmapping;
 		actionmapping.reserve(p_PresolveActions.size());
-		for (const Core::FMTAction action : p_PresolveActions)
+		for (const Core::FMTAction& action : p_PresolveActions)
 		{
 			const int loc = static_cast<int>(std::distance(postsolveactions.begin(), std::find_if(postsolveactions.begin(), postsolveactions.end(), Core::FMTActionComparator(action.getName()))));
 			actionmapping.push_back(loc);
@@ -1886,7 +1886,7 @@ std::vector<Spatial::FMTBindingSpatialAction> FMTSpatialSchedule::getBindingActi
 							{
 								std::vector<Spatial::FMTCoordinate> updatedcells;
 								const Spatial::FMTEventContainer harvest = this->buildHarvest(action_area, bindingactions.at(action_id), p_randomEngine, spatially_allowable, period, action_id, updatedcells);
-								if (harvest.size() > 0)
+								if (!harvest.empty())
 								{
 									const double operatedarea = this->operateEvents(harvest, model.actions.at(action_id), action_id, model.transitions[action_id], model.yields, model.themes);
 									actions_operabilities = this->getUpdatedScheduling(model, actiontargets, cachedactions, scheduleoperabilities, schedulepass, actions_operabilities, updatedcells);

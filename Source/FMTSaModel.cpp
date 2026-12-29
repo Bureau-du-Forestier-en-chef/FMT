@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Qu�bec
+Copyright (c) 2019 Gouvernement du Québec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -168,7 +168,7 @@ namespace Models
 
     void FMTSaModel::swapPtr(std::unique_ptr<FMTModel>& rhs)
     {
-        *this = std::move(*dynamic_cast<FMTSaModel*>(rhs.get()));
+        *this = *dynamic_cast<FMTSaModel*>(rhs.get());
     }
 
 	std::unique_ptr<FMTModel>FMTSaModel::clone() const
@@ -673,7 +673,7 @@ namespace Models
             Models::FMTLpModel newLp;
             try {
                     std::vector<Core::FMTConstraint> shuffledConstraints;
-                    const std::vector<double> FACTORS = p_SpatialSchedule.getConstraintsFactor();
+                    const std::vector<double>& FACTORS = p_SpatialSchedule.getConstraintsFactor();
                     size_t constraintId = 0;
                     for (const Core::FMTConstraint& CONSTRAINT : constraints)
                         {

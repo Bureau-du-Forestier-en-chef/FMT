@@ -704,7 +704,7 @@ namespace Spatial
 		try {
 			if(p_constraintValues.size() > 1)
 			{
-				FMTSpatialGraphs::const_iterator LAST_GRAPH = getLastPeriodIterator(p_family, std::move(p_Graph));
+				FMTSpatialGraphs::const_iterator LAST_GRAPH = getLastPeriodIterator(p_family, p_Graph);
 				if (isNotNull(p_family, LAST_GRAPH))
 				{
 
