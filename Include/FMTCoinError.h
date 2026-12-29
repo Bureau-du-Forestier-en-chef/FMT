@@ -1,5 +1,5 @@
-#ifndef FMT_COIN_ERROR_H_INCLUDED
-#define FMT_COIN_ERROR_H_INCLUDED
+#ifndef FMT_FMT_COIN_ERROR_H_INCLUDED
+#define FMT_FMT_COIN_ERROR_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"

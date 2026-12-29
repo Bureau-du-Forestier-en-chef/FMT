@@ -1,5 +1,5 @@
-#ifndef FMTLOCKBOUNDS_H_INCLUDED
-#define FMTLOCKBOUNDS_H_INCLUDED
+#ifndef FMT_FMT_LOCK_BOUNDS_H_INCLUDED
+#define FMT_FMT_LOCK_BOUNDS_H_INCLUDED
 
 #include "FMTBounds.hpp"
 
@@ -9,7 +9,7 @@ namespace Core
 {
 class FMTSpec;
 
-class FMTEXPORT FMTLockBounds : public FMTBounds<int>
+class FMT_EXPORT FMTLockBounds : public FMTBounds<int>
 {
     friend class FMTSpec;
     friend class boost::serialization::access;

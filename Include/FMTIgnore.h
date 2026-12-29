@@ -1,5 +1,5 @@
-#ifndef FMTIgnore_included
-#define FMTIgnore_included
+#ifndef FMT_FMT_IGNORE_H_INCLUDED
+#define FMT_FMT_IGNORE_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTIgnore: public FMTWarning
+	class FMT_EXPORT FMTIgnore: public FMTWarning
 		{
 			public:
 				// DocString: FMTIgnore(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

@@ -1,5 +1,5 @@
-#ifndef FMTInvalidBand_included
-#define FMTInvalidBand_included
+#ifndef FMT_FMT_INVALID_BAND_H_INCLUDED
+#define FMT_FMT_INVALID_BAND_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTInvalidBand: public FMTError
+	class FMT_EXPORT FMTInvalidBand: public FMTError
 		{
 			public:
 				// DocString: FMTInvalidBand(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

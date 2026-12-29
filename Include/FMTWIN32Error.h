@@ -1,5 +1,5 @@
-#ifndef FMTWIN32Error_included
-#define FMTWIN32Error_included
+#ifndef FMT_FMTWIN32_ERROR_H_INCLUDED
+#define FMT_FMTWIN32_ERROR_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -13,7 +13,7 @@ namespace Exception
 	#if defined _MSC_VER
 		class FMTSeException;
 	#endif
-	class FMTEXPORT FMTWIN32Error: public FMTError
+	class FMT_EXPORT FMTWIN32Error: public FMTError
 		{
 			public:
 				// DocString: FMTWIN32Error(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)
