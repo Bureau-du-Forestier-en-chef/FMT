@@ -1,5 +1,5 @@
-#ifndef FMT_FMT_NOT_LINE_GRAPH_H_INCLUDED
-#define FMT_FMT_NOT_LINE_GRAPH_H_INCLUDED
+#ifndef FMT_NOT_LINE_GRAPH_H_INCLUDED
+#define FMT_NOT_LINE_GRAPH_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"

@@ -1,5 +1,5 @@
-#ifndef FMT_FMT_DEATH_WITH_LOCK_H_INCLUDED
-#define FMT_FMT_DEATH_WITH_LOCK_H_INCLUDED
+#ifndef FMT_DEATH_WITH_LOCK_H_INCLUDED
+#define FMT_DEATH_WITH_LOCK_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"

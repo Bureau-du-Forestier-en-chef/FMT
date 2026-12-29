@@ -1,5 +1,5 @@
-#ifndef FMT_FMT_EXCEL_LOGGER_H_INCLUDED
-#define FMT_FMT_EXCEL_LOGGER_H_INCLUDED
+#ifndef FMT_EXCEL_LOGGER_H_INCLUDED
+#define FMT_EXCEL_LOGGER_H_INCLUDED
 
 #include <vector>
 #include <string>
@@ -41,7 +41,7 @@ namespace Logging
 		@return a pointer to the cloned logger.
 		*/
 		FMTLogger* clone() const override;
-	#endif // FMT_FMT_EXCEL_LOGGER_H_INCLUDED: FMTExcelLogger::Clone
+	#endif // FMT_EXCEL_LOGGER_H_INCLUDED: FMTExcelLogger::Clone
 	/**
 	@brief Clone the FMTExcelLogger.
 	@return a unique pointer to the cloned logger.

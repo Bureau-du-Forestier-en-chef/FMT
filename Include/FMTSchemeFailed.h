@@ -1,5 +1,5 @@
-#ifndef FMT_FMT_SCHEME_FAILED_H_INCLUDED
-#define FMT_FMT_SCHEME_FAILED_H_INCLUDED
+#ifndef FMT_SCHEME_FAILED_H_INCLUDED
+#define FMT_SCHEME_FAILED_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"

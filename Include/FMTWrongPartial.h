@@ -1,5 +1,5 @@
-#ifndef FMT_FMT_WRONG_PARTIAL_H_INCLUDED
-#define FMT_FMT_WRONG_PARTIAL_H_INCLUDED
+#ifndef FMT_WRONG_PARTIAL_H_INCLUDED
+#define FMT_WRONG_PARTIAL_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"

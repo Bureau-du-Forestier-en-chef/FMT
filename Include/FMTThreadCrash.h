@@ -1,5 +1,5 @@
-#ifndef FMT_FMT_THREAD_CRASH_H_INCLUDED
-#define FMT_FMT_THREAD_CRASH_H_INCLUDED
+#ifndef FMT_THREAD_CRASH_H_INCLUDED
+#define FMT_THREAD_CRASH_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
