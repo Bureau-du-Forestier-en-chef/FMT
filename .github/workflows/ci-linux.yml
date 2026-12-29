@@ -274,7 +274,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y \
-            build-essential cmake curl git ninja-build pkg-config tar unzip zip
+            build-essential cmake curl git ninja-build pkg-config tar unzip zip \
+            libblas-dev liblapack-dev libbz2-dev
 
       - name: Prepare vcpkg cache directories
         run: mkdir -p "$VCPKG_DOWNLOADS" vcpkg-binary-cache
