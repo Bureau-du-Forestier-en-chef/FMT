@@ -1,5 +1,5 @@
-#ifndef FMTUndefinedAggregateValue_included
-#define FMTUndefinedAggregateValue_included
+#ifndef FMT_FMT_UNDEFINED_AGGREGATE_VALUE_H_INCLUDED
+#define FMT_FMT_UNDEFINED_AGGREGATE_VALUE_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTUndefinedAggregateValue: public FMTWarning
+	class FMT_EXPORT FMTUndefinedAggregateValue: public FMTWarning
 		{
 			public:
 				// DocString: FMTUndefinedAggregateValue(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

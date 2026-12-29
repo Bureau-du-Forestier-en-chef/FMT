@@ -1,5 +1,5 @@
-#ifndef FMTOutputTooMuchOperator_included
-#define FMTOutputTooMuchOperator_included
+#ifndef FMT_FMT_OUTPUT_TOO_MUCH_OPERATOR_H_INCLUDED
+#define FMT_FMT_OUTPUT_TOO_MUCH_OPERATOR_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTOutputTooMuchOperator: public FMTError
+	class FMT_EXPORT FMTOutputTooMuchOperator: public FMTError
 		{
 			public:
 				// DocString: FMTOutputTooMuchOperator(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

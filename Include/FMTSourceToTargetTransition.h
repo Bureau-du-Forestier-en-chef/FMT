@@ -1,5 +1,5 @@
-#ifndef FMTSourceToTargetTransition_included
-#define FMTSourceToTargetTransition_included
+#ifndef FMT_FMT_SOURCE_TO_TARGET_TRANSITION_H_INCLUDED
+#define FMT_FMT_SOURCE_TO_TARGET_TRANSITION_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTSourceToTargetTransition: public FMTError
+	class FMT_EXPORT FMTSourceToTargetTransition: public FMTError
 		{
 			public:
 				// DocString: FMTSourceToTargetTransition(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

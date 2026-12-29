@@ -1,5 +1,5 @@
-#ifndef FMTUndefinedOutputAttribute_included
-#define FMTUndefinedOutputAttribute_included
+#ifndef FMT_FMT_UNDEFINED_OUTPUT_ATTRIBUTE_H_INCLUDED
+#define FMT_FMT_UNDEFINED_OUTPUT_ATTRIBUTE_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTUndefinedOutputAttribute: public FMTError
+	class FMT_EXPORT FMTUndefinedOutputAttribute: public FMTError
 		{
 			public:
 				// DocString: FMTUndefinedOutputAttribute(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)
