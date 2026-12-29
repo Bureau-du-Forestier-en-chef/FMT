@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef RDECLARATIONS_H_INCLUDED
-#define RDECLARATIONS_H_INCLUDED
+#ifndef FMT_R_DECLARATIONS_H_INCLUDED
+#define FMT_R_DECLARATIONS_H_INCLUDED
 
 /*This header file needs to be included before Rcpp.h*/
 
@@ -25,7 +25,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTSeModel.h"
 #include "FMTSrModel.h"
 #include "FMTNssModel.h"
-#if defined FMTWITHOSI
+#if defined FMT_WITH_OSI
 	#include "FMTLpSolver.h"
 	#include "FMTLpModel.h"
 #endif
@@ -64,7 +64,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTTaskHandler.h"
 #include "FMTReplanningTask.h"
 #include "FMTPlanningTask.h"
-#if defined FMTWITHOSI
+#if defined FMT_WITH_OSI
 	#include "FMTOpAreaSchedulerTask.h"
 #endif
 
@@ -120,7 +120,7 @@ RCPP_DECLAREVECTOR(Parallel::FMTTask);//For vector
 RCPP_DECLAREVECTOR(Parallel::FMTTaskHandler);//For vector
 RCPP_DECLAREVECTOR(Parallel::FMTReplanningTask);//For vector
 RCPP_DECLAREVECTOR(Parallel::FMTPlanningTask);//For vector
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	RCPP_DECLAREVECTOR(Parallel::FMTOpAreaSchedulerTask);//For vector
 	RCPP_DECLAREVECTOR(Models::FMTLpSolver);//For vector
 	RCPP_DECLAREVECTOR(Models::FMTSrModel);//For vector
@@ -129,15 +129,14 @@ RCPP_DECLAREVECTOR(Parallel::FMTPlanningTask);//For vector
 #endif
 RCPP_DECLAREVECTOR(Models::FMTSaModel);//For vector
 //Heuristics
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	RCPP_DECLAREVECTOR(Heuristics::FMTOperatingArea);//For vector
 	RCPP_DECLAREVECTOR(Heuristics::FMTOperatingAreaScheme);//For vector
 	RCPP_DECLAREVECTOR(Heuristics::FMTOperatingAreaScheduler);//For vector
 	RCPP_DECLAREVECTOR(Heuristics::FMTOperatingAreaClusterBinary);//For vector
     RCPP_DECLAREVECTOR(Heuristics::FMTOperatingAreaCluster);//For vector
     RCPP_DECLAREVECTOR(Heuristics::FMTOperatingAreaClusterer);//For vector
-#endif
-//Core
+#endif // FMT_R_DECLARATIONS_H_INCLUDED
 RCPP_DECLAREVECTOR(Core::FMTMask);//For vector
 RCPP_DECLAREVECTOR(Core::FMTDevelopment);//For vector
 RCPP_DECLAREVECTOR(Core::FMTDevelopmentPath);//For vector
@@ -186,4 +185,4 @@ RCPP_DECLAREVECTOR(Core::FMTTransitionMask);//For vector
 
 
 
-#endif // RDECLARATIONS_H_INCLUDED
+#endif // FMT_R_DECLARATIONS_H_INCLUDED

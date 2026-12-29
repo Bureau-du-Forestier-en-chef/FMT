@@ -12,15 +12,15 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include <boost/thread.hpp>
 #include <sstream>
 #include "FMTLogger.h"
-#if defined FMTWITHPYTHON
+#if defined FMT_WITH_PYTHON
 	#include <boost/python.hpp>
-#endif // defined FMTWITHPYTHON
-#if defined FMTWITHR
+#endif // defined FMT_WITH_PYTHON
+#if defined FMT_WITH_R
 	#include <Rcpp.h>
 #endif
 #include <iostream>
 #include "FMTVersion.h"
-#if defined FMTWITHOSI
+#if defined FMT_WITH_OSI
 	#include "FMTSolverLogger.h"
 	#include "CoinMessageHandler.hpp"
 	#include "FMTCoinError.h"
@@ -35,7 +35,7 @@ namespace Logging
 	template<class Archive>
 	void FMTLogger::save(Archive& ar, const unsigned int version) const
 	{
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		const int logl = m_solverref->logLevel();
 		ar & BOOST_SERIALIZATION_NVP(logl);
 	#endif
@@ -45,7 +45,7 @@ namespace Logging
 	template<class Archive>
 	void FMTLogger::load(Archive& ar, const unsigned int version)
 	{
-		#ifdef FMTWITHOSI
+		#ifdef FMT_WITH_OSI
 		int coinloglevel = 0;
 		ar & BOOST_SERIALIZATION_NVP(coinloglevel);
 		m_solverref->setLogLevel(coinloglevel);
@@ -79,7 +79,7 @@ namespace Logging
 		}
 
 	FMTLogger::FMTLogger() : 
-#if defined FMTWITHOSI
+#if defined FMT_WITH_OSI
 		m_solverref(new FMTSolverLogger(*this)),
 #endif
 		m_filepath(), m_FileStream(), m_mtx(),m_flushstream(false)
@@ -106,7 +106,7 @@ namespace Logging
 		m_filepath=rhs.m_filepath;
 		_setToFile(m_filepath);
 		m_flushstream=rhs.m_flushstream;
-		#if defined FMTWITHOSI
+		#if defined FMT_WITH_OSI
 			m_solverref.reset(new FMTSolverLogger(*this));
 			if (rhs.m_solverref)
 				{
@@ -124,7 +124,7 @@ namespace Logging
 			boost::lock(m_mtx, rhs.m_mtx);
 			boost::lock_guard<boost::recursive_mutex> self_lock(m_mtx,boost::adopt_lock /*std::adopt_lock*/);
 			boost::lock_guard<boost::recursive_mutex> other_lock(rhs.m_mtx,boost::adopt_lock /*std::adopt_lock*/);
-			#if defined FMTWITHOSI
+			#if defined FMT_WITH_OSI
 				m_solverref.reset(new FMTSolverLogger(*rhs.m_solverref));
 				if (rhs.m_solverref)
 					{
@@ -242,7 +242,7 @@ namespace Logging
 
 	bool FMTLogger::logWithLevel(const std::string& p_msg, const int& p_messageLevel) const
 	{
-		#ifdef FMTWITHOSI
+		#ifdef FMT_WITH_OSI
 		if (m_solverref->logLevel() < p_messageLevel)
 				{
 				return false;
@@ -254,10 +254,10 @@ namespace Logging
 	}
 
 
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		void FMTLogger::checkSeverity()
 			{
-			#ifdef FMTWITHOSI
+			#ifdef FMT_WITH_OSI
 			if (m_solverref->logLevel() == 0)//
 				{
 				return;
@@ -291,7 +291,7 @@ namespace Logging
 				m_FileStream->flush();
 				}
 		}else {
-			#if defined(FMTWITHPYTHON)
+			#if defined(FMT_WITH_PYTHON)
 					
 			#if PY_MAJOR_VERSION < 3
 			//old way maybe for python 2 ???? 
@@ -299,17 +299,17 @@ namespace Logging
 			#else
 				std::cout << thread << message << std::flush;
 			#endif
-			#elif defined(FMTWITHR)
+			#elif defined(FMT_WITH_R)
 					Rcpp::Rcout << thread << message << std::flush;
 			#else
 					std::cout << thread << message << std::flush;
 			#endif
 			}
 		}
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		int FMTLogger::print()
 			{
-			#ifdef FMTWITHOSI
+			#ifdef FMT_WITH_OSI
 			if (m_solverref->logLevel()  == 0)//
 				{
 				return 0;

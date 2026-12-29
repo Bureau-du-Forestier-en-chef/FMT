@@ -15,15 +15,15 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include <boost/graph/exception.hpp>
 
 
-#if defined FMTWITHR
+#if defined FMT_WITH_R
 	#include "Rcpp.h"
 #endif
 
-#if defined FMTWITHPYTHON
+#if defined FMT_WITH_PYTHON
 	#include <boost/python.hpp>
 #endif
 
-#if defined FMTWITHOSI
+#if defined FMT_WITH_OSI
 	#include "CoinError.hpp"
 #endif
 
@@ -102,19 +102,19 @@ void FMTExceptionHandler::checkSignals() const
 	{
 	if (FMTExceptionHandler::_isMainThread())
 		{
-		#if defined FMTWITHPYTHON
+		#if defined FMT_WITH_PYTHON
 				if (PyErr_CheckSignals() == -1)
 				{
 					exit(1);
 				}
 		#endif
-		#if defined FMTWITHR
+		#if defined FMT_WITH_R
 				Rcpp::checkUserInterrupt();
 		#endif
 		}
 	}
 
-#if defined  FMTWITHGDAL
+#if defined  FMT_WITH_GDAL
 
 void FMTExceptionHandler::handelCplError(int eErrClass,int nError, const char * pszErrorMsg)
 	{
@@ -182,7 +182,7 @@ void FMTExceptionHandler::throwNested(const std::exception& texception, int& lev
 		}
 		catch (...)
 		{
-		#if defined FMTWITHR
+		#if defined FMT_WITH_R
 		#else
 			throw;
 		#endif
@@ -190,7 +190,7 @@ void FMTExceptionHandler::throwNested(const std::exception& texception, int& lev
 		}
 	if (rethrow)
 		{
-		#if defined FMTWITHR
+		#if defined FMT_WITH_R
 		#else
 		const std::exception_ptr expointer = std::current_exception();
 		if (expointer)
@@ -396,7 +396,7 @@ FMTException FMTExceptionHandler::raiseFromCatch(std::string text,
 		{
 			return this->raise(lexception,text, method, line, file,lsection);
 		}
-		#if defined FMTWITHOSI
+		#if defined FMT_WITH_OSI
 			catch (const CoinError& coinexception)
 			{
 				std::unique_ptr<FMTException> error = FMTExceptionFactory::createCoinException(coinexception);
@@ -458,7 +458,7 @@ void FMTExceptionHandler::_gutsOfPrintExceptions(const std::string& text,
 	FMTexc lexception = FMTexc::FMTfunctionfailed;
 	const std::exception_ptr expointer = std::current_exception();
 	bool rethrowing = false;
-#if defined FMTWITHR
+#if defined FMT_WITH_R
 	if (_errorcount == 0)
 	{
 		rethrowing = true;
@@ -501,7 +501,7 @@ void FMTExceptionHandler::_gutsOfPrintExceptions(const std::string& text,
 			}
 			this->throwNested(tcexception, levelreference);
 		}
-#if defined FMTWITHOSI
+#if defined FMT_WITH_OSI
 		catch (const CoinError& coinexception)
 		{
 			if (m_usenestedexceptions)
@@ -565,7 +565,7 @@ void FMTExceptionHandler::_gutsOfExceptionLog(const std::exception& texception, 
 	std::string message = texception.what();
 	boost::replace_all(message, "\n", linereplacement);
 	*_logger << std::string(level, ' ') << message << "\n";
-	#if defined FMTWITHR
+	#if defined FMT_WITH_R
 		const std::nested_exception* nested = dynamic_cast<const std::nested_exception*>(&texception);
 		const std::exception_ptr  excp = nested->nested_ptr();
 		if (excp == nullptr || (message.find("FMTexc(56)") != std::string::npos))//If last element just get out of c++ and get back to R

@@ -5,10 +5,10 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 #include "FMTLpSolver.h"
 #include "OsiSolverInterface.hpp"
-#ifdef FMTWITHHIGHS
+#ifdef FMT_WITH_HIGHS
 	#include "OsiHiGHSSolverInterface.hpp"
 #endif
 
@@ -23,7 +23,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 
 
-#ifdef FMTWITHMOSEK
+#ifdef FMT_WITH_MOSEK
 	#include "mosek.h"
 	#include "OsiMskSolverInterface.hpp"
 #endif
@@ -52,12 +52,12 @@ namespace Models
 			case FMTSolverInterface::CLP:
 				newsolverinterface = std::shared_ptr<OsiClpSolverInterface>(new OsiClpSolverInterface());
 				break;
-			#ifdef FMTWITHHIGHS
+			#ifdef FMT_WITH_HIGHS
 			case FMTSolverInterface::HIGHS:
 				newsolverinterface = std::shared_ptr<OsiHiGHSSolverInterface>(new OsiHiGHSSolverInterface());
 				break;
 			#endif
-			#ifdef  FMTWITHMOSEK
+			#ifdef  FMT_WITH_MOSEK
 				case FMTSolverInterface::MOSEK:
 					newsolverinterface = std::shared_ptr<OsiMskSolverInterface>(new OsiMskSolverInterface());
 				break;
@@ -187,7 +187,7 @@ namespace Models
 					splexmodel->dual();
 				}
 				break;
-				#ifdef  FMTWITHMOSEK
+				#ifdef  FMT_WITH_MOSEK
 				case FMTSolverInterface::MOSEK:
 				{
 					MSKrescodee error = static_cast<MSKrescodee>(_mskOptimizeWithParameters());
@@ -227,7 +227,7 @@ namespace Models
 				splexmodel->setNumberThreads(static_cast<int>(nthread));
 				break;
 				}
-				#ifdef  FMTWITHMOSEK
+				#ifdef  FMT_WITH_MOSEK
 				case FMTSolverInterface::MOSEK:
 					{
 					OsiMskSolverInterface* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get());
@@ -252,7 +252,7 @@ namespace Models
 		try {
 			switch (solvertype)
 			{
-			#ifdef  FMTWITHMOSEK
+			#ifdef  FMT_WITH_MOSEK
 			case FMTSolverInterface::MOSEK:
 				{
 					OsiMskSolverInterface* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get());
@@ -280,7 +280,7 @@ namespace Models
 			try {
 				switch (solvertype)
 				{
-				#ifdef  FMTWITHMOSEK
+				#ifdef  FMT_WITH_MOSEK
 				case FMTSolverInterface::MOSEK:
 					{
 						OsiMskSolverInterface* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get());
@@ -301,7 +301,7 @@ namespace Models
 			}
 		}
 
-#ifdef FMTWITHMOSEK
+#ifdef FMT_WITH_MOSEK
 	int FMTLpSolver::_mskOptimizeWithParameters()
 	{
 		OsiMskSolverInterface* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get());
@@ -507,7 +507,7 @@ namespace Models
 		//clpsolver->setSolveOptions(simplexoptions);
 		//clpsolver->resolve();
 	}
-	#ifdef FMTWITHMOSEK
+	#ifdef FMT_WITH_MOSEK
 		int FMTLpSolver::_mskOptimizeWithDefaultParameters()
 		{
 			OsiMskSolverInterface* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get());
@@ -540,7 +540,7 @@ namespace Models
 					clpsolver->initialSolve();
 				}
 				break;
-				#ifdef FMTWITHMOSEK
+				#ifdef FMT_WITH_MOSEK
 				case FMTSolverInterface::MOSEK:
 				{
 					MSKrescodee error = static_cast<MSKrescodee>(_mskOptimizeWithParameters());
@@ -614,7 +614,7 @@ namespace Models
 		try{
 		switch (solvertype)
 		{
-		#ifdef FMTWITHMOSEK
+		#ifdef FMT_WITH_MOSEK
 				case FMTSolverInterface::MOSEK:
 				{
 					const OsiMskSolverInterface* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get());
@@ -666,10 +666,10 @@ namespace Models
 		#ifdef FMTWITHGLPK
 				Models::FMTSolverInterface::GLPK,
 		#endif
-		#ifdef FMTWITHMOSEK
+		#ifdef FMT_WITH_MOSEK
 				Models::FMTSolverInterface::MOSEK,
 		#endif
-		#ifdef FMTWITHHIGHS
+		#ifdef FMT_WITH_HIGHS
 				Models::FMTSolverInterface::HIGHS,
 		#endif
 		};
@@ -682,7 +682,7 @@ namespace Models
 		case Models::FMTSolverInterface::CLP:   return "CLP";
 		case Models::FMTSolverInterface::GLPK:  return "GLPK";
 		case Models::FMTSolverInterface::MOSEK: return "MOSEK";
-		#ifdef FMTWITHHIGHS
+		#ifdef FMT_WITH_HIGHS
 		case Models::FMTSolverInterface::HIGHS: return "HiGHS";
 		#endif
 		default:                                return "Unknown Solver";
@@ -690,7 +690,7 @@ namespace Models
 	}
 	void FMTLpSolver::_clearCachedData()
 		{
-		#ifdef FMTWITHMOSEK
+		#ifdef FMT_WITH_MOSEK
 			OsiMskSolverInterface* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get());
 			msksolver->freeCachedData();
 		#endif
@@ -893,7 +893,7 @@ namespace Models
 			iterations = splexmodel->numberIterations();
 			}
 		break;
-		#ifdef FMTWITHMOSEK
+		#ifdef FMT_WITH_MOSEK
 		case FMTSolverInterface::MOSEK:
 			{
 			const OsiMskSolverInterface* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get());
@@ -956,7 +956,7 @@ namespace Models
 	void FMTLpSolver::clearRowCache()
 		{
 		try{
-		#ifdef  FMTWITHMOSEK
+		#ifdef  FMT_WITH_MOSEK
 			matrixcache.synchronize(solverinterface);
 			if (solvertype == Models::FMTSolverInterface::MOSEK)
 				{
@@ -1123,7 +1123,7 @@ namespace Models
 			}
 			if (solvertype == Models::FMTSolverInterface::MOSEK)
 			{
-				#ifdef FMTWITHMOSEK
+				#ifdef FMT_WITH_MOSEK
 				OsiMskSolverInterface* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get());
 				MSKtask_t task = msksolver->getMutableLpPtr();
 				for (int colid = 0; colid < static_cast<int>(cachedcolnames.size()); ++colid)
@@ -1157,7 +1157,7 @@ namespace Models
 			
 			if (solvertype == Models::FMTSolverInterface::MOSEK)
 			{
-				#ifdef FMTWITHMOSEK
+				#ifdef FMT_WITH_MOSEK
 				std::vector<char*>rownames;
 				std::vector<char*>colnames;
 				OsiMskSolverInterface* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get());
@@ -1219,7 +1219,7 @@ namespace Models
 		matrixcache.synchronize(solverinterface);
 		switch (solvertype)
 			{
-			#ifdef  FMTWITHMOSEK
+			#ifdef  FMT_WITH_MOSEK
 					case FMTSolverInterface::MOSEK:
 					{
 						
@@ -1415,7 +1415,7 @@ namespace Models
 		std::string FMTLpSolver::getMskErrorDesc(int error) const
 		{
 		std::string errordescription;
-		#ifdef  FMTWITHMOSEK
+		#ifdef  FMT_WITH_MOSEK
 			char symname[MSK_MAX_STR_LEN];
 			char desc[MSK_MAX_STR_LEN];
 			MSK_getcodedesc(static_cast<MSKrescodee>(error), symname, desc);

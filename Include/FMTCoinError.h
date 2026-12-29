@@ -1,18 +1,18 @@
-#ifndef FMTCoinError_included
-#define FMTCoinError_included
+#ifndef FMT_COIN_ERROR_H_INCLUDED
+#define FMT_COIN_ERROR_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
 #include "FMTException.h"
 #include <string>
 #include <boost/serialization/export.hpp>
-#if defined FMTWITHOSI
+#if defined FMT_WITH_OSI
 	class CoinError;
 #endif
 
 namespace Exception
 	{
-	class FMTEXPORT FMTCoinError: public FMTError
+	class FMT_EXPORT FMTCoinError: public FMTError
 		{
 			public:
 				// DocString: FMTCoinError(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)
@@ -30,7 +30,7 @@ namespace Exception
 					const std::string& p_file,
 					int p_line);
 
-				#if defined FMTWITHOSI
+				#if defined FMT_WITH_OSI
 				// DocString: FMTError(const CoinError&)
 				/**
 				@brief Construct a FMTError from a CoinError.

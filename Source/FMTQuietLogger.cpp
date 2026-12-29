@@ -6,7 +6,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
 #include "FMTQuietLogger.h"
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 #include "FMTSolverLogger.h"
 #endif
 #include <boost/thread.hpp>
@@ -27,11 +27,11 @@ void FMTQuietLogger::_cout(const char* message) const
 FMTQuietLogger::FMTQuietLogger():
 	FMTLogger()
 	{
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		m_solverref->setLogLevel(0);
 	#endif
 	}
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 int FMTQuietLogger::print()
 	{
 	//boost::lock_guard<boost::recursive_mutex> guard(mtx);
