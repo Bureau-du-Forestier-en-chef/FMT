@@ -22,7 +22,7 @@ if (MSVC AND ExcelWrapperSOURCES)
 	#target_include_directories(FMTExcelWrapper PRIVATE ${Boost_INCLUDE_DIRS})
 	target_precompile_headers(FMTExcelWrapper PRIVATE "${ExcelWrapperINCLUDEDIR}/stdafx.h")
 	target_link_libraries(FMTExcelWrapper PRIVATE ${Boost_LIBRARIES})
-	target_compile_definitions(FMTExcelWrapper PRIVATE "-DFMTLIBIMPORT")
+	target_compile_definitions(FMTExcelWrapper PRIVATE "-DFMT_LIB_IMPORT")
 	target_compile_options(FMTExcelWrapper PRIVATE /clr)
 	set_property(TARGET FMTExcelWrapper PROPERTY VS_DOTNET_REFERENCES
 		"System"

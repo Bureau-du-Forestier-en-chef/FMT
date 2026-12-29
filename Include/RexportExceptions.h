@@ -1,12 +1,12 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef REXPORTEXCEPTIONS_H_INCLUDED
-#define REXPORTEXCEPTIONS_H_INCLUDED
+#ifndef FMT_R_EXPORT_EXCEPTIONS_H_INCLUDED
+#define FMT_R_EXPORT_EXCEPTIONS_H_INCLUDED
 
 #include "FMTDefaultExceptionHandler.h"
 #include "FMTDebugExceptionHandler.h"
@@ -89,4 +89,4 @@ void exportException()
 
 }
 
-#endif // PYEXPORTEXCEPTIONS_H_INCLUDED
+#endif // FMT_R_EXPORT_EXCEPTIONS_H_INCLUDED

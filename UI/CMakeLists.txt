@@ -33,7 +33,7 @@ if (MSVC AND WrapperSOURCES)
     target_precompile_headers(FMTWrapper PRIVATE "${WrapperINCLUDEDIR}/stdafx.h")
 
 	target_link_libraries(FMTWrapper PRIVATE ${Boost_LIBRARIES})
-	target_compile_definitions(FMTWrapper PRIVATE "-DFMTLIBIMPORT")
+	target_compile_definitions(FMTWrapper PRIVATE "-DFMT_LIB_IMPORT")
 	
 	target_compile_options(FMTWrapper PRIVATE /clr)
 	

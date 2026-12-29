@@ -29,10 +29,10 @@ if (FMTWRAPPERCORE_SOURCES)
 
     target_include_directories(FMTWrapperCore PRIVATE ${Boost_INCLUDE_DIRS})
     target_link_libraries(FMTWrapperCore PRIVATE ${Boost_LIBRARIES})
-    # Obligatoire : sans FMTLIBIMPORT, FMTEXPORT est vide et les donnees statiques
+    # Obligatoire : sans FMT_LIB_IMPORT, FMT_EXPORT est vide et les donnees statiques
     # de FMTlib (ex. FMTExceptionHandler::m_mainthreadid) ne peuvent pas se resoudre
     # a travers l'import library. Tous les autres consommateurs de FMTlib le definissent.
-    target_compile_definitions(FMTWrapperCore PRIVATE "-DFMTLIBIMPORT")
+    target_compile_definitions(FMTWrapperCore PRIVATE "-DFMT_LIB_IMPORT")
     target_include_directories(FMTWrapperCore PRIVATE ${WrapperCoreINCLUDEDIR})
 	SetBinaryLocation(FMTWrapperCore)
     #target_link_libraries(FMTWrapperCore PRIVATE "${FMTliblocation}/${CMAKE_SHARED_LIBRARY_PREFIX}${BUILD_TYPE}/FMTlib${CMAKE_STATIC_LIBRARY_SUFFIX}")

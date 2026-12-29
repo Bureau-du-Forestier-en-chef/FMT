@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef PYEXPORTSPATIAL_H_INCLUDED
-#define PYEXPORTSPATIAL_H_INCLUDED
+#ifndef FMT_PY_EXPORT_SPATIAL_H_INCLUDED
+#define FMT_PY_EXPORT_SPATIAL_H_INCLUDED
 
 #include "FMTCoordinate.h"
 #include "FMTForest.h"
@@ -95,4 +95,4 @@ void exportSpatial()
     }
 }
 
-#endif // PYEXPORTSPATIAL_H_INCLUDED
+#endif // FMT_PY_EXPORT_SPATIAL_H_INCLUDED

@@ -61,7 +61,7 @@ target_include_directories(FMTBenchmarkHarness
 	PUBLIC "${FMTPERFORMANCEdir}/Harness"
 	PRIVATE "${FMTPERFORMANCEgenerated}" ${FMTINCLUDEDIR} ${Boost_INCLUDE_DIRS}
 	)
-target_compile_definitions(FMTBenchmarkHarness PRIVATE "-DFMTLIBIMPORT" "FMT_BENCHMARK_CONFIGURATION=\"$<CONFIG>\"")
+target_compile_definitions(FMTBenchmarkHarness PRIVATE "-DFMT_LIB_IMPORT" "FMT_BENCHMARK_CONFIGURATION=\"$<CONFIG>\"")
 if (MINGW)
 	# ProcessorPolicy.cpp calls SetProcessInformation, which MinGW declares only for a target of Windows 8
 	# and later; the Windows SDK of MSVC targets the latest by default.

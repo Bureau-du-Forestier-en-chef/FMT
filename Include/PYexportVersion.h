@@ -1,12 +1,12 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef PYEXPORTVERSION_H_INCLUDED
-#define PYEXPORTVERSION_H_INCLUDED
+#ifndef FMT_PY_EXPORT_VERSION_H_INCLUDED
+#define FMT_PY_EXPORT_VERSION_H_INCLUDED
 
 #include <boost/python/docstring_options.hpp>
 #include <boost/python/args.hpp>
@@ -53,5 +53,5 @@ void exportVersion()
 }
 
 
-#endif // PYEXPORTVERSION_H_INCLUDED
+#endif // FMT_PY_EXPORT_VERSION_H_INCLUDED
 

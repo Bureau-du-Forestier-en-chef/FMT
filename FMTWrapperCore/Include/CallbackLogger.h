@@ -136,7 +136,7 @@ namespace FMTWrapper::Backend
 		*/
 		virtual std::unique_ptr<FMTLogger> Clone() const;
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 
 		// DocString: CallbackLogger::clone
 		/**

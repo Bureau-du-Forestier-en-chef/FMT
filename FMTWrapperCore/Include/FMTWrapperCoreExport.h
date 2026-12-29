@@ -1,5 +1,5 @@
-#ifndef FMTWRAPPERCORE_EXPORT_HEADER
-#define FMTWRAPPERCORE_EXPORT_HEADER
+#ifndef FMT_WRAPPER_CORE_EXPORT_H_INCLUDED
+#define FMT_WRAPPER_CORE_EXPORT_H_INCLUDED
 
 /**
  * @file FMTWrapperCoreExport.h
@@ -10,8 +10,8 @@
  * FMTWrapperCore_EXPORTS only for the SHARED target that builds the library: import is the
  * default, and no client has a flag to add.
  *
- * FMTEXPORT (FMTutility.h) does not fit: it belongs to FMTlib, and it is
- * __declspec(dllimport) inside FMTWrapperCore, since that target defines FMTLIBIMPORT.
+ * FMT_EXPORT (FMTutility.h) does not fit: it belongs to FMTlib, and it is
+ * __declspec(dllimport) inside FMTWrapperCore, since that target defines FMT_LIB_IMPORT.
  *
  * _WIN32 covers MSVC and MinGW. Elsewhere, the macro keeps the classes visible even if the
  * library is compiled with -fvisibility=hidden.
@@ -30,4 +30,4 @@
     #endif
 #endif
 
-#endif // FMTWRAPPERCORE_EXPORT_HEADER
+#endif // FMT_WRAPPER_CORE_EXPORT_H_INCLUDED
