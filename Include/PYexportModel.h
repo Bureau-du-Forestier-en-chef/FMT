@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef PYEXPORTMODEL_H_INCLUDED
-#define PYEXPORTMODEL_H_INCLUDED
+#ifndef FMT_PY_EXPORT_MODEL_H_INCLUDED
+#define FMT_PY_EXPORT_MODEL_H_INCLUDED
 
 #include "FMTModel.h"
 #include "FMTSrModel.h"
@@ -211,12 +211,12 @@ void exportModel()
 
 	
 
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 
 	bp::enum_<Models::FMTSolverInterface>("FMTsolverinterface")
 		.value("CLP", Models::FMTSolverInterface::CLP)
 		.value("GLPK", Models::FMTSolverInterface::GLPK)
-		#ifdef  FMTWITHMOSEK
+		#ifdef  FMT_WITH_MOSEK
 				.value("MOSEK", Models::FMTSolverInterface::MOSEK)
 		#endif
 		.value("CPLEX", Models::FMTSolverInterface::CPLEX)
@@ -343,4 +343,4 @@ void exportModel()
 
     }
 }
-#endif // PYEXPORTMODEL_H_INCLUDED
+#endif // FMT_PY_EXPORT_MODEL_H_INCLUDED

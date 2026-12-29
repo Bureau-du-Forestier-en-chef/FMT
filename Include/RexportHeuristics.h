@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef REXPORTHEURISTICS_H_INCLUDED
-#define REXPORTHEURISTICS_H_INCLUDED
+#ifndef FMT_R_EXPORT_HEURISTICS_H_INCLUDED
+#define FMT_R_EXPORT_HEURISTICS_H_INCLUDED
 
 
 #include "FMTOperatingArea.h"
@@ -19,7 +19,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "Rdefinitions.h"
 #include <Rcpp.h>
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	RCPP_EXPOSED_WRAP(Heuristics::FMTOperatingArea);
 	RCPP_EXPOSED_AS(Heuristics::FMTOperatingArea);
 	RCPP_DEFINEVECTOR(Heuristics::FMTOperatingArea);//For vector
@@ -45,7 +45,7 @@ namespace R
 void exportHeuristics()
 {
 
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 
 	Rcpp::class_<Heuristics::FMTOperatingArea>("FMToperatingarea", "@DocString(FMTOperatingArea)")
 		.constructor("@DocString(FMTOperatingArea())")

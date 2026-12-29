@@ -5,7 +5,7 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 #include "FMTSrModel.h"
 #include <unordered_map>
 #include <map>
@@ -18,7 +18,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTGraphVertexToYield.h"
 #include "FMTSerie.h"
 
-#if defined FMTWITHR
+#if defined FMT_WITH_R
 	#include <Rcpp.h>
 #endif 
 
@@ -1587,7 +1587,7 @@ for (const std::pair<size_t, size_t>& id : locksorter)
 	}
 
 
-#if defined FMTWITHR
+#if defined FMT_WITH_R
 	Rcpp::DataFrame FMTSrModel::getOutputsDataFrame(const std::vector<Core::FMTOutput>& outputsdata, int firstPeriod, int lastPeriod) const
 	{
 		Rcpp::DataFrame data = Rcpp::DataFrame();
