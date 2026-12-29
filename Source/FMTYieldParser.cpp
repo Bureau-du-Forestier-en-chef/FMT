@@ -10,7 +10,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTTheme.h"
 #include "FMTData.h"
 #include "FMTYieldModel.h"
-#ifdef FMTWITHONNXR
+#ifdef FMT_WITH_ONNX_RUNTIME
 	#include "FMTYieldModelPools.h"
 	#include "FMTYieldModelNep.h"
 #endif
@@ -427,7 +427,7 @@ std::unique_ptr<Core::FMTYieldModel>FMTYieldParser::_readYieldModel(const std::s
 		}
 
 		const std::string modelType = modelTypeIt->second.data();
-		#ifdef FMTWITHONNXR
+		#ifdef FMT_WITH_ONNX_RUNTIME
 			if (modelType == Core::FMTYieldModelPools::getModelType())
 			{
 				return std::unique_ptr<Core::FMTYieldModel>(new Core::FMTYieldModelPools(root, inputYields));
@@ -826,7 +826,7 @@ Core::FMTYields FMTYieldParser::read(const std::vector<Core::FMTTheme>& themes,c
 									++yldid;
 									}
 								
-								#ifndef FMTWITHONNXR
+								#ifndef FMT_WITH_ONNX_RUNTIME
 									//_exhandler->raise(Exception::FMTexc::FMTinvalid_yield,
 									//	"Found a model yield but FMT is not compiled with Torch at line " + std::to_string(m_line),
 									//	"FMTYieldParser::read", __LINE__, __FILE__, m_section);

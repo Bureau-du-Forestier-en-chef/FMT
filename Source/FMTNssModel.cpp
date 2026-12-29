@@ -5,7 +5,7 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 #include "FMTNssModel.h"
 #include "FMTFuturDevelopment.h"
 #include "FMTActualDevelopment.h"
@@ -15,7 +15,7 @@ namespace Models
 {
 	FMTNssModel::FMTNssModel():
 		FMTSrModel(FMTModel(),
-		#ifdef FMTWITHMOSEK
+		#ifdef FMT_WITH_MOSEK
 				Models::FMTSolverInterface::MOSEK
 		#elif defined(FMTWITHCLP)
 				Models::FMTSolverInterface::CLP
@@ -35,7 +35,7 @@ namespace Models
 
 	FMTNssModel::FMTNssModel(const FMTModel& rhs, unsigned int seed):
 		FMTSrModel(rhs,
-		#ifdef FMTWITHMOSEK
+		#ifdef FMT_WITH_MOSEK
 					Models::FMTSolverInterface::MOSEK
 		#else
 					Models::FMTSolverInterface::CLP

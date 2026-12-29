@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef PYEXPORTEXCEPTIONS_H_INCLUDED
-#define PYEXPORTEXCEPTIONS_H_INCLUDED
+#ifndef FMT_PY_EXPORT_EXCEPTIONS_H_INCLUDED
+#define FMT_PY_EXPORT_EXCEPTIONS_H_INCLUDED
 
 #include "FMTDefaultExceptionHandler.h"
 #include "FMTDebugExceptionHandler.h"
@@ -88,4 +88,4 @@ void exportException()
 
 	}
 
-#endif // PYEXPORTEXCEPTIONS_H_INCLUDED
+#endif // FMT_PY_EXPORT_EXCEPTIONS_H_INCLUDED

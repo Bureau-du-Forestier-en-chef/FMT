@@ -10,14 +10,14 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTError.h"
 #include "FMTcplhandler.h"
 
-#if defined FMTWITHR
+#if defined FMT_WITH_R
 	#include <Rcpp.h>
 #endif
 
 namespace Exception
 {
 
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 	FMTExceptionHandler* FMTFreeExceptionHandler::getCplData()
 		{
 		return this;
@@ -56,7 +56,7 @@ FMTException FMTFreeExceptionHandler::raise(FMTexc lexception, std::string text,
 		}else if (newException->isFatal() && !_needToRethrow())
 			{
 			boost::lock_guard<boost::recursive_mutex> guard(m_mtx);
-			#if defined FMTWITHR
+			#if defined FMT_WITH_R
 						throw(Rcpp::exception(newException->what()));
 			#else
 						throw *newException;

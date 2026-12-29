@@ -43,7 +43,7 @@ namespace Exception
 			}
 		return *newException;
 	}
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 
 	FMTExceptionHandler* FMTDebugExceptionHandler::getCplData()
 		{
