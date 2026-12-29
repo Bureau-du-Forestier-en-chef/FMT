@@ -1,5 +1,5 @@
-#ifndef FMT_FMT_FUTUR_TYPES_H_INCLUDED
-#define FMT_FMT_FUTUR_TYPES_H_INCLUDED
+#ifndef FMT_FUTUR_TYPES_H_INCLUDED
+#define FMT_FUTUR_TYPES_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"

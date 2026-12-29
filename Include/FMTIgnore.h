@@ -1,5 +1,5 @@
-#ifndef FMT_FMT_IGNORE_H_INCLUDED
-#define FMT_FMT_IGNORE_H_INCLUDED
+#ifndef FMT_IGNORE_H_INCLUDED
+#define FMT_IGNORE_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"
