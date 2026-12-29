@@ -1,5 +1,5 @@
-#ifndef FMTWrongPartial_included
-#define FMTWrongPartial_included
+#ifndef FMT_FMT_WRONG_PARTIAL_H_INCLUDED
+#define FMT_FMT_WRONG_PARTIAL_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTWrongPartial: public FMTError
+	class FMT_EXPORT FMTWrongPartial: public FMTError
 		{
 			public:
 				// DocString: FMTWrongPartial(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

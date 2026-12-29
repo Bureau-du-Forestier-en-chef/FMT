@@ -1,5 +1,5 @@
-#ifndef FMTInvalidLayer_included
-#define FMTInvalidLayer_included
+#ifndef FMT_FMT_INVALID_LAYER_H_INCLUDED
+#define FMT_FMT_INVALID_LAYER_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTInvalidLayer: public FMTError
+	class FMT_EXPORT FMTInvalidLayer: public FMTError
 		{
 			public:
 				// DocString: FMTInvalidLayer(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

@@ -1,5 +1,5 @@
-#ifndef FMTInvalidPath_included
-#define FMTInvalidPath_included
+#ifndef FMT_FMT_INVALID_PATH_H_INCLUDED
+#define FMT_FMT_INVALID_PATH_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTInvalidPath: public FMTError
+	class FMT_EXPORT FMTInvalidPath: public FMTError
 		{
 			public:
 				// DocString: FMTInvalidPath(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

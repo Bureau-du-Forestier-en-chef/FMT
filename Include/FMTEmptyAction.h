@@ -1,5 +1,5 @@
-#ifndef FMTEmptyAction_included
-#define FMTEmptyAction_included
+#ifndef FMT_FMT_EMPTY_ACTION_H_INCLUDED
+#define FMT_FMT_EMPTY_ACTION_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTEmptyAction: public FMTWarning
+	class FMT_EXPORT FMTEmptyAction: public FMTWarning
 		{
 			public:
 				// DocString: FMTEmptyAction(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

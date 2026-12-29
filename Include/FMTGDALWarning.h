@@ -1,5 +1,5 @@
-#ifndef FMTGDALWarning_included
-#define FMTGDALWarning_included
+#ifndef FMT_FMTGDAL_WARNING_H_INCLUDED
+#define FMT_FMTGDAL_WARNING_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTGDALWarning: public FMTWarning
+	class FMT_EXPORT FMTGDALWarning: public FMTWarning
 		{
 			public:
 				// DocString: FMTGDALWarning(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)
