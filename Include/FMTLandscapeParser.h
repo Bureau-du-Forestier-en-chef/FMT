@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef FMT_LANDSCAPE_PARSER_H_INCLUDED
-#define FMT_LANDSCAPE_PARSER_H_INCLUDED
+#ifndef FMT_FMT_LANDSCAPE_PARSER_H_INCLUDED
+#define FMT_FMT_LANDSCAPE_PARSER_H_INCLUDED
 
 
 #include "FMTParser.h"
@@ -79,7 +79,7 @@ namespace Parser
 			@return the themes.
 			*/
 			std::vector<Core::FMTTheme>readRasters(const  std::vector< std::string>& locations);
-		#endif // FMT_LANDSCAPE_PARSER_H_INCLUDED: FMTLandscapeParser::write
+		#endif // FMT_FMT_LANDSCAPE_PARSER_H_INCLUDED: FMTLandscapeParser::write
 		/**
 		@brief Write a landscape section from a vector of themes.
 		@param[in] themes the themes.
@@ -233,4 +233,4 @@ namespace Parser
 }
 
 
-#endif // FMT_LANDSCAPE_PARSER_H_INCLUDED
+#endif // FMT_FMT_LANDSCAPE_PARSER_H_INCLUDED

@@ -1,5 +1,5 @@
-#ifndef FMTEXCELLOGGER_H_INCLUDED
-#define FMTEXCELLOGGER_H_INCLUDED
+#ifndef FMT_EXCEL_FMT_EXCEL_LOGGER_H_INCLUDED
+#define FMT_EXCEL_FMT_EXCEL_LOGGER_H_INCLUDED
 
 #include <vector>
 #include <string>
@@ -17,7 +17,7 @@ namespace Logging
 		FMTExcelLogger();
 		std::string getPrintOut() const;
 		void clearOut();
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		virtual FMTLogger* clone() const;
 	#endif
 	virtual std::unique_ptr <FMTLogger> Clone() const;

@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef FMTPYTHONPICKLE_Hm_included
-#define FMTPYTHONPICKLE_Hm_included
+#ifndef FMT_FM_TPYTHONPICKLE_H_INCLUDED
+#define FMT_FM_TPYTHONPICKLE_H_INCLUDED
 	#include <boost/serialization/serialization.hpp>
 	#include <boost/serialization/export.hpp>
 	#include <boost/iostreams/stream.hpp>

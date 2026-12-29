@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef FMTEVENT_Hm_included
-#define FMTEVENT_Hm_included
+#ifndef FMT_FMT_EVENT_H_INCLUDED
+#define FMT_FMT_EVENT_H_INCLUDED
 
 #include "FMTCoordinate.h"
 #include <random>
@@ -24,7 +24,7 @@ class FMTEventRelation;
 /**
 @brief Base class for a spatial event (FMTsaevent or FMTsesevent): a set of FMTCoordinate corresponding to the coordinates present in the event.
 */
-class FMTEXPORT FMTEvent
+class FMT_EXPORT FMTEvent
     {
     public:
 		// DocString: FMTEvent::midPosition()
@@ -357,4 +357,4 @@ namespace boost {
     };
 
 }
-#endif // FMTEVENT_Hm_included
+#endif // FMT_FMT_EVENT_H_INCLUDED

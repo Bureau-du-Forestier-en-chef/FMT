@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef FMT_LOGGER_H_INCLUDED
-#define FMT_LOGGER_H_INCLUDED
+#ifndef FMT_FMT_LOGGER_H_INCLUDED
+#define FMT_FMT_LOGGER_H_INCLUDED
 #include <boost/serialization/export.hpp>
 #include <boost/thread/recursive_mutex.hpp>
 #include <fstream>
@@ -89,7 +89,7 @@ namespace Logging
 				@return a pointer to the cloned logger.
 				*/
 				virtual FMTLogger* clone() const=0;
-			#endif // FMT_LOGGER_H_INCLUDED: FMTLogger::getLogStamp
+			#endif // FMT_FMT_LOGGER_H_INCLUDED: FMTLogger::getLogStamp
 			/**
 			@brief Return the basic log stamp as a string.
 			@return the log stamp.
@@ -183,7 +183,7 @@ namespace Logging
 			@return a pointer to the solver logger.
 			*/
 			virtual FMTSolverLogger* getSolverLogger();
-			#endif // FMT_LOGGER_H_INCLUDED: FMTLogger::Clone
+			#endif // FMT_FMT_LOGGER_H_INCLUDED: FMTLogger::Clone
 			/**
 			@brief clone the FMTLogger
 			@return a valid cloned FMTLogger
@@ -192,7 +192,7 @@ namespace Logging
 		protected:
 			#if defined FMT_WITH_OSI
 			std::unique_ptr<FMTSolverLogger>m_solverref;
-			#endif // FMT_LOGGER_H_INCLUDED: FMTLogger::pathtostream
+			#endif // FMT_FMT_LOGGER_H_INCLUDED: FMTLogger::pathtostream
 			///string path the the potential filestream
 			std::string m_filepath;
 			// DocString: FMTLogger::m_FileStream
@@ -218,7 +218,7 @@ namespace Logging
 			@param[in] level the logging level to set.
 			*/
 			virtual void _setLoggingLevel(const int& level);
-			#endif // FMT_LOGGER_H_INCLUDED
+			#endif // FMT_FMT_LOGGER_H_INCLUDED
 		private:
 			friend class boost::serialization::access;
 			// DocString: FMTLogger::save
