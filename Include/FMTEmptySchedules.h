@@ -1,5 +1,5 @@
-#ifndef FMTEmptySchedules_included
-#define FMTEmptySchedules_included
+#ifndef FMT_FMT_EMPTY_SCHEDULES_H_INCLUDED
+#define FMT_FMT_EMPTY_SCHEDULES_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTEmptySchedules: public FMTError
+	class FMT_EXPORT FMTEmptySchedules: public FMTError
 		{
 			public:
 				// DocString: FMTEmptySchedules(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

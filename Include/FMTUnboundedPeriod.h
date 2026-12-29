@@ -1,5 +1,5 @@
-#ifndef FMTUnboundedPeriod_included
-#define FMTUnboundedPeriod_included
+#ifndef FMT_FMT_UNBOUNDED_PERIOD_H_INCLUDED
+#define FMT_FMT_UNBOUNDED_PERIOD_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTUnboundedPeriod: public FMTError
+	class FMT_EXPORT FMTUnboundedPeriod: public FMTError
 		{
 			public:
 				// DocString: FMTUnboundedPeriod(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

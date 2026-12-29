@@ -1,5 +1,5 @@
-#ifndef FMTFunctionFailed_included
-#define FMTFunctionFailed_included
+#ifndef FMT_FMT_FUNCTION_FAILED_H_INCLUDED
+#define FMT_FMT_FUNCTION_FAILED_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTFunctionFailed: public FMTError
+	class FMT_EXPORT FMTFunctionFailed: public FMTError
 		{
 			public:
 				// DocString: FMTFunctionFailed(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

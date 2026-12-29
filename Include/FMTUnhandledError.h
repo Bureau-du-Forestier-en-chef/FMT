@@ -1,5 +1,5 @@
-#ifndef FMTUnhandledError_included
-#define FMTUnhandledError_included
+#ifndef FMT_FMT_UNHANDLED_ERROR_H_INCLUDED
+#define FMT_FMT_UNHANDLED_ERROR_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -10,7 +10,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTUnhandledError: public FMTError
+	class FMT_EXPORT FMTUnhandledError: public FMTError
 		{
 			public:
 				// DocString: FMTUnhandledError(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

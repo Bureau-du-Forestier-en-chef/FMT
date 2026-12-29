@@ -1,5 +1,5 @@
-#ifndef FMTBoostGraphError_included
-#define FMTBoostGraphError_included
+#ifndef FMT_FMT_BOOST_GRAPH_ERROR_H_INCLUDED
+#define FMT_FMT_BOOST_GRAPH_ERROR_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -10,7 +10,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTBoostGraphError: public FMTError
+	class FMT_EXPORT FMTBoostGraphError: public FMTError
 		{
 			public:
 				// DocString: FMTBoostGraphError(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)
