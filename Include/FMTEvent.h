@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef FMT_FMT_EVENT_H_INCLUDED
-#define FMT_FMT_EVENT_H_INCLUDED
+#ifndef FMT_EVENT_H_INCLUDED
+#define FMT_EVENT_H_INCLUDED
 
 #include "FMTCoordinate.h"
 #include <random>
@@ -357,4 +357,4 @@ namespace boost {
     };
 
 }
-#endif // FMT_FMT_EVENT_H_INCLUDED
+#endif // FMT_EVENT_H_INCLUDED

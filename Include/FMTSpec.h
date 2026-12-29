@@ -1,5 +1,5 @@
-#ifndef FMT_FMT_SPEC_H_INCLUDED
-#define FMT_FMT_SPEC_H_INCLUDED
+#ifndef FMT_SPEC_H_INCLUDED
+#define FMT_SPEC_H_INCLUDED
 
 #include "FMTPerBounds.h"
 #include "FMTAgeBounds.h"

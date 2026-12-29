@@ -8,8 +8,8 @@
 #include <boost/serialization/nvp.hpp>
 #include <boost/serialization/export.hpp>
 
-#ifndef FMT_FMT_YIELD_MODEL_TSLA_H_INCLUDED
-#define FMT_FMT_YIELD_MODEL_TSLA_H_INCLUDED
+#ifndef FMT_YIELD_MODEL_TSLA_H_INCLUDED
+#define FMT_YIELD_MODEL_TSLA_H_INCLUDED
 
 namespace Core
 {

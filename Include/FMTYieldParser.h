@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef FMT_FMT_YIELD_PARSER_H_INCLUDED
-#define FMT_FMT_YIELD_PARSER_H_INCLUDED
+#ifndef FMT_YIELD_PARSER_H_INCLUDED
+#define FMT_YIELD_PARSER_H_INCLUDED
 
 #include "FMTParser.h"
 #include "FMTutility.h"
@@ -220,4 +220,4 @@ class FMT_EXPORT FMTYieldParser : public FMTParser
 						const std::vector<double>& p_proportion) const;
 		};
 }
-#endif // FMT_FMT_YIELD_PARSER_H_INCLUDED
+#endif // FMT_YIELD_PARSER_H_INCLUDED
