@@ -1,5 +1,5 @@
-#ifndef FMT_FMT_PARALLEL_WRITER_H_INCLUDED
-#define FMT_FMT_PARALLEL_WRITER_H_INCLUDED
+#ifndef FMT_PARALLEL_WRITER_H_INCLUDED
+#define FMT_PARALLEL_WRITER_H_INCLUDED
 #include "FMTModelParser.h"
 #include <vector>
 #include <string>
@@ -166,7 +166,7 @@ namespace Parallel
 					// DocString: FMTParallelWriter::m_driftlayer
 					///The drift layer probability.
 					OGRLayer* m_driftlayer;
-			#endif // FMT_FMT_PARALLEL_WRITER_H_INCLUDED: FMTParallelWriter::m_mtx
+			#endif // FMT_PARALLEL_WRITER_H_INCLUDED: FMTParallelWriter::m_mtx
 			///The recursive mutex used to control the usage of the writer by the thread.
 			mutable boost::recursive_mutex m_mtx;
 			// DocString: FMTParallelWriter::m_resultsminimaldrift;

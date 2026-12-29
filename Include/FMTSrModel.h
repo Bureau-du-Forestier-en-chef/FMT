@@ -8,8 +8,8 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 #ifdef FMT_WITH_OSI
 
-#ifndef FMT_FMT_SR_MODEL_H_INCLUDED
-#define FMT_FMT_SR_MODEL_H_INCLUDED
+#ifndef FMT_SR_MODEL_H_INCLUDED
+#define FMT_SR_MODEL_H_INCLUDED
 
 #include "FMTModel.h"
 #include <boost/serialization/export.hpp>
@@ -250,7 +250,7 @@ namespace Models
 		@return the outputs dataframe.
 		*/
 		Rcpp::DataFrame getOutputsDataFrame(const std::vector<Core::FMTOutput>& outputsdata, int firstPeriod, int lastPeriod) const;
-		#endif // FMT_FMT_SR_MODEL_H_INCLUDED: FMTSrModel::buildPeriod
+		#endif // FMT_SR_MODEL_H_INCLUDED: FMTSrModel::buildPeriod
 		/**
 		@brief Main function used to build the graph and the matrix, adding a period within the graph and the matrix.
 		@details If the schedule is not empty the model is generated in partial build mode, building only the graph linked to the solution.

@@ -115,9 +115,9 @@ enum FMTotar
 const char* FMTsection_str(FMTsection section);
 
 #ifndef FMT_EXPORT
-#if defined FMTSHAREDLIB && _MSC_VER
+#if defined FMT_SHARED_LIB && _MSC_VER
 #define FMT_EXPORT __declspec(dllexport)
-#elif defined FMTSHAREDLIB
+#elif defined FMT_SHARED_LIB
 #define FMT_EXPORT __attribute__ ((dllexport))
 #elif defined FMT_LIB_IMPORT && _MSC_VER
 #define FMT_EXPORT __declspec(dllimport)
