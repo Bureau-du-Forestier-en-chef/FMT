@@ -1,5 +1,5 @@
-#ifndef FMTThemeRedefinition_included
-#define FMTThemeRedefinition_included
+#ifndef FMT_FMT_THEME_REDEFINITION_H_INCLUDED
+#define FMT_FMT_THEME_REDEFINITION_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTThemeRedefinition: public FMTWarning
+	class FMT_EXPORT FMTThemeRedefinition: public FMTWarning
 		{
 			public:
 				// DocString: FMTThemeRedefinition(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

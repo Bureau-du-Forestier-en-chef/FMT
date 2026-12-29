@@ -1,5 +1,5 @@
-#ifndef FMTReplanningWarning_included
-#define FMTReplanningWarning_included
+#ifndef FMT_FMT_REPLANNING_WARNING_H_INCLUDED
+#define FMT_FMT_REPLANNING_WARNING_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTReplanningWarning: public FMTWarning
+	class FMT_EXPORT FMTReplanningWarning: public FMTWarning
 		{
 			public:
 				// DocString: FMTReplanningWarning(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

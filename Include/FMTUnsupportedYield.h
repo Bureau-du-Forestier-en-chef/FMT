@@ -1,5 +1,5 @@
-#ifndef FMTUnsupportedYield_included
-#define FMTUnsupportedYield_included
+#ifndef FMT_FMT_UNSUPPORTED_YIELD_H_INCLUDED
+#define FMT_FMT_UNSUPPORTED_YIELD_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTUnsupportedYield: public FMTError
+	class FMT_EXPORT FMTUnsupportedYield: public FMTError
 		{
 			public:
 				// DocString: FMTUnsupportedYield(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

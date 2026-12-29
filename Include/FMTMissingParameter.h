@@ -1,5 +1,5 @@
-#ifndef FMTMissingParameter_included
-#define FMTMissingParameter_included
+#ifndef FMT_FMT_MISSING_PARAMETER_H_INCLUDED
+#define FMT_FMT_MISSING_PARAMETER_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTMissingParameter: public FMTError
+	class FMT_EXPORT FMTMissingParameter: public FMTError
 		{
 			public:
 				// DocString: FMTMissingParameter(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)
