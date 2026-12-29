@@ -366,11 +366,11 @@ rien n'est démontré. Le benchmark en tient compte : ses 255 clés sont les pé
 
 ### 2.5 `hasFeature("ONNXRUNTIME")` rend toujours faux (démontré au lot 1)
 
-- **Cause** : `Version::FMTVersion::hasFeature` teste `#ifdef FMTWITHTONNXR`
-  (`Source/FMTVersion.cpp:91`), alors que la définition du build est `FMTWITHONNXR`
+- **Cause** : `Version::FMTVersion::hasFeature` teste `#ifdef FMT_WITH_ONNX_RUNTIME`
+  (`Source/FMTVersion.cpp:91`), alors que la définition du build est `FMT_WITH_ONNX_RUNTIME`
   (`CMakeLists.txt:217-218`).
-- **A/B dans le même build** : `hasFeature("GDAL")` rend vrai, `FMTWITHGDAL` étant défini ;
-  `hasFeature("ONNXRUNTIME")` rend faux, alors que `FMTWITHONNXR` est défini et que
+- **A/B dans le même build** : `hasFeature("GDAL")` rend vrai, `FMT_WITH_GDAL` étant défini ;
+  `hasFeature("ONNXRUNTIME")` rend faux, alors que `FMT_WITH_ONNX_RUNTIME` est défini et que
   `FMTlib.dll` importe `onnxruntime.dll`. Constaté avec le `FMTlib.dll` du build de `new_test`.
 - **Origine** : `45230dc8` (2021-11-10, « cmake support for onnxruntime with FMT »), depuis
   l'ajout du test. Aucun appelant dans le dépôt.

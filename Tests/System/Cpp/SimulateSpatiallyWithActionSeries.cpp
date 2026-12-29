@@ -7,7 +7,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 #include <vector>
 #include <string>
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 #include "FMTSesModel.h"
 #include "FMTModelParser.h"
 #include "FMTAreaParser.h"
@@ -26,7 +26,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 int main(int argc, char* argv[])
 {
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 	Logging::FMTDefaultLogger().logStamp();
 	std::string primarylocation = "../../../../Examples/Models/TWD_land/TWD_land.pri";
 	std::string scenario = "Spatial_actionseries";

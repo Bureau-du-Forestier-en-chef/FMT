@@ -30,7 +30,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include <utility>
 
 
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 #include "gdal.h"
 #include "gdal_priv.h"
 #include "ogrsf_frmts.h"
@@ -55,7 +55,7 @@ namespace Parser {
 		return *this;
 	}
 
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 
 	OGRLayer* FMTModelParser::createDriftLayer(GDALDataset* dataset, std::vector<std::string> creationoptions) const
 	{

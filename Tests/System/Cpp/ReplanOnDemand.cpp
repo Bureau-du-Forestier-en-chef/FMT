@@ -7,7 +7,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 #include <vector>
 #include <string>
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	#include "FMTTaskHandler.h"
 	#include "FMTReplanningTask.h"
 	#include "FMTLpModel.h"
@@ -22,7 +22,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 int main(int argc, char *argv[])
 	{
 	
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 	Logging::FMTDefaultLogger().logStamp();
 	const bool writeschedule = true;
 	std::string primlocation;
@@ -76,7 +76,7 @@ int main(int argc, char *argv[])
 	//modelparser.write(models.at(0), "D:/test/");
 
 
-	#ifdef FMTWITHMOSEK
+	#ifdef FMT_WITH_MOSEK
 		Models::FMTLpModel global(models.at(0), Models::FMTSolverInterface::MOSEK);
 	#else
 		Models::FMTLpModel global(models.at(0), Models::FMTSolverInterface::CLP);
@@ -90,7 +90,7 @@ int main(int argc, char *argv[])
 	global.setParameter(Models::FMTboolmodelparameters::PRESOLVE_CAN_REMOVE_STATIC_THEMES, true);
 	Models::FMTNssModel stochastic(models.at(1), 0);
 	stochastic.setParameter(Models::FMTintmodelparameters::LENGTH, 1);
-	#ifdef FMTWITHMOSEK
+	#ifdef FMT_WITH_MOSEK
 		Models::FMTLpModel local(models.at(2), Models::FMTSolverInterface::MOSEK);
 	#else
 		Models::FMTLpModel local(models.at(2), Models::FMTSolverInterface::CLP);

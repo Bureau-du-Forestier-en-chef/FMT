@@ -7,13 +7,13 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 #include "FMTModelParser.h"
 #include "FMTFreeExceptionHandler.h"
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 #include "FMTLpModel.h"
 #endif
 
 int main(int argc, char* argv[])
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	const std::string primarylocation = std::string(argv[1]);
 	const std::vector<std::string>scenarios(1, std::string(argv[2]));
 	const size_t N_OUTPUT = static_cast<size_t>(std::stoi(std::string(argv[3])));
@@ -38,7 +38,7 @@ int main(int argc, char* argv[])
 	modelparser.write(models.at(0), outdir); // On va chercher le modèle
 	const std::vector<Models::FMTModel> rereadmodels = modelparser.readproject(outdir + models.at(0).getName() + ".pri", std::vector<std::string>(1, "ROOT"));
 	
-	#ifdef FMTWITHMOSEK
+	#ifdef FMT_WITH_MOSEK
 			Models::FMTLpModel optmodel = Models::FMTLpModel(rereadmodels.at(0), 
 				Models::FMTSolverInterface::MOSEK);
 		#else
