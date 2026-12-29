@@ -14,12 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout FMT
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: FMT
 
       - name: Checkout FMTdocs
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: Bureau-du-Forestier-en-chef/FMTdocs
           ref: master
