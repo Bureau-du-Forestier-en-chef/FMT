@@ -1,5 +1,5 @@
-#ifndef FMTInfeasibleConstraint_included
-#define FMTInfeasibleConstraint_included
+#ifndef FMT_FMT_INFEASIBLE_CONSTRAINT_H_INCLUDED
+#define FMT_FMT_INFEASIBLE_CONSTRAINT_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTInfeasibleConstraint: public FMTError
+	class FMT_EXPORT FMTInfeasibleConstraint: public FMTError
 		{
 			public:
 				// DocString: FMTInfeasibleConstraint(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

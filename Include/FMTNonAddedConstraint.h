@@ -1,5 +1,5 @@
-#ifndef FMTNonAddedConstraint_included
-#define FMTNonAddedConstraint_included
+#ifndef FMT_FMT_NON_ADDED_CONSTRAINT_H_INCLUDED
+#define FMT_FMT_NON_ADDED_CONSTRAINT_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTNonAddedConstraint: public FMTWarning
+	class FMT_EXPORT FMTNonAddedConstraint: public FMTWarning
 		{
 			public:
 				// DocString: FMTNonAddedConstraint(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

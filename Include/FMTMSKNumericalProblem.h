@@ -1,5 +1,5 @@
-#ifndef FMTMSKNumericalProblem_included
-#define FMTMSKNumericalProblem_included
+#ifndef FMT_FMTMSK_NUMERICAL_PROBLEM_H_INCLUDED
+#define FMT_FMTMSK_NUMERICAL_PROBLEM_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTMSKNumericalProblem: public FMTWarning
+	class FMT_EXPORT FMTMSKNumericalProblem: public FMTWarning
 		{
 			public:
 				// DocString: FMTMSKNumericalProblem(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

@@ -1,5 +1,5 @@
-#ifndef FMTUnreachableThreshold_included
-#define FMTUnreachableThreshold_included
+#ifndef FMT_FMT_UNREACHABLE_THRESHOLD_H_INCLUDED
+#define FMT_FMT_UNREACHABLE_THRESHOLD_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTUnreachableThreshold: public FMTWarning
+	class FMT_EXPORT FMTUnreachableThreshold: public FMTWarning
 		{
 			public:
 				// DocString: FMTUnreachableThreshold(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

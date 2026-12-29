@@ -1,5 +1,5 @@
-#ifndef FMTInvalidYieldNumber_included
-#define FMTInvalidYieldNumber_included
+#ifndef FMT_FMT_INVALID_YIELD_NUMBER_H_INCLUDED
+#define FMT_FMT_INVALID_YIELD_NUMBER_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTInvalidYieldNumber: public FMTError
+	class FMT_EXPORT FMTInvalidYieldNumber: public FMTError
 		{
 			public:
 				// DocString: FMTInvalidYieldNumber(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

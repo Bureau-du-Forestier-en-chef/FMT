@@ -1,5 +1,5 @@
-#ifndef FMTConstantsReplacement_included
-#define FMTConstantsReplacement_included
+#ifndef FMT_FMT_CONSTANTS_REPLACEMENT_H_INCLUDED
+#define FMT_FMT_CONSTANTS_REPLACEMENT_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTConstantsReplacement: public FMTWarning
+	class FMT_EXPORT FMTConstantsReplacement: public FMTWarning
 		{
 			public:
 				// DocString: FMTConstantsReplacement(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)
