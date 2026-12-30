@@ -1,4 +1,5 @@
-#pragma once
+#ifndef FMT_CALLBACK_LOGGER_H_INCLUDED
+#define FMT_CALLBACK_LOGGER_H_INCLUDED
 #include "FMTLogger.h"
 #include "FMTWrapperCoreExport.h"
 #include <fstream>
@@ -149,3 +150,5 @@ namespace FMTWrapper::Backend
 #endif
 	};
 }
+
+#endif // FMT_CALLBACK_LOGGER_H_INCLUDED
