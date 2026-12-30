@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTPYTHONCORE_Hm_included
-#define FMTPYTHONCORE_Hm_included
+#ifndef FMT_PYTHON_CORE_H_INCLUDED
+#define FMT_PYTHON_CORE_H_INCLUDED
 
 #if defined FMT_WITH_PYTHON
 #ifndef BOOST_DYNAMIC_BITSET_DONT_USE_FRIENDS

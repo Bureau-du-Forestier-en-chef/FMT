@@ -4,9 +4,8 @@ Copyright (c) 2024 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTyieldmodelUnitCoverag_Hm_included
-#define FMTyieldmodelUnitCoverag_Hm_included
+#ifndef FMT_YIELD_MODEL_UNIT_COVERAGE_H_INCLUDED
+#define FMT_YIELD_MODEL_UNIT_COVERAGE_H_INCLUDED
 
 #include "FMTYieldModel.h"
 #include "FMTMask.h"

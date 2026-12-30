@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Qu�bec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMT_FM_TPYTHONPICKLE_H_INCLUDED
-#define FMT_FM_TPYTHONPICKLE_H_INCLUDED
+#ifndef FMT_PYTHON_PICKLE_H_INCLUDED
+#define FMT_PYTHON_PICKLE_H_INCLUDED
 	#include <boost/serialization/serialization.hpp>
 	#include <boost/serialization/export.hpp>
 	#include <boost/iostreams/stream.hpp>

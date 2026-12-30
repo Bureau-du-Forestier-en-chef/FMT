@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTYLD_Hm_included
-#define FMTYLD_Hm_included
+#ifndef FMT_YIELDS_H_INCLUDED
+#define FMT_YIELDS_H_INCLUDED
 
 #include "FMTList.hpp"
 #include "FMTYieldHandler.h"
@@ -348,4 +347,4 @@ class FMT_EXPORT FMTYields : public FMTList<std::unique_ptr<FMTYieldHandler>>
     };
 }
 BOOST_CLASS_EXPORT_KEY(Core::FMTYields)
-#endif // FMTYLD_Hm_included
+#endif // FMT_YIELDS_H_INCLUDED

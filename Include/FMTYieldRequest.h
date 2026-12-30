@@ -17,11 +17,8 @@ namespace Graph
 {
 	class FMTGraphVertexToYield;
 }
-
-
-
-#ifndef FMTYIELDREQUEST_Hm_included
-#define FMTYIELDREQUEST_Hm_included
+#ifndef FMT_YIELD_REQUEST_H_INCLUDED
+#define FMT_YIELD_REQUEST_H_INCLUDED
 
 namespace Core
 {
