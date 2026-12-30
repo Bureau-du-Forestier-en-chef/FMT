@@ -12,11 +12,11 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 	#include "OsiHiGHSSolverInterface.hpp"
 #endif
 
-#ifdef FMTWITHGLPK
+#ifdef FMT_WITH_GLPK
 	#include "OsiGlpkSolverInterface.hpp"
 #endif
 
-#ifdef FMTWITHCLP
+#ifdef FMT_WITH_CLP
 	#include "OsiClpSolverInterface.hpp"
 #endif
 
@@ -660,10 +660,10 @@ namespace Models
 	std::vector<Models::FMTSolverInterface> FMTLpSolver::getAvailableSolverInterface()
 	{
 		return {
-		#ifdef FMTWITHCLP
+		#ifdef FMT_WITH_CLP
 				Models::FMTSolverInterface::CLP,
 		#endif
-		#ifdef FMTWITHGLPK
+		#ifdef FMT_WITH_GLPK
 				Models::FMTSolverInterface::GLPK,
 		#endif
 		#ifdef FMT_WITH_MOSEK

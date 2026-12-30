@@ -17,10 +17,10 @@ include("${CMAKE_CURRENT_LIST_DIR}/Models/CMakeLists.txt")
 include("${CMAKE_CURRENT_LIST_DIR}/Serialization/CMakeLists.txt")
 include("${CMAKE_CURRENT_LIST_DIR}/Parallel/CMakeLists.txt")
 
-if(FMTWITHONNXR)
+if(FMT_WITH_ONNX_RUNTIME)
   include("${CMAKE_CURRENT_LIST_DIR}/ONNXRuntime/CMakeLists.txt")
 endif()
 
-if(FMT_WITH_HIGHS AND FMTWITHOSI)
+if(FMT_WITH_HIGHS AND FMT_WITH_OSI)
   include("${CMAKE_CURRENT_LIST_DIR}/HiGHS/CMakeLists.txt")
 endif()
