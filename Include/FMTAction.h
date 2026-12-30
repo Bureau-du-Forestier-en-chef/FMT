@@ -4,8 +4,6 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-
 #ifndef FMT_ACTION_H_INCLUDED
 #define FMT_ACTION_H_INCLUDED
 
@@ -23,11 +21,11 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include <limits>
 
 
-#define FMTGCBMDEATHID 15
-#define FMTGCBMGROWTHID 16
-#define FMTGCBMUNKNOWNID 17
-#define FMTGCBMWILDFIREID 10
-#define FMTMaxNumberOfActions (_I8_MAX + 1)
+#define FMT_GCBM_DEATH_ID 15
+#define FMT_GCBM_GROWTH_ID 16
+#define FMT_GCBM_UNKNOWN_ID 17
+#define FMT_GCBM_WILDFIRE_ID 10
+#define FMT_MAX_NUMBER_OF_ACTIONS (_I8_MAX + 1)
 
 
 namespace Core
