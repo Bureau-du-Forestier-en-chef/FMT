@@ -65,7 +65,7 @@ namespace Models
 	namespace Parallel do.
 	*/
 
-	class FMTEXPORT FMTModel : public Core::FMTObject
+	class FMT_EXPORT FMTModel : public Core::FMTObject
     {
 		template<class T1,class T2>
 		friend class Graph::FMTGraph;

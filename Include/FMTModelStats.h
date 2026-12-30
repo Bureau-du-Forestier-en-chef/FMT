@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -20,7 +20,7 @@ namespace Models
 	@brief Class reporting the statistics of a FMTModel, used with the preSolve and postsolve functions.
 	@details Calling preSolve or postsolve changes the model stats.
 	*/
-	class FMTEXPORT FMTModelStats
+	class FMT_EXPORT FMTModelStats
 	{
 	friend class boost::serialization::access;
 	// DocString: FMTModelStats::serialize

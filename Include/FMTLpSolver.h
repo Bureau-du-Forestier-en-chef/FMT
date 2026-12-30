@@ -22,14 +22,14 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTSerializableMatrix.h"
 
 #if __has_include("OsiGlpkSolverInterface.hpp")
-	#ifndef FMTWITHGLPK
-		#define FMTWITHGLPK
+	#ifndef FMT_WITH_GLPK
+		#define FMT_WITH_GLPK
 	#endif
 #endif
 
 #if __has_include("OsiClpSolverInterface.hpp")
-	#ifndef FMTWITHCLP
-		#define FMTWITHCLP
+	#ifndef FMT_WITH_CLP
+		#define FMT_WITH_CLP
 	#endif
 #endif
 

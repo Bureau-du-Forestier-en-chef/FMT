@@ -1,11 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 #ifndef FMTlpmodel_Hm_included
 #define FMTlpmodel_Hm_included
 
@@ -51,7 +51,7 @@ enum FMTmatrixelement
 @details Made for replanning and simple forest planning LP optimization, it makes heavy use of FMTGraph to build the matrix. Being based on a list structure, the model can easily be extended (by the back) using buildPeriod or shrinked (by the front) using erasePeriod. The matrix is held within the solver interface pointer.
 */
 
-class FMTEXPORT FMTLpModel : public FMTSrModel
+class FMT_EXPORT FMTLpModel : public FMTSrModel
 	{
 	
 	public:

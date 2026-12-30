@@ -94,7 +94,7 @@ namespace Models
     /**
     @brief Class containing all the parameters a model needs to be solved by the different types of FMTModel.
     */
-    class FMTEXPORT FMTModelParameters : public Core::FMTObject
+    class FMT_EXPORT FMTModelParameters : public Core::FMTObject
     {
         public:
             // DocString: FMTModelParameters()

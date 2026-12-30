@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -23,7 +23,7 @@ namespace Graph
 @brief Simple graph where each action generates a single new vertex (0----0----0----0), used with FMTLayer to simulate the growth and harvest of a single forest stand.
 @details Heavily used in FMTSesModel and FMTSaModel and normally used with spatially explicit models.
 */
-class FMTEXPORT FMTLineGraph : public FMTGraph<FMTBaseVertexProperties,FMTBaseEdgeProperties>
+class FMT_EXPORT FMTLineGraph : public FMTGraph<FMTBaseVertexProperties,FMTBaseEdgeProperties>
 {
     public:
 		// DocString: FMTLineGraph()

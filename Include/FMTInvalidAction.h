@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTInvalidAction: public FMTError
+	class FMT_EXPORT FMTInvalidAction: public FMTError
 		{
 			public:
 				// DocString: FMTInvalidAction(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -19,7 +19,7 @@ namespace Core
 @brief List holding the maximum age of aggregates of developments.
 @details Derived from FMTList<int>, each element is a maximum age for a FMTMask. Used by the parser and to generate the default _DEATH action and transition.
 */
-class FMTEXPORT FMTLifespans : public FMTList<int>
+class FMT_EXPORT FMTLifespans : public FMTList<int>
     {
     public:
 		// DocString: swap

@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -25,7 +25,7 @@ namespace Parser
 /**
 @brief Parser reading and writing the lifespan section of the model.
 */
-class FMTEXPORT FMTLifespanParser : public FMTParser
+class FMT_EXPORT FMTLifespanParser : public FMTParser
     {
     public:
 		// DocString: FMTLifespanParser()

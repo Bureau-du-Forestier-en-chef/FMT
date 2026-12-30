@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -44,7 +44,7 @@ class FMTScheduleParser;
 /**
 @brief Main parser reading and writing model files, for single or multiple scenarios, using all the other FMT parsers.
 */
-class FMTEXPORT FMTModelParser : public FMTParser
+class FMT_EXPORT FMTModelParser : public FMTParser
     {
     public:
 		// DocString: FMTModelParser()
@@ -143,7 +143,7 @@ class FMTEXPORT FMTModelParser : public FMTParser
 		@param[in] folder the folder.
 		*/
         void write(const Models::FMTModel& model,const std::string& folder) const;
-		#ifdef FMTWITHGDAL
+		#ifdef FMT_WITH_GDAL
 		// DocString: FMTModelParser::createResultsLayer
 		/**
 		@brief Create a results layer on a dataset for a given model name.
@@ -200,7 +200,7 @@ class FMTEXPORT FMTModelParser : public FMTParser
 			std::string gdaldrivername= "CSV") const;
 		#endif 
 	protected:
-	#ifdef FMTWITHGDAL
+	#ifdef FMT_WITH_GDAL
 		// DocString: FMTModelParser::getIterationsValues()
 		/**
 		@brief Return all the values per iteration and period from a layer.
