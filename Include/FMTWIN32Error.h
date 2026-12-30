@@ -1,5 +1,5 @@
-#ifndef FMT_FMTWIN32_ERROR_H_INCLUDED
-#define FMT_FMTWIN32_ERROR_H_INCLUDED
+#ifndef FMT_WIN_32_ERROR_H_INCLUDED
+#define FMT_WIN_32_ERROR_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
