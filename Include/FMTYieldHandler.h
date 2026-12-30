@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTYLDDATA_Hm_included
-#define FMTYLDDATA_Hm_included
+#ifndef FMT_YIELD_HANDLER_H_INCLUDED
+#define FMT_YIELD_HANDLER_H_INCLUDED
 
 #include <string>
 #include <map>
@@ -436,4 +435,4 @@ private:
 };
 }
 BOOST_SERIALIZATION_ASSUME_ABSTRACT(Core::FMTYieldHandler)
-#endif // FMTYLDDATA_Hm_included
+#endif // FMT_YIELD_HANDLER_H_INCLUDED

@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTTRA_Hm_included
-#define FMTTRA_Hm_included
+#ifndef FMT_TRANSITION_H_INCLUDED
+#define FMT_TRANSITION_H_INCLUDED
 
 #include "FMTFork.h"
 #include "FMTList.hpp"
@@ -259,4 +258,4 @@ private:
 }
 
 BOOST_CLASS_EXPORT_KEY(Core::FMTTransition)
-#endif // FMTTRA_Hm_included
+#endif // FMT_TRANSITION_H_INCLUDED

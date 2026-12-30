@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTYIELDSDEVELOPMENT_Hm_included
-#define FMTYIELDSDEVELOPMENT_Hm_included
+#ifndef FMT_YIELD_DEVELOPMENT_H_INCLUDED
+#define FMT_YIELD_DEVELOPMENT_H_INCLUDED
 
 #include "FMTutility.h"
 #include <boost/unordered/concurrent_flat_map.hpp>

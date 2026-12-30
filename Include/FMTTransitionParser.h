@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTtransitionparser_Hm_included
-#define FMTtransitionparser_Hm_included
+#ifndef FMT_TRANSITION_PARSER_H_INCLUDED
+#define FMT_TRANSITION_PARSER_H_INCLUDED
 
 #include "FMTParser.h"
 #include <boost/regex.hpp>
@@ -138,4 +137,4 @@ class FMT_EXPORT FMTTransitionParser : public FMTParser
 		const static boost::regex m_rxtyld;
     };
 }
-#endif // FMTtransitionparser_Hm_included
+#endif // FMT_TRANSITION_PARSER_H_INCLUDED

@@ -4,8 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-#ifndef FMTVIRTUALLINEGRAPH_H
-#define FMTVIRTUALLINEGRAPH_H
+#ifndef FMT_VIRTUAL_LINE_GRAPH_H_INCLUDED
+#define FMT_VIRTUAL_LINE_GRAPH_H_INCLUDED
 
 
 #include "FMTutility.h"

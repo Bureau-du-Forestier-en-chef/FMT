@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTwarning_Hm_included
-#define FMTwarning_Hm_included
+#ifndef FMT_WARNING_H_INCLUDED
+#define FMT_WARNING_H_INCLUDED
 
 #include <unordered_map>
 #include "FMTException.h"
