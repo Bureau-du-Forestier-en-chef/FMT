@@ -1463,7 +1463,7 @@ Core::FMTAction FMTModel::defaultDeathAction(const Core::FMTLifespans& llifespan
 			specifier.addBounds(Core::FMTAgeBounds(Core::FMTsection::Action, std::numeric_limits<int>::max(), intobject.second));
 			death_action.push_back(amask, specifier);
 		}
-		const std::string GCBMaggregate = "~GCBM:" + std::to_string(FMTGCBMDEATHID) + ":Stand Replacing Natural Succession";
+		const std::string GCBMaggregate = "~GCBM:" + std::to_string(FMT_GCBM_DEATH_ID) + ":Stand Replacing Natural Succession";
 		death_action.pushAggregate(GCBMaggregate);
 		death_action.shrink();
 	return death_action;
