@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTLIF_Hm_included
-#define FMTLIF_Hm_included
+#ifndef FMT_LIFESPANS_H_INCLUDED
+#define FMT_LIFESPANS_H_INCLUDED
 
 #include "FMTList.hpp"
 #include <boost/serialization/serialization.hpp>
@@ -108,4 +107,4 @@ class FMT_EXPORT FMTLifespans : public FMTList<int>
 }
 BOOST_CLASS_EXPORT_KEY(Core::FMTLifespans)
 
-#endif // FMTLIF_Hm_included
+#endif // FMT_LIFESPANS_H_INCLUDED
