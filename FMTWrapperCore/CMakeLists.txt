@@ -24,6 +24,7 @@ include_directories(
 # Créer la bibliothèque FMTWrapperCore
 if (FMTWRAPPERCORE_SOURCES)
 	add_library(FMTWrapperCore SHARED ${FMTWRAPPERCORE_SOURCES} ${FMTWRAPPERCORE_HEADERS})
+    set_target_properties(FMTWrapperCore PROPERTIES DEFINE_SYMBOL FMT_WRAPPER_CORE_EXPORTS)
     target_include_directories(FMTWrapperCore PRIVATE "${FMTINCLUDEDIR}")
 	get_target_property(FMTliblocation FMTlib LIBRARY_OUTPUT_DIRECTORY)
 

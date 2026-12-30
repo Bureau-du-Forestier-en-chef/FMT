@@ -7,7 +7,7 @@
  *
  * FMT_WRAPPER_CORE_EXPORT is __declspec(dllexport) while FMTWrapperCore is compiled, and
  * __declspec(dllimport) in its clients (FMTWrapper, test executables). CMake defines
- * FMTWrapperCore_EXPORTS only for the SHARED target that builds the library: import is the
+ * FMT_WRAPPER_CORE_EXPORTS only for the SHARED target that builds the library: import is the
  * default, and no client has a flag to add.
  *
  * FMT_EXPORT (FMTutility.h) does not fit: it belongs to FMTlib, and it is
@@ -20,7 +20,7 @@
  */
 #ifndef FMT_WRAPPER_CORE_EXPORT
     #if defined(_WIN32)
-        #if defined(FMTWrapperCore_EXPORTS)
+        #if defined(FMT_WRAPPER_CORE_EXPORTS)
             #define FMT_WRAPPER_CORE_EXPORT __declspec(dllexport)
         #else
             #define FMT_WRAPPER_CORE_EXPORT __declspec(dllimport)
