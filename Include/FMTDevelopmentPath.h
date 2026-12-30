@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef FMTdevelopmentpath_Hm_included
-#define FMTdevelopmentpath_Hm_included
+#ifndef FMT_DEVELOPMENT_PATH_H_INCLUDED
+#define FMT_DEVELOPMENT_PATH_H_INCLUDED
 
 
 #include <memory>

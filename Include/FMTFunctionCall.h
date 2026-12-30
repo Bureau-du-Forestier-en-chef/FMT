@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef FMTfunctioncall_Hm_included
-#define FMTfunctioncall_Hm_included
+#ifndef FMT_FUNCTION_CALL_H_INCLUDED
+#define FMT_FUNCTION_CALL_H_INCLUDED
 
 #include "FMTutility.h"
 #include <string>

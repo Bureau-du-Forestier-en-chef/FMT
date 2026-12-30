@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef FMTFORK_Hm_included
-#define FMTFORK_Hm_included
+#ifndef FMT_FORK_H_INCLUDED
+#define FMT_FORK_H_INCLUDED
 
 #include "FMTTransitionMask.h"
 #include <vector>

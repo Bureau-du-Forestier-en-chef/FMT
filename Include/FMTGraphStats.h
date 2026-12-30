@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef FMTgraphstats_Hm_included
-#define FMTgraphstats_Hm_included
+#ifndef FMT_GRAPH_STATS_H_INCLUDED
+#define FMT_GRAPH_STATS_H_INCLUDED
 
 /*#ifdef FMT_WITH_OSI
 	#include "OsiSolverInterface.h"

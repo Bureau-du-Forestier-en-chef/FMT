@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef FMTGRAPH_H
-#define FMTGRAPH_H
+#ifndef FMT_GRAPH_H_INCLUDED
+#define FMT_GRAPH_H_INCLUDED
 
 #include <boost/graph/adjacency_list.hpp>
 #include <boost/graph/adjacency_matrix.hpp>

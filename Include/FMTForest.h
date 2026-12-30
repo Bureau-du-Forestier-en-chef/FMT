@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef FMTFOREST_Hm_included
-#define FMTFOREST_Hm_included
+#ifndef FMT_FOREST_H_INCLUDED
+#define FMT_FOREST_H_INCLUDED
 
 
 #include "FMTLayer.hpp"

@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef FMTeventCONTAINER_H
-#define FMTeventCONTAINER_H
+#ifndef FMT_EVENT_CONTAINER_H_INCLUDED
+#define FMT_EVENT_CONTAINER_H_INCLUDED
 
 #include "FMTEvent.h"
 #include <boost/serialization/serialization.hpp>
