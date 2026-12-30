@@ -1,5 +1,5 @@
-#ifndef FMT_FMTGDAL_WARNING_H_INCLUDED
-#define FMT_FMTGDAL_WARNING_H_INCLUDED
+#ifndef FMT_GDAL_WARNING_H_INCLUDED
+#define FMT_GDAL_WARNING_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"

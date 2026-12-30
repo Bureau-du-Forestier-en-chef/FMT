@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMT_FMTGCBM_TRANSITION_H_INCLUDED
-#define FMT_FMTGCBM_TRANSITION_H_INCLUDED
+#ifndef FMT_GCBM_TRANSITION_H_INCLUDED
+#define FMT_GCBM_TRANSITION_H_INCLUDED
 
 #include <map>
 #include <string>
