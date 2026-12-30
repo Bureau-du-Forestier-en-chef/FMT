@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -22,7 +22,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTObject.h"
 #include <unordered_map>
 
-#if defined FMTWITHR
+#if defined FMT_WITH_R
 	#include <Rcpp.h>
 #endif 
 
@@ -43,7 +43,7 @@ class FMTMaskFilter;
 @brief Class holding the attributes and aggregates of a single theme, describing a part of a FMTMask.
 @details A FMTTheme describes a part of a FMTMask from its start bit to start + size, and holds the attribute aggregates. It is closely related to FMTMask.
 */
-class FMTEXPORT FMTTheme : public FMTObject
+class FMT_EXPORT FMTTheme : public FMTObject
     {
     friend class FMTMask;
 	friend class Parser::FMTLandscapeParser;
@@ -292,7 +292,7 @@ class FMTEXPORT FMTTheme : public FMTObject
 		@return the string representation of the theme.
 		*/
 		operator std::string() const;
-#if defined FMTWITHR
+#if defined FMT_WITH_R
 		// DocString:  FMTTheme::getaggregatesdataframe
 		/**
 		@brief Return a dataframe filled with the aggregates of each theme (THEME, ATTRIBUTES, AGGREGATES).
@@ -502,7 +502,7 @@ class FMTEXPORT FMTTheme : public FMTObject
 	/**
 	@brief Comparator used to check if two themes are the same.
 	*/
-	class FMTEXPORT FMTThemeComparator
+	class FMT_EXPORT FMTThemeComparator
 	{
 	public:
 		// DocString: FMTThemeComparator(const FMTTheme&,const bool&)

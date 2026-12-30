@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -22,7 +22,7 @@ namespace Core
 	/**
 	@brief Yield handler for time based yields, indexed by period.
 	*/
-	class FMTEXPORT FMTTimeYieldHandler final : public FMTYieldHandler
+	class FMT_EXPORT FMTTimeYieldHandler final : public FMTYieldHandler
 	{
 	public:
 		// DocString: FMTTimeYieldHandler::get

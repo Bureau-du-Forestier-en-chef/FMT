@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -23,7 +23,7 @@ namespace Parallel
 	@brief Main class for running concurrent tasks at the same time.
 	@details It uses the virtual split function of FMTTask to split the task into multiple tasks and run them concurrently.
 	*/
-	class FMTEXPORT FMTTaskHandler : public Core::FMTObject
+	class FMT_EXPORT FMTTaskHandler : public Core::FMTObject
 	{
 	
 	public:

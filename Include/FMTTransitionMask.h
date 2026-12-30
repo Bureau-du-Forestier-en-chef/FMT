@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -33,7 +33,7 @@ class FMTTheme;
 /**
 @brief Transition mask holding a target mask and a proportion, used to disturb a development in a transition.
 */
-class FMTEXPORT FMTTransitionMask : public FMTMaskFilter,public FMTSpec
+class FMT_EXPORT FMTTransitionMask : public FMTMaskFilter,public FMTSpec
     {
     public:
         // DocString: FMTTransitionMask()

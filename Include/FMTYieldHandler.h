@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -82,7 +82,7 @@ struct cmpYieldString
 @details get is const, but records the yields being computed, to detect a recursion: a handler is not safe for
 concurrent use.
 */
-class FMTEXPORT FMTYieldHandler : public FMTObject
+class FMT_EXPORT FMTYieldHandler : public FMTObject
 {
 public:
 	// DocString: FMTYieldHandler::getOverrideIndex

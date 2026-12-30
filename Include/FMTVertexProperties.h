@@ -29,7 +29,7 @@ namespace Graph
 	/**
 	@brief Vertex properties of a FMTGraph, extending the base vertex properties with a constraint id.
 	*/
-	class FMTEXPORT FMTVertexProperties : public FMTBaseVertexProperties
+	class FMT_EXPORT FMTVertexProperties : public FMTBaseVertexProperties
 		{
 		public:
 			// DocString: ~FMTVertexProperties()

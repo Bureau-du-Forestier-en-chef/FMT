@@ -253,7 +253,7 @@ namespace Spatial
 			@param[in] p_solution the solution giving the number of cells of the graphs, nullptr if none.
 			@return the report of the graphs in error, the first 20 detailed.
 			*/
-			FMTEXPORT static std::string getGraphsInErrorReport(
+			FMT_EXPORT static std::string getGraphsInErrorReport(
 				const std::vector<std::map<Graph::FMTLineGraph, FMTGraphInfo>>& p_AllGraphs,
 				size_t p_LastGraphId,
 				const FMTSolutionTracker* p_solution);
