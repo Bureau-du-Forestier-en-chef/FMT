@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTOUTPUTNODE_Hm_included
-#define FMTOUTPUTNODE_Hm_included
+#ifndef FMT_OUTPUT_NODE_H_INCLUDED
+#define FMT_OUTPUT_NODE_H_INCLUDED
 
 #include "FMTOutputSource.h"
 #include <map>

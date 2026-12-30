@@ -1,5 +1,5 @@
-#ifndef FMTOveridedYield_included
-#define FMTOveridedYield_included
+#ifndef FMT_OVERIDED_YIELD_H_INCLUDED
+#define FMT_OVERIDED_YIELD_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"

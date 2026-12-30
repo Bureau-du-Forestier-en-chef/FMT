@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTOSR_Hm_included
-#define FMTOSR_Hm_included
+#ifndef FMT_OUTPUT_SOURCE_H_INCLUDED
+#define FMT_OUTPUT_SOURCE_H_INCLUDED
 
 #include "FMTBounds.hpp"
 #include "FMTMask.h"
@@ -587,4 +586,4 @@ namespace boost {
 
 
 
-#endif // FMTOSR_Hm_included
+#endif // FMT_OUTPUT_SOURCE_H_INCLUDED
