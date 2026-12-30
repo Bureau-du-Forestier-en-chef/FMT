@@ -4,7 +4,6 @@ Copyright (c) 2019 Gouvernement du Qu�bec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
 #ifndef FMT_EVENT_H_INCLUDED
 #define FMT_EVENT_H_INCLUDED
 
