@@ -8,7 +8,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #ifndef FMTPYTHONCORE_Hm_included
 #define FMTPYTHONCORE_Hm_included
 
-#if defined FMTWITHPYTHON
+#if defined FMT_WITH_PYTHON
 #ifndef BOOST_DYNAMIC_BITSET_DONT_USE_FRIENDS
 	#define BOOST_DYNAMIC_BITSET_DONT_USE_FRIENDS
 #endif

@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024 Gouvernement du Québec
+Copyright (c) 2024 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -25,7 +25,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 namespace Core
 {
-    class FMTEXPORT FMTYieldModelRandom :
+    class FMT_EXPORT FMTYieldModelRandom :
         public FMTYieldModel
     {
     public:

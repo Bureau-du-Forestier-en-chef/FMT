@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -31,7 +31,7 @@ RCPP_DEFINEVECTOR(Models::FMTSeModel);//For vector
 RCPP_EXPOSED_WRAP(Models::FMTSesModel);
 RCPP_EXPOSED_AS(Models::FMTSesModel);
 RCPP_DEFINEVECTOR(Models::FMTSesModel);//For vector
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	RCPP_EXPOSED_WRAP(Models::FMTSrModel);
 	RCPP_EXPOSED_AS(Models::FMTSrModel);
 	RCPP_DEFINEVECTOR(Models::FMTSrModel);//For vector
@@ -151,7 +151,7 @@ void exportModel()
 		.method("greedyreferencebuild", &Models::FMTSesModel::greedyReferenceBuild,
 			"@DocString(FMTSesModel:::GreedyReferenceBuild)");
 
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 	Rcpp::class_<Models::FMTLpSolver>("FMTlpsolver", "@DocString(FMTLpSolver)")
 		.constructor("@DocString(FMTLpSolver())")
 		.method("isProvenOptimal", &Models::FMTLpSolver::isProvenOptimal,

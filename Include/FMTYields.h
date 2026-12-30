@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -41,7 +41,7 @@ class FMTTimeYieldHandler;
 @brief FMTList containing multiple yield handlers as seen in the yield section, holding the information related to forest productivity.
 @details Used to check if a development is operable to an action, calculate outputs and constraints, and disturb a forest stand in a transition.
 */
-class FMTEXPORT FMTYields : public FMTList<std::unique_ptr<FMTYieldHandler>>
+class FMT_EXPORT FMTYields : public FMTList<std::unique_ptr<FMTYieldHandler>>
     {
 	friend class Models::FMTModel;
 	friend class Models::FMTNssModel;

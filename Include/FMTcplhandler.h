@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -8,7 +8,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #ifndef FMTcplhandler_Hm_included
 #define FMTcplhandler_Hm_included
 
-#if defined FMTWITHGDAL
+#if defined FMT_WITH_GDAL
 	#include "cpl_error.h"
 #endif
 
@@ -21,7 +21,7 @@ namespace Exception
 	@param[in] nError the error number.
 	@param[in] pszErrorMsg the error message.
 	*/
-	#if defined FMTWITHGDAL
+	#if defined FMT_WITH_GDAL
 		void CPL_STDCALL FMTCPLErrorHandler(CPLErr eErrClass, CPLErrorNum nError, const char * pszErrorMsg);
 	#endif
 }

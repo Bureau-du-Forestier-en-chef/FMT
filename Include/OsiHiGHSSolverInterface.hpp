@@ -7,8 +7,8 @@
 #ifndef OsiHiGHSSolverInterface_H
 #define OsiHiGHSSolverInterface_H
 
-#ifdef FMTWITHOSI
-#ifdef FMTWITHHIGHS
+#ifdef FMT_WITH_OSI
+#ifdef FMT_WITH_HIGHS
 
 #include <string>
 #include <vector>
@@ -20,7 +20,7 @@
 
 class Highs;
 
-class FMTEXPORT OsiHiGHSSolverInterface : virtual public OsiSolverInterface {
+class FMT_EXPORT OsiHiGHSSolverInterface : virtual public OsiSolverInterface {
 public:
   OsiHiGHSSolverInterface();
   OsiHiGHSSolverInterface(const OsiHiGHSSolverInterface &source);
@@ -167,7 +167,7 @@ private:
   mutable std::vector<double> colsol_, rowact_, rowprice_, redcost_;
 };
 
-#endif // FMTWITHHIGHS
-#endif // FMTWITHOSI
+#endif // FMT_WITH_HIGHS
+#endif // FMT_WITH_OSI
 
 #endif // OsiHiGHSSolverInterface_H

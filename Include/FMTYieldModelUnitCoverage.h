@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024 Gouvernement du Québec
+Copyright (c) 2024 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -23,7 +23,7 @@ namespace Core
 	/**
 	@brief Yield model calculating the sum of a yield value over a spatial unit at period 0.
 	*/
-	class FMTEXPORT FMTYieldModelUnitCoverage :
+	class FMT_EXPORT FMTYieldModelUnitCoverage :
 		public FMTYieldModel
 	{
 	public:

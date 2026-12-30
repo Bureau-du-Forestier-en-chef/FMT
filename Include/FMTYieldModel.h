@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -42,7 +42,7 @@ namespace Core
 	/**
 	@brief Abstract class to be implemented as a machine learning yield model.
 	*/
-	class FMTEXPORT FMTYieldModel : public FMTObject
+	class FMT_EXPORT FMTYieldModel : public FMTObject
 	{
 	public:
 		// DocString: FMTYieldModel::setModel
