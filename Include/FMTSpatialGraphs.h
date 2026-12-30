@@ -4,8 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-#ifndef FMTSPATIALGRAPHS_H
-#define FMTSPATIALGRAPHS_H
+#ifndef FMT_SPATIAL_GRAPHS_H_INCLUDED
+#define FMT_SPATIAL_GRAPHS_H_INCLUDED
 
 
 #include <map>

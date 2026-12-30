@@ -6,8 +6,8 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
 #ifdef FMT_WITH_OSI
-#ifndef FMTserializablematrix_Hm_included
-#define FMTserializablematrix_Hm_included
+#ifndef FMT_SERIALIZABLE_MATRIX_H_INCLUDED
+#define FMT_SERIALIZABLE_MATRIX_H_INCLUDED
 
 
 #include <memory>

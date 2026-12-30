@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTTIMEYIELDHANDLER_Hm_included
-#define FMTTIMEYIELDHANDLER_Hm_included
+#ifndef FMT_TIME_YIELD_HANDLER_H_INCLUDED
+#define FMT_TIME_YIELD_HANDLER_H_INCLUDED
 
 #include "FMTYieldHandler.h"
 #include "FMTData.h"

@@ -4,8 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-#ifndef FMTTASK_Hm_included
-#define FMTTASK_Hm_included
+#ifndef FMT_TASK_H_INCLUDED
+#define FMT_TASK_H_INCLUDED
 #include <memory>
 #include "FMTObject.h"
 #include <boost/thread/recursive_mutex.hpp>

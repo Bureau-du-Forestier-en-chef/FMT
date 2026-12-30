@@ -4,8 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-#ifndef FMTSpatialSchedule_H
-#define FMTSpatialSchedule_H
+#ifndef FMT_SPATIAL_SCHEDULE_H_INCLUDED
+#define FMT_SPATIAL_SCHEDULE_H_INCLUDED
 
 #include <utility>
 
@@ -931,4 +931,4 @@ class FMT_EXPORT FMTSpatialSchedule : public FMTLayer<FMTVirtualLineGraph>
 }
 
 
-#endif // FMTSpatialSchedule_H
+#endif // FMT_SPATIAL_SCHEDULE_H_INCLUDED
