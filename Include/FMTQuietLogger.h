@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTquiettlogger_Hm_included
-#define FMTquiettlogger_Hm_included
+#ifndef FMT_QUIET_LOGGER_H_INCLUDED
+#define FMT_QUIET_LOGGER_H_INCLUDED
 
 #include "FMTLogger.h"
 #include <boost/serialization/nvp.hpp>

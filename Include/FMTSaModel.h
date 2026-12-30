@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTSAMODEL_H
-#define FMTSAMODEL_H
+#ifndef FMT_SA_MODEL_H_INCLUDED
+#define FMT_SA_MODEL_H_INCLUDED
 
 #include "FMTSeModel.h"
 #include <memory>
@@ -521,4 +520,4 @@ class FMT_EXPORT FMTSaModel final: public FMTSeModel
 
 BOOST_CLASS_EXPORT_KEY(Models::FMTSaModel)
 
-#endif // FMTSAMODEL_H
+#endif // FMT_SA_MODEL_H_INCLUDED

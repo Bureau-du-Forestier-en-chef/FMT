@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTschedule_Hm_included
-#define FMTschedule_Hm_included
+#ifndef FMT_SCHEDULE_H_INCLUDED
+#define FMT_SCHEDULE_H_INCLUDED
 
 #include <map>
 #include <vector>
@@ -340,4 +339,4 @@ class FMT_EXPORT FMTSchedule : public FMTObject
 
 }
 BOOST_CLASS_EXPORT_KEY(Core::FMTSchedule)
-#endif // FMTschedule_Hm_included
+#endif // FMT_SCHEDULE_H_INCLUDED
