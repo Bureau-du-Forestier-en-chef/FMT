@@ -72,8 +72,7 @@ namespace Exception
 		@return a pointer to the exception handler.
 		*/
 		virtual FMTExceptionHandler* getCplData();
-		#if defined FMT_WITH_GDAL
-				// DocString: FMTExceptionHandler::handelCplError
+		#ifdef FMT_WITH_GDAL // DocString: FMTExceptionHandler::handelCplError
 				/**
 				@brief Callback called by GDAL for handling GDAL errors thrown.
 				@param[in] eErrClass the error class.

@@ -9,7 +9,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #define FMT_LP_HEURISTIC_MT_HANDLER_H_INCLUDED
 
 
-#if defined FMT_WITH_PYTHON
+#ifdef FMT_WITH_PYTHON
 	#include "boost/python.h"
 #endif
 
@@ -51,8 +51,7 @@ namespace Heuristics
 		@param[in] linitialsolution the initial solution value.
 		*/
 		FMTLpHeuristicMtHandler(std::vector<FMTOperatingAreaClusterer>& lheuristics, const double& linitialsolution);
-		#if defined FMT_WITH_PYTHON
-			// DocString: FMTLpHeuristicMtHandler(boost::python::list&,const double&)
+		#ifdef FMT_WITH_PYTHON // DocString: FMTLpHeuristicMtHandler(boost::python::list&,const double&)
 			/**
 			@brief Construct a FMTLpHeuristicMtHandler from a Python list of heuristics and an initial solution.
 			@param[in] lheuristics the heuristics.

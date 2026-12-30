@@ -7,7 +7,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #ifndef FMT_CPL_HANDLER_H_INCLUDED
 #define FMT_CPL_HANDLER_H_INCLUDED
 
-#if defined FMT_WITH_GDAL
+#ifdef FMT_WITH_GDAL
 	#include "cpl_error.h"
 #endif
 
@@ -20,7 +20,7 @@ namespace Exception
 	@param[in] nError the error number.
 	@param[in] pszErrorMsg the error message.
 	*/
-	#if defined FMT_WITH_GDAL
+	#ifdef FMT_WITH_GDAL
 		void CPL_STDCALL FMTCPLErrorHandler(CPLErr eErrClass, CPLErrorNum nError, const char * pszErrorMsg);
 	#endif
 }

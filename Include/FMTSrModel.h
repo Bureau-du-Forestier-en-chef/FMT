@@ -19,7 +19,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTGraph.hpp"
 #include <memory>
 
-#if defined FMT_WITH_R
+#ifdef FMT_WITH_R
 	#include <Rcpp.h>
 #endif
 
@@ -239,8 +239,7 @@ namespace Models
 		*/
 		std::map<std::string, double> getOutput(const Core::FMTOutput& output,
 			int period, Core::FMToutputlevel level = Core::FMToutputlevel::standard) const override;
-		#if defined FMT_WITH_R
-		// DocString: FMTSrModel::getOutputsDataFrame
+		#ifdef FMT_WITH_R // DocString: FMTSrModel::getOutputsDataFrame
 		/**
 		@brief Return a dataframe filled with outputs from the first to the last period at the development level, for multiple outputs.
 		@param[in] outputsdata the outputs.

@@ -5,8 +5,7 @@
 #include <memory>
 #include <exception>
 
-#if defined FMT_WITH_OSI
-
+#ifdef FMT_WITH_OSI
 class CoinError;
 
 #endif
@@ -56,9 +55,7 @@ namespace Exception
 			const std::string& p_file,
 			int p_line);
 
-#if defined FMT_WITH_OSI
-
-		// DocString: FMTExceptionFactory::createCoinException
+#ifdef FMT_WITH_OSI // DocString: FMTExceptionFactory::createCoinException
 		/**
 		@brief Creates an FMTCoinError exception from a COIN-OR exception.
 

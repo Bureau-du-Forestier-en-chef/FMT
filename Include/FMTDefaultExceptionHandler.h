@@ -59,7 +59,7 @@ class FMT_EXPORT FMTDefaultExceptionHandler final : public FMTExceptionHandler
 		*/
 		FMTExceptionHandler* getCplData() override;
 		// DocString: FMTDefaultExceptionHandler::handelCplError
-		#if defined FMT_WITH_GDAL
+		#ifdef FMT_WITH_GDAL
 		/**
 		@brief Callback used in GDAL. See FMTExceptionHandler::handelCplError.
 		@param[in] eErrClass the error class.

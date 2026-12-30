@@ -11,7 +11,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include <string>
 #include <boost/serialization/serialization.hpp>
 
-#if defined FMT_WITH_OSI
+#ifdef FMT_WITH_OSI
 	class CoinError;
 #endif
 

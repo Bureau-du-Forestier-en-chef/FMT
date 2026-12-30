@@ -21,7 +21,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTObject.h"
 #include <unordered_map>
 
-#if defined FMT_WITH_R
+#ifdef FMT_WITH_R
 	#include <Rcpp.h>
 #endif 
 
@@ -291,8 +291,7 @@ class FMT_EXPORT FMTTheme : public FMTObject
 		@return the string representation of the theme.
 		*/
 		operator std::string() const;
-#if defined FMT_WITH_R
-		// DocString:  FMTTheme::getaggregatesdataframe
+#ifdef FMT_WITH_R // DocString:  FMTTheme::getaggregatesdataframe
 		/**
 		@brief Return a dataframe filled with the aggregates of each theme (THEME, ATTRIBUTES, AGGREGATES).
 		@return the aggregates dataframe.

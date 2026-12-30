@@ -189,7 +189,7 @@ namespace Logging
 			*/
 			virtual std::unique_ptr <FMTLogger> Clone() const = 0;
 		protected:
-			#if defined FMT_WITH_OSI
+			#ifdef FMT_WITH_OSI
 			std::unique_ptr<FMTSolverLogger>m_solverref;
 			#endif // FMT_LOGGER_H_INCLUDED: FMTLogger::pathtostream
 			///string path the the potential filestream

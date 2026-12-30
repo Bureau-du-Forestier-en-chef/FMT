@@ -25,7 +25,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 
 #include "FMTObject.h"
-#if defined FMT_WITH_GDAL
+#ifdef FMT_WITH_GDAL
 	class OGRSpatialReference;
 	class GDALDataset;
 	class OGRLayer;

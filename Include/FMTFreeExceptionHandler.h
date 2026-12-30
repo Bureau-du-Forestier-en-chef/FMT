@@ -46,8 +46,7 @@ public:
 	FMTException raise(FMTexc lexception, std::string text,
 		const std::string& method, const int& line, const std::string& file,
 		Core::FMTsection lsection = Core::FMTsection::Empty, bool throwit = true) override;
-#if defined FMT_WITH_GDAL
-	// DocString: FMTFreeExceptionHandler::getCplData
+#ifdef FMT_WITH_GDAL // DocString: FMTFreeExceptionHandler::getCplData
 	/**
 	@brief Return an abstract copy of itself, used in handelCplError called back by GDAL. See FMTExceptionHandler::getCplData.
 	@return a pointer to the exception handler.

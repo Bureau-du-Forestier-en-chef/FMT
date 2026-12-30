@@ -6,7 +6,7 @@
 #include "FMTException.h"
 #include <string>
 #include <boost/serialization/export.hpp>
-#if defined FMT_WITH_OSI
+#ifdef FMT_WITH_OSI
 	class CoinError;
 #endif
 
@@ -30,8 +30,7 @@ namespace Exception
 					const std::string& p_file,
 					int p_line);
 
-				#if defined FMT_WITH_OSI
-				// DocString: FMTError(const CoinError&)
+				#ifdef FMT_WITH_OSI // DocString: FMTError(const CoinError&)
 				/**
 				@brief Construct a FMTError from a CoinError.
 				@param[in] p_coinException the CoinError to construct from.
