@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Qu�bec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMT_R_EXPORT_PARALLEL_H_INCLUDED
-#define FMT_R_EXPORT_PARALLEL_H_INCLUDED
+#ifndef FMT_REXPORT_PARALLEL_H_INCLUDED
+#define FMT_REXPORT_PARALLEL_H_INCLUDED
 
 #include "FMTTask.h"
 #include "FMTTaskHandler.h"
@@ -101,4 +100,4 @@ namespace R
 
 	}
 }
-#endif // FMT_R_EXPORT_PARALLEL_H_INCLUDED
+#endif // FMT_REXPORT_PARALLEL_H_INCLUDED
