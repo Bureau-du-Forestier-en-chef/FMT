@@ -49,7 +49,7 @@ The exception handler and the logger are static, shared by every object and ever
 calls are locked, but replacing them (passInLogger, setDefaultLogger, setQuietLogger, passInExceptionHandler,
 setDefaultExceptionHandler...) while other threads use them is not safe.
 */
-class FMTEXPORT FMTObject
+class FMT_EXPORT FMTObject
 	{
 	public:
 		// DocString: FMTObject::getLogger

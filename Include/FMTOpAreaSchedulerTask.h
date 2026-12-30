@@ -48,7 +48,7 @@ namespace Parallel
 	@brief Task to find a suboptimal schedule for the operating areas of a FMTLpModel.
 	@details It keeps the best scheduler in memory and tries to modify its schedule to get a better objective value, generating time yields for the operating areas.
 	*/
-	class FMTEXPORT FMTOpAreaSchedulerTask : public FMTTask
+	class FMT_EXPORT FMTOpAreaSchedulerTask : public FMTTask
 	{
 	public:
 		// DocString: FMTOpAreaSchedulerTask::FMTOpAreaSchedulerTask()

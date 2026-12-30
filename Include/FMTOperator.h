@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -40,7 +40,7 @@ namespace Core
 /**
 @brief Mathematical operator usable in yield and output expressions.
 */
-class FMTEXPORT FMTOperator
+class FMT_EXPORT FMTOperator
 {
 public:
 	// DocString: FMTOperator()

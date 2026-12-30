@@ -5,7 +5,7 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 
 #ifndef FMToperatingareascheduler_Hm_included
 #define FMToperatingareascheduler_Hm_included
@@ -53,7 +53,7 @@ namespace Heuristics
 	@brief Heuristic to solve the spatialization problem across a landscape for multiple operating areas.
 	@details MIP forest planning problems tend to be symmetrical and hard to solve with a regular MIP solver; this heuristic quickly generates a good enough starting solution. Before using this class the user must have set all the parameters of a vector of FMTOperatingArea so the heuristic can set the constraints and variables of each operating area into the matrix.
 	*/
-	class FMTEXPORT FMTOperatingAreaScheduler : public FMTLpHeuristic
+	class FMT_EXPORT FMTOperatingAreaScheduler : public FMTLpHeuristic
 	{
 	public:
 		// DocString: FMTOperatingAreaScheduler::generateInitialProportionOfSet

@@ -1,11 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 
 #ifndef FMToperatingareacluster_Hm_included
 #define FMToperatingareacluster_Hm_included
@@ -23,7 +23,7 @@ namespace Heuristics
     @brief Potential cluster of multiple operating areas.
     @details Each operating area is represented by a FMTOperatingAreaClusterBinary and the centroid of the cluster is also a FMTOperatingAreaClusterBinary; the cluster is active if the centroid binary is active.
     */
-	class FMTEXPORT FMTOperatingAreaCluster
+	class FMT_EXPORT FMTOperatingAreaCluster
 	{
 	public:
 	    // DocString: FMTOperatingAreaCluster::FMTOperatingAreaCluster()

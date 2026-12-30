@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -8,7 +8,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #ifndef FMTNSSMODEL_H
 #define FMTNSSMODEL_H
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 
 #include "FMTSrModel.h"
 #include <sstream>
@@ -25,7 +25,7 @@ namespace Models
 	/**
 	@brief Non spatial simulation model, mainly used to simulate stochastic actions during the local replanning phase.
 	*/
-	class FMTEXPORT FMTNssModel : public FMTSrModel
+	class FMT_EXPORT FMTNssModel : public FMTSrModel
 	{
 		public:
 			// DocString: FMTNssModel()

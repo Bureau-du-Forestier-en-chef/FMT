@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -21,7 +21,7 @@ class FMTAction;
 /**
 @brief Node of an output representing a set of developments in the graph, holding a source, a factor and a constant.
 */
-class FMTEXPORT FMTOutputNode
+class FMT_EXPORT FMTOutputNode
 	{
 	public:
 		FMTOutputSource source;
@@ -225,7 +225,7 @@ class FMTEXPORT FMTOutputNode
 /**
 @brief Comparator comparing output nodes by value.
 */
-class FMTEXPORT FMTOutputNodeValueComparator
+class FMT_EXPORT FMTOutputNodeValueComparator
 	{
 	public:
 		// DocString: FMTOutputNodeValueComparator::operator()
@@ -243,7 +243,7 @@ class FMTEXPORT FMTOutputNodeValueComparator
 /**
 @brief Comparator comparing output nodes by origin.
 */
-class FMTEXPORT FMTOutputNodeOriginComparator
+class FMT_EXPORT FMTOutputNodeOriginComparator
 {
 public:
 	// DocString: FMTOutputNodeOriginComparator::operator()
@@ -261,7 +261,7 @@ public:
 /**
 @brief Hasher for output nodes.
 */
-class FMTEXPORT FMTOutputNodeHasher 
+class FMT_EXPORT FMTOutputNodeHasher 
 	{
 	public:
 		// DocString: FMTOutputNodeHasher::operator()

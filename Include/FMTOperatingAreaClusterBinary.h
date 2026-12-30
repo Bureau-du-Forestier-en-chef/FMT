@@ -1,11 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 
 #ifndef FMToperatingareaclusterbinary_Hm_included
 #define FMToperatingareaclusterbinary_Hm_included
@@ -28,7 +28,7 @@ namespace Heuristics
 @brief Definition of a non clustered operating area, used by the FMTOperatingAreaCluster.
 @details Each cluster binary has a binary variable id, a maximal and minimal row statistic and the statistic value of the binary used to compute the objective function.
 */
-	class FMTEXPORT FMTOperatingAreaClusterBinary : public FMTOperatingArea
+	class FMT_EXPORT FMTOperatingAreaClusterBinary : public FMTOperatingArea
 	{
 	public:
 	    // DocString: FMTOperatingAreaClusterBinary::FMTOperatingAreaClusterBinary()
