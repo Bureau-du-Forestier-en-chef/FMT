@@ -390,9 +390,9 @@ FMTActionParser::FMTActionParser() : FMTParser()
 						}else {
 							//test to int!
 							const int idofaction = _getNum<int>(root.get<std::string>(action.getName() + ".id"));
-							if (idofaction== FMTGCBMGROWTHID || idofaction == FMTGCBMUNKNOWNID) //|| idofaction == FMTGCBMDEATHID)
+							if (idofaction== FMT_GCBM_GROWTH_ID || idofaction == FMT_GCBM_UNKNOWN_ID) //|| idofaction == FMT_GCBM_DEATH_ID)
 								{
-								_exhandler->raise(Exception::FMTinvalid_number,"cannot use GCBM actions id "+std::to_string(FMTGCBMGROWTHID)+" or "+ std::to_string(FMTGCBMUNKNOWNID) + " or " + std::to_string(FMTGCBMDEATHID) + " at line " + std::to_string(m_line),
+								_exhandler->raise(Exception::FMTinvalid_number,"cannot use GCBM actions id "+std::to_string(FMT_GCBM_GROWTH_ID)+" or "+ std::to_string(FMT_GCBM_UNKNOWN_ID) + " or " + std::to_string(FMT_GCBM_DEATH_ID) + " at line " + std::to_string(m_line),
 									"FMTActionParser::getactionsidsofmodelyields", __LINE__, __FILE__, Core::FMTsection::Action);
 								}
 							const std::string GCBMaggregate = "~GCBM:" + root.get<std::string>(action.getName() + ".id") + ":" + root.get<std::string>(action.getName() + ".name");
