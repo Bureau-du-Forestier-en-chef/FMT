@@ -7,7 +7,6 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 
 #ifdef FMT_WITH_OSI
-
 #ifndef FMT_SR_MODEL_H_INCLUDED
 #define FMT_SR_MODEL_H_INCLUDED
 
