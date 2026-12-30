@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTmodelparameters_Hm_included
-#define FMTmodelparameters_Hm_included
+#ifndef FMT_MODEL_PARAMETERS_H_INCLUDED
+#define FMT_MODEL_PARAMETERS_H_INCLUDED
 
 #include "FMTExceptionHandler.h"
 #include "FMTObject.h"
@@ -255,4 +254,4 @@ namespace Models
     };
 }
 BOOST_CLASS_EXPORT_KEY(Models::FMTModelParameters)
-#endif // FMTmodelparameters_Hm_included
+#endif // FMT_MODEL_PARAMETERS_H_INCLUDED

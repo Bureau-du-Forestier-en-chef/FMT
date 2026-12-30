@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTmodelparser_Hm_included
-#define FMTmodelparser_Hm_included
+#ifndef FMT_MODEL_PARSER_H_INCLUDED
+#define FMT_MODEL_PARSER_H_INCLUDED
 
 
 #include <map>
@@ -326,4 +325,4 @@ class FMT_EXPORT FMTModelParser : public FMTParser
     };
 }
 
-#endif // FMTmodelparser_Hm_included
+#endif // FMT_MODEL_PARSER_H_INCLUDED
