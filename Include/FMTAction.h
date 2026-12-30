@@ -6,8 +6,8 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
 
-#ifndef FMTACT_Hm_included
-#define FMTACT_Hm_included
+#ifndef FMT_ACTION_H_INCLUDED
+#define FMT_ACTION_H_INCLUDED
 
 #include "FMTExceptionHandler.h"
 #include "FMTList.hpp"

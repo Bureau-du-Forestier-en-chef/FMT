@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef FMTdebuglogger_Hm_included
-#define FMTdebuglogger_Hm_included
+#ifndef FMT_DEBUG_LOGGER_H_INCLUDED
+#define FMT_DEBUG_LOGGER_H_INCLUDED
 #include "FMTLogger.h"
 #include <boost/serialization/nvp.hpp>
 

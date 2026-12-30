@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef FMTdebugexceptionhandler_Hm_included
-#define FMTdebugexceptionhandler_Hm_included
+#ifndef FMT_DEBUG_EXCEPTION_HANDLER_H_INCLUDED
+#define FMT_DEBUG_EXCEPTION_HANDLER_H_INCLUDED
 #include "FMTExceptionHandler.h"
 #include <string>
 

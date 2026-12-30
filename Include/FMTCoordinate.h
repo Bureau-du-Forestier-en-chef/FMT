@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef FMTCOORD_Hm_included
-#define FMTCOORD_Hm_included
+#ifndef FMT_COORDINATE_H_INCLUDED
+#define FMT_COORDINATE_H_INCLUDED
 
 #include <memory>
 #include <boost/unordered_map.hpp>

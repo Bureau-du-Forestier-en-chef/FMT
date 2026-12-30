@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef FMTconstraint_Hm_included
-#define FMTconstraint_Hm_included
+#ifndef FMT_CONSTRAINT_H_INCLUDED
+#define FMT_CONSTRAINT_H_INCLUDED
 
 #include "FMTOutput.h"
 #include <vector>

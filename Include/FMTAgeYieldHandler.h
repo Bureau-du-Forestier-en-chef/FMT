@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef FMTAGEYIELDHANDLER_Hm_included
-#define FMTAGEYIELDHANDLER_Hm_included
+#ifndef FMT_AGE_YIELD_HANDLER_H_INCLUDED
+#define FMT_AGE_YIELD_HANDLER_H_INCLUDED
 
 #include "FMTYieldHandler.h"
 #include <string>

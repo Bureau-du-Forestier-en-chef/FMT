@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef FMTCON_Hm_included
-#define FMTCON_Hm_included
+#ifndef FMT_CONSTANTS_H_INCLUDED
+#define FMT_CONSTANTS_H_INCLUDED
 
 #include <boost/unordered_map.hpp>
 #include <boost/serialization/serialization.hpp>

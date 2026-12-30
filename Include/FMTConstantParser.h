@@ -5,8 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifndef FMTconstantparser_Hm_included
-#define FMTconstantparser_Hm_included
+#ifndef FMT_CONSTANT_PARSER_H_INCLUDED
+#define FMT_CONSTANT_PARSER_H_INCLUDED
 
 #include "FMTParser.h"
 #include <string>
