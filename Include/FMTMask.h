@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTMASK_Hm_included
-#define FMTMASK_Hm_included
+#ifndef FMT_MASK_H_INCLUDED
+#define FMT_MASK_H_INCLUDED
 
 #ifndef BOOST_DYNAMIC_BITSET_DONT_USE_FRIENDS
 #define BOOST_DYNAMIC_BITSET_DONT_USE_FRIENDS
@@ -680,4 +679,4 @@ boost hash for FMTMask
 
 BOOST_CLASS_EXPORT_KEY(Core::FMTMask)
 
-#endif // FMTMASK_Hm_included
+#endif // FMT_MASK_H_INCLUDED

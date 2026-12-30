@@ -1,5 +1,5 @@
-#ifndef FMT_FMTMSK_ERROR_H_INCLUDED
-#define FMT_FMTMSK_ERROR_H_INCLUDED
+#ifndef FMT_MSK_ERROR_H_INCLUDED
+#define FMT_MSK_ERROR_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"

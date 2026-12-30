@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTMASKFILTER_Hm_included
-#define FMTMASKFILTER_Hm_included
+#ifndef FMT_MASK_FILTER_H_INCLUDED
+#define FMT_MASK_FILTER_H_INCLUDED
 
 
 #include <boost/dynamic_bitset.hpp>
@@ -186,4 +185,4 @@ namespace boost {
 
 }
 
-#endif // FMTMASKFILTER_Hm_included
+#endif // FMT_MASK_FILTER_H_INCLUDED

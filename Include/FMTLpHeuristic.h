@@ -6,9 +6,8 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
 #ifdef FMT_WITH_OSI
-
-#ifndef FMTlpheuristic_Hm_included
-#define FMTlpheuristic_Hm_included
+#ifndef FMT_LP_HEURISTIC_H_INCLUDED
+#define FMT_LP_HEURISTIC_H_INCLUDED
 
 
 #include "FMTLpSolver.h"

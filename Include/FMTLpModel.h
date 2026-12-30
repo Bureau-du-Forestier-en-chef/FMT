@@ -6,8 +6,8 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
 #ifdef FMT_WITH_OSI
-#ifndef FMTlpmodel_Hm_included
-#define FMTlpmodel_Hm_included
+#ifndef FMT_LP_MODEL_H_INCLUDED
+#define FMT_LP_MODEL_H_INCLUDED
 
 #include "FMTSrModel.h"
 #include <boost/serialization/export.hpp>

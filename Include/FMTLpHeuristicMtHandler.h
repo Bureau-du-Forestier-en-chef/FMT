@@ -5,9 +5,8 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 #ifdef FMT_WITH_OSI
-
-#ifndef FMTlpheuristicmthandler_Hm_included
-#define FMTlpheuristicmthandler_Hm_included
+#ifndef FMT_LP_HEURISTIC_MT_HANDLER_H_INCLUDED
+#define FMT_LP_HEURISTIC_MT_HANDLER_H_INCLUDED
 
 
 #if defined FMT_WITH_PYTHON

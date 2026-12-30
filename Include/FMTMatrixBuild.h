@@ -6,9 +6,8 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
 #ifdef FMT_WITH_OSI
-
-#ifndef FMTmatrixbuild_Hm_included
-#define FMTmatrixbuild_Hm_included
+#ifndef FMT_MATRIX_BUILD_H_INCLUDED
+#define FMT_MATRIX_BUILD_H_INCLUDED
 
 
 #include <vector>

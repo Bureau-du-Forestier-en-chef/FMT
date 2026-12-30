@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTLINEGRAPH_H
-#define FMTLINEGRAPH_H
+#ifndef FMT_LINE_GRAPH_H_INCLUDED
+#define FMT_LINE_GRAPH_H_INCLUDED
 
 #include "FMTGraph.hpp"
 #include <boost/serialization/export.hpp>
@@ -429,4 +428,4 @@ class FMT_EXPORT FMTLineGraph : public FMTGraph<FMTBaseVertexProperties,FMTBaseE
 
 BOOST_CLASS_EXPORT_KEY(Graph::FMTLineGraph)
 
-#endif // FMTLINEGRAPH_H
+#endif // FMT_LINE_GRAPH_H_INCLUDED
