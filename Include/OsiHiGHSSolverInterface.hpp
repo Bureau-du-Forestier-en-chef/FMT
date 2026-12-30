@@ -3,9 +3,8 @@
 //
 // OsiHiGHSSolverInterface: COIN-OR Osi interface on top of the HiGHS solver.
 // Requires HiGHS built with 32 bit HighsInt and CoinUtils with 32 bit CoinBigIndex.
-
-#ifndef OsiHiGHSSolverInterface_H
-#define OsiHiGHSSolverInterface_H
+#ifndef OSI_HIGHS_SOLVER_INTERFACE_H_INCLUDED
+#define OSI_HIGHS_SOLVER_INTERFACE_H_INCLUDED
 
 #ifdef FMT_WITH_OSI
 #ifdef FMT_WITH_HIGHS
@@ -170,4 +169,4 @@ private:
 #endif // FMT_WITH_HIGHS
 #endif // FMT_WITH_OSI
 
-#endif // OsiHiGHSSolverInterface_H
+#endif // OSI_HIGHS_SOLVER_INTERFACE_H_INCLUDED

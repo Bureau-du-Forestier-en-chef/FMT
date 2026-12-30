@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef RDEFINITIONS_H_INCLUDED
-#define RDEFINITIONS_H_INCLUDED
+#ifndef FMT_R_DEFINITIONS_H_INCLUDED
+#define FMT_R_DEFINITIONS_H_INCLUDED
 
 #if defined FMT_WITH_R
 
@@ -122,4 +121,4 @@ namespace R
 
 
 
-#endif // RDEFINITIONS_H_INCLUDED
+#endif // FMT_R_DEFINITIONS_H_INCLUDED
