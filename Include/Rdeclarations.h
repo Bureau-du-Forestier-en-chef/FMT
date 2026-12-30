@@ -4,8 +4,8 @@ Copyright (c) 2019 Gouvernement du Qu�bec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-#ifndef FMT_RDECLARATIONS_H_INCLUDED
-#define FMT_RDECLARATIONS_H_INCLUDED
+#ifndef FMT_R_DECLARATIONS_H_INCLUDED
+#define FMT_R_DECLARATIONS_H_INCLUDED
 
 /*This header file needs to be included before Rcpp.h*/
 
@@ -135,7 +135,7 @@ RCPP_DECLAREVECTOR(Models::FMTSaModel);//For vector
 	RCPP_DECLAREVECTOR(Heuristics::FMTOperatingAreaClusterBinary);//For vector
     RCPP_DECLAREVECTOR(Heuristics::FMTOperatingAreaCluster);//For vector
     RCPP_DECLAREVECTOR(Heuristics::FMTOperatingAreaClusterer);//For vector
-#endif // FMT_RDECLARATIONS_H_INCLUDED
+#endif // FMT_R_DECLARATIONS_H_INCLUDED
 RCPP_DECLAREVECTOR(Core::FMTMask);//For vector
 RCPP_DECLAREVECTOR(Core::FMTDevelopment);//For vector
 RCPP_DECLAREVECTOR(Core::FMTDevelopmentPath);//For vector
@@ -184,4 +184,4 @@ RCPP_DECLAREVECTOR(Core::FMTTransitionMask);//For vector
 
 
 
-#endif // FMT_RDECLARATIONS_H_INCLUDED
+#endif // FMT_R_DECLARATIONS_H_INCLUDED
