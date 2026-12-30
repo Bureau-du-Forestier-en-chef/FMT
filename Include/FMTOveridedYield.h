@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTOveridedYield: public FMTError
+	class FMT_EXPORT FMTOveridedYield: public FMTError
 		{
 			public:
 				// DocString: FMTOveridedYield(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

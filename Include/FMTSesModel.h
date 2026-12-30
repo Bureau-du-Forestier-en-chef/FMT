@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -21,7 +21,7 @@ namespace Models
 @brief Spatially explicit simulation model using a cellular automaton to simulate actions on a raster stack following a harvest schedule.
 @details The action ordering is important because the simulator places the first action of the list on the map first.
 */
-class FMTEXPORT FMTSesModel final: public FMTSeModel
+class FMT_EXPORT FMTSesModel final: public FMTSeModel
     {
 	// DocString: FMTSesModel::Serialize
 	/**

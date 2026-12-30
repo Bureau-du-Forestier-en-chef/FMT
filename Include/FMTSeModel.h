@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -29,7 +29,7 @@ namespace Models
 @brief Abstract class for spatially explicit models, parent of FMTSesModel and FMTSaModel.
 @details Contains a spatial schedule holding the best solution in optimization or the latest solution in simulation.
 */
-class FMTEXPORT FMTSeModel : public FMTModel
+class FMT_EXPORT FMTSeModel : public FMTModel
     {
     public:
 		// DocString: FMTSeModel()

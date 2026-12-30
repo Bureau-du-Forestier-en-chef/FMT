@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -18,7 +18,7 @@ namespace Exception
 	/**
 	@brief Silent exception handler derived from FMTExceptionHandler that throws errors but logs nothing and raises no warnings.
 	*/
-	class FMTEXPORT FMTQuietExceptionHandler final : public FMTExceptionHandler
+	class FMT_EXPORT FMTQuietExceptionHandler final : public FMTExceptionHandler
 	{
 	public:
 		// DocString: FMTQuietExceptionHandler()
@@ -46,7 +46,7 @@ namespace Exception
 		FMTException raise(FMTexc lexception, std::string text,
 			const std::string& method, const int& line, const std::string& file,
 			Core::FMTsection lsection = Core::FMTsection::Empty, bool throwit = true) override;
-    #if defined FMTWITHGDAL
+    #if defined FMT_WITH_GDAL
 		// DocString: FMTQuietExceptionHandler::getCplData
 		/**
 		@brief Return an abstract copy of itself, used in handelCplError called back by GDAL. See FMTExceptionHandler::getCplData.

@@ -1,11 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 #ifndef FMTserializablematrix_Hm_included
 #define FMTserializablematrix_Hm_included
 
@@ -25,7 +25,7 @@ namespace Models
 @brief Helper for the serialization of an OSI solver interface matrix.
 @details Extracts the information from the OSI solver interface matrix into vectors (solutions, bounds, etc.) to allow synchronization, also useful when copying an OSI solver interface with the FMTSolverInterface type.
 */
-class FMTEXPORT FMTSerializableMatrix
+class FMT_EXPORT FMTSerializableMatrix
 	{
 	public:
 		// DocString: FMTSerializableMatrix()
