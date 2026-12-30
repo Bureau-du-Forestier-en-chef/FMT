@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -28,7 +28,7 @@ class FMTSpatialGraphs;
 @brief Container of FMTEvent handling event comparison and distance calculation efficiently, allowing the user to get events by period, action id and coordinates.
 @details One container can hold all the events of a model, sorted by period, centroid, action id and finally size; coordinates can be added and removed by period and action.
 */
-class FMTEXPORT FMTEventContainer : public Core::FMTObject
+class FMT_EXPORT FMTEventContainer : public Core::FMTObject
 {
     public:
         typedef typename std::set<FMTEvent>::value_type value_type;

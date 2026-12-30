@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -34,7 +34,7 @@ class FMTMaskFilter;
 /**
 @brief Fork of a transition, holding the transition masks (targets and proportions) applied to a development when an action is operated.
 */
-class FMTEXPORT FMTFork : public FMTSpec, public FMTObject
+class FMT_EXPORT FMTFork : public FMTSpec, public FMTObject
     {
     public:
         // DocString: FMTFork()

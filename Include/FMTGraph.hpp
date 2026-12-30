@@ -87,7 +87,7 @@ and the selected vertices. A graph is not safe for concurrent use, not even for 
 @tparam tedgeproperties the edge properties type.
 */
 template <class tvertexproperties,class tedgeproperties>
-class FMTEXPORT FMTGraph : public Core::FMTObject
+class FMT_EXPORT FMTGraph : public Core::FMTObject
     {
 	public:
 		typedef boost::adjacency_list<boost::vecS,

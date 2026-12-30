@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -41,7 +41,7 @@ class FMTYldBounds;
 @brief Base class of FMTActualDevelopment and FMTFuturDevelopment representing a forest stand.
 @details Holds the age, period of existence, lock level, and a mask describing the growth, spatial reference and other information of the stand.
 */
-class FMTEXPORT FMTDevelopment : public FMTObject
+class FMT_EXPORT FMTDevelopment : public FMTObject
     {
 	public:
 		// DocString: FMTDevelopment::(FMTDevelopment&& rhs)

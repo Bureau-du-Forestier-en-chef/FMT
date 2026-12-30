@@ -32,7 +32,7 @@ namespace Spatial
 			@brief Construct a FMTGraphInfo from a graph id.
 			@param[in] Id the graph id.
 			*/
-			FMTEXPORT FMTGraphInfo(size_t Id);
+			FMT_EXPORT FMTGraphInfo(size_t Id);
 			// DocString: FMTGraphInfo::getValues
 			/**
 			@brief Return the values of a constraint for the graph.

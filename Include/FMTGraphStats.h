@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -8,7 +8,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #ifndef FMTgraphstats_Hm_included
 #define FMTgraphstats_Hm_included
 
-/*#ifdef FMTWITHOSI
+/*#ifdef FMT_WITH_OSI
 	#include "OsiSolverInterface.h"
 #endif*/
 #include <boost/serialization/serialization.hpp>
@@ -24,7 +24,7 @@ namespace Graph
 /**
 @brief Statistics about a FMTGraph and its FMTLpSolver: their size, elements and type of elements.
 */
-class FMTEXPORT FMTGraphStats
+class FMT_EXPORT FMTGraphStats
 	{
 	friend class boost::serialization::access;
 	// DocString: FMTGraphStats::serialize

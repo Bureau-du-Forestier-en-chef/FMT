@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -29,7 +29,7 @@ namespace Spatial
     @details FMTForest is a FMTLayer mapping each spatial cell to a FMTDevelopment and provides
     growth, area aggregation and preSolve / postsolve operations on the forest.
     */
-    class FMTEXPORT FMTForest: public FMTLayer<Core::FMTDevelopment>
+    class FMT_EXPORT FMTForest: public FMTLayer<Core::FMTDevelopment>
         {
 		friend class boost::serialization::access;
 		// DocString: FMTForest::serialize
