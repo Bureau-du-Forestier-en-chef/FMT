@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -16,7 +16,7 @@ namespace Logging
 	/**
 	@brief Default level logger derived from FMTLogger used by FMT.
 	*/
-	class FMTEXPORT FMTDefaultLogger final: public FMTLogger
+	class FMT_EXPORT FMTDefaultLogger final: public FMTLogger
 	{
 		// DocString: FMTDefaultLogger::serialize
 		/**
@@ -55,7 +55,7 @@ namespace Logging
 		@param[in] rhs the FMTDefaultLogger to copy.
 		*/
 		FMTDefaultLogger(const FMTDefaultLogger& rhs) = default;
-		#ifdef FMTWITHOSI
+		#ifdef FMT_WITH_OSI
 			// DocString: FMTDefaultLogger::print
 			/**
 			@brief Default print level used by FMT for the OSI solver interface. See FMTLogger::print.

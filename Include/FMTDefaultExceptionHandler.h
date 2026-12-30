@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -18,7 +18,7 @@ namespace Exception
 /**
 @brief Default exception handler used in FMT, derived from FMTExceptionHandler.
 */
-class FMTEXPORT FMTDefaultExceptionHandler final : public FMTExceptionHandler
+class FMT_EXPORT FMTDefaultExceptionHandler final : public FMTExceptionHandler
 	{
 	public:
 		// DocString: FMTDefaultExceptionHandler()
@@ -60,7 +60,7 @@ class FMTEXPORT FMTDefaultExceptionHandler final : public FMTExceptionHandler
 		*/
 		FMTExceptionHandler* getCplData() override;
 		// DocString: FMTDefaultExceptionHandler::handelCplError
-		#if defined FMTWITHGDAL
+		#if defined FMT_WITH_GDAL
 		/**
 		@brief Callback used in GDAL. See FMTExceptionHandler::handelCplError.
 		@param[in] eErrClass the error class.

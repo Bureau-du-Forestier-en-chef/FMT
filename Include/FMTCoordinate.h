@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -25,7 +25,7 @@ namespace Spatial
     /**
     @brief Spatially referenced coordinate holding an x and y position on a raster grid.
     */
-    class FMTEXPORT FMTCoordinate
+    class FMT_EXPORT FMTCoordinate
         {
         public:
             // DocString: FMTCoordinate()

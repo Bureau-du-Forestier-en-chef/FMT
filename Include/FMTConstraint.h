@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -49,7 +49,7 @@ enum  FMTconstrainttype
 @brief Representation of a line in the optimize section, an objective being considered a constraint.
 @details A FMTConstraint is also a FMTOutput with a specification (FMTSpec). The main specification used is the period bounds, RHS and variation.
 */
-class FMTEXPORT FMTConstraint: public FMTOutput,public FMTSpec
+class FMT_EXPORT FMTConstraint: public FMTOutput,public FMTSpec
 	{
 	public:
 		// DocString: FMTConstraint()

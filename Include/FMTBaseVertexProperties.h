@@ -30,7 +30,7 @@ namespace Core {
 
 namespace Graph
 {
-	class FMTEXPORT FMTBaseVertexProperties
+	class FMT_EXPORT FMTBaseVertexProperties
 	{
 	public:
 		// DocString: FMTBaseVertexProperties::~FMTBaseVertexProperties

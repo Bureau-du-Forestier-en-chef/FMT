@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -39,7 +39,7 @@ class FMTActionComparator;
 @brief List of specifications dictating the operability of a subset of developments to this action.
 @details The operability testing for a given action is done in the FMTDevelopment class.
 */
-class FMTEXPORT FMTAction : public FMTList<FMTSpec>
+class FMT_EXPORT FMTAction : public FMTList<FMTSpec>
     {
 	friend class FMTActionComparator;
 	public:
@@ -433,7 +433,7 @@ class FMTEXPORT FMTAction : public FMTList<FMTSpec>
 /**
 @brief Comparator used to check if an action name (or aggregate) already exists in a std container.
 */
-class FMTEXPORT FMTActionComparator
+class FMT_EXPORT FMTActionComparator
 	{
 	public:
 		// DocString: FMTActionComparator(std::string,bool)
