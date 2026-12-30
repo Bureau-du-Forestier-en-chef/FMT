@@ -24,7 +24,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTSeModel.h"
 #include "FMTSrModel.h"
 #include "FMTNssModel.h"
-#if defined FMT_WITH_OSI
+#ifdef FMT_WITH_OSI
 	#include "FMTLpSolver.h"
 	#include "FMTLpModel.h"
 #endif
@@ -63,7 +63,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTTaskHandler.h"
 #include "FMTReplanningTask.h"
 #include "FMTPlanningTask.h"
-#if defined FMT_WITH_OSI
+#ifdef FMT_WITH_OSI
 	#include "FMTOpAreaSchedulerTask.h"
 #endif
 

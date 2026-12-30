@@ -7,7 +7,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 
 #include "FMTDefaultLogger.h"
-#if defined FMT_WITH_PYTHON
+#ifdef FMT_WITH_PYTHON
 #include <boost/python.h>
 #endif // defined FMT_WITH_PYTHON
 #include <iostream>

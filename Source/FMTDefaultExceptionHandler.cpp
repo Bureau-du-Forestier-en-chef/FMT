@@ -20,7 +20,7 @@ namespace Exception
 		return this;
 		}
 
-#if defined FMT_WITH_GDAL
+#ifdef FMT_WITH_GDAL
 	void FMTDefaultExceptionHandler::handelCplError(int eErrClass, int nError, const char * pszErrorMsg)
 		{
 		//boost::lock_guard<boost::recursive_mutex> guard(mtx);
@@ -38,7 +38,7 @@ namespace Exception
 	FMTDefaultExceptionHandler::FMTDefaultExceptionHandler(const std::unique_ptr<Logging::FMTLogger>& logger):
 		FMTExceptionHandler(logger)
 	{
-	#if defined  FMT_WITH_GDAL
+	#ifdef FMT_WITH_GDAL
 		Exception::FMTExceptionHandler* handler = reinterpret_cast<Exception::FMTExceptionHandler*>(CPLGetErrorHandlerUserData());
 		CPLPushErrorHandlerEx(Exception::FMTCPLErrorHandler, this->getCplData());
 	#endif

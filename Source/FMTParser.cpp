@@ -21,7 +21,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTExceptionHandler.h"
 #include "FMTSpec.h"
 
-#if defined FMT_WITH_GDAL
+#ifdef FMT_WITH_GDAL
 	#include "gdal_version.h"
 	#include "ogr_srs_api.h"
 	#include "gdal.h"
@@ -151,8 +151,7 @@ std::string FMTParser::createSubDirectory(const std::string& p_Directory,
 	return fullPath;
 }
 
-#if defined FMT_WITH_GDAL
-
+#ifdef FMT_WITH_GDAL
 std::once_flag Parser::FMTParser::gdalInitFlag;
 
 void FMTParser::_tryToInitializeGDAL()

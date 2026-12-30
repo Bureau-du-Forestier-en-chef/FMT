@@ -18,8 +18,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 	#include "FMTOperatingAreaScheduler.h"
 	#include <typeinfo>
 
-#if defined FMT_WITH_PYTHON
-
+#ifdef FMT_WITH_PYTHON
 	#include <boost/python.hpp>
 
 namespace Python {

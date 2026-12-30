@@ -7,8 +7,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #ifndef FMT_R_DEFINITIONS_H_INCLUDED
 #define FMT_R_DEFINITIONS_H_INCLUDED
 
-#if defined FMT_WITH_R
-
+#ifdef FMT_WITH_R
 #include <Rcpp.h>
 #include <vector>
 #include <map>

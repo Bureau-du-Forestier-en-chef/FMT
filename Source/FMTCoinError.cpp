@@ -1,5 +1,5 @@
 #include "FMTCoinError.h"
-#if defined FMT_WITH_OSI
+#ifdef FMT_WITH_OSI
 	#include <CoinError.hpp>
 #endif
 
@@ -25,7 +25,7 @@ namespace Exception
 		}
 
 
-	#if defined FMT_WITH_OSI
+	#ifdef FMT_WITH_OSI
 		FMTCoinError::FMTCoinError(const CoinError& p_coinException) :
 			FMTCoinError(Core::FMTsection::Empty,
 				"Coin Function failed: " + p_coinException.message(), p_coinException.className() + "::" + p_coinException.methodName(),
