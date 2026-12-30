@@ -14,9 +14,8 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include <vector>
 
 #ifdef FMT_WITH_OSI
-
-#ifndef FMToperatingareaclusterer_Hm_included
-#define FMToperatingareaclusterer_Hm_included
+#ifndef FMT_OPERATING_AREA_CLUSTERER_H_INCLUDED
+#define FMT_OPERATING_AREA_CLUSTERER_H_INCLUDED
 namespace Heuristics
 {
 // DocString: FMTOperatingAreaClusterer

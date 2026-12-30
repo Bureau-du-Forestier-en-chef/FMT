@@ -6,9 +6,8 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
 #ifdef FMT_WITH_OSI
-
-#ifndef FMToperatingareaclusterbinary_Hm_included
-#define FMToperatingareaclusterbinary_Hm_included
+#ifndef FMT_OPERATING_AREA_CLUSTER_BINARY_H_INCLUDED
+#define FMT_OPERATING_AREA_CLUSTER_BINARY_H_INCLUDED
 
 #include <boost/serialization/serialization.hpp>
 #include <boost/serialization/nvp.hpp>

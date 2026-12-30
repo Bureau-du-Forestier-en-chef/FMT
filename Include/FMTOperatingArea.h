@@ -6,9 +6,8 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
 #ifdef FMT_WITH_OSI
-
-#ifndef FMToperatingarea_Hm_included
-#define FMToperatingarea_Hm_included
+#ifndef FMT_OPERATING_AREA_H_INCLUDED
+#define FMT_OPERATING_AREA_H_INCLUDED
 
 #include "FMTMask.h"
 #include <vector>

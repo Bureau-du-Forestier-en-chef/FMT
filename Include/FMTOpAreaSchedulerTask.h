@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTopareaschedulertask_Hm_included
-#define FMTopareaschedulertask_Hm_included
+#ifndef FMT_OP_AREA_SCHEDULER_TASK_H_INCLUDED
+#define FMT_OP_AREA_SCHEDULER_TASK_H_INCLUDED
 
 #include "FMTutility.h"
 #include "FMTTask.h"
