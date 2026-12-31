@@ -1,12 +1,12 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
 #include <vector>
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 #include "FMTLpModel.h"
 #include "FMTSesModel.h"
 #include "FMTModelParser.h"
@@ -19,7 +19,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 int main(int argc, char* argv[])
 {
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 	const std::string writelocation = "../../tests/EvaluateSesConstraints/";
 	const int length = 6;
 	std::string primarylocation;

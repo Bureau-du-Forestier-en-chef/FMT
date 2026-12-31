@@ -1,12 +1,12 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
 #include <vector>
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 #include "FMTLpModel.h"
 #include "FMTModelParser.h"
 #include "FMTScheduleParser.h"
@@ -22,7 +22,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 int main(int argc, char* argv[])
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	Logging::FMTDefaultLogger().logStamp();
 
 	if (Version::FMTVersion().hasFeature("OSI"))

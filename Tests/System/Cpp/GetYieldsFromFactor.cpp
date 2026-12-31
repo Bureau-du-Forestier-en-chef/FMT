@@ -1,12 +1,12 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
 #include <vector>
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	#include "FMTVersion.h"
 	#include "FMTDefaultLogger.h"
 	#include "FMTModelParser.h"
@@ -18,7 +18,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 int main()
 	{
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 	Logging::FMTDefaultLogger().logStamp();
 	const std::string folder = "../../../../Examples/Models/TWD_land/";
 	const std::string primarylocation = folder + "TWD_land.pri";

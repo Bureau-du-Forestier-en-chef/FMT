@@ -7,7 +7,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 
 #include <vector>
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	#include "FMTTaskHandler.h"
 	#include "FMTPlanningTask.h"
 	#include "FMTLpModel.h"
@@ -20,7 +20,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 int main(int argc, char *argv[])
 	{
 	
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 	Logging::FMTDefaultLogger().logStamp();
 	std::vector<bool> playback;
 	std::vector<std::string> allscenarios;
@@ -75,7 +75,7 @@ int main(int argc, char *argv[])
 	const std::vector<std::vector<Core::FMTSchedule>> schedules = modelparser.readSchedules(primlocation, models);
 	for (size_t modelid = 0; modelid<models.size(); ++modelid)
 		{
-		#ifdef FMTWITHMOSEK
+		#ifdef FMT_WITH_MOSEK
 			Models::FMTLpModel lpmodel(models.at(modelid),
 			 Models::FMTSolverInterface::MOSEK);
 		#else

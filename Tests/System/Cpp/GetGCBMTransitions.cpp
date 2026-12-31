@@ -10,7 +10,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include <stdexcept>
 #include <string>
 #include <vector>
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 	#include <boost/algorithm/string.hpp>
 	#include "FMTSesModel.h"
 	#include "FMTModelParser.h"
@@ -38,7 +38,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 // different compilers or optimization paths). In that situation, the test still
 // validates the returned transitions but reports that bug #369 was not exercised.
 
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 namespace
 {
 	// Number of cells by key, classifier name and final attribute.
@@ -96,7 +96,7 @@ namespace
 
 int main(int argc, char* argv[])
 {
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 	Logging::FMTDefaultLogger().logStamp();
 	return Testing::runTest([&]()
 		{

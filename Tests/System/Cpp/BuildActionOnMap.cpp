@@ -1,12 +1,12 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
 #include <vector>
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
     #include "FMTForest.h"
     #include "FMTModelParser.h"
     #include "FMTAreaParser.h"
@@ -21,7 +21,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 int main(int argc, char* argv[])
 {
-    #ifdef FMTWITHGDAL
+    #ifdef FMT_WITH_GDAL
         Logging::FMTDefaultLogger().logStamp();
         std::string primarylocation;
         std::string scenario;
