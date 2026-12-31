@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -43,7 +43,7 @@ namespace
         }
         KeptLogger(const KeptLogger&) = default;
         KeptLogger& operator=(const KeptLogger&) = delete;
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
         Logging::FMTLogger* clone() const override
         {
             return new KeptLogger(*this);

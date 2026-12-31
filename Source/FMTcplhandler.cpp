@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -14,7 +14,7 @@ namespace Exception
 	/**
 	This function is used by has a callback in GDAL for handling GDAL errors.
 	*/
-#if defined FMTWITHGDAL
+#if defined FMT_WITH_GDAL
 	void CPL_STDCALL FMTCPLErrorHandler(CPLErr eErrClass, CPLErrorNum nError, const char * pszErrorMsg)
 	{
 		//CPLErr eErrClass, CPLErrorNum nError,

@@ -17,9 +17,9 @@ namespace Models
 		FMTSrModel(FMTModel(),
 		#ifdef FMT_WITH_MOSEK
 				Models::FMTSolverInterface::MOSEK
-		#elif defined(FMTWITHCLP)
+		#elif defined(FMT_WITH_CLP)
 				Models::FMTSolverInterface::CLP
-		#elif defined(FMTWITHGLPK)
+		#elif defined(FMT_WITH_GLPK)
 				Models::FMTSolverInterface::GLPK
 		#else
 			    Models::FMTSolverInterface::COUNT

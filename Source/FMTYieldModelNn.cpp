@@ -18,7 +18,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include <boost/filesystem.hpp>
 #include <cmath>
 
-#ifdef FMTWITHONNXR
+#ifdef FMT_WITH_ONNX_RUNTIME
 	#if __has_include(<onnxruntime/core/session/onnxruntime_cxx_api.h>)
 		# include <onnxruntime/core/session/onnxruntime_cxx_api.h>
 	#elif __has_include(<onnxruntime_cxx_api.h>)
@@ -30,7 +30,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 namespace Core {
 
-	#ifdef FMTWITHONNXR
+	#ifdef FMT_WITH_ONNX_RUNTIME
 		std::unique_ptr<Ort::Env> FMTYieldModelNn::m_envPtr = std::unique_ptr<Ort::Env>(nullptr);
 	#endif	
 
@@ -38,7 +38,7 @@ namespace Core {
 
 
 	FMTYieldModelNn::FMTYieldModelNn(const boost::property_tree::ptree& jsonProps, std::vector<std::string>& inputYields)
-	#ifdef FMTWITHONNXR
+	#ifdef FMT_WITH_ONNX_RUNTIME
 			:m_sessionPtr()
 	#endif	
 	{
@@ -97,7 +97,7 @@ namespace Core {
 
 	void FMTYieldModelNn::_buildOrtSession()
 		{
-		#ifdef FMTWITHONNXR
+		#ifdef FMT_WITH_ONNX_RUNTIME
 			#ifdef _WIN32
 			std::wstring wideModelName(m_modelName.begin(), m_modelName.end());
 			const ORTCHAR_T* modelPath = wideModelName.c_str();
@@ -111,7 +111,7 @@ namespace Core {
 
 	void FMTYieldModelNn::_buildOrtEnv()
 	{
-		#ifdef FMTWITHONNXR
+		#ifdef FMT_WITH_ONNX_RUNTIME
 		if (!m_envPtr)
 			{
 			m_envPtr = std::unique_ptr<Ort::Env>(new Ort::Env());
@@ -135,7 +135,7 @@ namespace Core {
 
 	FMTYieldModelNn::~FMTYieldModelNn()
 	{
-	#ifdef FMTWITHONNXR
+	#ifdef FMT_WITH_ONNX_RUNTIME
 		if (m_sessionPtr)
 			{
 			m_sessionPtr->release();
@@ -199,7 +199,7 @@ namespace Core {
 	{
 		try {
 			const std::string mdlName = getModelName();
-		#ifdef FMTWITHONNXR
+		#ifdef FMT_WITH_ONNX_RUNTIME
 			const std::vector<std::string> m_modelYields = getModelYields();
 			auto memoryInfo = Ort::MemoryInfo::CreateCpu(OrtDeviceAllocator, OrtMemTypeCPU);
 			Ort::AllocatorWithDefaultOptions allocator;
@@ -259,7 +259,7 @@ namespace Core {
 			}
 			else if (fullgraph != nullptr)//Im a full graph
 			{
-				#ifdef FMTWITHOSI
+				#ifdef FMT_WITH_OSI
 					const Graph::FMTGraph<Graph::FMTVertexProperties, Graph::FMTEdgeProperties>::FMTvertex_descriptor* vertex = fullgraph->getVertexFromVertexInfo(graphinfo);
 					const std::vector<Graph::FMTPredictor>predictors = fullgraph->getPredictors(*vertex, *modelptr, m_modelYields, 3);
 					if (predictors.empty())

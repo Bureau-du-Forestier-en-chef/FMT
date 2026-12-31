@@ -1,11 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 #include "FMTOperatingAreaScheme.h"
 #include "CoinPackedVector.hpp"
 #include "FMTMatrixBuild.h"
@@ -932,7 +932,7 @@ std::vector<size_t> FMTOperatingAreaScheme::getPotentialDualSchemes(
 						}
 					}
 			}
-			// On itère sur les différentes cédules potentielles pour un seul COS
+			// On itÃ¨re sur les diffÃ©rentes cÃ©dules potentielles pour un seul COS
 			std::vector<double> potentialValues;
 			for (const int& binary : potentials)
 			{

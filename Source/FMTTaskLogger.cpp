@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -19,11 +19,11 @@ namespace Logging
 
 	FMTTaskLogger::FMTTaskLogger()
 	{
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 		m_solverref->setLogLevel(0);
 #endif
 	}
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	int FMTTaskLogger::print()
 	{
 		//boost::lock_guard<boost::recursive_mutex> guard(mtx);
