@@ -1,11 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	#include "FMTLpModel.h"
 	#include "FMTModel.h"
 	#include "FMTNssModel.h"
@@ -37,7 +37,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 // The disabled case observes the copies of the MOSEK tasks, through the import table of the interface of COIN-OR to
 // MOSEK (ImportRedirect.h): it fails on a defect of FMTlib, named above it.
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 namespace
 {
 	const std::vector<std::string> SCENARIOS = { "Globalreplanning", "Globalfire", "Localreplanning" };
@@ -111,7 +111,7 @@ namespace
 		return runs;
 	}
 
-#if defined(FMTWITHMOSEK) && defined(_WIN32)
+#if defined(FMT_WITH_MOSEK) && defined(_WIN32)
 	// The calls of MSK_clonetask, observed by the disabled case.
 	Testing::ObjectCalls* cloneCalls = nullptr;
 	using CloneFunction = int (*)(void*, void**);
@@ -137,7 +137,7 @@ namespace
 
 TEST(FMTReplanningTask, GivenTheReplanningScenariosWhenReplannedOnSeveralThreadsByOnDemandRunThenWritesTheRowsOfOneThread)
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	// Arrange
 	const std::filesystem::path FOLDER = Testing::getCaseFolder("ReplanningOnDemandRun");
 	const std::vector<Models::FMTModel> MODELS = Testing::readScenarios(SCENARIOS);
@@ -159,7 +159,7 @@ TEST(FMTReplanningTask, GivenTheReplanningScenariosWhenReplannedOnSeveralThreads
 
 TEST(FMTReplanningTask, GivenTheReplanningScenariosWhenReplannedOnSeveralThreadsByConcurrentRunThenWritesTheRowsOfOneThread)
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	// Arrange
 	const std::filesystem::path FOLDER = Testing::getCaseFolder("ReplanningConcurrentRun");
 	const std::vector<Models::FMTModel> MODELS = Testing::readScenarios(SCENARIOS);
@@ -186,7 +186,7 @@ TEST(FMTReplanningTask, GivenTheReplanningScenariosWhenReplannedOnSeveralThreads
 // can run at the same time do.
 TEST(FMTReplanningTask, GivenTheReplanningScenariosWhenReplannedOnSeveralThreadsThenNoTwoThreadsCopyTheSameMosekTaskAtOnce)
 {
-#if defined(FMTWITHMOSEK) && defined(_WIN32)
+#if defined(FMT_WITH_MOSEK) && defined(_WIN32)
 	// Arrange
 	const std::filesystem::path FOLDER = Testing::getCaseFolder("ReplanningMosekCopies");
 	const std::vector<Models::FMTModel> MODELS = Testing::readScenarios(SCENARIOS);

@@ -5,7 +5,7 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
     #include "PickleArchive.h"
     #include "ParserRoundTrip.h"
     #include "FMTLpModel.h"
@@ -31,7 +31,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 // of the value, or of 1 below 1. Each case fails on several defects of Tests/ETAT.md (section 2.7), named above it in
 // the order in which the case meets them.
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 namespace
 {
     // Exposes the graph-size diagnostic to this integration test without widening the production API.
@@ -73,7 +73,7 @@ namespace
 
     InspectableLpModel getModel(const std::string& p_scenario)
     {
-        #ifdef FMTWITHMOSEK
+        #ifdef FMT_WITH_MOSEK
             InspectableLpModel model(Testing::readScenario(p_scenario), Models::FMTSolverInterface::MOSEK);
         #else
             InspectableLpModel model(Testing::readScenario(p_scenario), Models::FMTSolverInterface::CLP);

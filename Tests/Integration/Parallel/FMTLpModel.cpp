@@ -1,11 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	#include "FMTLpModel.h"
 	#include "FMTModel.h"
 #endif
@@ -21,7 +21,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 // solved REPETITIONS times on 4 threads must find the optimum it finds on one, which DoPlanning knows
 // (Tests/System/Cpp/basetests.csv).
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 namespace
 {
 	const std::string SCENARIO = "NOT_MASK";
@@ -45,7 +45,7 @@ namespace
 
 TEST(FMTLpModel, GivenAScenarioSolvedOnOneThreadWhenSolvedOnFourThreadsThenFindsTheSameOptimum)
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	// Arrange
 	const Models::FMTModel MODEL = Testing::readScenarios(std::vector<std::string>(1, SCENARIO)).at(0);
 	const double ONE_THREAD = solve(MODEL, 1);
