@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -8,7 +8,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #ifndef PERFORMANCE_MODELSETUP_H_INCLUDED
 #define PERFORMANCE_MODELSETUP_H_INCLUDED
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	#include "FMTsolverinterface.h"
 
 	#include <vector>

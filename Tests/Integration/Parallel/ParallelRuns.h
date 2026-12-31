@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -8,7 +8,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #ifndef TESTING_PARALLELRUNS_H_INCLUDED
 #define TESTING_PARALLELRUNS_H_INCLUDED
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	#include "FMTModel.h"
 	#include "FMTModelParser.h"
 	#include "FMTsolverinterface.h"
@@ -77,11 +77,11 @@ namespace Testing
 		return FILE_ROWS == p_rows.end() ? 0 : FILE_ROWS->second.size();
 	}
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	// MOSEK when FMT is built with it, CLP otherwise (rule 6 of Tests/ETAT.md).
 	inline Models::FMTSolverInterface getSolver()
 	{
-		#ifdef FMTWITHMOSEK
+		#ifdef FMT_WITH_MOSEK
 			return Models::FMTSolverInterface::MOSEK;
 		#else
 			return Models::FMTSolverInterface::CLP;
