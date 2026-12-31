@@ -1,8 +1,8 @@
 // Copyright (C) 2026, Bureau du forestier en chef (FMT project).
 // This code is licensed under the terms of the Eclipse Public License (EPL).
 
-#ifdef FMTWITHOSI
-#ifdef FMTWITHHIGHS
+#ifdef FMT_WITH_OSI
+#ifdef FMT_WITH_HIGHS
 
 #include "OsiHiGHSSolverInterface.hpp"
 
@@ -923,5 +923,5 @@ void OsiHiGHSSolverInterface::applyColCut(const OsiColCut &cc) {
   }
 }
 
-#endif // FMTWITHHIGHS
-#endif // FMTWITHOSI
+#endif // FMT_WITH_HIGHS
+#endif // FMT_WITH_OSI
