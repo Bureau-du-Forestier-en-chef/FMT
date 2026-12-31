@@ -172,7 +172,7 @@ namespace Parallel
 				std::vector<std::string>layersoptions;
 				layersoptions.push_back("SEPARATOR=SEMICOLON");
 				layersoptions.push_back("STRING_QUOTING=IF_NEEDED");
-				#ifdef FMTWITHGDAL
+				#ifdef FMT_WITH_GDAL
 					area_parser.writeOaSchedulerParameters(location, newschemes, layersoptions);
 				#endif
 				setInitialScheduler(modelcopy, newschemes, node);
