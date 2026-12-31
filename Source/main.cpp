@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -12,7 +12,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 #include "FMTVersion.h"
 
-#if defined FMTWITHPYTHON
+#if defined FMT_WITH_PYTHON
 #include "FMTpythonpickle.h"
 #include "FMTpythoncore.h"
 #include <boost/python/docstring_options.hpp>
@@ -65,7 +65,7 @@ extern "C"
 	}
 
 }
-#elif defined FMTWITHR
+#elif defined FMT_WITH_R
 
 #include "Rdeclarations.h"
 #include "Rdefinitions.h"
