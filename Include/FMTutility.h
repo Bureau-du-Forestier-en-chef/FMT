@@ -114,11 +114,11 @@ enum FMTotar
 const char* FMTsection_str(FMTsection section);
 
 #ifndef FMT_EXPORT
-#if defined FMT_EXPORTS && _MSC_VER
+#if defined FMT_EXPORTS && defined(_WIN32)
 #define FMT_EXPORT __declspec(dllexport)
 #elif defined FMT_EXPORTS
 #define FMT_EXPORT __attribute__((visibility("default")))
-#elif defined FMT_LIB_IMPORT && _MSC_VER
+#elif defined FMT_LIB_IMPORT && defined(_WIN32)
 #define FMT_EXPORT __declspec(dllimport)
 #else
 #define FMT_EXPORT
