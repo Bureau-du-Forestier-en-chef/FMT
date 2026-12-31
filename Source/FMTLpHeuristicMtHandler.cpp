@@ -1,15 +1,15 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 #include <boost/thread.hpp>
 #include "FMTLpHeuristicMtHandler.h"
 
 #include <functional>
-#if defined FMTWITHPYTHON
+#if defined FMT_WITH_PYTHON
 	#include "boost/python.h"
 #endif
 #include "FMTLpHeuristic.h"
@@ -37,7 +37,7 @@ namespace Heuristics
 			}
 		}
 
-		#if defined FMTWITHPYTHON
+		#if defined FMT_WITH_PYTHON
 		FMTLpHeuristicMtHandler::FMTLpHeuristicMtHandler(boost::python::list& lheuristics, const double& linitialsolution):m_heuristics(),m_initialsolution(linitialsolution)
 		{
 			for (int i = 0; i < len(lheuristics); ++i)
