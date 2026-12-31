@@ -58,13 +58,13 @@ bool FMTVersion::isAtLeast(int major, int minor, int patch)
 	}
 bool FMTVersion::hasFeature(const std::string& name)
 	{
-	#ifdef FMTWITHR
+	#ifdef FMT_WITH_R
 		if (name == "R")
 		{
 			return true;
 		}
 	#endif
-	#ifdef FMTWITHPYTHON
+	#ifdef FMT_WITH_PYTHON
 	if (name == "PYTHON")
 		{
 		return true;
@@ -81,7 +81,7 @@ bool FMTVersion::hasFeature(const std::string& name)
 			{
 			return true;
 			}
-		#ifdef  FMTWITHMOSEK
+		#ifdef  FMT_WITH_MOSEK
 			if (name == "MOSEK")
 			{
 				return true;
