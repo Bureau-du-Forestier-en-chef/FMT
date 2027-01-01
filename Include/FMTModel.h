@@ -432,7 +432,7 @@ namespace Models
 				yields.update();
 			}
 			catch (...) {
-				_exhandler->printExceptions("", "FMTModel:::addyieldhandlers", __LINE__, __FILE__);
+				getExceptionHandler()->printExceptions("", "FMTModel:::addyieldhandlers", __LINE__, __FILE__);
 			}
 		}
 		// DocString: FMTModel::addYieldHandlersFromPtr
@@ -1026,7 +1026,7 @@ namespace Models
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTModel::validateListMasks", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTModel::validateListMasks", __LINE__, __FILE__);
 			}
 		}
 		// DocString: FMTModel::validateListSpec

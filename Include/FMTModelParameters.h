@@ -243,7 +243,7 @@ namespace Models
                 }
                 catch (...)
                 {
-                    _exhandler->printExceptions("", "FMTModelParameters::serialize", __LINE__, __FILE__);
+                    getExceptionHandler()->printExceptions("", "FMTModelParameters::serialize", __LINE__, __FILE__);
                 }
             }
             std::array<int, LastIntModelParam> m_intparameters;

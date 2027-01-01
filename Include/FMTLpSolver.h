@@ -639,7 +639,7 @@ class FMT_EXPORT FMTLpSolver: public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTLpSolver::save", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::save", __LINE__, __FILE__);
 			}
 		}
 		// DocString: FMTLpSolver::load
@@ -664,7 +664,7 @@ class FMT_EXPORT FMTLpSolver: public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTLpSolver::load", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::load", __LINE__, __FILE__);
 			}
 
 		}
@@ -686,7 +686,7 @@ class FMT_EXPORT FMTLpSolver: public Core::FMTObject
 		int _mskOptimizeWithDefaultParameters();
 		int _mskOptimizeMIPWithParameters();
 		bool _handleMosekError(int p_error,bool p_retry);
-		void _setGlpkLogLevel(Logging::FMTLogger& p_logger);
+		void _setGlpkLogLevel(Logging::FMTLogger& pgetLogger());
 		void _setClpOptions();
 		void _clearCachedData();
 	};

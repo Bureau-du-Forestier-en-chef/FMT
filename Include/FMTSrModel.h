@@ -464,7 +464,7 @@ namespace Models
 			ar& boost::serialization::make_nvp("model", boost::serialization::base_object<FMTModel>(*this));
 			ar& BOOST_SERIALIZATION_NVP(solver);
 			ar& BOOST_SERIALIZATION_NVP(m_graph);
-			solver.passInMessageHandler(*_logger);
+			solver.passInMessageHandler(*getLogger());
 		}
 		BOOST_SERIALIZATION_SPLIT_MEMBER()
 			std::vector<Core::FMTActualDevelopment>_gutsOfGetArea(

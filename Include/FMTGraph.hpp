@@ -258,7 +258,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::copyToPeriod", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::copyToPeriod", __LINE__, __FILE__);
 			}
 			return newGraph;
 		}
@@ -298,7 +298,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::operator==", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::operator==", __LINE__, __FILE__);
 			}
 			return false;
 		}
@@ -364,7 +364,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getDevsSet", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getDevsSet", __LINE__, __FILE__);
 			}
 			return basedevs;
 		}
@@ -447,7 +447,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::initialize", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::initialize", __LINE__, __FILE__);
 			}
 			return actives;
 
@@ -507,7 +507,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 								if (boost::out_degree(front_vertex, data) > 0) // If you are on a serie and you can be operated by other action just throw...
 								{
 									m_gotDeath = true;
-									_exhandler->raise(Exception::FMTexc::FMTinvalid_action,
+									getExceptionHandler()->raise(Exception::FMTexc::FMTinvalid_action,
 										std::string(front_properties.get()) +
 										" is on a serie for action " + action.getName() + " and have been already operated",
 										"FMTGraph::build", __LINE__, __FILE__);
@@ -537,7 +537,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::build", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::build", __LINE__, __FILE__);
 			}
 
 			return newstats;
@@ -572,7 +572,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::isNoTransfer", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::isNoTransfer", __LINE__, __FILE__);
 			}
 			return false;
 		}
@@ -645,7 +645,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::naturalGrowth", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::naturalGrowth", __LINE__, __FILE__);
 			}
 			return (statsDiff - stats);
 
@@ -705,7 +705,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::noChoice", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::noChoice", __LINE__, __FILE__);
 			}
 			return noactions;
 
@@ -752,7 +752,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getVariableNames", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getVariableNames", __LINE__, __FILE__);
 			}
 		}
 
@@ -793,7 +793,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 				}
 			}catch (...)
 			{
-				_exhandler->raisefromcatch("", "FMTGraph::cleannodecaching", __LINE__, __FILE__);
+				getExceptionHandler()->raisefromcatch("", "FMTGraph::cleannodecaching", __LINE__, __FILE__);
 			}
 		}*/
 
@@ -823,7 +823,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getTransferRowNames", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getTransferRowNames", __LINE__, __FILE__);
 			}
 		}
 
@@ -854,7 +854,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getPeriodStopDev", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getPeriodStopDev", __LINE__, __FILE__);
 			}
 			return all_period_stop_devs;
 
@@ -960,7 +960,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 					{
 						if (level == Core::FMToutputlevel::developpement)
 						{
-							_exhandler->raise(Exception::FMTexc::FMTunsupported_output,
+							getExceptionHandler()->raise(Exception::FMTexc::FMTunsupported_output,
 								"Cannot get level values by developement",
 								"FMTGraph::getOutput", __LINE__, __FILE__);
 						}
@@ -982,7 +982,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("For output: " + std::string(output), "FMTGraph::getOutput", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("For output: " + std::string(output), "FMTGraph::getOutput", __LINE__, __FILE__);
 			}
 
 			return results;
@@ -1037,7 +1037,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 					{
 						if (data.m_vertices.capacity() > 1)
 						{
-							_logger->logWithLevel("Reallocation occurred for (" + std::to_string(data.m_vertices.capacity()) + ") vertices\n", 1);
+							getLogger()->logWithLevel("Reallocation occurred for (" + std::to_string(data.m_vertices.capacity()) + ") vertices\n", 1);
 						}
 						data.m_vertices.reserve(data.m_vertices.size() * 2);
 						alldevs.clear();
@@ -1062,7 +1062,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::addDevelopment", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::addDevelopment", __LINE__, __FILE__);
 			}
 			return getDevelopment(futurdevelopment, alldevs);
 
@@ -1085,7 +1085,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::addDevelopment", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::addDevelopment", __LINE__, __FILE__);
 			}
 			return newvertex;
 		}
@@ -1109,7 +1109,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::hash", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::hash", __LINE__, __FILE__);
 			}
 			return seed;
 
@@ -1173,7 +1173,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("On action Id " + std::to_string(actionID), "FMTGraph::addAction", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("On action Id " + std::to_string(actionID), "FMTGraph::addAction", __LINE__, __FILE__);
 			}
 		}
 
@@ -1207,7 +1207,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::addAction", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::addAction", __LINE__, __FILE__);
 			}
 		}
 
@@ -1241,7 +1241,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::outArea", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::outArea", __LINE__, __FILE__);
 			}
 			return value;
 		}
@@ -1267,7 +1267,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getGrowthSource", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getGrowthSource", __LINE__, __FILE__);
 			}
 			return FMTvertex_descriptor();
 		}
@@ -1297,7 +1297,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getActionSources", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getActionSources", __LINE__, __FILE__);
 			}
 			return vsources;
 		}
@@ -1331,7 +1331,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::inArea", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::inArea", __LINE__, __FILE__);
 			}
 			return area;
 		}
@@ -1349,7 +1349,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::periodStart", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::periodStart", __LINE__, __FILE__);
 			}
 			return false;
 		}
@@ -1378,7 +1378,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::onlyPeriodStart", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::onlyPeriodStart", __LINE__, __FILE__);
 			}
 			return false;
 
@@ -1406,7 +1406,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getMaximalLock", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getMaximalLock", __LINE__, __FILE__);
 			}
 			return lock;
 		}
@@ -1437,7 +1437,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::periodStop", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::periodStop", __LINE__, __FILE__);
 			}
 			return false;
 		}
@@ -1472,7 +1472,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getPaths", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getPaths", __LINE__, __FILE__);
 			}
 			return paths;
 		}
@@ -1503,7 +1503,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::isValidOuputNode", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::isValidOuputNode", __LINE__, __FILE__);
 			}
 			return false;
 		}
@@ -1560,7 +1560,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::isValidGraphNode", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::isValidGraphNode", __LINE__, __FILE__);
 			}
 			return false;
 		}
@@ -1585,7 +1585,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("Getting node at period "+std::to_string(period)+" for node "+
+				getExceptionHandler()->raiseFromCatch("Getting node at period "+std::to_string(period)+" for node "+
 					std::string(output_node)+" for model "+model.getName(), "FMTGraph::locateNode", __LINE__, __FILE__);
 			}
 			return std::map<int, double>();
@@ -1635,7 +1635,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::locateNodeByTheme", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::locateNodeByTheme", __LINE__, __FILE__);
 			}
 			return variablesreturn;
 
@@ -1841,7 +1841,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 	
 				const int maxperiod = static_cast<int> (size() - 2);
 				const int node_period = output_node.setToGraph(targetedperiods, period, maxperiod);
-				//*_logger << "node of " << node_period<<"dev size "<< developments.size() << "\n";
+				//*getLogger() << "node of " << node_period<<"dev size "<< developments.size() << "\n";
 				if (node_period < 0)
 				{
 					//return locations;
@@ -1925,7 +1925,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 										periodlocations.push_back(potential);
 									}
 								}
-								//*_logger << "done on " << periodlocations.size() << "\n";
+								//*getLogger() << "done on " << periodlocations.size() << "\n";
 								std::sort(periodlocations.begin(), periodlocations.end());
 								if (useCache && !gotstaticnode)
 								{
@@ -1941,7 +1941,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getNode", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getNode", __LINE__, __FILE__);
 			}
 			//std::sort(locations.begin(), locations.end());
 			//return locations;
@@ -1994,7 +1994,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			/*}
 			catch (...)
 			{
-				_exhandler->raisefromcatch("", "FMTGraph::isAnyOperables", __LINE__, __FILE__);
+				getExceptionHandler()->raisefromcatch("", "FMTGraph::isAnyOperables", __LINE__, __FILE__);
 			}*/
 			return false;
 		}
@@ -2025,7 +2025,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::anyOperables", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::anyOperables", __LINE__, __FILE__);
 			}
 			return false;
 		}
@@ -2050,7 +2050,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getInVariables", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getInVariables", __LINE__, __FILE__);
 			}
 			return invars;
 		}
@@ -2075,7 +2075,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getInProportions", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getInProportions", __LINE__, __FILE__);
 			}
 			return inprops;
 		}
@@ -2095,13 +2095,13 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 				{
 					const FMTBaseEdgeProperties& edgeprop = data[*inedge_iterator];
 					int actionid = edgeprop.getActionID();
-					//*_logger << actionid << " test "<< edgeprop.getVariableID() <<"\n";
+					//*getLogger() << actionid << " test "<< edgeprop.getVariableID() <<"\n";
 					mapping[actionid] = edgeprop.getVariableID();
 				}
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getInIdsVariables", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getInIdsVariables", __LINE__, __FILE__);
 			}
 			return mapping;
 		}
@@ -2126,7 +2126,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getOutVariables", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getOutVariables", __LINE__, __FILE__);
 			}
 			return mapping;
 		}
@@ -2157,7 +2157,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getOutVariables", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getOutVariables", __LINE__, __FILE__);
 			}
 			return output;
 		}
@@ -2194,7 +2194,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getOutActions", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getOutActions", __LINE__, __FILE__);
 			}
 			return actions;
 		}
@@ -2225,7 +2225,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::selectedActions", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::selectedActions", __LINE__, __FILE__);
 			}
 			return selected;
 		}
@@ -2250,7 +2250,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 					constraintlower = static_cast<int>((developments.size() - 2));
 				}
 				//start = std::max(constraintlower, getFirstActivePeriod() + 1);
-				//*_logger << "get on" << getFirstPeriod() << "\n";
+				//*getLogger() << "get on" << getFirstPeriod() << "\n";
 				start = std::max(constraintlower, getFirstPeriod());
 				stop = static_cast<int>((constraint.getPeriodUpperBound() > static_cast<int>((developments.size() - 2))) ? (developments.size() - 2) : constraint.getPeriodUpperBound());
 				if (constraint.acrossPeriod())
@@ -2260,7 +2260,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::constraintLenght", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::constraintLenght", __LINE__, __FILE__);
 			}
 			return (start < static_cast<int>(developments.size()) && start <= stop);
 		}
@@ -2301,7 +2301,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 				}
 			}catch (...)
 				{
-				_exhandler->raiseFromCatch("", "FMTGraph::getStats", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getStats", __LINE__, __FILE__);
 				}
 			return SubsetStats;
 		}
@@ -2395,7 +2395,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::buildSchedule", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::buildSchedule", __LINE__, __FILE__);
 			}
 			const bool typeIIforestmodel = (model.getParameter(Models::FMTintmodelparameters::MATRIX_TYPE) == 2);
 			return naturalGrowth(actives, statsDiff, typeIIforestmodel);
@@ -2445,7 +2445,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getActiveVertices", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getActiveVertices", __LINE__, __FILE__);
 			}
 			return actives;
 		}
@@ -2534,7 +2534,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getInitialBounds", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getInitialBounds", __LINE__, __FILE__);
 			}
 		}
 		// DocString: FMTGraph::nEdges
@@ -2571,7 +2571,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("For node: " + std::string(node) + " at period " + std::to_string(period) +
+				getExceptionHandler()->raiseFromCatch("For node: " + std::string(node) + " at period " + std::to_string(period) +
 					" in graph " + getDiagnosticString(), "FMTGraph::getSource", __LINE__, __FILE__);
 			}
 			return std::map<std::string, double>();
@@ -2593,7 +2593,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getVertexToYieldInfo", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getVertexToYieldInfo", __LINE__, __FILE__);
 			}
 			return Graph::FMTGraphVertexToYield();
 		}
@@ -2612,7 +2612,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getVertexFromVertexInfo", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getVertexFromVertexInfo", __LINE__, __FILE__);
 			}
 			return nullptr;
 		}
@@ -2719,7 +2719,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("For node: " + std::string(node) + " on theme " + std::string(theme), "FMTGraph::getValues", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("For node: " + std::string(node) + " on theme " + std::string(theme), "FMTGraph::getValues", __LINE__, __FILE__);
 			}
 			return values;
 		}
@@ -2739,7 +2739,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getPeriod", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getPeriod", __LINE__, __FILE__);
 			}
 			return 0;
 		}
@@ -2758,7 +2758,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::rebaseCache", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::rebaseCache", __LINE__, __FILE__);
 			}
 		}
 		
@@ -2790,7 +2790,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::sameEdgesAs", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::sameEdgesAs", __LINE__, __FILE__);
 			}
 			return different;
 		}
@@ -2852,7 +2852,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getLastDisturbance", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getLastDisturbance", __LINE__, __FILE__);
 			}
 
 			return lastedge;
@@ -2902,7 +2902,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::fillUpLastActions", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::fillUpLastActions", __LINE__, __FILE__);
 			}
 
 		}
@@ -2981,7 +2981,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->printExceptions("for " + std::string(dev), "FMTGraph::getAmountOfPaths", __LINE__, __FILE__);
+				getExceptionHandler()->printExceptions("for " + std::string(dev), "FMTGraph::getAmountOfPaths", __LINE__, __FILE__);
 			}
 			return amount;
 		}
@@ -3010,7 +3010,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 				const int startperiod = mainproperties.get().getPeriod();
 				std::vector<std::string> actualSerie(p_series);
 				//The actual serie end up with the out_degree...
-				//*_logger <<"in "<< std::string(mainproperties.get())<<" in degree "<< inedgessize << "\n";
+				//*getLogger() <<"in "<< std::string(mainproperties.get())<<" in degree "<< inedgessize << "\n";
 				while (inedgessize > 0)
 				{
 					FMTinedge_iterator inedge_iterator, inedge_end;
@@ -3060,7 +3060,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 						{
 							targetdescriptor = boost::source(*inedge_iterator, data);
 							const FMTBaseVertexProperties& targetproperties = data[targetdescriptor];
-							//*_logger << "in for out " << std::string(targetproperties.get()) << " in degree " << inedgessize << "\n";
+							//*getLogger() << "in for out " << std::string(targetproperties.get()) << " in degree " << inedgessize << "\n";
 							if (targetproperties.get().getMask().isSubsetOf(mask))//natural growth or action in the aggregate
 							{
 								const FMTBaseEdgeProperties& inedgeproperties = data[*inedge_iterator];
@@ -3079,7 +3079,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->printExceptions("", "FMTGraph::getAllSeries", __LINE__, __FILE__);
+				getExceptionHandler()->printExceptions("", "FMTGraph::getAllSeries", __LINE__, __FILE__);
 			}
 			return theseries;
 		}
@@ -3117,7 +3117,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::timeSinceLastAction", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::timeSinceLastAction", __LINE__, __FILE__);
 			}
 			return std::numeric_limits<size_t>::max();
 		}
@@ -3173,7 +3173,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getPredictors", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getPredictors", __LINE__, __FILE__);
 			}
 			return predictors;
 		}
@@ -3234,7 +3234,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::postSolve", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::postSolve", __LINE__, __FILE__);
 			}
 		}
 
@@ -3285,7 +3285,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("at period " + std::to_string(lperiod), "FMTGraph::getSchedule", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("at period " + std::to_string(lperiod), "FMTGraph::getSchedule", __LINE__, __FILE__);
 			}
 
 			return newSchedule;
@@ -3345,7 +3345,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getRotations", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getRotations", __LINE__, __FILE__);
 			}
 			return theseries;
 		}
@@ -3374,7 +3374,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 				}
 			}
 			catch (...){
-				_exhandler->raiseFromCatch("", "FMTGraph::getAllDevelopmentsMask", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getAllDevelopmentsMask", __LINE__, __FILE__);
 			}
 			return masks;
 		}
@@ -3434,7 +3434,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("at period " + std::to_string(lperiod), "FMTGraph::getOutVariablesProportions", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("at period " + std::to_string(lperiod), "FMTGraph::getOutVariablesProportions", __LINE__, __FILE__);
 			}
 
 			return newSchedule;
@@ -3453,7 +3453,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::std::string()", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::std::string()", __LINE__, __FILE__);
 			}
 			return stream.str();
 		}
@@ -3487,7 +3487,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::updateVarsMap", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::updateVarsMap", __LINE__, __FILE__);
 			}
 		}
 
@@ -3511,12 +3511,12 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 						}
 				}
 				else {
-					_exhandler->raise(Exception::FMTexc::FMTfunctionfailed,
+					getExceptionHandler()->raise(Exception::FMTexc::FMTfunctionfailed,
 						"", "FMTGraph::getFirstBlock", __LINE__, __FILE__);
 				}
 			}catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getFirstBlock", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getFirstBlock", __LINE__, __FILE__);
 			}
 			return periodit;
 		}
@@ -3541,12 +3541,12 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 					}
 				}
 				else {
-					_exhandler->raise(Exception::FMTexc::FMTfunctionfailed,
+					getExceptionHandler()->raise(Exception::FMTexc::FMTfunctionfailed,
 						"Empty graph", "FMTGraph::getFirstConstBlock", __LINE__, __FILE__);
 				}
 			}catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::getFirstConstBlock", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::getFirstConstBlock", __LINE__, __FILE__);
 			}
 			return periodit;
 		}
@@ -3576,7 +3576,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 								{
 								return true;
 								}
-							_exhandler->raise(Exception::FMTexc::FMTsourcetotarget_transition,
+							getExceptionHandler()->raise(Exception::FMTexc::FMTsourcetotarget_transition,
 									"Action recursivity " + std::to_string(theactionid)+" from "+
 								std::string(data[descriptor].get()), "FMTGraph::isDependant", __LINE__, __FILE__);
 							newEdge = false;
@@ -3586,7 +3586,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::isDependant", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::isDependant", __LINE__, __FILE__);
 			}
 			return false;
 		}
@@ -3691,7 +3691,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTGraph::_generateDevelopments", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTGraph::_generateDevelopments", __LINE__, __FILE__);
 			}
 		}
 		// DocString: FMTGraph::getDescriptors
@@ -3942,7 +3942,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 						}
 					}
 					else {//Go to the period asked for by traveling on the graph
-						//*_logger << "Node evo " << p_node << " " << p_period << "\n";
+						//*getLogger() << "Node evo " << p_node << " " << p_period << "\n";
 						bool exact = false;
 						const std::vector<FMTvertex_descriptor>& PAST_DESCRIPTORS = nodescache.at(POTENTIAL_LAST_PERIOD).getVertices(p_node, p_model.actions, p_model.themes, exact);
 						allocateStaticVerticies();
@@ -4014,7 +4014,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("For node: " + std::string(p_node), "FMTGraph::getNodeByStaticMask", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("For node: " + std::string(p_node), "FMTGraph::getNodeByStaticMask", __LINE__, __FILE__);
 			}
 			return p_descriptors;
 		}
@@ -4052,7 +4052,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->printExceptions("", "FMTGraph::_keepForSerie", __LINE__, __FILE__);
+				getExceptionHandler()->printExceptions("", "FMTGraph::_keepForSerie", __LINE__, __FILE__);
 			}
 			return false;
 		}
@@ -4088,7 +4088,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 								actions += std::to_string(inedgeproperties.getActionID()) + " ";
 							}
 							const FMTBaseVertexProperties& targetproperties = data[targetdescriptor];
-							_exhandler->raise(Exception::FMTexc::FMTrangeerror,
+							getExceptionHandler()->raise(Exception::FMTexc::FMTrangeerror,
 								"Development " + std::string(targetproperties.get()) + " has " + std::to_string(inedgessize) + " in edges (" + actions + ")",
 								"FMTGraph::_getActionSerie", __LINE__, __FILE__);*/
 							break;
@@ -4108,7 +4108,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->printExceptions("", "FMTGraph::_getActionSerie", __LINE__, __FILE__);
+				getExceptionHandler()->printExceptions("", "FMTGraph::_getActionSerie", __LINE__, __FILE__);
 			}
 			return theserie;
 		}
@@ -4143,7 +4143,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->printExceptions("", "FMTGraph::_getActionOfFirstSerie", __LINE__, __FILE__);
+				getExceptionHandler()->printExceptions("", "FMTGraph::_getActionOfFirstSerie", __LINE__, __FILE__);
 			}
 			return p_model.actions.cend();
 		}
@@ -4174,7 +4174,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 					}
 			}catch (...)
 				{
-				_exhandler->printExceptions("", "FMTGraph::_isValidSeriePath", __LINE__, __FILE__);
+				getExceptionHandler()->printExceptions("", "FMTGraph::_isValidSeriePath", __LINE__, __FILE__);
 				}
 			return false;
 		}
@@ -4222,7 +4222,7 @@ class FMT_EXPORT FMTGraph : public Core::FMTObject
 
 			}catch (...)
 			{
-				_exhandler->printExceptions("", "FMTGraph::_setSerieOperabilityNDeath", __LINE__, __FILE__);
+				getExceptionHandler()->printExceptions("", "FMTGraph::_setSerieOperabilityNDeath", __LINE__, __FILE__);
 			}
 		}
 
@@ -4322,7 +4322,7 @@ template<> inline std::map<int, int> FMTGraph<Graph::FMTVertexProperties, Graph:
 			}
 		}catch (...)
 		{
-			_exhandler->raiseFromCatch("", "FMTGraph::getOutVariables", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTGraph::getOutVariables", __LINE__, __FILE__);
 		}
 		return mapping;
 	}
@@ -4349,7 +4349,7 @@ template<> inline std::vector<Core::FMTDevelopmentPath> FMTGraph<Graph::FMTVerte
 			}
 		}catch (...)
 			{
-			_exhandler->raiseFromCatch("", "FMTGraph::getPaths", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTGraph::getPaths", __LINE__, __FILE__);
 			}
 		return paths;
 	}
@@ -4373,7 +4373,7 @@ template<> inline double FMTGraph<Graph::FMTVertexProperties, Graph::FMTEdgeProp
 			}
 		}catch (...)
 			{
-			_exhandler->raiseFromCatch("", "FMTGraph::inArea", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTGraph::inArea", __LINE__, __FILE__);
 			}
 		return area;
 	}
@@ -4396,7 +4396,7 @@ template<> inline double FMTGraph<Graph::FMTVertexProperties, Graph::FMTEdgeProp
 			}
 		}catch (...)
 		{
-			_exhandler->raiseFromCatch("", "FMTGraph::outArea", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTGraph::outArea", __LINE__, __FILE__);
 		}
 		return value;
 	}
@@ -4468,7 +4468,7 @@ template<> inline std::map<int, double> FMTGraph<Graph::FMTVertexProperties, Gra
 	}
 	catch (...)
 	{
-		_exhandler->raiseFromCatch("", "FMTGraph::getVariables", __LINE__, __FILE__);
+		getExceptionHandler()->raiseFromCatch("", "FMTGraph::getVariables", __LINE__, __FILE__);
 	}
 	return variables;
 }
@@ -4566,7 +4566,7 @@ template<> inline FMTGraphStats FMTGraph<Graph::FMTVertexProperties, Graph::FMTE
 	}
 	catch (...)
 	{
-		_exhandler->raiseFromCatch("", "FMTGraph::erasePeriod", __LINE__, __FILE__);
+		getExceptionHandler()->raiseFromCatch("", "FMTGraph::erasePeriod", __LINE__, __FILE__);
 	}
 	return stats;
 }
@@ -4612,13 +4612,13 @@ template<> inline bool FMTGraph<Graph::FMTVertexProperties, Graph::FMTEdgeProper
 		if (!gotin)
 		{
 			const Core::FMTDevelopment& dev = vertex_property.get();
-			_exhandler->raise(Exception::FMTexc::FMTrangeerror,
+			getExceptionHandler()->raise(Exception::FMTexc::FMTrangeerror,
 				"No in variables for development "+std::string(dev), "FMTGraph::getTransferRow", __LINE__, __FILE__);
 		}
 	}
 	catch (...)
 	{
-		_exhandler->raiseFromCatch("", "FMTGraph::getTransferRow", __LINE__, __FILE__);
+		getExceptionHandler()->raiseFromCatch("", "FMTGraph::getTransferRow", __LINE__, __FILE__);
 	}
 	return true;
 }
@@ -4637,7 +4637,7 @@ template<> inline double FMTGraph<Graph::FMTVertexProperties, Graph::FMTEdgeProp
 	}
 	catch (...)
 	{
-		_exhandler->raiseFromCatch("", "FMTGraph::getInProportion", __LINE__, __FILE__);
+		getExceptionHandler()->raiseFromCatch("", "FMTGraph::getInProportion", __LINE__, __FILE__);
 	}
 	return 1;
 }
@@ -4710,7 +4710,7 @@ template<> inline void FMTGraph<Graph::FMTVertexProperties, Graph::FMTEdgeProper
 	}
 	catch (...)
 	{
-		_exhandler->raiseFromCatch("", "FMTGraph::updateMatrixIndex", __LINE__, __FILE__);
+		getExceptionHandler()->raiseFromCatch("", "FMTGraph::updateMatrixIndex", __LINE__, __FILE__);
 	}
 }
 
