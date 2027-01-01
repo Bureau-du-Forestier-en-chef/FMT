@@ -8,6 +8,8 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #ifndef FMTbaseedgeproperties_Hm_included
 #define FMTbaseedgeproperties_Hm_included
 
+#include "FMTutility.h"
+
 
 #include <boost/serialization/serialization.hpp>
 #include <boost/archive/binary_iarchive.hpp>
@@ -29,7 +31,7 @@ namespace Graph
 	/**
 	@brief Base edge properties of a FMTGraph, holding the action of the edge.
 	*/
-	class FMTBaseEdgeProperties
+	class FMT_EXPORT FMTBaseEdgeProperties
 	{
 	public:
 		// DocString: ~FMTBaseEdgeProperties()

@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -8,6 +8,8 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 #ifndef FMTGRAPHTOYIELD_Hm_included
 #define FMTGRAPHTOYIELD_Hm_included
+
+#include "FMTutility.h"
 
 namespace Models
 {
@@ -27,7 +29,7 @@ namespace Graph
 	/**
 	@brief Adapter pointing to a vertex of a line graph or a full graph and its model, used to answer a generic yield request that depends on the graph.
 	*/
-	class FMTGraphVertexToYield
+	class FMT_EXPORT FMTGraphVertexToYield
 	{
 	public:
 		// DocString: FMTGraphVertexToYield(const Models::FMTModel&,const FMTGraph<FMTBaseVertexProperties, FMTBaseEdgeProperties>&,const void*)

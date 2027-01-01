@@ -1,11 +1,13 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 #ifndef FMTSOLUTIONTRACKER_H
 #define FMTSOLUTIONTRACKER_H
+
+#include "FMTutility.h"
 
 
 #include <map>
@@ -32,7 +34,7 @@ namespace Spatial
 	/**
 	@brief Track the constraint values of a spatial solution as line graphs are added to or removed from the solution, per constraint family.
 	*/
-	class FMTSolutionTracker: public Core::FMTObject
+	class FMT_EXPORT FMTSolutionTracker: public Core::FMTObject
 		{
 		public:
 			// DocString: FMTSolutionTracker(const std::vector<size_t>&,const std::vector<std::vector<size_t>>&,size_t)
