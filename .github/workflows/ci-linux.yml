@@ -302,6 +302,7 @@ jobs:
             -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
             -DVCPKG_OVERLAY_TRIPLETS="$GITHUB_WORKSPACE/vcpkg-custom-triplets" \
             -DVCPKG_TARGET_TRIPLET=x64-linux-release \
+            -DVCPKG_HOST_TRIPLET=x64-linux-release \
             -DVCPKG_MANIFEST_MODE=ON \
             -DVCPKG_MANIFEST_FEATURES=highs \
             -DWITHOUT_PYTHONLIB=ON \
@@ -357,4 +358,4 @@ jobs:
           path: |
             vcpkg-binary-cache
             vcpkg-downloads
-          key: vcpkg-linux-highs-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**') }}-v1
+          key: vcpkg-linux-highs-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**', 'vcpkg-custom-triplets/**') }}-v1
