@@ -197,10 +197,10 @@ class FMT_EXPORT FMTObject
 	protected:
 		// DocString: FMTObject::_exhandler
 		///A shared pointer to the exception handler.
-		static std::unique_ptr<Exception::FMTExceptionHandler> _exhandler;
+		static FMT_EXPORT std::unique_ptr<Exception::FMTExceptionHandler> _exhandler;
 		// DocString: FMTObject::_logger
 		///A shared pointer to the logger.
-		static std::unique_ptr<Logging::FMTLogger> _logger;
+		static FMT_EXPORT std::unique_ptr<Logging::FMTLogger> _logger;
 		// DocString: FMTObject::checkSignals
 		/**
 		@brief Check if the user has sent a ctrl-c signal using boost::python to FMT.
