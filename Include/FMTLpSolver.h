@@ -686,7 +686,7 @@ class FMT_EXPORT FMTLpSolver: public Core::FMTObject
 		int _mskOptimizeWithDefaultParameters();
 		int _mskOptimizeMIPWithParameters();
 		bool _handleMosekError(int p_error,bool p_retry);
-		void _setGlpkLogLevel(Logging::FMTLogger& pgetLogger());
+		void _setGlpkLogLevel(Logging::FMTLogger& p_logger);
 		void _setClpOptions();
 		void _clearCachedData();
 	};
