@@ -70,13 +70,13 @@ bool FMTVersion::hasFeature(const std::string& name)
 		return true;
 		}
 	#endif
-	#ifdef FMTWITHGDAL
+	#ifdef FMT_WITH_GDAL
 		if (name=="GDAL")
 			{
 			return true;
 			}
 	#endif
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		if (name == "OSI")
 			{
 			return true;
@@ -88,7 +88,7 @@ bool FMTVersion::hasFeature(const std::string& name)
 			}
 		#endif
 	#endif
-	#ifdef FMTWITHONNXR
+	#ifdef FMT_WITH_ONNX_RUNTIME
 		if (name == "ONNXRUNTIME")
 			{
 			return true;
