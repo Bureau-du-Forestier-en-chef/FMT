@@ -420,7 +420,7 @@ class FMT_EXPORT FMTAction : public FMTList<FMTSpec>
 			}
 			catch (...)
 			{
-				_exhandler->printExceptions("", "FMTAction::serialize", __LINE__, __FILE__);
+				getExceptionHandler()->printExceptions("", "FMTAction::serialize", __LINE__, __FILE__);
 			}
 		}
 		inline static const std::string m_deathName = "_DEATH";
