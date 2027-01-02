@@ -6,7 +6,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
 #include "FMTDebugLogger.h"
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	#include "FMTSolverLogger.h"
 #endif
 
@@ -20,11 +20,11 @@ namespace Logging
 	FMTDebugLogger::FMTDebugLogger():
 		FMTLogger()
 		{
-		#ifdef FMTWITHOSI
+		#ifdef FMT_WITH_OSI
 			m_solverref->setLogLevel(4);
 		#endif
 		}
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 	int FMTDebugLogger::print()
 		{
 		return FMTLogger::print();

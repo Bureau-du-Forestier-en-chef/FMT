@@ -1,5 +1,5 @@
-#ifndef FMTAttributeRedefinition_included
-#define FMTAttributeRedefinition_included
+#ifndef FMT_ATTRIBUTE_REDEFINITION_H_INCLUDED
+#define FMT_ATTRIBUTE_REDEFINITION_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTAttributeRedefinition: public FMTWarning
+	class FMT_EXPORT FMTAttributeRedefinition: public FMTWarning
 		{
 			public:
 				// DocString: FMTAttributeRedefinition(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

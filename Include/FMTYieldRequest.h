@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -17,11 +17,8 @@ namespace Graph
 {
 	class FMTGraphVertexToYield;
 }
-
-
-
-#ifndef FMTYIELDREQUEST_Hm_included
-#define FMTYIELDREQUEST_Hm_included
+#ifndef FMT_YIELD_REQUEST_H_INCLUDED
+#define FMT_YIELD_REQUEST_H_INCLUDED
 
 namespace Core
 {
@@ -35,7 +32,7 @@ namespace Core
 	Its first use by a FMTYields locates the yield data of its development and keeps them in mutable members: a
 	request is not safe for concurrent use.
 	*/
-	class FMTEXPORT FMTYieldRequest final : public FMTObject
+	class FMT_EXPORT FMTYieldRequest final : public FMTObject
 	{
 	public:
 		typedef typename std::vector<std::pair<FMTMask, std::unique_ptr<FMTYieldHandler>>>::const_iterator const_iterator;

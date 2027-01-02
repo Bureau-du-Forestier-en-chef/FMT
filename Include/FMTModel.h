@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Qu�bec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTMODEL_Hm_included
-#define FMTMODEL_Hm_included
+#ifndef FMT_MODEL_H_INCLUDED
+#define FMT_MODEL_H_INCLUDED
 
 #include "FMTTheme.h"
 #include "FMTAction.h"
@@ -65,7 +64,7 @@ namespace Models
 	namespace Parallel do.
 	*/
 
-	class FMTEXPORT FMTModel : public Core::FMTObject
+	class FMT_EXPORT FMTModel : public Core::FMTObject
     {
 		template<class T1,class T2>
 		friend class Graph::FMTGraph;
@@ -433,7 +432,7 @@ namespace Models
 				yields.update();
 			}
 			catch (...) {
-				_exhandler->printExceptions("", "FMTModel:::addyieldhandlers", __LINE__, __FILE__);
+				getExceptionHandler()->printExceptions("", "FMTModel:::addyieldhandlers", __LINE__, __FILE__);
 			}
 		}
 		// DocString: FMTModel::addYieldHandlersFromPtr
@@ -1027,7 +1026,7 @@ namespace Models
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTModel::validateListMasks", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTModel::validateListMasks", __LINE__, __FILE__);
 			}
 		}
 		// DocString: FMTModel::validateListSpec
@@ -1164,4 +1163,4 @@ private:
 
 BOOST_CLASS_EXPORT_KEY(Models::FMTModel)
 
-#endif // FMTMODEL_Hm_included
+#endif // FMT_MODEL_H_INCLUDED

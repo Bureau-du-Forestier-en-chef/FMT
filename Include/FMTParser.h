@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTparser_Hm_included
-#define FMTparser_Hm_included
+#ifndef FMT_PARSER_H_INCLUDED
+#define FMT_PARSER_H_INCLUDED
 
 #include <boost/regex.hpp>
 #include <iterator>
@@ -26,7 +25,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 
 #include "FMTObject.h"
-#if defined FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 	class OGRSpatialReference;
 	class GDALDataset;
 	class OGRLayer;
@@ -69,7 +68,7 @@ namespace Parser
 @brief Main parent class of all the parsers in FMT.
 @details Provides many functions common to all parsers for validation and error handling when turning a string into something usable in FMT.
 */
-class FMTEXPORT FMTParser: public Core::FMTObject
+class FMT_EXPORT FMTParser: public Core::FMTObject
     {
     public:
 		// DocString: FMTParser()
@@ -107,7 +106,7 @@ class FMTEXPORT FMTParser: public Core::FMTObject
 		@param[in] header the header string.
 		*/
 		void setHeader(const std::string& header);
-		#ifdef FMTWITHGDAL
+		#ifdef FMT_WITH_GDAL
 		// DocString: FMTParser::_getWSFields
 		/**
 		@brief Create an OGR vector dataset based on a driver name and a location.
@@ -156,8 +155,7 @@ class FMTEXPORT FMTParser: public Core::FMTObject
 		@return the GDAL raster driver extensions organized by driver.
 		*/
 		std::vector<std::vector<std::string>>getGDALRasterDriverExtensions(bool testcreation = true) const;
-		#endif
-		// DocString: FMTParser::tryOpening
+		#endif // FMT_PARSER_H_INCLUDED: FMTParser::tryOpening
 		/**
 		@brief Open an input stream at a given location.
 		@param[in] stream the input stream.
@@ -272,7 +270,7 @@ class FMTEXPORT FMTParser: public Core::FMTObject
 		@param[in] section the section to set.
 		*/
 		void _setSection(const Core::FMTsection& section) const;
-	#ifdef FMTWITHGDAL
+	#ifdef FMT_WITH_GDAL
 		// DocString: FMTParser::getallGDALdrivernames
 		/**
 		@brief Return the GDAL drivers for a given spatial type.
@@ -405,9 +403,7 @@ class FMTEXPORT FMTParser: public Core::FMTObject
 		@return the memory dataset.
 		*/
 		GDALDataset* _createVectorMemoryDs() const;
-	#endif
-	
-		// DocString: FMTParser::_isValidFile
+	#endif // FMT_PARSER_H_INCLUDED: FMTParser::_isValidFile
 		/**
 		@brief Check if a file location is valid.
 		@param[in] location the location.
@@ -754,7 +750,7 @@ private:
 		@return the input stream.
 		*/
 		std::istream& _safeGetline(std::istream& is, std::string& t) const;
-		#ifdef FMTWITHGDAL
+		#ifdef FMT_WITH_GDAL
 			// DocString: FMTParser::gdalInitFlag;
 			///True if GDAL has been initialized.
 			static std::once_flag gdalInitFlag;
@@ -778,8 +774,7 @@ private:
 			@return string version
 			*/
 			static std::string _getGDALProjVersion();
-		#endif
-			// DocString: FMTParser::_setForLoopLines
+		#endif // FMT_PARSER_H_INCLUDED: FMTParser::_setForLoopLines
 			/**
 			@brief Concatenate lines to form a foreach when the foreach is on multiple lines.
 			@param[in,out] p_queue the queue of lines.

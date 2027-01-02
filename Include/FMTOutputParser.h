@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMToutputparser_Hm_included
-#define FMToutputparser_Hm_included
+#ifndef FMT_OUTPUT_PARSER_H_INCLUDED
+#define FMT_OUTPUT_PARSER_H_INCLUDED
 
 #include "FMTParser.h"
 #include "FMTutility.h"
@@ -31,7 +30,7 @@ namespace Parser
 /**
 @brief Parser reading and writing a vector of FMTOutput from or into a file.
 */
-class FMTEXPORT FMTOutputParser : public FMTParser
+class FMT_EXPORT FMTOutputParser : public FMTParser
     {
     public:
 		// DocString: FMTOutputParser()
@@ -154,4 +153,4 @@ class FMTEXPORT FMTOutputParser : public FMTParser
 }
 
 
-#endif // FMToutputparser_Hm_included
+#endif // FMT_OUTPUT_PARSER_H_INCLUDED

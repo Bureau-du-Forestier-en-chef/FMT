@@ -1,5 +1,5 @@
-#ifndef FMTSchemeFailed_included
-#define FMTSchemeFailed_included
+#ifndef FMT_SCHEME_FAILED_H_INCLUDED
+#define FMT_SCHEME_FAILED_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTSchemeFailed: public FMTWarning
+	class FMT_EXPORT FMTSchemeFailed: public FMTWarning
 		{
 			public:
 				// DocString: FMTSchemeFailed(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

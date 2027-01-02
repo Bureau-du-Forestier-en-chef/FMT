@@ -5,7 +5,7 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 #include "FMTOperatingArea.h"
 #include "CoinPackedVector.hpp"
 #include "FMTMatrixBuild.h"

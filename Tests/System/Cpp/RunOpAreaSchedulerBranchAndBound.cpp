@@ -5,7 +5,7 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 #include "FMTAction.h"
 #include "FMTLpModel.h"
 #include "FMTModelParameters.h"
@@ -27,7 +27,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 int main(int argc, char* argv[])
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
     bool useBranchAndBound = argc > 1 && std::string(argv[1]) == "true";
     const std::string modelFolder("../../../../Examples/Models/TWD_land/");
     const std::string primaryLocation = modelFolder + "TWD_land.pri";

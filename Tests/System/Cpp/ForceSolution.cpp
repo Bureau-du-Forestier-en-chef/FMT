@@ -1,11 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	#include <vector>
 	#include <cmath>
 	#include "FMTLpModel.h"
@@ -22,7 +22,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 int main()
 	{
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 	Logging::FMTDefaultLogger().logStamp();
 	if (Version::FMTVersion().hasFeature("OSI"))
 		{
@@ -50,7 +50,7 @@ int main()
 		}
 		optimizationmodel = Models::FMTLpModel(initialmodel, Models::FMTSolverInterface::CLP);
 		// ici on vient changer la section area 
-		#ifdef FMTWITHGDAL
+		#ifdef FMT_WITH_GDAL
 		const std::vector<Core::FMTActualDevelopment> newarea = areaparser.readVectors(	optimizationmodel.getThemes(),
 																						modellocation+"Carte/TWD_LAND_forcesolution_modif.shp",
                                    														"AGE","SUPERFICIE", 1.0, 1);

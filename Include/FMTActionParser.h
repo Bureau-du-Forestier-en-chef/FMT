@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTactionparser_Hm_included
-#define FMTactionparser_Hm_included
+#ifndef FMT_ACTION_PARSER_H_INCLUDED
+#define FMT_ACTION_PARSER_H_INCLUDED
 #include "FMTParser.h"
 #include "FMTutility.h"
 #include <boost/regex.hpp>
@@ -29,7 +28,7 @@ namespace Parser
 /**
 @brief Parser reading and writing actions from or into action files, also used by the model parser.
 */
-class FMTEXPORT FMTActionParser : public FMTParser
+class FMT_EXPORT FMTActionParser : public FMTParser
     {
 	public:
 		// DocString: FMTActionParser()

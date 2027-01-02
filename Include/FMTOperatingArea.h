@@ -1,14 +1,13 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
-
-#ifndef FMToperatingarea_Hm_included
-#define FMToperatingarea_Hm_included
+#ifdef FMT_WITH_OSI
+#ifndef FMT_OPERATING_AREA_H_INCLUDED
+#define FMT_OPERATING_AREA_H_INCLUDED
 
 #include "FMTMask.h"
 #include <vector>
@@ -25,7 +24,7 @@ namespace Heuristics
 	@brief Operating area giving information about its mask, neighbors and neighbors perimeter.
 	@details The operating area has to be based on static themes not used within transitions.
 	*/
-	class FMTEXPORT FMTOperatingArea
+	class FMT_EXPORT FMTOperatingArea
 		{
 		public:
 			// DocString: FMTOperatingArea::operator+=
@@ -170,7 +169,7 @@ namespace Heuristics
 	/**
 	@brief Comparator to find a FMTOperatingArea with std::find_if when operating areas are in an stl container.
 	*/
-	class FMTEXPORT FMTOperatingAreaComparator
+	class FMT_EXPORT FMTOperatingAreaComparator
 		{
 		public:
 			// DocString: FMTOperatingAreaComparator(const Core::FMTMask)

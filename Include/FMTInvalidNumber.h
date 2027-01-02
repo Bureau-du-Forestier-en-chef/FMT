@@ -1,5 +1,5 @@
-#ifndef FMTInvalidNumber_included
-#define FMTInvalidNumber_included
+#ifndef FMT_INVALID_NUMBER_H_INCLUDED
+#define FMT_INVALID_NUMBER_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTInvalidNumber: public FMTError
+	class FMT_EXPORT FMTInvalidNumber: public FMTError
 		{
 			public:
 				// DocString: FMTInvalidNumber(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

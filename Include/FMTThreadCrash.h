@@ -1,5 +1,5 @@
-#ifndef FMTThreadCrash_included
-#define FMTThreadCrash_included
+#ifndef FMT_THREAD_CRASH_H_INCLUDED
+#define FMT_THREAD_CRASH_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTThreadCrash: public FMTError
+	class FMT_EXPORT FMTThreadCrash: public FMTError
 		{
 			public:
 				// DocString: FMTThreadCrash(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

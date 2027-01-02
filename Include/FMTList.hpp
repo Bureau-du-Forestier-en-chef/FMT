@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -657,7 +657,7 @@ namespace Core
 			}
 			catch (...)
 			{
-				_exhandler->printExceptions("", "FMTList::save", __LINE__, __FILE__);
+				getExceptionHandler()->printExceptions("", "FMTList::save", __LINE__, __FILE__);
 			}
 		}
 		// DocString: FMTList::load

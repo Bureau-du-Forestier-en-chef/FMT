@@ -1,11 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-#ifndef FMTTASK_Hm_included
-#define FMTTASK_Hm_included
+#ifndef FMT_TASK_H_INCLUDED
+#define FMT_TASK_H_INCLUDED
 #include <memory>
 #include "FMTObject.h"
 #include <boost/thread/recursive_mutex.hpp>
@@ -23,7 +23,7 @@ namespace Parallel
 	@brief Task for parallel jobs.
 	@details Implement the clone, work and split functions of your task to use it in the FMTTaskHandler.
 	*/
-	class FMTEXPORT FMTTask : public Core::FMTObject
+	class FMT_EXPORT FMTTask : public Core::FMTObject
 	{
 	public:
 		// DocString: FMTTask::FMTTask()

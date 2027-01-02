@@ -1,14 +1,13 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
-
-#ifndef FMToperatingareascheme_Hm_included
-#define FMToperatingareascheme_Hm_included
+#ifdef FMT_WITH_OSI
+#ifndef FMT_OPERATING_AREA_SCHEME_H_INCLUDED
+#define FMT_OPERATING_AREA_SCHEME_H_INCLUDED
 
 #include "FMTOperatingArea.h"
 #include <vector>
@@ -38,7 +37,7 @@ namespace Heuristics
 	@brief Operating area scheme giving information about its opening time, green up and return time.
 	@details The operating area scheme has to be based on static themes not used within transitions. Multiple potential schedules are generated for the FMTOperatingArea formulated as a heuristic and/or MIP.
 	*/
-	class FMTEXPORT FMTOperatingAreaScheme: public FMTOperatingArea, public Core::FMTObject
+	class FMT_EXPORT FMTOperatingAreaScheme: public FMTOperatingArea, public Core::FMTObject
 		{
 		// DocString: FMTOperatingAreaScheme::serialize
 		/**

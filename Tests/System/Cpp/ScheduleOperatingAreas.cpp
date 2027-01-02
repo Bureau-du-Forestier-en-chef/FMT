@@ -5,7 +5,7 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
     #include "FMTAreaParser.h"
     #include "FMTYieldParser.h"
 	#include "FMTLpModel.h"
@@ -20,7 +20,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
     #include "FMTTimeYieldHandler.h"
     #include "FMTFreeExceptionHandler.h"
 #endif
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 std::vector<Heuristics::FMTOperatingAreaScheme> ObtenirOperatingArea(   const std::string& fichierShp,const std::vector<Core::FMTTheme>& themes, const int& numeroTheme,const int& startingperiod,
                                                                         const std::string& nomChampAge,const std::string& nomChampSuperficie,const std::string& nomChampStanlock
                                                                     )
@@ -127,7 +127,7 @@ Core::FMTOutputNode createBFECoptaggregate(Models::FMTModel& model)
 #endif
 int main(int argc, char *argv[])
     {   
-        #ifdef FMTWITHOSI
+        #ifdef FMT_WITH_OSI
             Logging::FMTDefaultLogger().logStamp();
             std::string primarylocation;
             std::vector<std::string>scenarios;

@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTschedule_Hm_included
-#define FMTschedule_Hm_included
+#ifndef FMT_SCHEDULE_H_INCLUDED
+#define FMT_SCHEDULE_H_INCLUDED
 
 #include <map>
 #include <vector>
@@ -25,7 +24,7 @@ class FMTConstraint;
 @brief Spatially referenced schedule describing the area of developments for which an action can be operated, usable by FMTLpModel and FMTSesModel.
 @details The vector represents the lock level: position 0 is lock level 0, position 1 is lock level 1, and so on.
 */
-class FMTEXPORT FMTSchedule : public FMTObject
+class FMT_EXPORT FMTSchedule : public FMTObject
     {
     public:
 		// DocString: FMTSchedule(const int&)
@@ -340,4 +339,4 @@ class FMTEXPORT FMTSchedule : public FMTObject
 
 }
 BOOST_CLASS_EXPORT_KEY(Core::FMTSchedule)
-#endif // FMTschedule_Hm_included
+#endif // FMT_SCHEDULE_H_INCLUDED

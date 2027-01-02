@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMToptimizationparser_Hm_included
-#define FMToptimizationparser_Hm_included
+#ifndef FMT_OPTIMIZATION_PARSER_H_INCLUDED
+#define FMT_OPTIMIZATION_PARSER_H_INCLUDED
 
 #include "FMTParser.h"
 #include <algorithm>
@@ -49,7 +48,7 @@ namespace Parser
 	/**
 	@brief Parser reading and writing optimization sections into constraints and objectives.
 	*/
-	class FMTEXPORT FMTOptimizationParser : public FMTParser
+	class FMT_EXPORT FMTOptimizationParser : public FMTParser
 	{
 	public:
 		// DocString: FMTOptimizationParser()

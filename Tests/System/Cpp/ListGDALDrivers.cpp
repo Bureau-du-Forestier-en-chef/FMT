@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -7,7 +7,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 #include <vector>
 #include <algorithm>
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 	#include "FMTAreaParser.h"
 	#include "FMTFreeExceptionHandler.h"
 #endif
@@ -15,7 +15,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 int main(int argc, char* argv[])
 {
-	#ifdef FMTWITHGDAL
+	#ifdef FMT_WITH_GDAL
 		Logging::FMTDefaultLogger().logStamp();
 		std::string DriverType;
 		std::string DriverName;

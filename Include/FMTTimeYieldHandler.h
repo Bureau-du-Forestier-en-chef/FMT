@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTTIMEYIELDHANDLER_Hm_included
-#define FMTTIMEYIELDHANDLER_Hm_included
+#ifndef FMT_TIME_YIELD_HANDLER_H_INCLUDED
+#define FMT_TIME_YIELD_HANDLER_H_INCLUDED
 
 #include "FMTYieldHandler.h"
 #include "FMTData.h"
@@ -22,7 +21,7 @@ namespace Core
 	/**
 	@brief Yield handler for time based yields, indexed by period.
 	*/
-	class FMTEXPORT FMTTimeYieldHandler final : public FMTYieldHandler
+	class FMT_EXPORT FMTTimeYieldHandler final : public FMTYieldHandler
 	{
 	public:
 		// DocString: FMTTimeYieldHandler::get

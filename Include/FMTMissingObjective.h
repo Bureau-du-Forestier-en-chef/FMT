@@ -1,5 +1,5 @@
-#ifndef FMTMissingObjective_included
-#define FMTMissingObjective_included
+#ifndef FMT_MISSING_OBJECTIVE_H_INCLUDED
+#define FMT_MISSING_OBJECTIVE_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTMissingObjective: public FMTError
+	class FMT_EXPORT FMTMissingObjective: public FMTError
 		{
 			public:
 				// DocString: FMTMissingObjective(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

@@ -25,7 +25,7 @@ namespace Logging
 		printout.clear();
 		}
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	FMTLogger* FMTExcelLogger::clone() const
 	{
 		return new FMTExcelLogger(*this);

@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Qu�bec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTlandscapeparser_Hm_included
-#define FMTlandscapeparser_Hm_included
+#ifndef FMT_LANDSCAPE_PARSER_H_INCLUDED
+#define FMT_LANDSCAPE_PARSER_H_INCLUDED
 
 
 #include "FMTParser.h"
@@ -28,9 +27,9 @@ namespace Parser
 // DocString: FMTLandscapeParser
 /**
 @brief Parser reading and writing the landscape section, and generating themes from vector or raster files.
-@details Some functionalities require FMT to be compiled with FMTWITHGDAL. Also used by the model parser.
+@details Some functionalities require FMT to be compiled with FMT_WITH_GDAL. Also used by the model parser.
 */
-	class FMTEXPORT FMTLandscapeParser : public FMTParser
+	class FMT_EXPORT FMTLandscapeParser : public FMTParser
 	{
     public:
 		// DocString: FMTLandscapeParser::FMTLandscapeParser()
@@ -64,7 +63,7 @@ namespace Parser
 		@return the themes.
 		*/
         std::vector<Core::FMTTheme>read(const Core::FMTConstants& constants,const std::string& location);
-		#ifdef FMTWITHGDAL
+		#ifdef FMT_WITH_GDAL
 			// DocString: FMTLandscapeParser::readVectors
 			/**
 			@brief Return the themes present in a spatial vector file.
@@ -79,8 +78,7 @@ namespace Parser
 			@return the themes.
 			*/
 			std::vector<Core::FMTTheme>readRasters(const  std::vector< std::string>& locations);
-		#endif
-		// DocString: FMTLandscapeParser::write
+		#endif // FMT_LANDSCAPE_PARSER_H_INCLUDED: FMTLandscapeParser::write
 		/**
 		@brief Write a landscape section from a vector of themes.
 		@param[in] themes the themes.
@@ -234,4 +232,4 @@ namespace Parser
 }
 
 
-#endif // FMTlandscapeparser_Hm_included
+#endif // FMT_LANDSCAPE_PARSER_H_INCLUDED

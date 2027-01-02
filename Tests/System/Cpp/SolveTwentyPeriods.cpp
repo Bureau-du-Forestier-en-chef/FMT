@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -7,7 +7,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 #include <vector>
 #include <cmath>
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	#include "FMTVersion.h"
 	#include "FMTDefaultLogger.h"
 	#include "FMTModelParser.h"
@@ -26,7 +26,7 @@ int roundobjectivevalue(const double& value)
 
 int main(int argc, char *argv[])
 	{
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 	Logging::FMTDefaultLogger().logStamp();
     std::string primarylocation;
     std::string scenario;

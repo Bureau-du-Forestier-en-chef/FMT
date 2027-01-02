@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTfunctioncall_Hm_included
-#define FMTfunctioncall_Hm_included
+#ifndef FMT_FUNCTION_CALL_H_INCLUDED
+#define FMT_FUNCTION_CALL_H_INCLUDED
 
 #include "FMTutility.h"
 #include <string>
@@ -30,7 +29,7 @@ namespace Core
 	/**
 	@brief Function call usable in yield or output expressions, such as exponential or natural log.
 	*/
-	class FMTEXPORT FMTFunctionCall
+	class FMT_EXPORT FMTFunctionCall
 	{
 	public:
 		// DocString: FMTFunctionCall()

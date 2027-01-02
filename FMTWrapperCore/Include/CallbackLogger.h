@@ -1,4 +1,5 @@
-#pragma once
+#ifndef FMT_CALLBACK_LOGGER_H_INCLUDED
+#define FMT_CALLBACK_LOGGER_H_INCLUDED
 #include "FMTLogger.h"
 #include "FMTWrapperCoreExport.h"
 #include <fstream>
@@ -136,7 +137,7 @@ namespace FMTWrapper::Backend
 		*/
 		virtual std::unique_ptr<FMTLogger> Clone() const;
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 
 		// DocString: CallbackLogger::clone
 		/**
@@ -149,3 +150,5 @@ namespace FMTWrapper::Backend
 #endif
 	};
 }
+
+#endif // FMT_CALLBACK_LOGGER_H_INCLUDED

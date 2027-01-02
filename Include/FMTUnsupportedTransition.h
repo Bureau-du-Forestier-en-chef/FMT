@@ -1,5 +1,5 @@
-#ifndef FMTUnsupportedTransition_included
-#define FMTUnsupportedTransition_included
+#ifndef FMT_UNSUPPORTED_TRANSITION_H_INCLUDED
+#define FMT_UNSUPPORTED_TRANSITION_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTUnsupportedTransition: public FMTWarning
+	class FMT_EXPORT FMTUnsupportedTransition: public FMTWarning
 		{
 			public:
 				// DocString: FMTUnsupportedTransition(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

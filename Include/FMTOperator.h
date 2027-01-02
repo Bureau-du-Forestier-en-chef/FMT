@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTOPE_Hm_included
-#define FMTOPE_Hm_included
+#ifndef FMT_OPERATOR_H_INCLUDED
+#define FMT_OPERATOR_H_INCLUDED
 
 #include "FMTutility.h"
 #include <string>
@@ -40,7 +39,7 @@ namespace Core
 /**
 @brief Mathematical operator usable in yield and output expressions.
 */
-class FMTEXPORT FMTOperator
+class FMT_EXPORT FMTOperator
 {
 public:
 	// DocString: FMTOperator()
@@ -173,4 +172,4 @@ private:
 
 }
 
-#endif // FMTOPE_Hm_included
+#endif // FMT_OPERATOR_H_INCLUDED

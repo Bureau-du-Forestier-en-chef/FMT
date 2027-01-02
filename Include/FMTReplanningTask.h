@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTreplanningtask_Hm_included
-#define FMTreplanningtask_Hm_included
+#ifndef FMT_REPLANNING_TASK_H_INCLUDED
+#define FMT_REPLANNING_TASK_H_INCLUDED
 
 #include "FMTTask.h"
 #include "FMTActualDevelopment.h"
@@ -39,7 +38,7 @@ namespace Parallel
 	@brief Replanning task using global, stochastic and local abstract models to simulate natural disturbances over several replanning periods for multiple replications.
 	@details The replications may generate different results because of the pseudo random constraints and seed used in the simulations and optimizations of each abstract model.
 	*/
-	class FMTEXPORT FMTReplanningTask : public FMTTask
+	class FMT_EXPORT FMTReplanningTask : public FMTTask
 	{
 		
 	public:

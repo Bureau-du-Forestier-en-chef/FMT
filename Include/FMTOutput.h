@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMToutput_Hm_included
-#define FMToutput_Hm_included
+#ifndef FMT_OUTPUT_H_INCLUDED
+#define FMT_OUTPUT_H_INCLUDED
 
 #include <vector>
 #include <string>
@@ -35,7 +34,7 @@ namespace Core
 @brief Class letting the user formulate a constraint in the optimize section or collect data across the graph.
 @details Holds a vector of output sources and operators. Non linear outputs cannot be used in matrix constraint formulation. Outputs have multiple output nodes representing a set of developments in the graph.
 */
-class FMTEXPORT FMTOutput: public FMTObject
+class FMT_EXPORT FMTOutput: public FMTObject
     {
 	public:
 		// DocString: FMTOutput()
@@ -572,7 +571,7 @@ class FMTEXPORT FMTOutput: public FMTObject
 /**
 @brief Comparator used to check if an output name already exists in a std container.
 */
-class FMTEXPORT FMTOutputComparator
+class FMT_EXPORT FMTOutputComparator
 {
 public:
 	// DocString: FMTOutputComparator()
@@ -597,4 +596,4 @@ private:
 
 }
 BOOST_CLASS_EXPORT_KEY(Core::FMTOutput)
-#endif // FMToutput_Hm_included
+#endif // FMT_OUTPUT_H_INCLUDED

@@ -15,7 +15,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include <queue>
 #include "FMTOperatingAreaClusterer.h"
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 #include "FMTOperatingAreaScheduler.h"
 #include "FMTLpModel.h"
 #include "FMTExceptionHandler.h"

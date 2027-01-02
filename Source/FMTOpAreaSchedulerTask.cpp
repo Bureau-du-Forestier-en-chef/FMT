@@ -4,7 +4,7 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 #include "FMTOpAreaSchedulerTask.h"
 #include "FMTModelParameters.h"
 #include "FMTYieldParser.h"
@@ -172,7 +172,7 @@ namespace Parallel
 				std::vector<std::string>layersoptions;
 				layersoptions.push_back("SEPARATOR=SEMICOLON");
 				layersoptions.push_back("STRING_QUOTING=IF_NEEDED");
-				#ifdef FMTWITHGDAL
+				#ifdef FMT_WITH_GDAL
 					area_parser.writeOaSchedulerParameters(location, newschemes, layersoptions);
 				#endif
 				setInitialScheduler(modelcopy, newschemes, node);

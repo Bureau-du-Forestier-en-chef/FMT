@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTexceptionhandler_Hm_included
-#define FMTexceptionhandler_Hm_included
+#ifndef FMT_EXCEPTION_HANDLER_H_INCLUDED
+#define FMT_EXCEPTION_HANDLER_H_INCLUDED
 
 
 #include "FMTLogger.h"
@@ -30,7 +29,7 @@ namespace Exception
 	@brief Base class used to handle errors thrown in FMT.
 	@details Keeps count of the warnings and errors thrown and holds a shared pointer to an abstract FMTLogger. Used in the FMTObject class.
 	*/
-	class FMTEXPORT FMTExceptionHandler
+	class FMT_EXPORT FMTExceptionHandler
 	{
 	public:
 		// DocString: checkSignals()
@@ -73,8 +72,7 @@ namespace Exception
 		@return a pointer to the exception handler.
 		*/
 		virtual FMTExceptionHandler* getCplData();
-		#if defined FMTWITHGDAL
-				// DocString: FMTExceptionHandler::handelCplError
+		#ifdef FMT_WITH_GDAL // DocString: FMTExceptionHandler::handelCplError
 				/**
 				@brief Callback called by GDAL for handling GDAL errors thrown.
 				@param[in] eErrClass the error class.
@@ -82,8 +80,7 @@ namespace Exception
 				@param[in] pszErrorMsg the error message.
 				*/
 				virtual void handelCplError(int eErrClass, int nError, const char* pszErrorMsg);
-		#endif
-		// DocString: FMTExceptionHandler::operator=
+		#endif // FMT_EXCEPTION_HANDLER_H_INCLUDED: FMTExceptionHandler::operator=
 		/**
 		@brief Default copy assignment operator for FMTExceptionHandler.
 		@param[in] rhs the FMTExceptionHandler to copy.
@@ -190,8 +187,7 @@ namespace Exception
 		@param[in] p_u the structural exception id.
 		*/
 		static void translateStructuralWIN32Exceptions(unsigned int p_u, EXCEPTION_POINTERS*);
-		#endif
-		// DocString: getErrorDescription(bool,FMTexc)
+		#endif // FMT_EXCEPTION_HANDLER_H_INCLUDED: getErrorDescription(bool,FMTexc)
 		/**
 		@brief get descriptions of the potential errors
 		@param[in] p_french true you get it in french
@@ -340,8 +336,7 @@ namespace Exception
 		// DocString: FMTScopedSeTranslator::m_SeTranslator
 		///The structural exceptions win32 translator
 		static FMTScopedSeTranslator m_SeTranslator;
-		#endif
-		// DocString: FMTExceptionHandler::_specificwarningcount
+		#endif // FMT_EXCEPTION_HANDLER_H_INCLUDED: FMTExceptionHandler::_specificwarningcount
 		///Keeps count of the number of each type of warning thrown.
 		std::unordered_map<FMTexc, size_t> m_specificwarningcount;
 

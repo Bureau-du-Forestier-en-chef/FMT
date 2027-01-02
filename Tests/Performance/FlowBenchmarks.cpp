@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -20,7 +20,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "ModelSetup.h"
 #include "QuietFmt.h"
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	#include "FMTLpModel.h"
 	#include "FMTModel.h"
 	#include "FMTModelParser.h"
@@ -86,7 +86,7 @@ namespace
 		}
 	}
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	// Rows of a CSV file written by a replanning, its header left out.
 	std::size_t countRows(const std::filesystem::path& p_file)
 	{
@@ -250,7 +250,7 @@ namespace
 
 	std::string FlowBenchmark::getUnavailableReason() const
 	{
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		return std::string();
 	#else
 		return "FMT is built without OSI";
@@ -305,7 +305,7 @@ namespace
 
 	double OptimizeFlow::run()
 	{
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		beginPhases();
 		Parser::FMTModelParser parser;
 		const std::vector<Models::FMTModel> MODELS = parser.readproject(getPrimaryFile(), getScenarios());
@@ -358,7 +358,7 @@ namespace
 
 	double ReplayFlow::run()
 	{
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		beginPhases();
 		Parser::FMTModelParser parser;
 		const std::vector<Models::FMTModel> MODELS = parser.readproject(getPrimaryFile(), getScenarios());
@@ -387,7 +387,7 @@ namespace
 	private:
 		int m_length;
 		std::size_t m_outputs;
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		std::unique_ptr<Models::FMTLpModel> m_model;
 	#endif
 	};
@@ -403,7 +403,7 @@ namespace
 	void OutputsFlow::prepare()
 	{
 		FlowBenchmark::prepare();
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		Parser::FMTModelParser parser;
 		const std::vector<Models::FMTModel> MODELS = parser.readproject(getPrimaryFile(), getScenarios());
 		const std::vector<Core::FMTSchedule> SCHEDULES = parser.readSchedules(getPrimaryFile(), MODELS).at(0);
@@ -414,7 +414,7 @@ namespace
 
 	double OutputsFlow::run()
 	{
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		return sumOfOutputs(*m_model, m_length, m_outputs);
 	#else
 		return 0.0;
@@ -452,7 +452,7 @@ namespace
 
 	double SimulateFlow::run()
 	{
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		beginPhases();
 		Parser::FMTModelParser parser;
 		const std::vector<Models::FMTModel> MODELS = parser.readproject(getPrimaryFile(), getScenarios());
@@ -513,7 +513,7 @@ namespace
 		std::size_t m_setup;
 		std::size_t m_replanning;
 		std::size_t m_result;
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		double _replan(unsigned int p_threads, bool p_onDemand, bool p_fingerprint);
 	#endif
 	};
@@ -548,7 +548,7 @@ namespace
 		m_calls = 0;
 		m_referenceFingerprint.clear();
 		m_lastFingerprint.clear();
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		if (m_checkAgainstOneThread)
 		{
 			_replan(1, false, true);
@@ -575,7 +575,7 @@ namespace
 
 	double ReplanningFlow::run()
 	{
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		const double ROWS = _replan(m_threads, m_onDemand, m_onDemand);
 		if (m_onDemand)
 		{
@@ -595,7 +595,7 @@ namespace
 	#endif
 	}
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	// Replans the replicates on p_threads threads, by onDemandRun or conccurentRun, into a new folder,
 	// and returns the rows written for the local model. Keeps the fingerprint of every file written
 	// when p_fingerprint is true.

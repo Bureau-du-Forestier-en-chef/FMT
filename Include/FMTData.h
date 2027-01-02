@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTDATA_Hm_included
-#define FMTDATA_Hm_included
+#ifndef FMT_DATA_H_INCLUDED
+#define FMT_DATA_H_INCLUDED
 
 
 #include <vector>
@@ -32,7 +31,7 @@ class FMTMask;
 /**
 @brief Data of a yield holding the values, sources and operators used to compute complex yields.
 */
-class FMTEXPORT FMTData
+class FMT_EXPORT FMTData
     {
     public:
 		std::vector<double> data;

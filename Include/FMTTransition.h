@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTTRA_Hm_included
-#define FMTTRA_Hm_included
+#ifndef FMT_TRANSITION_H_INCLUDED
+#define FMT_TRANSITION_H_INCLUDED
 
 #include "FMTFork.h"
 #include "FMTList.hpp"
@@ -31,7 +30,7 @@ class FMTTheme;
 @brief List of FMTFork describing the transition of an action, disturbing a development to generate new development paths.
 @details Each FMTAction has its FMTTransition. Each fork is a transition source with its linked targets.
 */
-class FMTEXPORT FMTTransition : public FMTList<FMTFork>
+class FMT_EXPORT FMTTransition : public FMTList<FMTFork>
     {
     public:
 		// DocString: FMTTransition::operator+=
@@ -233,7 +232,7 @@ class FMTEXPORT FMTTransition : public FMTList<FMTFork>
 /**
 @brief Comparator used to compare FMTTransition with std::find_if when transitions are in a std container.
 */
-class FMTEXPORT FMTTransitionComparator
+class FMT_EXPORT FMTTransitionComparator
 {
 public:
 	// DocString: FMTTransitionComparator(std::string)
@@ -259,4 +258,4 @@ private:
 }
 
 BOOST_CLASS_EXPORT_KEY(Core::FMTTransition)
-#endif // FMTTRA_Hm_included
+#endif // FMT_TRANSITION_H_INCLUDED

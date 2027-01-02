@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef PYEXPORTHEURISTICS_H_INCLUDED
-#define PYEXPORTHEURISTICS_H_INCLUDED
+#ifndef FMT_PY_EXPORT_HEURISTICS_H_INCLUDED
+#define FMT_PY_EXPORT_HEURISTICS_H_INCLUDED
 
 
 #include "FMTOperatingArea.h"
@@ -33,7 +32,7 @@ void exportHeuristics()
 		"   :platform: Unix, Windows\n"
 		"   :synopsis: Module used for Heuristics.\n"
 		"\n";
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 
 	bp::class_<Heuristics::FMTOperatingArea>("FMToperatingarea", "@DocString(FMTOperatingArea)")
 		.def(bp::init<const Core::FMTMask&, const double&>())

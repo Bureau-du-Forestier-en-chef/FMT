@@ -4,8 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-#ifndef FMTSpatialSchedule_H
-#define FMTSpatialSchedule_H
+#ifndef FMT_SPATIAL_SCHEDULE_H_INCLUDED
+#define FMT_SPATIAL_SCHEDULE_H_INCLUDED
 
 #include <utility>
 
@@ -51,7 +51,7 @@ Its movable coordinates and its operability cache are static: the first schedule
 without a lock, and every spatial schedule of the process shares them, whatever its map. A spatial schedule is
 not safe for concurrent use.
 */
-class FMTEXPORT FMTSpatialSchedule : public FMTLayer<FMTVirtualLineGraph>
+class FMT_EXPORT FMTSpatialSchedule : public FMTLayer<FMTVirtualLineGraph>
 {
     public:
 		typedef std::vector<std::vector<Spatial::FMTBindingSpatialAction>> actionbindings;
@@ -931,4 +931,4 @@ class FMTEXPORT FMTSpatialSchedule : public FMTLayer<FMTVirtualLineGraph>
 }
 
 
-#endif // FMTSpatialSchedule_H
+#endif // FMT_SPATIAL_SCHEDULE_H_INCLUDED

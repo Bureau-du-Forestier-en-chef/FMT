@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTEXPRESSION_Hm_included
-#define FMTEXPRESSION_Hm_included
+#ifndef FMT_EXPRESSION_H_INCLUDED
+#define FMT_EXPRESSION_H_INCLUDED
 
 #include "FMTutility.h"
 #include <string>
@@ -20,7 +19,7 @@ namespace Core
 	/**
 	@brief Mathematical expression evaluated with the shunting yard algorithm, used in yields and outputs.
 	*/
-	class FMTEXPORT FMTExpression
+	class FMT_EXPORT FMTExpression
 	{
 	public:
 		// DocString: FMTExpression()

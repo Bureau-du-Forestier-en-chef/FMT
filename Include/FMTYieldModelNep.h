@@ -1,11 +1,10 @@
-#ifdef FMTWITHONNXR
+#ifdef FMT_WITH_ONNX_RUNTIME
 #include "FMTYieldModelNn.h"
 #include <boost/serialization/serialization.hpp>
 #include <boost/serialization/nvp.hpp>
 #include <boost/serialization/export.hpp>
-
-#ifndef FMTYIELDMODELNEP_Hm_included
-#define FMTYIELDMODELNEP_Hm_included
+#ifndef FMT_YIELD_MODEL_NEP_H_INCLUDED
+#define FMT_YIELD_MODEL_NEP_H_INCLUDED
 
 namespace Core
 {

@@ -1,11 +1,13 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 #ifndef FMTSCOPEDSETRANSLATOR_Hm_included
 #define FMTSCOPEDSETRANSLATOR_Hm_included
+
+#include "FMTutility.h"
 
 #if defined _MSC_VER
     #ifndef NOMINMAX
@@ -22,7 +24,7 @@ namespace Exception
     /**
     @brief RAII helper that installs a structured exception translator for its scope on MSVC.
     */
-    class FMTScopedSeTranslator
+    class FMT_EXPORT FMTScopedSeTranslator
         {
         public:
             #if defined _MSC_VER

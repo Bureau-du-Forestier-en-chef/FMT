@@ -1,5 +1,5 @@
-#ifndef FMTYieldModelPrediction_included
-#define FMTYieldModelPrediction_included
+#ifndef FMT_YIELD_MODEL_PREDICTION_H_INCLUDED
+#define FMT_YIELD_MODEL_PREDICTION_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"
@@ -12,7 +12,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTYieldModelPrediction: public FMTWarning
+	class FMT_EXPORT FMTYieldModelPrediction: public FMTWarning
 		{
 			public:
 				// DocString: FMTYieldModelPrediction(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

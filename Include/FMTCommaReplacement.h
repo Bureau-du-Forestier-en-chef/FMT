@@ -1,5 +1,5 @@
-#ifndef FMTCommaReplacement_included
-#define FMTCommaReplacement_included
+#ifndef FMT_COMMA_REPLACEMENT_H_INCLUDED
+#define FMT_COMMA_REPLACEMENT_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTCommaReplacement: public FMTWarning
+	class FMT_EXPORT FMTCommaReplacement: public FMTWarning
 		{
 			public:
 				// DocString: FMTCommaReplacement(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTGCBMTRANSITION_Hm_included
-#define FMTGCBMTRANSITION_Hm_included
+#ifndef FMT_GCBM_TRANSITION_H_INCLUDED
+#define FMT_GCBM_TRANSITION_H_INCLUDED
 
 #include <map>
 #include <string>
@@ -23,7 +22,7 @@ namespace Core
 	/**
 	@brief Simple container for a GCBM transition, only useful when working with GCBM.
 	*/
-	class FMTEXPORT FMTGCBMTransition
+	class FMT_EXPORT FMTGCBMTransition
 	{
 		// DocString: FMTGCBMTransition::serialize
 		/**

@@ -1,12 +1,12 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
 #include <vector>
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	#include "FMTTaskHandler.h"
 	#include "FMTPlanningTask.h"
 	#include "FMTLpModel.h"
@@ -19,7 +19,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 int main(int argc, char *argv[])
 	{
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 	Logging::FMTDefaultLogger().logStamp();
 	//FMTPlanningTask rewrites the schedule of the optimized scenarios in the project it receives:
 	//the test works on a copy of TWD_land, never on Examples/Models.
@@ -39,7 +39,7 @@ int main(int argc, char *argv[])
 	std::string outputlocation = "../../tests/SumAndAverageOutputs/outputs";
 	std::vector<std::string>layersoptions;
 	layersoptions.push_back("SEPARATOR=SEMICOLON");
-	//Si on fournit la localisation du fichier primaire à la task il écrira la schedule pour tous les scénarios.
+	//Si on fournit la localisation du fichier primaire Ã  la task il Ã©crira la schedule pour tous les scÃ©narios.
 	Parallel::FMTPlanningTask newplanningtask(1,10, outputlocation, "CSV", layersoptions, Core::FMToutputlevel::totalonly, primlocation);
 	newplanningtask.setKeepModels();
 	const std::vector<Models::FMTModel> models = modelparser.readproject(primlocation, allscenarios);

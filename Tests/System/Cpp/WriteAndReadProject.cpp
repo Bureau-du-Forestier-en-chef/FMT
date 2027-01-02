@@ -1,12 +1,12 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
 #include "TestTools.h"
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	#include <cmath>
 	#include <filesystem>
 	#include <memory>
@@ -28,7 +28,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 //          argv[2], argv[2] by default: giving them in another order must make the test fail.
 int main(int argc, char* argv[])
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	return Testing::runTest([&]()
 		{
 		// Arrange

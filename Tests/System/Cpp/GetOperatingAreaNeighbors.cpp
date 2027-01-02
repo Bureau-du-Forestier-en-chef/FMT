@@ -1,11 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
     #include "FMTAreaParser.h"
 	#include "FMTLpModel.h"
 	#include "FMTModelParser.h"
@@ -21,7 +21,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
     #include "FMTFreeExceptionHandler.h"
     #include "boost/filesystem.hpp"
 #endif
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 
 std::vector<Heuristics::FMTOperatingAreaScheme> ObtenirOperatingArea(
     const std::string& fichierShp,
@@ -62,7 +62,7 @@ std::vector<Heuristics::FMTOperatingAreaScheme> ObtenirOperatingArea(
 #endif
 int main(int argc, char *argv[])
     {   
-     #ifdef FMTWITHOSI
+     #ifdef FMT_WITH_OSI
      Logging::FMTDefaultLogger().logStamp();
      std::string primarylocation;
      std::vector<std::string> results;

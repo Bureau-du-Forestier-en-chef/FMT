@@ -90,7 +90,7 @@
 namespace Exception
 {
 
-#if defined FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	std::unique_ptr<FMTException> FMTExceptionFactory::createCoinException(const CoinError & p_CoinException)
 		{
 		return std::make_unique<FMTCoinError>(p_CoinException);

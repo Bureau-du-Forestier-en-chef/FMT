@@ -1,5 +1,5 @@
-#ifndef FMTMissingLicense_included
-#define FMTMissingLicense_included
+#ifndef FMT_MISSING_LICENSE_H_INCLUDED
+#define FMT_MISSING_LICENSE_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTMissingLicense: public FMTError
+	class FMT_EXPORT FMTMissingLicense: public FMTError
 		{
 			public:
 				// DocString: FMTMissingLicense(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

@@ -8,9 +8,9 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 #include "FMTException.h"
 
-#if defined FMTWITHPYTHON
+#if defined FMT_WITH_PYTHON
 #include <boost/python.h>
-#endif // define FMTWITHPYTHON
+#endif // define FMT_WITH_PYTHON
 #include <boost/serialization/serialization.hpp>
 #include <boost/serialization/nvp.hpp>
 #include <boost/serialization/string.hpp>

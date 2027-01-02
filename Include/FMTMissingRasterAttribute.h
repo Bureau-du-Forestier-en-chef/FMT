@@ -1,5 +1,5 @@
-#ifndef FMTMissingRasterAttribute_included
-#define FMTMissingRasterAttribute_included
+#ifndef FMT_MISSING_RASTER_ATTRIBUTE_H_INCLUDED
+#define FMT_MISSING_RASTER_ATTRIBUTE_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTMissingRasterAttribute: public FMTWarning
+	class FMT_EXPORT FMTMissingRasterAttribute: public FMTWarning
 		{
 			public:
 				// DocString: FMTMissingRasterAttribute(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

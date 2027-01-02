@@ -1,5 +1,5 @@
-#ifndef FMTAGEBOUNDS_H_INCLUDED
-#define FMTAGEBOUNDS_H_INCLUDED
+#ifndef FMT_AGE_BOUNDS_H_INCLUDED
+#define FMT_AGE_BOUNDS_H_INCLUDED
 
 #include "FMTBounds.hpp"
 
@@ -9,7 +9,7 @@ namespace Core
 {
 class FMTSpec;
 
-class FMTEXPORT FMTAgeBounds : public FMTBounds<int>
+class FMT_EXPORT FMTAgeBounds : public FMTBounds<int>
 {
     friend class FMTSpec;
     friend class boost::serialization::access;

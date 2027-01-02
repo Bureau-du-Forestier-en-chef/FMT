@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -13,10 +13,9 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include <boost/serialization/vector.hpp>
 #include <vector>
 
-#ifdef FMTWITHOSI
-
-#ifndef FMToperatingareaclusterer_Hm_included
-#define FMToperatingareaclusterer_Hm_included
+#ifdef FMT_WITH_OSI
+#ifndef FMT_OPERATING_AREA_CLUSTERER_H_INCLUDED
+#define FMT_OPERATING_AREA_CLUSTERER_H_INCLUDED
 namespace Heuristics
 {
 // DocString: FMTOperatingAreaClusterer
@@ -24,7 +23,7 @@ namespace Heuristics
 @brief Heuristic to do spatial clustering of operating areas across a landscape from a shapefile.
 @details The user can define the minimal and maximal area of the resulting clusters and minimize the heterogeneity of a statistic output over the clustered map. initialSolve finds a good initial solution and branchNBoundSolve tries to get an optimal one.
 */
-class FMTEXPORT FMTOperatingAreaClusterer : public FMTLpHeuristic
+class FMT_EXPORT FMTOperatingAreaClusterer : public FMTLpHeuristic
 	{
 	public:
 	    // DocString: FMTOperatingAreaClusterer::FMTOperatingAreaClusterer()

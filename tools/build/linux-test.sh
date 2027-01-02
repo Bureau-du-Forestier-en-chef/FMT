@@ -127,8 +127,8 @@ if [[ "${PROFILE}" == "--gdal" || "${PROFILE}" == "--gdal-osi" ]]; then
         printf 'GDAL was requested but CMake did not find it.\n' >&2
         exit 1
     fi
-    if ! grep -Fq "DFMTWITHGDAL" "${BUILD_DIR}/compile_commands.json"; then
-        printf 'GDAL was found but FMTWITHGDAL is absent from the compile commands.\n' >&2
+    if ! grep -Fq "DFMT_WITH_GDAL" "${BUILD_DIR}/compile_commands.json"; then
+        printf 'GDAL was found but FMT_WITH_GDAL is absent from the compile commands.\n' >&2
         exit 1
     fi
 fi
@@ -138,8 +138,8 @@ if [[ "${PROFILE}" == "--osi" || "${PROFILE}" == "--gdal-osi" ]]; then
         printf 'OSI was requested but CMake did not find it.\n' >&2
         exit 1
     fi
-    if ! grep -Fq "DFMTWITHOSI" "${BUILD_DIR}/compile_commands.json"; then
-        printf 'OSI was found but FMTWITHOSI is absent from the compile commands.\n' >&2
+    if ! grep -Fq "DFMT_WITH_OSI" "${BUILD_DIR}/compile_commands.json"; then
+        printf 'OSI was found but FMT_WITH_OSI is absent from the compile commands.\n' >&2
         exit 1
     fi
 fi
@@ -182,11 +182,11 @@ if not python_tests:
     raise SystemExit("CTest inventory contains no System.Python.* tests")
 print(f"CTest inventory: {len(tests)} tests; required categories present; {len(python_tests)} Python tests.")
 PYTHON
-    if ! grep -Fq "Found GDAL include here:" "${LOG_DIR}/configure.log" || ! grep -Fq "DFMTWITHGDAL" "${BUILD_DIR}/compile_commands.json"; then
+    if ! grep -Fq "Found GDAL include here:" "${LOG_DIR}/configure.log" || ! grep -Fq "DFMT_WITH_GDAL" "${BUILD_DIR}/compile_commands.json"; then
         printf 'The full Linux suite requires GDAL, but it was not enabled.\n' >&2
         exit 1
     fi
-    if ! grep -Fq "Found OSI include here:" "${LOG_DIR}/configure.log" || ! grep -Fq "DFMTWITHOSI" "${BUILD_DIR}/compile_commands.json"; then
+    if ! grep -Fq "Found OSI include here:" "${LOG_DIR}/configure.log" || ! grep -Fq "DFMT_WITH_OSI" "${BUILD_DIR}/compile_commands.json"; then
         printf 'The full Linux suite requires OSI, but it was not enabled.\n' >&2
         exit 1
     fi

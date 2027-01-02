@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTtasklogger_Hm_included
-#define FMTtasklogger_Hm_included
+#ifndef FMT_TASK_LOGGER_H_INCLUDED
+#define FMT_TASK_LOGGER_H_INCLUDED
 
 #include "FMTLogger.h"
 #include "FMTutility.h"
@@ -18,7 +17,7 @@ namespace Logging
 /**
 @brief Logger derived from FMTLogger that does not print solver information nor default logging, for use in tasks.
 */
-class FMTEXPORT FMTTaskLogger final : public FMTLogger
+class FMT_EXPORT FMTTaskLogger final : public FMTLogger
 	{
 	public:
 		// DocString: FMTTaskLogger()
@@ -42,7 +41,7 @@ class FMTEXPORT FMTTaskLogger final : public FMTLogger
 		@brief Default destructor for FMTTaskLogger.
 		*/
 		~FMTTaskLogger() override=default;
-		#ifdef FMTWITHOSI
+		#ifdef FMT_WITH_OSI
 			// DocString: FMTTaskLogger::print
 			/**
 			@brief Print nothing with the OSI solver interface. See FMTLogger::print.
@@ -60,8 +59,7 @@ class FMTEXPORT FMTTaskLogger final : public FMTLogger
 			@return a pointer to the cloned logger.
 			*/
 			FMTLogger* clone() const override;
-		#endif
-		// DocString: FMTTaskLogger::Clone
+		#endif // FMT_TASK_LOGGER_H_INCLUDED: FMTTaskLogger::Clone
 		/**
 		@brief clone the FMTTaskLogger
 		@return a valid cloned FMTTaskLogger

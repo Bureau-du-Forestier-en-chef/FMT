@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -26,7 +26,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 // getSchemeNeighbors without GDAL and OSI: the cases are then skipped.
 namespace
 {
-#if defined(FMTWITHGDAL) && defined(FMTWITHOSI)
+#if defined(FMT_WITH_GDAL) && defined(FMT_WITH_OSI)
     // The buffer around each operating area, in map units: a tenth of the side of the squares of the maps below.
     const double BUFFER_SIZE = 10.0;
 
@@ -130,7 +130,7 @@ namespace
 
 TEST(FMTAreaParser, GivenTwoUnitsSharingASideWhenGetSchemeNeighborsThenTheyAreNeighbors)
 {
-#if defined(FMTWITHGDAL) && defined(FMTWITHOSI)
+#if defined(FMT_WITH_GDAL) && defined(FMT_WITH_OSI)
     // Arrange
     const std::vector<MapUnit> units = getSquaresSideBySide();
     const std::vector<Core::FMTTheme> themes = getThemes(units);
@@ -151,7 +151,7 @@ TEST(FMTAreaParser, GivenTwoUnitsSharingASideWhenGetSchemeNeighborsThenTheyAreNe
 
 TEST(FMTAreaParser, GivenTwoUnitsTouchingInTwoSeparatePlacesWhenGetSchemeNeighborsThenTheyAreNeighbors)
 {
-#if defined(FMTWITHGDAL) && defined(FMTWITHOSI)
+#if defined(FMT_WITH_GDAL) && defined(FMT_WITH_OSI)
     // Arrange
     // The intersections are multipolygons, whose area was 0 before issue #394.
     const std::vector<MapUnit> units = getArchOnASquare();
@@ -173,7 +173,7 @@ TEST(FMTAreaParser, GivenTwoUnitsTouchingInTwoSeparatePlacesWhenGetSchemeNeighbo
 
 TEST(FMTAreaParser, GivenTwoUnitsSharingASideWithZCoordinatesWhenGetSchemeNeighborsThenTheyAreNeighbors)
 {
-#if defined(FMTWITHGDAL) && defined(FMTWITHOSI)
+#if defined(FMT_WITH_GDAL) && defined(FMT_WITH_OSI)
     // Arrange
     // The intersections are polygons with Z, whose area was 0 before issue #396.
     const std::vector<MapUnit> units = getSquaresSideBySide();
@@ -195,7 +195,7 @@ TEST(FMTAreaParser, GivenTwoUnitsSharingASideWithZCoordinatesWhenGetSchemeNeighb
 
 TEST(FMTAreaParser, GivenTwoUnitsWithZCoordinatesTouchingInTwoSeparatePlacesWhenGetSchemeNeighborsThenTheyAreNeighbors)
 {
-#if defined(FMTWITHGDAL) && defined(FMTWITHOSI)
+#if defined(FMT_WITH_GDAL) && defined(FMT_WITH_OSI)
     // Arrange
     // The intersections are multipolygons with Z, made of polygons with Z, whose area was 0 before issue #396.
     const std::vector<MapUnit> units = getArchOnASquare();

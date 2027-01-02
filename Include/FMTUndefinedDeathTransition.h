@@ -1,5 +1,5 @@
-#ifndef FMTUndefinedDeathTransition_included
-#define FMTUndefinedDeathTransition_included
+#ifndef FMT_UNDEFINED_DEATH_TRANSITION_H_INCLUDED
+#define FMT_UNDEFINED_DEATH_TRANSITION_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTUndefinedDeathTransition: public FMTWarning
+	class FMT_EXPORT FMTUndefinedDeathTransition: public FMTWarning
 		{
 			public:
 				// DocString: FMTUndefinedDeathTransition(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

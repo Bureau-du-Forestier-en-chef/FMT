@@ -1,5 +1,5 @@
-#ifndef FMTOveridedYield_included
-#define FMTOveridedYield_included
+#ifndef FMT_OVERIDED_YIELD_H_INCLUDED
+#define FMT_OVERIDED_YIELD_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTOveridedYield: public FMTError
+	class FMT_EXPORT FMTOveridedYield: public FMTError
 		{
 			public:
 				// DocString: FMTOveridedYield(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

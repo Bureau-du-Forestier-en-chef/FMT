@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2024 Gouvernement du Québec
+Copyright (c) 2024 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTyieldmodelRando_Hm_included
-#define FMTyieldmodelRando_Hm_included
+#ifndef FMT_YIELD_MODEL_RANDOM_H_INCLUDED
+#define FMT_YIELD_MODEL_RANDOM_H_INCLUDED
 
 #include "FMTYieldModel.h"
 #include <random>
@@ -25,7 +24,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 namespace Core
 {
-    class FMTEXPORT FMTYieldModelRandom :
+    class FMT_EXPORT FMTYieldModelRandom :
         public FMTYieldModel
     {
     public:

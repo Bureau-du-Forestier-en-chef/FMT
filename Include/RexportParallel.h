@@ -4,15 +4,14 @@ Copyright (c) 2019 Gouvernement du Qu�bec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef REXPORTPARALLEL_H_INCLUDED
-#define REXPORTPARALLEL_H_INCLUDED
+#ifndef FMT_R_EXPORT_PARALLEL_H_INCLUDED
+#define FMT_R_EXPORT_PARALLEL_H_INCLUDED
 
 #include "FMTTask.h"
 #include "FMTTaskHandler.h"
 #include "FMTReplanningTask.h"
 #include "FMTPlanningTask.h"
-#if defined FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	#include "FMTOpAreaSchedulerTask.h"
 #endif
 #include "FMTModel.h"
@@ -32,7 +31,7 @@ RCPP_DEFINEVECTOR(Parallel::FMTReplanningTask);//For vector
 RCPP_EXPOSED_WRAP(Parallel::FMTPlanningTask);
 RCPP_EXPOSED_AS(Parallel::FMTPlanningTask);
 RCPP_DEFINEVECTOR(Parallel::FMTPlanningTask);//For vector
-#if defined FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	RCPP_EXPOSED_WRAP(Parallel::FMTOpAreaSchedulerTask);
 	RCPP_EXPOSED_AS(Parallel::FMTOpAreaSchedulerTask);
 	RCPP_DEFINEVECTOR(Parallel::FMTOpAreaSchedulerTask);//For vector
@@ -80,7 +79,7 @@ namespace R
 			std::string>("@DocString(FMTPlanningTask::FMTPlanningTask(...))")
 			.method("push_back", &Parallel::FMTPlanningTask::push_back,
 				"@DocString(FMTPlanningTask::push_back");
-#if defined FMTWITHOSI
+#ifdef FMT_WITH_OSI
 		Rcpp::class_<Parallel::FMTOpAreaSchedulerTask>("FMTopareaschedulertask", "@DocString(FMTOpAreaSchedulerTask)")
 			.derives<Parallel::FMTTask>("FMTtask")
 			.constructor("@DocString(FMTOpAreaSchedulerTask::FMTOpAreaSchedulerTask())")
@@ -101,4 +100,4 @@ namespace R
 
 	}
 }
-#endif // PYEXPORTPARALLEL_H_INCLUDED
+#endif // FMT_R_EXPORT_PARALLEL_H_INCLUDED

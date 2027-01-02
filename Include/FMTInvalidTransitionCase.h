@@ -1,5 +1,5 @@
-#ifndef FMTInvalidTransitionCase_included
-#define FMTInvalidTransitionCase_included
+#ifndef FMT_INVALID_TRANSITION_CASE_H_INCLUDED
+#define FMT_INVALID_TRANSITION_CASE_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTInvalidTransitionCase: public FMTError
+	class FMT_EXPORT FMTInvalidTransitionCase: public FMTError
 		{
 			public:
 				// DocString: FMTInvalidTransitionCase(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

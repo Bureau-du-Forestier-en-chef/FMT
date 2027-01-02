@@ -1,12 +1,12 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
 
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 #include "FMTAreaParser.h"
 #include "FMTVersion.h"
 #include "FMTDefaultLogger.h"
@@ -15,7 +15,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 int main()
 {
-    #ifdef FMTWITHGDAL
+    #ifdef FMT_WITH_GDAL
         Logging::FMTDefaultLogger().logStamp();
         const std::string modellocation = "../../../../Examples/Models/TWD_land/";
         const std::string	maplocation = modellocation + "/Carte/TWD_land.shp";

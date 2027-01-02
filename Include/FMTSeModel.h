@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTSEM_Hm_included
-#define FMTSEM_Hm_included
+#ifndef FMT_SE_MODEL_H_INCLUDED
+#define FMT_SE_MODEL_H_INCLUDED
 
 #include "FMTModel.h"
 #include "FMTSpatialSchedule.h"
@@ -29,7 +28,7 @@ namespace Models
 @brief Abstract class for spatially explicit models, parent of FMTSesModel and FMTSaModel.
 @details Contains a spatial schedule holding the best solution in optimization or the latest solution in simulation.
 */
-class FMTEXPORT FMTSeModel : public FMTModel
+class FMT_EXPORT FMTSeModel : public FMTModel
     {
     public:
 		// DocString: FMTSeModel()
@@ -349,4 +348,4 @@ class FMTEXPORT FMTSeModel : public FMTModel
 
 BOOST_CLASS_EXPORT_KEY(Models::FMTSeModel)
 
-#endif // FMTSEM_Hm_included
+#endif // FMT_SE_MODEL_H_INCLUDED

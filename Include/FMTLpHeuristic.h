@@ -1,14 +1,13 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
-
-#ifndef FMTlpheuristic_Hm_included
-#define FMTlpheuristic_Hm_included
+#ifdef FMT_WITH_OSI
+#ifndef FMT_LP_HEURISTIC_H_INCLUDED
+#define FMT_LP_HEURISTIC_H_INCLUDED
 
 
 #include "FMTLpSolver.h"
@@ -30,7 +29,7 @@ namespace Heuristics
 	@brief Base class for solving LP and MIP problems using a heuristic, holding a random generator and its own copy of the solver interface.
 	@details The user can decide to only generate a good initial solution or to generate a good initial solution and then try to find the optimum using a branch and bound solver.
 	*/
-	class FMTEXPORT FMTLpHeuristic : public Models::FMTLpSolver
+	class FMT_EXPORT FMTLpHeuristic : public Models::FMTLpSolver
 	{
 	public:
 		// DocString: FMTLpHeuristic::setGeneratorSeed
@@ -145,7 +144,7 @@ namespace Heuristics
 		void load(Archive& ar, const unsigned int version)
 		{
 			ar & boost::serialization::make_nvp("lpsolve", boost::serialization::base_object<FMTLpSolver>(*this));
-			this->passInMessageHandler(*this->_logger);
+			this->passInMessageHandler(*this->getLogger());
 			ar & boost::serialization::make_nvp("seed", m_seed);
 			this->setGeneratorSeed(m_seed);
 			ar & boost::serialization::make_nvp("usingsolvercopy", m_usingsolvercopy);

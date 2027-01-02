@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -13,7 +13,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include <string>
 #include <vector>
 #include <boost/algorithm/string.hpp>
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	#include "FMTModelParser.h"
 	#include "FMTModel.h"
 	#include "FMTLpModel.h"
@@ -39,7 +39,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 //
 // The solver is MOSEK when FMT is built with it, CLP otherwise; both must give the same
 // answer. Without OSI the test returns 77 (skipped).
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 namespace
 {
 	// Tolerance of the replayed schedule, as in SetSolution.
@@ -54,7 +54,7 @@ namespace
 
 	Models::FMTLpModel getOptimizationModel(const Models::FMTModel& p_model, int p_length)
 	{
-		#ifdef FMTWITHMOSEK
+		#ifdef FMT_WITH_MOSEK
 			Models::FMTLpModel model(p_model, Models::FMTSolverInterface::MOSEK);
 		#else
 			Models::FMTLpModel model(p_model, Models::FMTSolverInterface::CLP);
@@ -109,7 +109,7 @@ int main(int argc, char* argv[])
 {
 	return Testing::runTest([&]()
 		{
-		#ifdef FMTWITHOSI
+		#ifdef FMT_WITH_OSI
 		if (argc < 2)
 		{
 			throw std::invalid_argument("Usage: PlanScenario <primary file>|<scenario>|<query>|<length> [expected value]");

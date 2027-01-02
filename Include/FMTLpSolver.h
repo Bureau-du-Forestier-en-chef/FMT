@@ -5,9 +5,9 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
-#ifndef FMTsolve_Hm_included
-#define FMTsolve_Hm_included
+#ifdef FMT_WITH_OSI
+#ifndef FMT_LP_SOLVER_H_INCLUDED
+#define FMT_LP_SOLVER_H_INCLUDED
 #include "FMTsolverinterface.h"
 #include "FMTMatrixBuild.h"
 #include "FMTExceptionHandler.h"
@@ -22,14 +22,14 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTSerializableMatrix.h"
 
 #if __has_include("OsiGlpkSolverInterface.hpp")
-	#ifndef FMTWITHGLPK
-		#define FMTWITHGLPK
+	#ifndef FMT_WITH_GLPK
+		#define FMT_WITH_GLPK
 	#endif
 #endif
 
 #if __has_include("OsiClpSolverInterface.hpp")
-	#ifndef FMTWITHCLP
-		#define FMTWITHCLP
+	#ifndef FMT_WITH_CLP
+		#define FMT_WITH_CLP
 	#endif
 #endif
 
@@ -45,7 +45,7 @@ namespace Models
 @brief Abstract class to ease the usage of the OsiSolverInterface in FMT for linear programming models.
 @details The FMTLpSolver reduces the overhead caused by the addRow and addCol calls of the OsiSolverInterface during recurrent calls. Calls related to adding or removing columns or rows, checking the primal or dual solution and getting the number of rows or columns do not need synchronization with the cache, so they are faster when the cache is used.
 */
-class FMTEXPORT FMTLpSolver: public Core::FMTObject
+class FMT_EXPORT FMTLpSolver: public Core::FMTObject
 	{
 	public:
 		// DocString: FMTLpSolver::swap
@@ -639,7 +639,7 @@ class FMTEXPORT FMTLpSolver: public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTLpSolver::save", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::save", __LINE__, __FILE__);
 			}
 		}
 		// DocString: FMTLpSolver::load
@@ -664,7 +664,7 @@ class FMTEXPORT FMTLpSolver: public Core::FMTObject
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTLpSolver::load", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::load", __LINE__, __FILE__);
 			}
 
 		}

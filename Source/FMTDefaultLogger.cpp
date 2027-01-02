@@ -7,11 +7,11 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 
 #include "FMTDefaultLogger.h"
-#if defined FMTWITHPYTHON
+#ifdef FMT_WITH_PYTHON
 #include <boost/python.h>
-#endif // defined FMTWITHPYTHON
+#endif // defined FMT_WITH_PYTHON
 #include <iostream>
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 #include "FMTSolverLogger.h"
 #endif
 
@@ -27,12 +27,12 @@ namespace Logging
 	FMTDefaultLogger::FMTDefaultLogger():
 		FMTLogger()
 		{
-		#ifdef FMTWITHOSI
+		#ifdef FMT_WITH_OSI
 			m_solverref->setLogLevel(1);
 		#endif
 		}
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	int FMTDefaultLogger::print()
 		{
 		return FMTLogger::print();

@@ -14,7 +14,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include <vector>
 #include <boost/algorithm/string.hpp>
 #include "TestTools.h"
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 #include "FMTException.h"
 #include "FMTSesModel.h"
 #include "FMTModelParser.h"
@@ -80,7 +80,7 @@ int main(int argc, char* argv[])
 {
 	return Testing::runTest([&]()
 		{
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 		if (argc < 2)
 		{
 			throw std::invalid_argument("Usage: ReportSesFailures <primary file>|<scenario>|<constraint or output>");

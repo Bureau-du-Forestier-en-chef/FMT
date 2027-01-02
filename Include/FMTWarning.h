@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTwarning_Hm_included
-#define FMTwarning_Hm_included
+#ifndef FMT_WARNING_H_INCLUDED
+#define FMT_WARNING_H_INCLUDED
 
 #include <unordered_map>
 #include "FMTException.h"
@@ -27,7 +26,7 @@ namespace Exception
 	@brief Exception class derived from FMTException for warnings in FMT.
 	@details See FMTException for more information about the member data. Warnings are never thrown but only logged depending on the FMTLogger and FMTExceptionHandler used.
 	*/
-	class FMTEXPORT FMTWarning : public FMTException
+	class FMT_EXPORT FMTWarning : public FMTException
 	{
 	
 	public:

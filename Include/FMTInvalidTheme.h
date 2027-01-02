@@ -1,5 +1,5 @@
-#ifndef FMTInvalidTheme_included
-#define FMTInvalidTheme_included
+#ifndef FMT_INVALID_THEME_H_INCLUDED
+#define FMT_INVALID_THEME_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTInvalidTheme: public FMTError
+	class FMT_EXPORT FMTInvalidTheme: public FMTError
 		{
 			public:
 				// DocString: FMTInvalidTheme(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

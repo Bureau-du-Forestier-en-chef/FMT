@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Qu�bec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTPYTHONPICKLE_Hm_included
-#define FMTPYTHONPICKLE_Hm_included
+#ifndef FMT_PYTHON_PICKLE_H_INCLUDED
+#define FMT_PYTHON_PICKLE_H_INCLUDED
 	#include <boost/serialization/serialization.hpp>
 	#include <boost/serialization/export.hpp>
 	#include <boost/iostreams/stream.hpp>
@@ -19,8 +18,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 	#include "FMTOperatingAreaScheduler.h"
 	#include <typeinfo>
 
-#if defined FMTWITHPYTHON
-
+#ifdef FMT_WITH_PYTHON
 	#include <boost/python.hpp>
 
 namespace Python {

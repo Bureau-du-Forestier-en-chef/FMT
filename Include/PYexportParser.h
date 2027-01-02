@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef PYEXPORTParser_H_INCLUDED
-#define PYEXPORTParser_H_INCLUDED
+#ifndef FMT_PY_EXPORT_PARSER_H_INCLUDED
+#define FMT_PY_EXPORT_PARSER_H_INCLUDED
 
 #include "FMTLandscapeParser.h"
 #include "FMTConstantParser.h"
@@ -69,7 +68,7 @@ void exportParser()
 
 	bp::class_<Parser::FMTAreaParser, bp::bases<Parser::FMTParser>>("FMTareaparser", "@DocString(FMTAreaParser)")
                 .def("read", &Parser::FMTAreaParser::read, "@DocString(FMTAreaParser::read)")
-				#ifdef FMTWITHGDAL
+				#ifdef FMT_WITH_GDAL
 					.def("readvectors", &Parser::FMTAreaParser::readVectors,readvectors_overloads(bp::args("themes", "data_vectors", "agefield", "areafield", "areafactor", "lockfield","minimalarea"), "@DocString(FMTAreaParser::readvectors)"))
 					.def("readrasters", &Parser::FMTAreaParser::readRasters,readrasters_overloads(bp::args("themes","data_rasters","age","agefactor","areafactor","lock"), "@DocString(FMTAreaParser::readrasters)"))
 					.def("writeforest",writeForestPtr,writeforest_overloads(bp::args("for_layer", "themes", "data_rasters", "age", "lock", "mapping"), "@DocString(FMTAreaParser::writeforest)"))
@@ -78,7 +77,7 @@ void exportParser()
 					.def("writepredictors", &Parser::FMTAreaParser::writePredictors,writepredictors_overloads(bp::args("location", "spatialsolution", "yieldnames", "model", "period", "withGCBMid"), "@DocString(FMTAreaParser::writepredictors)"))
 					.def("vectormaptoFMTforest", &Parser::FMTAreaParser::vectormaptoFMTforest,vectormaptoFMTforest_overloads(bp::args("data_vectors","resolution","themes","agefield","areafield","agefactor","areafactor","lockfield","minimalarea","writeforestfolder","fittoforel"),"@DocString(FMTAreaParser::vectormaptoFMTforest)"))
 					.def("vectorfieldtoraster", &Parser::FMTAreaParser::vectorFieldToRaster, vectorfieldtoraster_overloads(bp::args("data_vectors", "tifpathandname", "resolution", "field", "fittoforel"), "@DocString(FMTAreaParser::vectorfieldtoraster)"))
-					#ifdef FMTWITHOSI
+					#ifdef FMT_WITH_OSI
 						.def("getschemeneighbors",&Parser::FMTAreaParser::getSchemeNeighbors, getschemeneighbors_overloads(bp::args("operatingareaparameters", "themes", "data_vectors", "agefield", "areafield", "agefactor","areafractor","lockfield","minimal_area","buffersize"), "@DocString(FMTAreaParser::getschemeneighbors)"))
                         .def("getclusters",&Parser::FMTAreaParser::getClusters,getclusters_overloads(bp::args("operatingareaparameters", "themes", "data_vectors", "agefield", "areafield","maximaldistance","agefactor","areafractor","lockfield","minimal_area","buffersize"),"@DocString(FMTAreaParser::getclusters)"))
 					#endif
@@ -88,7 +87,7 @@ void exportParser()
 	bp::class_<Parser::FMTLandscapeParser, bp::bases<Parser::FMTParser>>("FMTlandscapeparser", "@DocString(FMTLandscapeParser)")
                 .def("read",&Parser::FMTLandscapeParser::read,
 					"@DocString(FMTLandscapeParser::read)")
-				#ifdef FMTWITHGDAL
+				#ifdef FMT_WITH_GDAL
 					.def("readvectors", &Parser::FMTLandscapeParser::readVectors,
 						"@DocString(FMTLandscapeParser::readvectors)")
 					.def("readrasters",&Parser::FMTLandscapeParser::readRasters,
@@ -142,7 +141,7 @@ void exportParser()
 				.def("getconstraintsfromstring",&Parser::FMTModelParser::getConstraintsFromString, getconstraintsfromstring_overloads(bp::args("constraintstr", "model", "constants"), "@DocString(FMTModel::getconstraintsfromstring)"))
 				.def("readschedules", &Parser::FMTModelParser::readSchedules,
 					"@DocString(FMTModelParser::readSchedules)")
-				#ifdef FMTWITHGDAL
+				#ifdef FMT_WITH_GDAL
 				.def("writeresults", &Parser::FMTModelParser::writeResults,
 					writeresults_overloads(bp::args("model", "theoutputs", "firstperiod", "lastperiod", "outlocation", "outputlevel", "gdaldrivername"),
 						"@DocString(FMTModelParser::writeresults)"))
@@ -158,4 +157,4 @@ void exportParser()
 
 }
 
-#endif // PYEXPORTParser_H_INCLUDED
+#endif // FMT_PY_EXPORT_PARSER_H_INCLUDED

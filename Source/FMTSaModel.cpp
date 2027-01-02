@@ -189,7 +189,7 @@ namespace Models
 
     void FMTSaModel::_writeDisturbances() const
     {
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
         try {
             if (_doWriteDisturbances())
             {
@@ -210,7 +210,7 @@ namespace Models
         {
             _exhandler->raiseFromCatch("", "FMTSaModel::_writeDisturbances", __LINE__, __FILE__);
         }
-#endif // FMTWITHGDAL
+#endif // FMT_WITH_GDAL
     }
 
 
@@ -667,7 +667,7 @@ namespace Models
         }
     }
 
-    #ifdef FMTWITHOSI
+    #ifdef FMT_WITH_OSI
         Models::FMTLpModel FMTSaModel::_getRandomLpModel(const Spatial::FMTSpatialSchedule& p_SpatialSchedule) const
             {
             Models::FMTLpModel newLp;
@@ -778,7 +778,7 @@ namespace Models
     {
         std::vector<Core::FMTSchedule>newSchedules;
         try {
-                #ifdef FMTWITHOSI
+                #ifdef FMT_WITH_OSI
                      Models::FMTLpModel newLp = _getRandomLpModel(p_SpatialSchedule);
                      Logging::FMTQuietLogger TEMP_LOGGER;
                      newLp.setParallelLogger(TEMP_LOGGER);

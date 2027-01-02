@@ -1,4 +1,4 @@
-#ifdef FMTWITHONNXR
+#ifdef FMT_WITH_ONNX_RUNTIME
 #include "FMTYieldModelNep.h"
 #include "FMTPredictor.h"
 #include "FMTExceptionHandler.h"

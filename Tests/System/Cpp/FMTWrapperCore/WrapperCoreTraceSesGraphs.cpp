@@ -65,7 +65,7 @@ namespace
 
 int main(int argc, char* argv[])
 {
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 	const std::string MODEL = "C:/Users/admlocal/Documents/Dossier_de_travail/Modeles/modele_julianne_8451/";
 	std::string primary = MODEL + "PC_9964_U08451_2028_MODB01.pri";
 	std::string scenario = "400_Carbone_apsp";

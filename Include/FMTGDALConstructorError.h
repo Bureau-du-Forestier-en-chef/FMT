@@ -1,5 +1,5 @@
-#ifndef FMTGDALConstructorError_included
-#define FMTGDALConstructorError_included
+#ifndef FMT_GDAL_CONSTRUCTOR_ERROR_H_INCLUDED
+#define FMT_GDAL_CONSTRUCTOR_ERROR_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTGDALConstructorError: public FMTError
+	class FMT_EXPORT FMTGDALConstructorError: public FMTError
 		{
 			public:
 				// DocString: FMTGDALConstructorError(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

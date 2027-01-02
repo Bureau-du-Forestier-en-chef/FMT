@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTYLDDATA_Hm_included
-#define FMTYLDDATA_Hm_included
+#ifndef FMT_YIELD_HANDLER_H_INCLUDED
+#define FMT_YIELD_HANDLER_H_INCLUDED
 
 #include <string>
 #include <map>
@@ -82,7 +81,7 @@ struct cmpYieldString
 @details get is const, but records the yields being computed, to detect a recursion: a handler is not safe for
 concurrent use.
 */
-class FMTEXPORT FMTYieldHandler : public FMTObject
+class FMT_EXPORT FMTYieldHandler : public FMTObject
 {
 public:
 	// DocString: FMTYieldHandler::getOverrideIndex
@@ -436,4 +435,4 @@ private:
 };
 }
 BOOST_SERIALIZATION_ASSUME_ABSTRACT(Core::FMTYieldHandler)
-#endif // FMTYLDDATA_Hm_included
+#endif // FMT_YIELD_HANDLER_H_INCLUDED

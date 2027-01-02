@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTdebugexceptionhandler_Hm_included
-#define FMTdebugexceptionhandler_Hm_included
+#ifndef FMT_DEBUG_EXCEPTION_HANDLER_H_INCLUDED
+#define FMT_DEBUG_EXCEPTION_HANDLER_H_INCLUDED
 #include "FMTExceptionHandler.h"
 #include <string>
 
@@ -17,7 +16,7 @@ namespace Exception
 	/**
 	@brief Exception handler derived from FMTExceptionHandler that reports the source line and file where the exception comes from.
 	*/
-	class FMTEXPORT FMTDebugExceptionHandler final : public FMTExceptionHandler
+	class FMT_EXPORT FMTDebugExceptionHandler final : public FMTExceptionHandler
 	{
 	public:
 		// DocString: FMTDebugExceptionHandler()
@@ -45,8 +44,7 @@ namespace Exception
 		FMTException raise(FMTexc lexception, std::string text,
 			const std::string& method, const int& line, const std::string& file,
 			Core::FMTsection lsection = Core::FMTsection::Empty, bool throwit = true) override;
-	#if defined FMTWITHGDAL
-        // DocString: FMTDebugExceptionHandler::getCplData
+	#ifdef FMT_WITH_GDAL // DocString: FMTDebugExceptionHandler::getCplData
         /**
         @brief Return an abstract copy of itself, used in handelCplError called back by GDAL. See FMTExceptionHandler::getCplData.
         @return a pointer to the exception handler.

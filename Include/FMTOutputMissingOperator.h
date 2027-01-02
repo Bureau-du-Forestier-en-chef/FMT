@@ -1,5 +1,5 @@
-#ifndef FMTOutputMissingOperator_included
-#define FMTOutputMissingOperator_included
+#ifndef FMT_OUTPUT_MISSING_OPERATOR_H_INCLUDED
+#define FMT_OUTPUT_MISSING_OPERATOR_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTOutputMissingOperator: public FMTError
+	class FMT_EXPORT FMTOutputMissingOperator: public FMTError
 		{
 			public:
 				// DocString: FMTOutputMissingOperator(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

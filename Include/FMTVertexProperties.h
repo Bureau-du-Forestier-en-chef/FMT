@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTvertexproperties_Hm_included
-#define FMTvertexproperties_Hm_included
+#ifndef FMT_VERTEX_PROPERTIES_H_INCLUDED
+#define FMT_VERTEX_PROPERTIES_H_INCLUDED
 
 
 #include <boost/serialization/serialization.hpp>
@@ -29,7 +28,7 @@ namespace Graph
 	/**
 	@brief Vertex properties of a FMTGraph, extending the base vertex properties with a constraint id.
 	*/
-	class FMTEXPORT FMTVertexProperties : public FMTBaseVertexProperties
+	class FMT_EXPORT FMTVertexProperties : public FMTBaseVertexProperties
 		{
 		public:
 			// DocString: ~FMTVertexProperties()

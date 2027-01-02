@@ -1,5 +1,5 @@
-#ifndef FMTparallelwriter_Hm_included
-#define FMTparallelwriter_Hm_included
+#ifndef FMT_PARALLEL_WRITER_H_INCLUDED
+#define FMT_PARALLEL_WRITER_H_INCLUDED
 #include "FMTModelParser.h"
 #include <vector>
 #include <string>
@@ -7,7 +7,7 @@
 #include <boost/thread/recursive_mutex.hpp>
 #include "FMTutility.h"
 
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 class GDALDataset;
 class OGRLayer;
 #endif
@@ -23,7 +23,7 @@ namespace Parallel
 	/**
 	@brief Writer used in concurrency to write multiple results in the same layer.
 	*/
-	class FMTEXPORT FMTParallelWriter : public Parser::FMTModelParser
+	class FMT_EXPORT FMTParallelWriter : public Parser::FMTModelParser
 	{
 	public:
 		// DocString: FMTParallelWriter::FMTParallelWriter()
@@ -156,7 +156,7 @@ namespace Parallel
 			// DocString: FMTParallelWriter::m_outputstowrite
 			///Outputs that the writer will write for different models.
 			std::vector<Core::FMTOutput>m_outputstowrite;
-			#ifdef FMTWITHGDAL
+			#ifdef FMT_WITH_GDAL
 					// DocString: FMTParallelWriter::m_resultsdataset
 					///The dataset of the results.
 					GDALDataset* m_resultsdataset;
@@ -166,8 +166,7 @@ namespace Parallel
 					// DocString: FMTParallelWriter::m_driftlayer
 					///The drift layer probability.
 					OGRLayer* m_driftlayer;
-			#endif
-			// DocString: FMTParallelWriter::m_mtx
+			#endif // FMT_PARALLEL_WRITER_H_INCLUDED: FMTParallelWriter::m_mtx
 			///The recursive mutex used to control the usage of the writer by the thread.
 			mutable boost::recursive_mutex m_mtx;
 			// DocString: FMTParallelWriter::m_resultsminimaldrift;

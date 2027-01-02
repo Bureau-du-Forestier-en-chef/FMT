@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef PYEXPORTParallel_H_INCLUDED
-#define PYEXPORTParallel_H_INCLUDED
+#ifndef FMT_PY_EXPORT_PARALLEL_H_INCLUDED
+#define FMT_PY_EXPORT_PARALLEL_H_INCLUDED
 
 #include "FMTTask.h"
 #include "FMTTaskHandler.h"
@@ -81,4 +80,4 @@ void exportParallel()
 
     }
 }
-#endif // PYEXPORTParallel_H_INCLUDED
+#endif // FMT_PY_EXPORT_PARALLEL_H_INCLUDED

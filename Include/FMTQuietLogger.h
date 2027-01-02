@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTquiettlogger_Hm_included
-#define FMTquiettlogger_Hm_included
+#ifndef FMT_QUIET_LOGGER_H_INCLUDED
+#define FMT_QUIET_LOGGER_H_INCLUDED
 
 #include "FMTLogger.h"
 #include <boost/serialization/nvp.hpp>
@@ -17,7 +16,7 @@ namespace Logging
 /**
 @brief Logger derived from FMTLogger that does not print any solver information from the OSI solver interface.
 */
-class FMTEXPORT FMTQuietLogger final : public FMTLogger
+class FMT_EXPORT FMTQuietLogger final : public FMTLogger
 	{
 	// DocString: FMTQuietLogger::serialize
 	/**
@@ -54,7 +53,7 @@ class FMTEXPORT FMTQuietLogger final : public FMTLogger
 		@brief Default destructor for FMTQuietLogger.
 		*/
 		~FMTQuietLogger() override=default;
-		#ifdef FMTWITHOSI
+		#ifdef FMT_WITH_OSI
 			// DocString: FMTQuietLogger::print
 			/**
 			@brief Print nothing with the OSI solver interface. See FMTLogger::print.

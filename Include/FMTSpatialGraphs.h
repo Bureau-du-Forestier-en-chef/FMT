@@ -4,8 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-#ifndef FMTSPATIALGRAPHS_H
-#define FMTSPATIALGRAPHS_H
+#ifndef FMT_SPATIAL_GRAPHS_H_INCLUDED
+#define FMT_SPATIAL_GRAPHS_H_INCLUDED
 
 
 #include <map>
@@ -253,7 +253,7 @@ namespace Spatial
 			@param[in] p_solution the solution giving the number of cells of the graphs, nullptr if none.
 			@return the report of the graphs in error, the first 20 detailed.
 			*/
-			FMTEXPORT static std::string getGraphsInErrorReport(
+			FMT_EXPORT static std::string getGraphsInErrorReport(
 				const std::vector<std::map<Graph::FMTLineGraph, FMTGraphInfo>>& p_AllGraphs,
 				size_t p_LastGraphId,
 				const FMTSolutionTracker* p_solution);

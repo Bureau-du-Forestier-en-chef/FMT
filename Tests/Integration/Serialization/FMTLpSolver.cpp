@@ -1,11 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
     #include "PickleArchive.h"
     #include "FMTLpSolver.h"
     #include "FMTsolverinterface.h"
@@ -22,7 +22,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 //     maximize x + y subject to x + 2y <= 4 and 3x + y <= 6, x and y >= 0,
 // whose optimum, 2.8, is at x = 1.6 and y = 1.2.
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 namespace
 {
     const double TOLERANCE = 1e-6;
@@ -31,7 +31,7 @@ namespace
     // A solver without any parameter file, as a model without the parameters SOLVER_COLD_START and SOLVER_WARM_START.
     Models::FMTLpSolver getSolver()
     {
-        #ifdef FMTWITHMOSEK
+        #ifdef FMT_WITH_MOSEK
             return Models::FMTLpSolver(Models::FMTSolverInterface::MOSEK, "", "", "");
         #else
             return Models::FMTLpSolver(Models::FMTSolverInterface::CLP, "", "", "");

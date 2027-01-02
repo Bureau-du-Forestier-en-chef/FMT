@@ -1,5 +1,5 @@
-#ifndef FMTAggregateRedefinition_included
-#define FMTAggregateRedefinition_included
+#ifndef FMT_AGGREGATE_REDEFINITION_H_INCLUDED
+#define FMT_AGGREGATE_REDEFINITION_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTAggregateRedefinition: public FMTWarning
+	class FMT_EXPORT FMTAggregateRedefinition: public FMTWarning
 		{
 			public:
 				// DocString: FMTAggregateRedefinition(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

@@ -1,13 +1,12 @@
 
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTVERSION_Hm_included
-#define FMTVERSION_Hm_included
+#ifndef FMT_VERSION_H_INCLUDED
+#define FMT_VERSION_H_INCLUDED
 
 #include <string>
 #include <vector>
@@ -36,7 +35,7 @@ namespace Version
 
 
 
-class FMTEXPORT FMTVersion : public Core::FMTObject
+class FMT_EXPORT FMTVersion : public Core::FMTObject
 	{
 	public:
 		// DocString: FMTVersion()

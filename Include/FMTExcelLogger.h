@@ -1,5 +1,5 @@
-#ifndef FMTEXCELLOGGER_Hm_included
-#define FMTEXCELLOGGER_Hm_included
+#ifndef FMT_EXCEL_LOGGER_H_INCLUDED
+#define FMT_EXCEL_LOGGER_H_INCLUDED
 
 #include <vector>
 #include <string>
@@ -15,7 +15,7 @@ namespace Logging
 	/**
 	@brief Logger used by the Excel add-in that stores the output in a string instead of printing it.
 	*/
-	class FMTEXPORT FMTExcelLogger : public Logging::FMTLogger
+	class FMT_EXPORT FMTExcelLogger : public Logging::FMTLogger
 	{
 	public:
 		// DocString: FMTExcelLogger()
@@ -34,15 +34,14 @@ namespace Logging
 		@brief Clear the stored output.
 		*/
 		void clearOut();
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		// DocString: FMTExcelLogger::clone
 		/**
 		@brief Clone the FMTExcelLogger.
 		@return a pointer to the cloned logger.
 		*/
 		FMTLogger* clone() const override;
-	#endif
-	// DocString: FMTExcelLogger::Clone
+	#endif // FMT_EXCEL_LOGGER_H_INCLUDED: FMTExcelLogger::Clone
 	/**
 	@brief Clone the FMTExcelLogger.
 	@return a unique pointer to the cloned logger.

@@ -1,5 +1,5 @@
-#ifndef FMTInvalidMaskrange_included
-#define FMTInvalidMaskrange_included
+#ifndef FMT_INVALID_MASKRANGE_H_INCLUDED
+#define FMT_INVALID_MASKRANGE_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTInvalidMaskrange: public FMTError
+	class FMT_EXPORT FMTInvalidMaskrange: public FMTError
 		{
 			public:
 				// DocString: FMTInvalidMaskrange(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

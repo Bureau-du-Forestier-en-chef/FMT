@@ -1,18 +1,17 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTerror_Hm_included
-#define FMTerror_Hm_included
+#ifndef FMT_ERROR_H_INCLUDED
+#define FMT_ERROR_H_INCLUDED
 
 #include "FMTException.h"
 #include <string>
 #include <boost/serialization/serialization.hpp>
 
-#if defined FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	class CoinError;
 #endif
 
@@ -28,7 +27,7 @@ namespace Exception
 	@brief Exception class derived from FMTException for errors thrown in FMT.
 	@details See FMTException for more information about the member data. Any error should be thrown in FMT.
 	*/
-	class FMTEXPORT FMTError : public FMTException
+	class FMT_EXPORT FMTError : public FMTException
 		{
 		public:
 			// DocString: ~FMTError()

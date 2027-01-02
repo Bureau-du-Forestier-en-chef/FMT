@@ -222,8 +222,8 @@ jobs:
             -DWITHOUT_TESTS=OFF \
             -DINSTALL_TEST_SUITE=none 2>&1 | tee build/linux-gcc-onnx/logs/cmake-configure.log
 
-          if ! grep -Fq "DFMTWITHONNXR" build/linux-gcc-onnx/compile_commands.json; then
-            echo "ONNX Runtime configuration completed, but FMTWITHONNXR is absent from compile_commands.json."
+          if ! grep -Fq "DFMT_WITH_ONNX_RUNTIME" build/linux-gcc-onnx/compile_commands.json; then
+            echo "ONNX Runtime configuration completed, but FMT_WITH_ONNX_RUNTIME is absent from compile_commands.json."
             echo "Check the ONNX Runtime discovery diagnostics in cmake-configure.log."
             exit 1
           fi
@@ -291,7 +291,7 @@ jobs:
           path: |
             vcpkg-binary-cache
             vcpkg-downloads
-          key: vcpkg-linux-highs-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**') }}-v1
+          key: vcpkg-linux-highs-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**', 'vcpkg-custom-triplets/**') }}-v1
 
       - name: Configure HiGHS-enabled Linux build
         run: |
@@ -300,14 +300,16 @@ jobs:
             -DCMAKE_CXX_COMPILER=g++ \
             -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
             -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
-            -DVCPKG_TARGET_TRIPLET=x64-linux \
+            -DVCPKG_OVERLAY_TRIPLETS="$GITHUB_WORKSPACE/vcpkg-custom-triplets" \
+            -DVCPKG_TARGET_TRIPLET=x64-linux-release \
+            -DVCPKG_HOST_TRIPLET=x64-linux-release \
             -DVCPKG_MANIFEST_MODE=ON \
             -DVCPKG_MANIFEST_FEATURES=highs \
             -DWITHOUT_PYTHONLIB=ON \
             -DWITHOUT_TESTS=OFF \
             -DINSTALL_TEST_SUITE=none
           grep -Fq "FMT_WITH_HIGHS:INTERNAL=TRUE" build/linux-highs/CMakeCache.txt
-          grep -Fq "DFMTWITHHIGHS" build/linux-highs/compile_commands.json
+          grep -Fq "DFMT_WITH_HIGHS" build/linux-highs/compile_commands.json
 
       - name: Build FMT and HiGHS integration tests
         run: cmake --build build/linux-highs --parallel 2 --target FMTlib IntegrationHiGHS
@@ -356,4 +358,4 @@ jobs:
           path: |
             vcpkg-binary-cache
             vcpkg-downloads
-          key: vcpkg-linux-highs-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**') }}-v1
+          key: vcpkg-linux-highs-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'vcpkg-overlays/**', 'vcpkg-custom-ports/**', 'vcpkg-custom-triplets/**') }}-v1

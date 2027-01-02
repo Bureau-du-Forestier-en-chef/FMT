@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Qu�bec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTlogger_Hm_included
-#define FMTlogger_Hm_included
+#ifndef FMT_LOGGER_H_INCLUDED
+#define FMT_LOGGER_H_INCLUDED
 #include <boost/serialization/export.hpp>
 #include <boost/thread/recursive_mutex.hpp>
 #include <fstream>
@@ -33,7 +32,7 @@ namespace Logging
 	@brief Base class handling the level of information printed by FMT.
 	@details When FMT is compiled with the OSI solver interface this class derives from CoinMessageHandler to help handle the log level of the solvers.
 	*/
-	class FMTEXPORT FMTLogger
+	class FMT_EXPORT FMTLogger
 		{
 		public:
 			// DocString: FMTLogger()
@@ -71,7 +70,7 @@ namespace Logging
 			@return a reference to this FMTLogger.
 			*/
 			FMTLogger& operator = (const FMTLogger& rhs);
-			#ifdef FMTWITHOSI
+			#ifdef FMT_WITH_OSI
 				// DocString: FMTLogger::print
 				/**
 				@brief Print function overloaded from CoinMessageHandler when using the OSI solver interface.
@@ -89,8 +88,7 @@ namespace Logging
 				@return a pointer to the cloned logger.
 				*/
 				virtual FMTLogger* clone() const=0;
-			#endif
-			// DocString: FMTLogger::getLogStamp
+			#endif // FMT_LOGGER_H_INCLUDED: FMTLogger::getLogStamp
 			/**
 			@brief Return the basic log stamp as a string.
 			@return the log stamp.
@@ -177,25 +175,23 @@ namespace Logging
 			@return true if printed
 			*/
 			virtual bool logWithLevel(const std::string& p_msg, const int& p_messageLevel) const;
-			#ifdef FMTWITHOSI
+			#ifdef FMT_WITH_OSI
 			// DocString: FMTLogger::getSolverLogger
 			/**
 			@brief Return the abstract logger used by the OSI solver interface.
 			@return a pointer to the solver logger.
 			*/
 			virtual FMTSolverLogger* getSolverLogger();
-			#endif
-			// DocString: FMTLogger::Clone
+			#endif // FMT_LOGGER_H_INCLUDED: FMTLogger::Clone
 			/**
 			@brief clone the FMTLogger
 			@return a valid cloned FMTLogger
 			*/
 			virtual std::unique_ptr <FMTLogger> Clone() const = 0;
 		protected:
-			#if defined FMTWITHOSI
+			#ifdef FMT_WITH_OSI
 			std::unique_ptr<FMTSolverLogger>m_solverref;
-			#endif
-			// DocString: FMTLogger::pathtostream
+			#endif // FMT_LOGGER_H_INCLUDED: FMTLogger::pathtostream
 			///string path the the potential filestream
 			std::string m_filepath;
 			// DocString: FMTLogger::m_FileStream
@@ -214,14 +210,14 @@ namespace Logging
 			@param[in] message the message to output.
 			*/
 			virtual void _cout(const char* message) const;
-			#ifdef FMTWITHOSI
+			#ifdef FMT_WITH_OSI
 			// DocString: FMTLogger::_setLoggingLevel
 			/**
 			@brief Set the solver logger logging level.
 			@param[in] level the logging level to set.
 			*/
 			virtual void _setLoggingLevel(const int& level);
-			#endif // FMTWITHOSI
+			#endif // FMT_LOGGER_H_INCLUDED
 		private:
 			friend class boost::serialization::access;
 			// DocString: FMTLogger::save

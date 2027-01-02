@@ -1,11 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	#include "FMTLpModel.h"
 	#include "FMTModel.h"
 	#include "FMTOutput.h"
@@ -41,7 +41,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 // The disabled case observes the message handlers of the solvers, through the import tables of the interfaces of
 // COIN-OR (ImportRedirect.h): it fails on a defect of FMTlib, named above it.
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 namespace
 {
 	// A scenario, its number of periods and its optimum, from the DoPlanning rows of basetests.csv.
@@ -172,7 +172,7 @@ namespace
 
 TEST(FMTPlanningTask, GivenScenariosWithKnownOptimaWhenPlannedOnSeveralThreadsByConcurrentRunThenFindsTheOptimaAndWritesTheRowsOfOneThread)
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	// Arrange
 	const std::filesystem::path FOLDER = Testing::getCaseFolder("PlanningConcurrentRun");
 	const std::vector<Models::FMTModel> MODELS = Testing::readScenarios(getScenarioNames());
@@ -200,7 +200,7 @@ TEST(FMTPlanningTask, GivenScenariosWithKnownOptimaWhenPlannedOnSeveralThreadsBy
 
 TEST(FMTPlanningTask, GivenScenariosWithKnownOptimaWhenPlannedOnSeveralThreadsByOnDemandRunThenWritesTheRowsOfOneThread)
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	// Arrange
 	const std::filesystem::path FOLDER = Testing::getCaseFolder("PlanningOnDemandRun");
 	const std::vector<Models::FMTModel> MODELS = Testing::readScenarios(getScenarioNames());
@@ -227,7 +227,7 @@ TEST(FMTPlanningTask, GivenScenariosWithKnownOptimaWhenPlannedOnSeveralThreadsBy
 // the task.
 TEST(FMTPlanningTask, GivenClpModelsWhenPlannedOnSeveralThreadsThenEachThreadLogsIntoItsOwnMessageHandler)
 {
-#if defined(FMTWITHOSI) && defined(_WIN32)
+#if defined(FMT_WITH_OSI) && defined(_WIN32)
 	// Arrange
 	const std::filesystem::path FOLDER = Testing::getCaseFolder("PlanningMessageHandlers");
 	const std::vector<Models::FMTModel> MODELS = Testing::readScenarios(getScenarioNames());

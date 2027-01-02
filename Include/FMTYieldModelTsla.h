@@ -7,9 +7,8 @@
 #include <boost/serialization/serialization.hpp>
 #include <boost/serialization/nvp.hpp>
 #include <boost/serialization/export.hpp>
-
-#ifndef FMTYIELDMODELTSLA_Hm_included
-#define FMTYIELDMODELTSLA_Hm_included
+#ifndef FMT_YIELD_MODEL_TSLA_H_INCLUDED
+#define FMT_YIELD_MODEL_TSLA_H_INCLUDED
 
 namespace Core
 {
@@ -18,7 +17,7 @@ namespace Core
 	/**
 	@brief Yield model returning the time since last disturbance, always added by default by the yield parser.
 	*/
-	class FMTEXPORT FMTYieldModelTsla : public FMTYieldModel
+	class FMT_EXPORT FMTYieldModelTsla : public FMTYieldModel
 	{
 	
 	public:

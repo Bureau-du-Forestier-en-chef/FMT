@@ -1,5 +1,5 @@
-#ifndef FMTFuturTypes_included
-#define FMTFuturTypes_included
+#ifndef FMT_FUTUR_TYPES_H_INCLUDED
+#define FMT_FUTUR_TYPES_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTFuturTypes: public FMTWarning
+	class FMT_EXPORT FMTFuturTypes: public FMTWarning
 		{
 			public:
 				// DocString: FMTFuturTypes(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

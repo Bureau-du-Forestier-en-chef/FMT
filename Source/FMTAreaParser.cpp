@@ -30,7 +30,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTDefaultLogger.h"
 #include "FMTSpec.h"
 
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 	#include "gdal_alg.h"
 	#include "gdal_utils.h"
 	#include "gdalwarper.h"
@@ -47,7 +47,7 @@ const boost::regex FMTAreaParser::m_RxExcludeSpec = boost::regex("^(.+)([\\s\\t]
 
 
 
-#ifdef FMTWITHGDAL
+#ifdef FMT_WITH_GDAL
 
 
 double FMTAreaParser::GetGeometryArea(const OGRGeometry* p_geometry)
@@ -1192,7 +1192,7 @@ bool FMTAreaParser::_isMapWithSameThemes(const std::vector<Core::FMTTheme>& p_th
 		}
 		return nDS;
 	}
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 
 
 
@@ -1520,7 +1520,7 @@ bool FMTAreaParser::_isMapWithSameThemes(const std::vector<Core::FMTTheme>& p_th
 
 
 
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 			std::vector<Heuristics::FMTOperatingArea> FMTAreaParser::_getNeighborsFromPolygons(const std::vector<OGRGeometry*>& polygons,
 																						std::vector<Heuristics::FMTOperatingArea> operatingareas,
 																						const double& buffersize) const
@@ -1869,7 +1869,7 @@ bool FMTAreaParser::_isMapWithSameThemes(const std::vector<Core::FMTTheme>& p_th
 				return finalclusters;
 			}
 			
-		#ifdef FMTWITHGDAL
+		#ifdef FMT_WITH_GDAL
 			void FMTAreaParser::writeOaSchedulerParameters(const std::string& location, const std::vector<Heuristics::FMTOperatingAreaScheme>& OAschemes,
 															std::vector<std::string> creationoptions) const
 			{

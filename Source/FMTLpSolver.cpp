@@ -5,25 +5,25 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 #include "FMTLpSolver.h"
 #include "OsiSolverInterface.hpp"
-#ifdef FMTWITHHIGHS
+#ifdef FMT_WITH_HIGHS
 	#include "OsiHiGHSSolverInterface.hpp"
 #endif
 
-#ifdef FMTWITHGLPK
+#ifdef FMT_WITH_GLPK
 	#include "OsiGlpkSolverInterface.hpp"
 #endif
 
-#ifdef FMTWITHCLP
+#ifdef FMT_WITH_CLP
 	#include "OsiClpSolverInterface.hpp"
 #endif
 
 
 
 
-#ifdef FMTWITHMOSEK
+#ifdef FMT_WITH_MOSEK
 	#include "mosek.h"
 	#include "OsiMskSolverInterface.hpp"
 #endif
@@ -52,12 +52,12 @@ namespace Models
 			case FMTSolverInterface::CLP:
 				newsolverinterface = std::shared_ptr<OsiClpSolverInterface>(new OsiClpSolverInterface());
 				break;
-			#ifdef FMTWITHHIGHS
+			#ifdef FMT_WITH_HIGHS
 			case FMTSolverInterface::HIGHS:
 				newsolverinterface = std::shared_ptr<OsiHiGHSSolverInterface>(new OsiHiGHSSolverInterface());
 				break;
 			#endif
-			#ifdef  FMTWITHMOSEK
+			#ifdef  FMT_WITH_MOSEK
 				case FMTSolverInterface::MOSEK:
 					newsolverinterface = std::shared_ptr<OsiMskSolverInterface>(new OsiMskSolverInterface());
 				break;
@@ -74,7 +74,7 @@ namespace Models
 					newsolverinterface = shared_ptr<OsiGrbSolverInterface>(new OsiGrbSolverInterface);
 				break;*/
 			default:
-				_exhandler->raise(Exception::FMTexc::FMTfunctionfailed,
+				getExceptionHandler()->raise(Exception::FMTexc::FMTfunctionfailed,
 					" Cannot use this solver type ",
 					"FMTLpSolver::buildSolverInterface", __LINE__, __FILE__);
 				break;
@@ -82,7 +82,7 @@ namespace Models
 			
 		}catch (...)
 			{
-			_exhandler->raiseFromCatch("Cannot build solver","FMTLpSolver::buildSolverInterface", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("Cannot build solver","FMTLpSolver::buildSolverInterface", __LINE__, __FILE__);
 			}
 		return newsolverinterface;
 	}
@@ -100,7 +100,7 @@ namespace Models
 		}
 		catch (...)
 		{
-			_exhandler->raiseFromCatch("Cannot copy solver", +"FMTLpSolver::copySolverInterface", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("Cannot copy solver", "FMTLpSolver::copySolverInterface", __LINE__, __FILE__);
 		}
 		return newsolverinterface;
 	}
@@ -156,7 +156,7 @@ namespace Models
 		m_ColdStartParameters(strtoParams(p_ColdStartParameters)),
 		m_WarmStartParameters(strtoParams(p_WarmStartParameters))
 		{
-      m_solverLogger = _logger->Clone();
+      m_solverLogger = getLogger()->Clone();
 		solverinterface = buildSolverInterface(lsolvertype);
 		//solverinterface->setStrParam(OsiStrParam::OsiProbName, p_problemName);
      passInMessageHandler(*m_solverLogger);
@@ -187,7 +187,7 @@ namespace Models
 					splexmodel->dual();
 				}
 				break;
-				#ifdef  FMTWITHMOSEK
+				#ifdef  FMT_WITH_MOSEK
 				case FMTSolverInterface::MOSEK:
 				{
 					MSKrescodee error = static_cast<MSKrescodee>(_mskOptimizeWithParameters());
@@ -204,13 +204,13 @@ namespace Models
 			}
 			if (erroroccured && !gotLicense())
 			{
-				_exhandler->raise(Exception::FMTexc::FMTmissinglicense,
+				getExceptionHandler()->raise(Exception::FMTexc::FMTmissinglicense,
 					" Missing solver " + getSolverName() + " License ",
 					"FMTLpSolver::resolve", __LINE__, __FILE__);
 			}
 		}catch (...)
 			{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::resolve", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::resolve", __LINE__, __FILE__);
 			}
 		return solverinterface->isProvenOptimal();
 		}
@@ -227,7 +227,7 @@ namespace Models
 				splexmodel->setNumberThreads(static_cast<int>(nthread));
 				break;
 				}
-				#ifdef  FMTWITHMOSEK
+				#ifdef  FMT_WITH_MOSEK
 				case FMTSolverInterface::MOSEK:
 					{
 					OsiMskSolverInterface* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get());
@@ -237,13 +237,13 @@ namespace Models
 					}
 				#endif
 				default:
-					_exhandler->raise(Exception::FMTexc::FMTignore, "Cannot set number of threads used for "+getSolverName(),
+					getExceptionHandler()->raise(Exception::FMTexc::FMTignore, "Cannot set number of threads used for "+getSolverName(),
 						"FMTLpSolver::setNumberOfThreads", __LINE__, __FILE__);
 				break;
 				}
 		}catch (...)
 			{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::setNumberOfThreads", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::setNumberOfThreads", __LINE__, __FILE__);
 			}
 		}
 
@@ -252,7 +252,7 @@ namespace Models
 		try {
 			switch (solvertype)
 			{
-			#ifdef  FMTWITHMOSEK
+			#ifdef  FMT_WITH_MOSEK
 			case FMTSolverInterface::MOSEK:
 				{
 					OsiMskSolverInterface* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get());
@@ -262,14 +262,14 @@ namespace Models
 				}
 			#endif
 			default:
-				_exhandler->raise(Exception::FMTexc::FMTignore, "Cannot set gap tolerance for " + getSolverName(),
+				getExceptionHandler()->raise(Exception::FMTexc::FMTignore, "Cannot set gap tolerance for " + getSolverName(),
 					"FMTLpSolver::setMipGapTolerance", __LINE__, __FILE__);
 				break;
 			}
 		}
 		catch (...)
 		{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::setMipGapTolerance", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::setMipGapTolerance", __LINE__, __FILE__);
 		}
 	}
 
@@ -280,7 +280,7 @@ namespace Models
 			try {
 				switch (solvertype)
 				{
-				#ifdef  FMTWITHMOSEK
+				#ifdef  FMT_WITH_MOSEK
 				case FMTSolverInterface::MOSEK:
 					{
 						OsiMskSolverInterface* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get());
@@ -290,18 +290,18 @@ namespace Models
 					}
 				#endif
 				default:
-					_exhandler->raise(Exception::FMTexc::FMTignore, "Cannot set max time for " + getSolverName(),
+					getExceptionHandler()->raise(Exception::FMTexc::FMTignore, "Cannot set max time for " + getSolverName(),
 						"FMTLpSolver::setOptimizerMaxTime", __LINE__, __FILE__);
 					break;
 				}
 			}
 			catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTLpSolver::setMipGapTolerance", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::setMipGapTolerance", __LINE__, __FILE__);
 			}
 		}
 
-#ifdef FMTWITHMOSEK
+#ifdef FMT_WITH_MOSEK
 	int FMTLpSolver::_mskOptimizeWithParameters()
 	{
 		OsiMskSolverInterface* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get());
@@ -396,7 +396,7 @@ namespace Models
 		{
 			char sym[MSK_MAX_STR_LEN], desc[MSK_MAX_STR_LEN];
 			MSK_getcodedesc(resSkx != MSK_RES_OK ? resSkx : resXx, sym, desc);
-			*_logger << "WarmStart slice FAILED: " << sym << " -> " << desc << "\n";
+			*getLogger() << "WarmStart slice FAILED: " << sym << " -> " << desc << "\n";
 		}
 
 		// 5. Optimize directly via MOSEK C API
@@ -405,7 +405,7 @@ namespace Models
 		// 6. Log whether MOSEK accepted and reconstructed the warm start
 		MSKint32t construct_status = -1;
 		MSK_getintinf(task, MSK_IINF_MIO_CONSTRUCT_SOLUTION, &construct_status);
-		*_logger << "MIO_CONSTRUCT_SOLUTION status: " << construct_status << "\n";
+		*getLogger() << "MIO_CONSTRUCT_SOLUTION status: " << construct_status << "\n";
 
 		// 7. Sync the best integer solution back into OSI
 		MSKbooleant hasItgSol = 0;
@@ -428,7 +428,7 @@ namespace Models
 		bool gotFatal = false;
 		if (p_error == MSK_RES_TRM_NUMERICAL_PROBLEM) //100025 Numéro pour MSK_RES_TRM_NUMERICAL_PROBLEM
 		{
-			_exhandler->raise(Exception::FMTexc::FMTMSKnumerical_problem,
+			getExceptionHandler()->raise(Exception::FMTexc::FMTMSKnumerical_problem,
 				getMskErrorDesc(p_error), "FMTLpSolver::initialSolve", __LINE__, __FILE__);
 			if (p_retry)
 			{
@@ -440,7 +440,7 @@ namespace Models
 		if (p_error > 0)
 		{
 			gotFatal = true;
-			_exhandler->raise(Exception::FMTexc::FMTmskerror,
+			getExceptionHandler()->raise(Exception::FMTexc::FMTmskerror,
 				getMskErrorDesc(p_error), "FMTLpSolver::_handleMosekError", __LINE__, __FILE__);
 		}
 		return gotFatal;
@@ -507,7 +507,7 @@ namespace Models
 		//clpsolver->setSolveOptions(simplexoptions);
 		//clpsolver->resolve();
 	}
-	#ifdef FMTWITHMOSEK
+	#ifdef FMT_WITH_MOSEK
 		int FMTLpSolver::_mskOptimizeWithDefaultParameters()
 		{
 			OsiMskSolverInterface* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get());
@@ -540,7 +540,7 @@ namespace Models
 					clpsolver->initialSolve();
 				}
 				break;
-				#ifdef FMTWITHMOSEK
+				#ifdef FMT_WITH_MOSEK
 				case FMTSolverInterface::MOSEK:
 				{
 					MSKrescodee error = static_cast<MSKrescodee>(_mskOptimizeWithParameters());
@@ -562,14 +562,14 @@ namespace Models
 			}
 			if (erroroccured && !gotLicense())
 				{
-				_exhandler->raise(Exception::FMTexc::FMTmissinglicense,
+				getExceptionHandler()->raise(Exception::FMTexc::FMTmissinglicense,
 						" Missing solver " + getSolverName() + " License ",
 						"FMTLpSolver::initialSolve", __LINE__, __FILE__);
 				}
 		}
 		catch (...)
 		{
-			_exhandler->raiseFromCatch("", +"FMTLpSolver::initialSolve", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::initialSolve", __LINE__, __FILE__);
 		}
 		return solverinterface->isProvenOptimal();
 		}
@@ -604,7 +604,7 @@ namespace Models
 		_setGlpkLogLevel(logger);
 		}catch (...)
 			{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::passInMessageHandler", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::passInMessageHandler", __LINE__, __FILE__);
 			}
 		}
 
@@ -614,7 +614,7 @@ namespace Models
 		try{
 		switch (solvertype)
 		{
-		#ifdef FMTWITHMOSEK
+		#ifdef FMT_WITH_MOSEK
 				case FMTSolverInterface::MOSEK:
 				{
 					const OsiMskSolverInterface* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get());
@@ -638,7 +638,7 @@ namespace Models
 		}
 		catch (...)
 		{
-			_exhandler->raiseFromCatch("", +"FMTLpSolver::gotLicense", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::gotLicense", __LINE__, __FILE__);
 		}
 		return licensestatus;
 		}
@@ -651,7 +651,7 @@ namespace Models
 			name = toString(getSolverType());
 			}catch (...)
 				{
-				_exhandler->raiseFromCatch("", 
+				getExceptionHandler()->raiseFromCatch("", 
 					"FMTLpSolver::getSolverName", __LINE__, __FILE__);
 				}
 		return name;
@@ -660,16 +660,16 @@ namespace Models
 	std::vector<Models::FMTSolverInterface> FMTLpSolver::getAvailableSolverInterface()
 	{
 		return {
-		#ifdef FMTWITHCLP
+		#ifdef FMT_WITH_CLP
 				Models::FMTSolverInterface::CLP,
 		#endif
-		#ifdef FMTWITHGLPK
+		#ifdef FMT_WITH_GLPK
 				Models::FMTSolverInterface::GLPK,
 		#endif
-		#ifdef FMTWITHMOSEK
+		#ifdef FMT_WITH_MOSEK
 				Models::FMTSolverInterface::MOSEK,
 		#endif
-		#ifdef FMTWITHHIGHS
+		#ifdef FMT_WITH_HIGHS
 				Models::FMTSolverInterface::HIGHS,
 		#endif
 		};
@@ -682,7 +682,7 @@ namespace Models
 		case Models::FMTSolverInterface::CLP:   return "CLP";
 		case Models::FMTSolverInterface::GLPK:  return "GLPK";
 		case Models::FMTSolverInterface::MOSEK: return "MOSEK";
-		#ifdef FMTWITHHIGHS
+		#ifdef FMT_WITH_HIGHS
 		case Models::FMTSolverInterface::HIGHS: return "HiGHS";
 		#endif
 		default:                                return "Unknown Solver";
@@ -690,7 +690,7 @@ namespace Models
 	}
 	void FMTLpSolver::_clearCachedData()
 		{
-		#ifdef FMTWITHMOSEK
+		#ifdef FMT_WITH_MOSEK
 			OsiMskSolverInterface* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get());
 			msksolver->freeCachedData();
 		#endif
@@ -819,7 +819,7 @@ namespace Models
 			solverinterface->setColSolution(newsolution);
 		}catch (...)
 		{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::setColSolution", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::setColSolution", __LINE__, __FILE__);
 		}
 		}
 
@@ -831,7 +831,7 @@ namespace Models
 		}
 		catch (...)
 		{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::setRowPrice", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::setRowPrice", __LINE__, __FILE__);
 		}
 	}
 
@@ -843,7 +843,7 @@ namespace Models
 			solverinterface->setColSetBounds(indexFirst, indexLast, boundlist);
 		}catch (...)
 			{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::setColSetBounds", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::setColSetBounds", __LINE__, __FILE__);
 			}
 		}
 
@@ -854,7 +854,7 @@ namespace Models
 			solverinterface->setRowSetBounds(indexFirst, indexLast, boundlist);
 		}catch (...)
 			{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::setRowSetBounds", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::setRowSetBounds", __LINE__, __FILE__);
 			}
 		}
 
@@ -865,7 +865,7 @@ namespace Models
 		}
 		catch (...)
 		{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::deleteRow", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::deleteRow", __LINE__, __FILE__);
 		}
 		}
 	void FMTLpSolver::deleteCol(const int& colindex)
@@ -875,7 +875,7 @@ namespace Models
 		}
 		catch (...)
 		{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::deleteCol", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::deleteCol", __LINE__, __FILE__);
 		}
 			
 		}
@@ -893,7 +893,7 @@ namespace Models
 			iterations = splexmodel->numberIterations();
 			}
 		break;
-		#ifdef FMTWITHMOSEK
+		#ifdef FMT_WITH_MOSEK
 		case FMTSolverInterface::MOSEK:
 			{
 			const OsiMskSolverInterface* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get());
@@ -917,7 +917,7 @@ namespace Models
 		}
 		catch (...)
 		{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::getIterationCount", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::getIterationCount", __LINE__, __FILE__);
 		}
 		return iterations;
 		}
@@ -935,11 +935,11 @@ namespace Models
 		matrixcache = solver.matrixcache;
 		solvertype = solver.solvertype;
 		solverinterface = solver.solverinterface;
-		passInMessageHandler(*_logger);
+		passInMessageHandler(*getLogger());
 		}
 		catch (...)
 		{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::passInSolver", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::passInSolver", __LINE__, __FILE__);
 		}
 		}
 
@@ -949,14 +949,14 @@ namespace Models
 			solverinterface->unmarkHotStart();
 		}catch (...)
 		{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::unmarkHotStart", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::unmarkHotStart", __LINE__, __FILE__);
 		}
 	}
 
 	void FMTLpSolver::clearRowCache()
 		{
 		try{
-		#ifdef  FMTWITHMOSEK
+		#ifdef  FMT_WITH_MOSEK
 			matrixcache.synchronize(solverinterface);
 			if (solvertype == Models::FMTSolverInterface::MOSEK)
 				{
@@ -967,7 +967,7 @@ namespace Models
 		}
 		catch (...)
 		{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::clearRowCache", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::clearRowCache", __LINE__, __FILE__);
 		}
 		}
 
@@ -978,7 +978,7 @@ namespace Models
 			solverinterface->setInteger(colindex);
 		}catch (...)
 			{
-			_exhandler->raiseFromCatch("at column index " + std::to_string(colindex), "FMTLpSolver::setInteger", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("at column index " + std::to_string(colindex), "FMTLpSolver::setInteger", __LINE__, __FILE__);
 			}
 		}
 
@@ -990,7 +990,7 @@ namespace Models
 		}
 		catch (...)
 		{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::stockResolve", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::stockResolve", __LINE__, __FILE__);
 		}
 		return solverinterface->isProvenOptimal();
 		}
@@ -1002,7 +1002,7 @@ namespace Models
 			solverinterface->setInteger(indices, len);
 		}catch (...)
 			{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::setInteger", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::setInteger", __LINE__, __FILE__);
 			}
 
 		}
@@ -1014,7 +1014,7 @@ namespace Models
 			solverinterface->setObjective(objectivevalues);
 		}catch (...)
 			{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::setObjective", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::setObjective", __LINE__, __FILE__);
 			}
 		}
 	void FMTLpSolver::setObjSense(const double& newsense)
@@ -1023,7 +1023,7 @@ namespace Models
 			solverinterface->setObjSense(newsense);
 		}catch (...)
 			{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::setObjSense", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::setObjSense", __LINE__, __FILE__);
 			}
 		}
 
@@ -1034,7 +1034,7 @@ namespace Models
 			solverinterface->deleteRows(numberofrows, rowindexes);
 		}catch (...)
 			{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::deleteRows", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::deleteRows", __LINE__, __FILE__);
 			}
 
 		}
@@ -1046,7 +1046,7 @@ namespace Models
 			solverinterface->deleteCols(numberofcols, colindexes);
 		}catch (...)
 			{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::deleteCols", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::deleteCols", __LINE__, __FILE__);
 			}
 		}
 
@@ -1057,7 +1057,7 @@ namespace Models
 			return solverinterface->getMatrixByRow();
 		}catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTLpSolver::getMatrixByRow", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::getMatrixByRow", __LINE__, __FILE__);
 			}
 		return nullptr;
 		}
@@ -1068,7 +1068,7 @@ namespace Models
 			return solverinterface->getMatrixByCol();
 		}catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTLpSolver::getMatrixByCol", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::getMatrixByCol", __LINE__, __FILE__);
 			}
 		return nullptr;
 		}
@@ -1077,13 +1077,13 @@ namespace Models
 	{
 		try {
 			Core::FMTObject::passInLogger(logger);
-         std::shared_ptr<Logging::FMTLogger> newSolverLogger(_logger->Clone());
+         std::shared_ptr<Logging::FMTLogger> newSolverLogger(getLogger()->Clone());
 			passInMessageHandler(*newSolverLogger);
 			m_solverLogger = std::move(newSolverLogger);
 		}
 		catch (...)
 		{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::passInLogger", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::passInLogger", __LINE__, __FILE__);
 		}
 	}
 
@@ -1094,7 +1094,7 @@ namespace Models
 		}
 		catch (...)
 		{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::setColName", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::setColName", __LINE__, __FILE__);
 		}
 	}
 	
@@ -1105,7 +1105,7 @@ namespace Models
 		}
 		catch (...)
 		{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::setRowName", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::setRowName", __LINE__, __FILE__);
 		}
 	}
 
@@ -1118,12 +1118,12 @@ namespace Models
 			std::vector<std::string>& cachedcolnames = matrixcache.getColumnNames();
 			if(cachedcolnames.size() != static_cast<size_t>(getNumCols()) || cachedrownames.size() != static_cast<size_t>(getNumRows()))
 			{
-				_exhandler->raise(Exception::FMTexc::FMTrangeerror, 
+				getExceptionHandler()->raise(Exception::FMTexc::FMTrangeerror, 
 								"NumCols or NumRows size is different of the number of names given", "FMTLpSolver::updateRowsAndColsNames", __LINE__, __FILE__);		
 			}
 			if (solvertype == Models::FMTSolverInterface::MOSEK)
 			{
-				#ifdef FMTWITHMOSEK
+				#ifdef FMT_WITH_MOSEK
 				OsiMskSolverInterface* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get());
 				MSKtask_t task = msksolver->getMutableLpPtr();
 				for (int colid = 0; colid < static_cast<int>(cachedcolnames.size()); ++colid)
@@ -1145,7 +1145,7 @@ namespace Models
 		}
 		catch (...)
 		{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::updateRowsAndColsNames", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::updateRowsAndColsNames", __LINE__, __FILE__);
 		}
 	}
 	
@@ -1157,7 +1157,7 @@ namespace Models
 			
 			if (solvertype == Models::FMTSolverInterface::MOSEK)
 			{
-				#ifdef FMTWITHMOSEK
+				#ifdef FMT_WITH_MOSEK
 				std::vector<char*>rownames;
 				std::vector<char*>colnames;
 				OsiMskSolverInterface* msksolver = dynamic_cast<OsiMskSolverInterface*>(solverinterface.get());
@@ -1169,7 +1169,7 @@ namespace Models
 					colnames.push_back(strdup(buffer));
 					if (strlen(buffer)>100)
 						{
-						_exhandler->raise(Exception::FMTexc::FMTrangeerror, "Buffer size for colnames is bigger than allowed in CLPIO", "FMTLpSolver::writeLp", __LINE__, __FILE__);
+						getExceptionHandler()->raise(Exception::FMTexc::FMTrangeerror, "Buffer size for colnames is bigger than allowed in CLPIO", "FMTLpSolver::writeLp", __LINE__, __FILE__);
 						}
 					}
 				for (int rowid = 0; rowid < solverinterface->getNumRows(); ++rowid)
@@ -1179,7 +1179,7 @@ namespace Models
 					rownames.push_back(strdup(buffer));
 					if (strlen(buffer)>100)
 					{
-						_exhandler->raise(Exception::FMTexc::FMTrangeerror, "Buffer size for rownames is bigger than allowed in CLPIO", "FMTLpSolver::writeLp", __LINE__, __FILE__);
+						getExceptionHandler()->raise(Exception::FMTexc::FMTrangeerror, "Buffer size for rownames is bigger than allowed in CLPIO", "FMTLpSolver::writeLp", __LINE__, __FILE__);
 					}
 				}
 				rownames.push_back(strdup("objective"));
@@ -1200,7 +1200,7 @@ namespace Models
 			
 		}catch (...)
 			{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::writeLp", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::writeLp", __LINE__, __FILE__);
 			}
 		}
 	void FMTLpSolver::writeMps(const std::string& location) const
@@ -1210,7 +1210,7 @@ namespace Models
 			solverinterface->writeMps(location.c_str());
 		}catch (...)
 			{
-				_exhandler->raiseFromCatch("", "FMTLpSolver::writeMps", __LINE__, __FILE__);
+				getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::writeMps", __LINE__, __FILE__);
 			}
 		}
 
@@ -1219,7 +1219,7 @@ namespace Models
 		matrixcache.synchronize(solverinterface);
 		switch (solvertype)
 			{
-			#ifdef  FMTWITHMOSEK
+			#ifdef  FMT_WITH_MOSEK
 					case FMTSolverInterface::MOSEK:
 					{
 						
@@ -1227,7 +1227,7 @@ namespace Models
 						bool gotError = _handleMosekError(error, false);
 						if (gotError && !gotLicense())
 						{
-							_exhandler->raise(Exception::FMTexc::FMTmissinglicense,
+							getExceptionHandler()->raise(Exception::FMTexc::FMTmissinglicense,
 								" Missing solver " + getSolverName() + " License ",
 								"FMTLpSolver::branchAndBound", __LINE__, __FILE__);
 						}
@@ -1246,7 +1246,7 @@ namespace Models
 			matrixcache.synchronize(solverinterface);
 		}catch (...)
 			{
-			_exhandler->raiseFromCatch("", 
+			getExceptionHandler()->raiseFromCatch("", 
 				"FMTLpSolver::synchronize", __LINE__, __FILE__);
 			}
 		}
@@ -1272,7 +1272,7 @@ namespace Models
 			usecache = false;
 		}catch (...)
 			{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::disableMatrixCaching", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::disableMatrixCaching", __LINE__, __FILE__);
 			}
 		}
 
@@ -1282,7 +1282,7 @@ namespace Models
 		matrixcache.sortAndCleanDeleted();
 		}catch (...)
 			{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::sortDeletedCache", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::sortDeletedCache", __LINE__, __FILE__);
 			}
 		}
 
@@ -1319,7 +1319,7 @@ namespace Models
 		}
 		catch (...)
 		{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::lowerNUpperToStr", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::lowerNUpperToStr", __LINE__, __FILE__);
 		}
 		return value;
 		}
@@ -1355,12 +1355,12 @@ namespace Models
 				}
 			return static_cast<int>(indices.size());
 			}else {
-					_exhandler->raise(Exception::FMTexc::FMTfunctionfailed,
+					getExceptionHandler()->raise(Exception::FMTexc::FMTfunctionfailed,
 					"for row id " + std::to_string(whichRow), "FMTLpSolver::getRow", __LINE__, __FILE__);
 				}
 		}catch (...)
 			{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::getRow", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::getRow", __LINE__, __FILE__);
 			}
 		return -1;
 		}
@@ -1406,7 +1406,7 @@ namespace Models
 		}
 		catch (...)
 		{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::getCol", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::getCol", __LINE__, __FILE__);
 		}
 		return -1;
 		}
@@ -1415,7 +1415,7 @@ namespace Models
 		std::string FMTLpSolver::getMskErrorDesc(int error) const
 		{
 		std::string errordescription;
-		#ifdef  FMTWITHMOSEK
+		#ifdef  FMT_WITH_MOSEK
 			char symname[MSK_MAX_STR_LEN];
 			char desc[MSK_MAX_STR_LEN];
 			MSK_getcodedesc(static_cast<MSKrescodee>(error), symname, desc);
@@ -1451,7 +1451,7 @@ namespace Models
 			
 		}catch (...)
 			{
-			_exhandler->raiseFromCatch("", "FMTLpSolver::strtoParams", __LINE__, __FILE__);
+			getExceptionHandler()->raiseFromCatch("", "FMTLpSolver::strtoParams", __LINE__, __FILE__);
 			}
 		return parameters;
 		}

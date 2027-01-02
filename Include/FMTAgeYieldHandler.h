@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTAGEYIELDHANDLER_Hm_included
-#define FMTAGEYIELDHANDLER_Hm_included
+#ifndef FMT_AGE_YIELD_HANDLER_H_INCLUDED
+#define FMT_AGE_YIELD_HANDLER_H_INCLUDED
 
 #include "FMTYieldHandler.h"
 #include <string>
@@ -22,7 +21,7 @@ namespace Core
 	/**
 	@brief Yield handler for age based yields, as seen in the yield section with _AGE.
 	*/
-	class FMTEXPORT FMTAgeYieldHandler : public FMTYieldHandler
+	class FMT_EXPORT FMTAgeYieldHandler : public FMTYieldHandler
 	{
 	public:
 		// DocString: FMTAgeYieldHandler::get

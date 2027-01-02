@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTUTILS_Hm_included
-#define FMTUTILS_Hm_included
+#ifndef FMT_UTILITY_H_INCLUDED
+#define FMT_UTILITY_H_INCLUDED
 
 #define FMT_DBL_TOLERANCE 1.e-08
 #define FMT_STR_SEPARATOR "\t "
@@ -114,15 +113,15 @@ enum FMTotar
 */
 const char* FMTsection_str(FMTsection section);
 
-#ifndef FMTEXPORT
-#if defined FMTSHAREDLIB && _MSC_VER
-#define FMTEXPORT __declspec(dllexport)
-#elif defined FMTSHAREDLIB
-#define FMTEXPORT __attribute__ ((dllexport))
-#elif defined FMTLIBIMPORT && _MSC_VER
-#define FMTEXPORT __declspec(dllimport)
+#ifndef FMT_EXPORT
+#if defined FMT_EXPORTS && defined(_WIN32)
+#define FMT_EXPORT __declspec(dllexport)
+#elif defined FMT_EXPORTS
+#define FMT_EXPORT __attribute__((visibility("default")))
+#elif defined FMT_LIB_IMPORT && defined(_WIN32)
+#define FMT_EXPORT __declspec(dllimport)
 #else
-#define FMTEXPORT
+#define FMT_EXPORT
 #endif
 #endif
 }
@@ -137,4 +136,4 @@ namespace boost
 
 
 
-#endif // FMTUTILS_Hm_included
+#endif // FMT_UTILITY_H_INCLUDED

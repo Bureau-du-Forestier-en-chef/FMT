@@ -1,11 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
     #include "FMTModelParser.h"
     #include "FMTModel.h"
     #include "FMTLpModel.h"
@@ -44,7 +44,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 //
 // The disabled cases fail on a behavior of FMTlib, named above each of them.
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 namespace
 {
     // The primary file of TWD_land, from bin/<build type>, the working directory of the tests.
@@ -64,7 +64,7 @@ namespace
 
     Models::FMTLpModel getModel(const Models::FMTModel& p_model)
     {
-        #ifdef FMTWITHMOSEK
+        #ifdef FMT_WITH_MOSEK
             Models::FMTLpModel model(p_model, Models::FMTSolverInterface::MOSEK);
         #else
             Models::FMTLpModel model(p_model, Models::FMTSolverInterface::CLP);
@@ -237,7 +237,7 @@ namespace
 // stands, and leaves the harvest, the caribou action and the plantation.
 TEST(FMTSrModel, GivenAMaxMinHarvestWhenBuildPeriodThenEachPeriodAddsTheKnownGraphAndMatrix)
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
     // Arrange
     const std::unique_ptr<Models::FMTModel> model = getPresolvedModel("LP");
     const std::vector<std::string> EXPECTED = { "44|42|7|28", "89|96|25|67", "146|174|59|134", "215|276|105|225",
@@ -256,7 +256,7 @@ TEST(FMTSrModel, GivenAMaxMinHarvestWhenBuildPeriodThenEachPeriodAddsTheKnownGra
 // division, as equation, keeps every action of the root: its graph is the graph of the root.
 TEST(FMTSrModel, GivenAConstraintOnARatioOfOutputsWhenBuildPeriodThenEachPeriodAddsTheKnownGraphAndMatrix)
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
     // Arrange
     const std::unique_ptr<Models::FMTModel> model = getPresolvedModel("division");
     const std::vector<std::string> EXPECTED = { "62|69|22|57", "126|173|63|150", "208|320|122|286", "308|510|199|465",
@@ -274,7 +274,7 @@ TEST(FMTSrModel, GivenAConstraintOnARatioOfOutputsWhenBuildPeriodThenEachPeriodA
 
 TEST(FMTSrModel, GivenAnObjectiveOnAnEquationYieldWhenBuildPeriodThenEachPeriodAddsTheKnownGraphAndMatrix)
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
     // Arrange
     const std::unique_ptr<Models::FMTModel> model = getPresolvedModel("equation");
     const std::vector<std::string> EXPECTED = { "62|69|22|57", "126|173|63|150", "208|320|122|286", "308|510|199|465",
@@ -295,7 +295,7 @@ TEST(FMTSrModel, GivenAnObjectiveOnAnEquationYieldWhenBuildPeriodThenEachPeriodA
 // fewer vertices than the period 1; from the period 3, the harvest makes each period add more.
 TEST(FMTSrModel, GivenAHarvestOperableFromThePeriodThreeWhenBuildPeriodThenTheHarvestEntersTheMatrixAtThePeriodThree)
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
     // Arrange
     const std::unique_ptr<Models::FMTModel> model = getPresolvedModel("harvestfromperiod3");
     const std::vector<std::string> EXPECTED = { "50|56|22|50", "96|128|56|116", "166|239|103|216", "254|393|168|359",
@@ -315,7 +315,7 @@ TEST(FMTSrModel, GivenAHarvestOperableFromThePeriodThreeWhenBuildPeriodThenTheHa
 // vertices, the edges and the transfer rows are those of the last period built one by one.
 TEST(FMTSrModel, GivenAMaxMinHarvestWhenBuildPeriodOneByOneThenBuildsTheGraphOfDoPlanning)
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
     // Arrange
     const std::unique_ptr<Models::FMTModel> presolved = getPresolvedModel("LP");
     Models::FMTLpModel& model = dynamic_cast<Models::FMTLpModel&>(*presolved);
@@ -343,7 +343,7 @@ TEST(FMTSrModel, GivenAMaxMinHarvestWhenBuildPeriodOneByOneThenBuildsTheGraphOfD
 // the optimal schedule is not set again. The outputs are compared to the tolerance of PlanScenario.
 TEST(FMTSrModel, GivenTheOptimalSchedulesWhenSetSolutionPeriodByPeriodThenGivesTheOptimizedOutputs)
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
     // Arrange
     const Optimization OPTIMIZATION = optimize("LP");
     Models::FMTLpModel replay = getModel(OPTIMIZATION.read);
@@ -368,7 +368,7 @@ TEST(FMTSrModel, GivenTheOptimalSchedulesWhenSetSolutionPeriodByPeriodThenGivesT
 // objective is the same (Tests/ETAT.md, section 1.4, rule 7). Only the optimum is compared.
 TEST(FMTSrModel, GivenTheOptimalSchedulesSetInTheWholeMatrixWhenBoundSolutionThenResolvesToTheOptimum)
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
     // Arrange
     const Optimization OPTIMIZATION = optimize("LP");
     Models::FMTLpModel replay = getModel(OPTIMIZATION.read);
@@ -399,7 +399,7 @@ TEST(FMTSrModel, GivenTheOptimalSchedulesSetInTheWholeMatrixWhenBoundSolutionThe
 // outputs may differ from those of setSolution by the tolerance on each variable, hence the tolerance of PlanScenario.
 TEST(FMTSrModel, GivenTheOptimalSchedulesWhenSetSolutionByLpThenGivesTheOutputsOfSetSolution)
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
     // Arrange
     const Optimization OPTIMIZATION = optimize("LP");
     Models::FMTLpModel bySetSolution = getModel(OPTIMIZATION.read);
@@ -430,7 +430,7 @@ TEST(FMTSrModel, GivenTheOptimalSchedulesWhenSetSolutionByLpThenGivesTheOutputsO
 // it falls back on setSolutionByLp, setSolution returns false, as it documents.
 TEST(FMTSrModel, GivenMoreAreaThanItsDevelopmentWhenSetSolutionWithoutThrowingThenReturnsFalse)
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
     // Arrange
     const Models::FMTModel READ = readScenario("LP");
     Models::FMTLpModel model = getModel(READ);
@@ -452,7 +452,7 @@ TEST(FMTSrModel, GivenMoreAreaThanItsDevelopmentWhenSetSolutionWithoutThrowingTh
 // SETSOLUTION_THROW is on by default: the negative growth left by the schedule is an invalid number.
 TEST(FMTSrModel, GivenMoreAreaThanItsDevelopmentWhenSetSolutionThenRaisesAnInvalidNumber)
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
     // Arrange
     const Models::FMTModel READ = readScenario("LP");
     Models::FMTLpModel model = getModel(READ);
@@ -477,7 +477,7 @@ TEST(FMTSrModel, GivenMoreAreaThanItsDevelopmentWhenSetSolutionThenRaisesAnInval
 // graph at the period 1.
 TEST(FMTSrModel, GivenAnActionNotOperableOnItsDevelopmentWhenSetSolutionWithoutThrowingThenReturnsFalse)
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
     // Arrange
     const Models::FMTModel READ = readScenario("LP");
     Models::FMTLpModel model = getModel(READ);
@@ -498,7 +498,7 @@ TEST(FMTSrModel, GivenAnActionNotOperableOnItsDevelopmentWhenSetSolutionWithoutT
 
 TEST(FMTSrModel, GivenAnActionNotOperableOnItsDevelopmentWhenSetSolutionThenRaisesAnInvalidNumber)
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
     // Arrange
     const Models::FMTModel READ = readScenario("LP");
     Models::FMTLpModel model = getModel(READ);
@@ -524,7 +524,7 @@ TEST(FMTSrModel, GivenAnActionNotOperableOnItsDevelopmentWhenSetSolutionThenRais
 // of section 2.7 of Tests/ETAT.md).
 TEST(FMTSrModel, GivenBoundSolutionsWhenUnboundSolutionThenResolvesToTheModelBefore)
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
     // Arrange
     Models::FMTLpModel model = getSolvedModel("LP");
     const double OPTIMUM = model.getObjValue();
@@ -553,7 +553,7 @@ TEST(FMTSrModel, GivenBoundSolutionsWhenUnboundSolutionThenResolvesToTheModelBef
 
 TEST(FMTSrModel, GivenBoundSolutionsWhenIsPeriodBoundedThenReturnsTrue)
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
     // Arrange
     Models::FMTLpModel model = getSolvedModel("LP");
     model.boundSolution(1, BOUND_TOLERANCE);
@@ -572,7 +572,7 @@ TEST(FMTSrModel, GivenBoundSolutionsWhenIsPeriodBoundedThenReturnsTrue)
 // so that it returns true for any period of the graph (#400, defect 20 of section 2.7 of Tests/ETAT.md).
 TEST(FMTSrModel, GivenAnOptimizedModelWhenIsPeriodBoundedThenReturnsFalse)
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
     // Arrange
     Models::FMTLpModel model = getSolvedModel("LP");
 

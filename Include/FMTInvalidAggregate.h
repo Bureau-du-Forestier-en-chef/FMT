@@ -1,5 +1,5 @@
-#ifndef FMTInvalidAggregate_included
-#define FMTInvalidAggregate_included
+#ifndef FMT_INVALID_AGGREGATE_H_INCLUDED
+#define FMT_INVALID_AGGREGATE_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTInvalidAggregate: public FMTError
+	class FMT_EXPORT FMTInvalidAggregate: public FMTError
 		{
 			public:
 				// DocString: FMTInvalidAggregate(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTCOORD_Hm_included
-#define FMTCOORD_Hm_included
+#ifndef FMT_COORDINATE_H_INCLUDED
+#define FMT_COORDINATE_H_INCLUDED
 
 #include <memory>
 #include <boost/unordered_map.hpp>
@@ -25,7 +24,7 @@ namespace Spatial
     /**
     @brief Spatially referenced coordinate holding an x and y position on a raster grid.
     */
-    class FMTEXPORT FMTCoordinate
+    class FMT_EXPORT FMTCoordinate
         {
         public:
             // DocString: FMTCoordinate()

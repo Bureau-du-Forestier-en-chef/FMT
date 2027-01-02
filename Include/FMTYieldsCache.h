@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTYIELDSCACHE_Hm_included
-#define FMTYIELDSCACHE_Hm_included
+#ifndef FMT_YIELDS_CACHE_H_INCLUDED
+#define FMT_YIELDS_CACHE_H_INCLUDED
 
 
 #include <boost/unordered/concurrent_flat_map.hpp>
@@ -27,7 +26,7 @@ namespace Core
 	from several threads, but its key holds neither the model nor its yields, so that the threads and the models of
 	a process share their values (#403).
 	*/
-	class FMTEXPORT FMTYieldsCache
+	class FMT_EXPORT FMTYieldsCache
 		{
 		public:
 			// DocString: FMTYieldsCache()

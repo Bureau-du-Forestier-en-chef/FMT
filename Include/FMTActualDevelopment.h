@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTactualdevelopment_Hm_included
-#define FMTactualdevelopment_Hm_included
+#ifndef FMT_ACTUAL_DEVELOPMENT_H_INCLUDED
+#define FMT_ACTUAL_DEVELOPMENT_H_INCLUDED
 
 #include "FMTDevelopment.h"
 #include <boost/serialization/serialization.hpp>
@@ -21,7 +20,7 @@ class FMTLifespans;
 /**
 @brief Child class of FMTDevelopment representing an actual forest stand, holding the area of the stand.
 */
-class FMTEXPORT FMTActualDevelopment : public FMTDevelopment
+class FMT_EXPORT FMTActualDevelopment : public FMTDevelopment
 	{
 	
 	public:
@@ -163,7 +162,7 @@ class FMTEXPORT FMTActualDevelopment : public FMTDevelopment
 /**
 @brief Comparator used to check if a base development is the actual development.
 */
-class FMTEXPORT FMTActualDevelopmentComparator
+class FMT_EXPORT FMTActualDevelopmentComparator
 	{
 	public:
 		// DocString: FMTActualDevelopmentComparator(const FMTDevelopment*)

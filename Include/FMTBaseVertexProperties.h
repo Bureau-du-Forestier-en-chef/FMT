@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTbasevertexproperties_Hm_included
-#define FMTbasevertexproperties_Hm_included
+#ifndef FMT_BASE_VERTEX_PROPERTIES_H_INCLUDED
+#define FMT_BASE_VERTEX_PROPERTIES_H_INCLUDED
 
 
 
@@ -30,7 +29,7 @@ namespace Core {
 
 namespace Graph
 {
-	class FMTEXPORT FMTBaseVertexProperties
+	class FMT_EXPORT FMTBaseVertexProperties
 	{
 	public:
 		// DocString: FMTBaseVertexProperties::~FMTBaseVertexProperties

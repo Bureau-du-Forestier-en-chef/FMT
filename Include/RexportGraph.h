@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef REXPORTGRAPH_H_INCLUDED
-#define REXPORTGRAPH_H_INCLUDED
+#ifndef FMT_R_EXPORT_GRAPH_H_INCLUDED
+#define FMT_R_EXPORT_GRAPH_H_INCLUDED
 
 #include "Rdefinitions.h"
 #include "FMTGraphStats.h"
@@ -50,4 +49,4 @@ void exportGraph()
 
 }
 
-#endif // PYEXPORTGRAPH_H_INCLUDED
+#endif // FMT_R_EXPORT_GRAPH_H_INCLUDED

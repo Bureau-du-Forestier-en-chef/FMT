@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTCOMPLEXYIELDHANDLER_Hm_included
-#define FMTCOMPLEXYIELDHANDLER_Hm_included
+#ifndef FMT_COMPLEX_YIELD_HANDLER_H_INCLUDED
+#define FMT_COMPLEX_YIELD_HANDLER_H_INCLUDED
 
 #include "FMTYieldHandler.h"
 #include "FMTData.h"
@@ -23,7 +22,7 @@ namespace Core
 	/**
 	@brief Yield handler for complex yields computed from other yields using operators, as seen in the yield section.
 	*/
-	class FMTEXPORT FMTComplexYieldHandler final : public FMTYieldHandler
+	class FMT_EXPORT FMTComplexYieldHandler final : public FMTYieldHandler
 	{
 	public:
 		// DocString: FMTComplexYieldHandler::setTabou(const size_t&)

@@ -1,13 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-
-#ifndef FMTACT_Hm_included
-#define FMTACT_Hm_included
+#ifndef FMT_ACTION_H_INCLUDED
+#define FMT_ACTION_H_INCLUDED
 
 #include "FMTExceptionHandler.h"
 #include "FMTList.hpp"
@@ -23,11 +21,11 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include <limits>
 
 
-#define FMTGCBMDEATHID 15
-#define FMTGCBMGROWTHID 16
-#define FMTGCBMUNKNOWNID 17
-#define FMTGCBMWILDFIREID 10
-#define FMTMaxNumberOfActions (_I8_MAX + 1)
+#define FMT_GCBM_DEATH_ID 15
+#define FMT_GCBM_GROWTH_ID 16
+#define FMT_GCBM_UNKNOWN_ID 17
+#define FMT_GCBM_WILDFIRE_ID 10
+#define FMT_MAX_NUMBER_OF_ACTIONS (_I8_MAX + 1)
 
 
 namespace Core
@@ -39,7 +37,7 @@ class FMTActionComparator;
 @brief List of specifications dictating the operability of a subset of developments to this action.
 @details The operability testing for a given action is done in the FMTDevelopment class.
 */
-class FMTEXPORT FMTAction : public FMTList<FMTSpec>
+class FMT_EXPORT FMTAction : public FMTList<FMTSpec>
     {
 	friend class FMTActionComparator;
 	public:
@@ -422,7 +420,7 @@ class FMTEXPORT FMTAction : public FMTList<FMTSpec>
 			}
 			catch (...)
 			{
-				_exhandler->printExceptions("", "FMTAction::serialize", __LINE__, __FILE__);
+				getExceptionHandler()->printExceptions("", "FMTAction::serialize", __LINE__, __FILE__);
 			}
 		}
 		inline static const std::string m_deathName = "_DEATH";
@@ -433,7 +431,7 @@ class FMTEXPORT FMTAction : public FMTList<FMTSpec>
 /**
 @brief Comparator used to check if an action name (or aggregate) already exists in a std container.
 */
-class FMTEXPORT FMTActionComparator
+class FMT_EXPORT FMTActionComparator
 	{
 	public:
 		// DocString: FMTActionComparator(std::string,bool)

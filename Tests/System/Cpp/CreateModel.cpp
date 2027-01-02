@@ -5,7 +5,7 @@ SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 #include "FMTModel.h"
 #include "FMTTheme.h"
 #include "FMTMask.h"
@@ -36,7 +36,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 // built in code leaves out what a read fills in, such as the names of the attributes, and FMT adds a default _DEATH.
 int main()
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	return Testing::runTest([&]()
 		{
 		// Arrange
@@ -151,7 +151,7 @@ int main()
 		constraints.push_back(evenflow);
 		///////////////////////////////////////////////////////////
 		//Create Model
-		#ifdef FMTWITHMOSEK
+		#ifdef FMT_WITH_MOSEK
 			Models::FMTLpModel model(Models::FMTModel(),
 			Models::FMTSolverInterface::MOSEK);
 		#else
@@ -178,7 +178,7 @@ int main()
 		const bool SOLVED = model.doPlanning(true);
 		const Models::FMTModel REREAD = mparser.readproject((OUTPUT_FOLDER / (model.getName() + ".pri")).string(),
 			std::vector<std::string>(1, "ROOT")).at(0);
-		#ifdef FMTWITHMOSEK
+		#ifdef FMT_WITH_MOSEK
 			Models::FMTLpModel rereadModel(REREAD, Models::FMTSolverInterface::MOSEK);
 		#else
 			Models::FMTLpModel rereadModel(REREAD, Models::FMTSolverInterface::CLP);

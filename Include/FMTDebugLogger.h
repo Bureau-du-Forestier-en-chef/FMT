@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTdebuglogger_Hm_included
-#define FMTdebuglogger_Hm_included
+#ifndef FMT_DEBUG_LOGGER_H_INCLUDED
+#define FMT_DEBUG_LOGGER_H_INCLUDED
 #include "FMTLogger.h"
 #include <boost/serialization/nvp.hpp>
 
@@ -16,7 +15,7 @@ namespace Logging
 	/**
 	@brief Debug level logger derived from FMTLogger that prints more than FMTDefaultLogger.
 	*/
-	class FMTEXPORT FMTDebugLogger final : public FMTLogger
+	class FMT_EXPORT FMTDebugLogger final : public FMTLogger
 	{
 		// DocString: FMTDebugLogger::serialize
 		/**
@@ -50,7 +49,7 @@ namespace Logging
 		@param[in] rhs the FMTDebugLogger to copy.
 		*/
 		FMTDebugLogger(const FMTDebugLogger& rhs) = default;
-		#ifdef FMTWITHOSI
+		#ifdef FMT_WITH_OSI
 			// DocString: FMTDebugLogger::print
 			/**
 			@brief Debug print level used by FMT for the OSI solver interface. See FMTLogger::print.

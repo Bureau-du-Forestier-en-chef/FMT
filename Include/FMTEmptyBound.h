@@ -1,5 +1,5 @@
-#ifndef FMTEmptyBound_included
-#define FMTEmptyBound_included
+#ifndef FMT_EMPTY_BOUND_H_INCLUDED
+#define FMT_EMPTY_BOUND_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTEmptyBound: public FMTWarning
+	class FMT_EXPORT FMTEmptyBound: public FMTWarning
 		{
 			public:
 				// DocString: FMTEmptyBound(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

@@ -12,7 +12,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include <unordered_map>
 #include "FMTExceptionHandler.h"
 
-#if defined FMTWITHR
+#ifdef FMT_WITH_R
 	#include <Rcpp.h>
 #endif 
 
@@ -827,7 +827,7 @@ bool FMTThemeComparator::operator()(const FMTTheme& p_theme) const
 	}
 	}
 
-#if defined FMTWITHR
+#ifdef FMT_WITH_R
 Rcpp::DataFrame FMTTheme::getAggregatesAsDataFrame() const
 {
 	Rcpp::DataFrame data = Rcpp::DataFrame();

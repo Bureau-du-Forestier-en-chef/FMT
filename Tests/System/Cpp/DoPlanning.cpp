@@ -6,7 +6,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
 #include <vector>
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 #include "FMTLpModel.h"
 #include "FMTModelParser.h"
 #include "FMTScheduleParser.h"
@@ -21,7 +21,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 int main(int argc, char* argv[])
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	Logging::FMTDefaultLogger().logStamp();
 
 	if (Version::FMTVersion().hasFeature("OSI"))
@@ -65,7 +65,7 @@ int main(int argc, char* argv[])
 		modelparser.setErrorsToWarnings(errors);
 		const std::vector<std::string>scenarios(1, scenario);
 		const std::vector<Models::FMTModel> models = modelparser.readproject(primarylocation, scenarios);
-		#ifdef FMTWITHMOSEK
+		#ifdef FMT_WITH_MOSEK
 			Models::FMTLpModel optimizationmodel(models.at(0), Models::FMTSolverInterface::MOSEK);
 		#else
 			Models::FMTLpModel optimizationmodel(models.at(0), Models::FMTSolverInterface::CLP);

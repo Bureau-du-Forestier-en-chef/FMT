@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -8,10 +8,8 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include <boost/serialization/serialization.hpp>
 #include <boost/serialization/nvp.hpp>
 #include <boost/serialization/export.hpp>
-
-
-#ifndef FMTYIELDMODEL_Hm_included
-#define FMTYIELDMODEL_Hm_included
+#ifndef FMT_YIELD_MODEL_H_INCLUDED
+#define FMT_YIELD_MODEL_H_INCLUDED
 
 namespace Graph
 {
@@ -42,7 +40,7 @@ namespace Core
 	/**
 	@brief Abstract class to be implemented as a machine learning yield model.
 	*/
-	class FMTEXPORT FMTYieldModel : public FMTObject
+	class FMT_EXPORT FMTYieldModel : public FMTObject
 	{
 	public:
 		// DocString: FMTYieldModel::setModel

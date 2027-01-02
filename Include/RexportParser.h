@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef REXPORTParser_H_INCLUDED
-#define REXPORTParser_H_INCLUDED
+#ifndef FMT_R_EXPORT_PARSER_H_INCLUDED
+#define FMT_R_EXPORT_PARSER_H_INCLUDED
 
 #include "FMTObject.h"
 #include "FMTParser.h"
@@ -72,7 +71,7 @@ void exportParser()
 				.constructor("@DocString(FMTAreaParser())")
                 .method("read", &Parser::FMTAreaParser::read,
 					"@DocString(FMTAreaParser::read)")
-				#ifdef FMTWITHGDAL
+				#ifdef FMT_WITH_GDAL
 					.method("readvectors", &Parser::FMTAreaParser::readVectors,
 						"@DocString(FMTAreaParser::readvectors)")
 					.method("readrasters", &Parser::FMTAreaParser::readRasters,
@@ -85,7 +84,7 @@ void exportParser()
 						"@DocString(FMTAreaParser::writeforest)")
 					.method("writedisturbances",&Parser::FMTAreaParser::writeDisturbances,
 						"@DocString(FMTAreaParser::writedisturbances)")
-					#ifdef FMTWITHOSI
+					#ifdef FMT_WITH_OSI
 						.method("getschemeneighbors",&Parser::FMTAreaParser::getSchemeNeighbors,
 							"@DocString(FMTAreaParser::getschemeneighbors)")
                         .method("getclusters",&Parser::FMTAreaParser::getClusters,
@@ -99,7 +98,7 @@ void exportParser()
 				.derives<Parser::FMTParser>("FMTparser")
                 .method("read",&Parser::FMTLandscapeParser::read,
 					"@DocString(FMTLandscapeParser::read)")
-				#ifdef FMTWITHGDAL
+				#ifdef FMT_WITH_GDAL
 					.method("readvectors", &Parser::FMTLandscapeParser::readVectors,
 						"@DocString(FMTLandscapeParser::readvectors)")
 					.method("readrasters",&Parser::FMTLandscapeParser::readRasters,
@@ -180,4 +179,4 @@ void exportParser()
 
 }
 
-#endif // PYEXPORTParser_H_INCLUDED
+#endif // FMT_R_EXPORT_PARSER_H_INCLUDED

@@ -1,5 +1,5 @@
-#ifndef FMTSameTransitionTargets_included
-#define FMTSameTransitionTargets_included
+#ifndef FMT_SAME_TRANSITION_TARGETS_H_INCLUDED
+#define FMT_SAME_TRANSITION_TARGETS_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTSameTransitionTargets: public FMTError
+	class FMT_EXPORT FMTSameTransitionTargets: public FMTError
 		{
 			public:
 				// DocString: FMTSameTransitionTargets(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

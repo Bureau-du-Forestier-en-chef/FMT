@@ -1,14 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-	
-
-
-#ifndef FMTEXCEPTION_Hm_included
-#define FMTEXCEPTION_Hm_included
+#ifndef FMT_EXCEPTION_H_INCLUDED
+#define FMT_EXCEPTION_H_INCLUDED
 
 #include <exception>
 #include <string>
@@ -136,7 +133,7 @@ enum FMTexc
 /**
 @brief Base exception class for FMT holding the type, section and message of a given exception.
 */
-class FMTEXPORT FMTException : public std::exception
+class FMT_EXPORT FMTException : public std::exception
     {
     public:
 		// DocString: FMTException()

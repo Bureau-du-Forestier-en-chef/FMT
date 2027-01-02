@@ -1,5 +1,5 @@
-#ifndef FMTEmptyAggregate_included
-#define FMTEmptyAggregate_included
+#ifndef FMT_EMPTY_AGGREGATE_H_INCLUDED
+#define FMT_EMPTY_AGGREGATE_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTEmptyAggregate: public FMTWarning
+	class FMT_EXPORT FMTEmptyAggregate: public FMTWarning
 		{
 			public:
 				// DocString: FMTEmptyAggregate(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

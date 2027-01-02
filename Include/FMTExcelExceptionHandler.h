@@ -1,5 +1,5 @@
-#ifndef FMTEXCELEXCEPTIONHANDLER_Hm_included
-#define FMTEXCELEXCEPTIONHANDLER_Hm_included
+#ifndef FMT_EXCEL_EXCEPTION_HANDLER_H_INCLUDED
+#define FMT_EXCEL_EXCEPTION_HANDLER_H_INCLUDED
 
 #include "FMTExceptionHandler.h"
 #include <unordered_map>
@@ -14,7 +14,7 @@ namespace Exception
 	/**
 	@brief Exception handler used by the Excel add-in that accumulates build exceptions instead of throwing.
 	*/
-	class FMTEXPORT FMTExcelExceptionHandler : public FMTExceptionHandler
+	class FMT_EXPORT FMTExcelExceptionHandler : public FMTExceptionHandler
 	{
 	public:
 		// DocString: FMTExcelExceptionHandler::getBuildExceptions

@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTMASK_Hm_included
-#define FMTMASK_Hm_included
+#ifndef FMT_MASK_H_INCLUDED
+#define FMT_MASK_H_INCLUDED
 
 #ifndef BOOST_DYNAMIC_BITSET_DONT_USE_FRIENDS
 #define BOOST_DYNAMIC_BITSET_DONT_USE_FRIENDS
@@ -92,7 +91,7 @@ class FMTMaskFilter;
 @brief Core class holding, as a boost dynamic bitset, which theme attributes are part of a mask.
 @details A set bit means the attribute of a given theme is part of the mask; the data size equals the sum of the theme sizes. The name member holds the attribute values as a string. Multiple bits set for a theme mean the mask contains an aggregate or a question mark.
 */
-class FMTEXPORT FMTMask
+class FMT_EXPORT FMTMask
     {
 
     public:
@@ -638,7 +637,7 @@ template<> inline void FMTMask::binarizedAppend<double>(const double& element)
 /**
 @brief Comparator used to check if a mask already exists in a std container.
 */
-class FMTEXPORT FMTMaskComparator
+class FMT_EXPORT FMTMaskComparator
 	{
 	public:
 		// DocString: FMTMaskComparator:(const FMTMask&)
@@ -680,4 +679,4 @@ boost hash for FMTMask
 
 BOOST_CLASS_EXPORT_KEY(Core::FMTMask)
 
-#endif // FMTMASK_Hm_included
+#endif // FMT_MASK_H_INCLUDED

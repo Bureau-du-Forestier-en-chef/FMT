@@ -1,5 +1,5 @@
-#ifndef FMTInvalidConstraint_included
-#define FMTInvalidConstraint_included
+#ifndef FMT_INVALID_CONSTRAINT_H_INCLUDED
+#define FMT_INVALID_CONSTRAINT_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTInvalidConstraint: public FMTError
+	class FMT_EXPORT FMTInvalidConstraint: public FMTError
 		{
 			public:
 				// DocString: FMTInvalidConstraint(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

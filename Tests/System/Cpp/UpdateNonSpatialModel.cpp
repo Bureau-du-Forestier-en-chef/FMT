@@ -7,7 +7,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 #include <vector>
 #include "TestTools.h"
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	#include <filesystem>
 	#include <string>
 	#include "FMTLpModel.h"
@@ -66,7 +66,7 @@ bool keepandupdate(Core::FMTSpec& spec, const int& updateto)
 
 int main(int argc, char *argv[])
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	return Testing::runTest([&]()
 		{
 		// Arrange
@@ -91,7 +91,7 @@ int main(int argc, char *argv[])
 		modelparser.setErrorsToWarnings(errors);
 		const std::vector<std::string>scenarios(1,scenario);
 		const std::vector<Models::FMTModel> models = modelparser.readproject(primarylocation, scenarios);
-		#ifdef FMTWITHMOSEK
+		#ifdef FMT_WITH_MOSEK
 			Models::FMTLpModel optimizationmodel(models.at(0),
 			 Models::FMTSolverInterface::MOSEK);
 		#else

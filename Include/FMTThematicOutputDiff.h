@@ -1,5 +1,5 @@
-#ifndef FMTThematicOutputDiff_included
-#define FMTThematicOutputDiff_included
+#ifndef FMT_THEMATIC_OUTPUT_DIFF_H_INCLUDED
+#define FMT_THEMATIC_OUTPUT_DIFF_H_INCLUDED
 
 #include "FMTWarning.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTThematicOutputDiff: public FMTWarning
+	class FMT_EXPORT FMTThematicOutputDiff: public FMTWarning
 		{
 			public:
 				// DocString: FMTThematicOutputDiff(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

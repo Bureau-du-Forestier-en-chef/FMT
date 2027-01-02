@@ -1,5 +1,5 @@
-#ifndef FMTInvalidOverview_included
-#define FMTInvalidOverview_included
+#ifndef FMT_INVALID_OVERVIEW_H_INCLUDED
+#define FMT_INVALID_OVERVIEW_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTInvalidOverview: public FMTError
+	class FMT_EXPORT FMTInvalidOverview: public FMTError
 		{
 			public:
 				// DocString: FMTInvalidOverview(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

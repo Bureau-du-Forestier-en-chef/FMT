@@ -1,15 +1,13 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
+#ifndef FMT_R_DEFINITIONS_H_INCLUDED
+#define FMT_R_DEFINITIONS_H_INCLUDED
 
-#ifndef RDEFINITIONS_H_INCLUDED
-#define RDEFINITIONS_H_INCLUDED
-
-#if defined FMTWITHR
-
+#ifdef FMT_WITH_R
 #include <Rcpp.h>
 #include <vector>
 #include <map>
@@ -122,4 +120,4 @@ namespace R
 
 
 
-#endif // RDEFINITIONS_H_INCLUDED
+#endif // FMT_R_DEFINITIONS_H_INCLUDED

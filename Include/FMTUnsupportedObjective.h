@@ -1,5 +1,5 @@
-#ifndef FMTUnsupportedObjective_included
-#define FMTUnsupportedObjective_included
+#ifndef FMT_UNSUPPORTED_OBJECTIVE_H_INCLUDED
+#define FMT_UNSUPPORTED_OBJECTIVE_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTUnsupportedObjective: public FMTError
+	class FMT_EXPORT FMTUnsupportedObjective: public FMTError
 		{
 			public:
 				// DocString: FMTUnsupportedObjective(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

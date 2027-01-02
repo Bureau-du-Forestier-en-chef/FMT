@@ -1,5 +1,5 @@
-#ifndef FMTSPEC_H_INCLUDED
-#define FMTSPEC_H_INCLUDED
+#ifndef FMT_SPEC_H_INCLUDED
+#define FMT_SPEC_H_INCLUDED
 
 #include "FMTPerBounds.h"
 #include "FMTAgeBounds.h"
@@ -22,7 +22,7 @@ namespace Core
 {
 class FMTYields;
 
-class FMTEXPORT FMTSpec
+class FMT_EXPORT FMTSpec
 {
     friend class Core::FMTYields;
     friend class boost::serialization::access;

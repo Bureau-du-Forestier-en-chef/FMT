@@ -1,5 +1,5 @@
-#ifndef FMTLeakingTransition_included
-#define FMTLeakingTransition_included
+#ifndef FMT_LEAKING_TRANSITION_H_INCLUDED
+#define FMT_LEAKING_TRANSITION_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTLeakingTransition: public FMTError
+	class FMT_EXPORT FMTLeakingTransition: public FMTError
 		{
 			public:
 				// DocString: FMTLeakingTransition(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

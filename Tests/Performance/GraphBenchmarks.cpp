@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -19,7 +19,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "ModelSetup.h"
 #include "QuietFmt.h"
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	#include "FMTLpModel.h"
 	#include "FMTModel.h"
 	#include "FMTModelParser.h"
@@ -48,13 +48,13 @@ namespace
 		// Reads and builds the model. Only the first call does the work.
 		void prepare();
 		std::string getDataset() const;
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		Models::FMTLpModel& getModel();
 	#endif
 
 	private:
 		std::string m_primaryFile;
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		std::unique_ptr<Models::FMTLpModel> m_model;
 	#endif
 	};
@@ -66,7 +66,7 @@ namespace
 
 	void ScheduledModel::prepare()
 	{
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		if (m_model)
 		{
 			return;
@@ -85,7 +85,7 @@ namespace
 		return std::filesystem::path(m_primaryFile).stem().string() + "/" + SCENARIO;
 	}
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	Models::FMTLpModel& ScheduledModel::getModel()
 	{
 		return *m_model;
@@ -111,7 +111,7 @@ namespace
 		std::string m_outputName;
 		int m_period;
 		bool m_firstCall;
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		Core::FMTOutput m_output;
 	#endif
 	};
@@ -138,7 +138,7 @@ namespace
 
 	std::string GetOutputBenchmark::getUnavailableReason() const
 	{
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		return std::string();
 	#else
 		return "FMT is built without OSI";
@@ -148,7 +148,7 @@ namespace
 	void GetOutputBenchmark::prepare()
 	{
 		m_model->prepare();
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		for (const Core::FMTOutput& OUTPUT : m_model->getModel().getOutputs())
 		{
 			if (OUTPUT.getName() == m_outputName)
@@ -163,7 +163,7 @@ namespace
 
 	double GetOutputBenchmark::run()
 	{
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		Models::FMTLpModel& model = m_model->getModel();
 		if (m_firstCall)
 		{

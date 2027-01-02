@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -57,7 +57,7 @@ namespace Graph
 				{
 					if(withGCBMid)
 					{
-						m_sourceactions.push_back(FMTGCBMGROWTHID);
+						m_sourceactions.push_back(FMT_GCBM_GROWTH_ID);
 					}else{
 						m_sourceactions.push_back(-1);
 					}
@@ -75,7 +75,7 @@ namespace Graph
 			else {
 				if(withGCBMid)
 				{
-					m_sourceactions.push_back(FMTGCBMWILDFIREID);//FMTGCBMUNKNOWNID);
+					m_sourceactions.push_back(FMT_GCBM_WILDFIRE_ID);//FMTGCBMUNKNOWNID);
 				}else{
 					m_sourceactions.push_back(-2);
 				}

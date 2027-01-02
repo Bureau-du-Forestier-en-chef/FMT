@@ -1,5 +1,5 @@
-#ifndef FMTOutOfRangeYield_included
-#define FMTOutOfRangeYield_included
+#ifndef FMT_OUT_OF_RANGE_YIELD_H_INCLUDED
+#define FMT_OUT_OF_RANGE_YIELD_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTOutOfRangeYield: public FMTError
+	class FMT_EXPORT FMTOutOfRangeYield: public FMTError
 		{
 			public:
 				// DocString: FMTOutOfRangeYield(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

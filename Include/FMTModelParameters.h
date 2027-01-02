@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTmodelparameters_Hm_included
-#define FMTmodelparameters_Hm_included
+#ifndef FMT_MODEL_PARAMETERS_H_INCLUDED
+#define FMT_MODEL_PARAMETERS_H_INCLUDED
 
 #include "FMTExceptionHandler.h"
 #include "FMTObject.h"
@@ -94,7 +93,7 @@ namespace Models
     /**
     @brief Class containing all the parameters a model needs to be solved by the different types of FMTModel.
     */
-    class FMTEXPORT FMTModelParameters : public Core::FMTObject
+    class FMT_EXPORT FMTModelParameters : public Core::FMTObject
     {
         public:
             // DocString: FMTModelParameters()
@@ -244,7 +243,7 @@ namespace Models
                 }
                 catch (...)
                 {
-                    _exhandler->printExceptions("", "FMTModelParameters::serialize", __LINE__, __FILE__);
+                    getExceptionHandler()->printExceptions("", "FMTModelParameters::serialize", __LINE__, __FILE__);
                 }
             }
             std::array<int, LastIntModelParam> m_intparameters;
@@ -255,4 +254,4 @@ namespace Models
     };
 }
 BOOST_CLASS_EXPORT_KEY(Models::FMTModelParameters)
-#endif // FMTmodelparameters_Hm_included
+#endif // FMT_MODEL_PARAMETERS_H_INCLUDED

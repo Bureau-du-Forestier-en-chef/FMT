@@ -1,5 +1,5 @@
-#ifndef FMTUndefinedConstant_included
-#define FMTUndefinedConstant_included
+#ifndef FMT_UNDEFINED_CONSTANT_H_INCLUDED
+#define FMT_UNDEFINED_CONSTANT_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTUndefinedConstant: public FMTError
+	class FMT_EXPORT FMTUndefinedConstant: public FMTError
 		{
 			public:
 				// DocString: FMTUndefinedConstant(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

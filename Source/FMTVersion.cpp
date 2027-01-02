@@ -58,37 +58,37 @@ bool FMTVersion::isAtLeast(int major, int minor, int patch)
 	}
 bool FMTVersion::hasFeature(const std::string& name)
 	{
-	#ifdef FMTWITHR
+	#ifdef FMT_WITH_R
 		if (name == "R")
 		{
 			return true;
 		}
 	#endif
-	#ifdef FMTWITHPYTHON
+	#ifdef FMT_WITH_PYTHON
 	if (name == "PYTHON")
 		{
 		return true;
 		}
 	#endif
-	#ifdef FMTWITHGDAL
+	#ifdef FMT_WITH_GDAL
 		if (name=="GDAL")
 			{
 			return true;
 			}
 	#endif
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 		if (name == "OSI")
 			{
 			return true;
 			}
-		#ifdef  FMTWITHMOSEK
+		#ifdef  FMT_WITH_MOSEK
 			if (name == "MOSEK")
 			{
 				return true;
 			}
 		#endif
 	#endif
-	#ifdef FMTWITHONNXR
+	#ifdef FMT_WITH_ONNX_RUNTIME
 		if (name == "ONNXRUNTIME")
 			{
 			return true;

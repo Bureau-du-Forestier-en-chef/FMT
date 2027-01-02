@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTSAMODEL_H
-#define FMTSAMODEL_H
+#ifndef FMT_SA_MODEL_H_INCLUDED
+#define FMT_SA_MODEL_H_INCLUDED
 
 #include "FMTSeModel.h"
 #include <memory>
@@ -27,7 +26,7 @@ namespace Spatial
 
 namespace Models
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
     class FMTLpModel;
 #endif
 // DocString: FMTSaModel
@@ -36,7 +35,7 @@ namespace Models
 @details Constraints must be goals with weight and the objective function must maximize or minimize those constraints. Only the functions needed to build a simulated annealing algorithm are implemented; the algorithm itself must be written by the user using the functions exposed in this class. An FMTForest is needed to set the initial map, an FMTSaSchedule is needed as cooling schedule and the FMTspatialaction must be set for the model.
 */
 
-class FMTEXPORT FMTSaModel final: public FMTSeModel
+class FMT_EXPORT FMTSaModel final: public FMTSeModel
     {
     public:
         // DocString: FMTSeModel::logMovesReport
@@ -457,7 +456,7 @@ class FMTEXPORT FMTSaModel final: public FMTSeModel
         */
         std::vector<Core::FMTSchedule>GetSchedules(const Spatial::FMTSpatialSchedule& p_SpatialSchedule, bool withlock) const;
 
-        #ifdef FMTWITHOSI
+        #ifdef FMT_WITH_OSI
             // DocString: FMTSaModel::_getRandomLpModel
             /**
             @brief Return a random FMTLpModel built from a spatial schedule.
@@ -521,4 +520,4 @@ class FMTEXPORT FMTSaModel final: public FMTSeModel
 
 BOOST_CLASS_EXPORT_KEY(Models::FMTSaModel)
 
-#endif // FMTSAMODEL_H
+#endif // FMT_SA_MODEL_H_INCLUDED

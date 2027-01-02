@@ -1,5 +1,5 @@
-#ifndef FMTUnclosedForLoop_included
-#define FMTUnclosedForLoop_included
+#ifndef FMT_UNCLOSED_FOR_LOOP_H_INCLUDED
+#define FMT_UNCLOSED_FOR_LOOP_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTUnclosedForLoop: public FMTError
+	class FMT_EXPORT FMTUnclosedForLoop: public FMTError
 		{
 			public:
 				// DocString: FMTUnclosedForLoop(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

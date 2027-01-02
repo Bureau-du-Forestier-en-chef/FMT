@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
@@ -9,7 +9,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include <iostream>
 #include <algorithm>
 #include <string>
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	#include "FMTLpModel.h"
 	#include "FMTLpSolver.h"
 	#include "FMTModelParser.h"
@@ -18,7 +18,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 #include "FMTDefaultLogger.h"
 
 
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 int testLoggerLifetime()
 {
 	const std::string PRIMARY_LOCATION = "../../../../Examples/Models/TWD_land/TWD_land.pri";
@@ -51,14 +51,14 @@ int testLoggerLifetime()
 
 int main(int argc, char* argv[])
 {
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	if (argc > 1 && std::string(argv[1]) == "loggerlifetime")
 		{
 		return testLoggerLifetime();
 		}
 #endif
 bool failed = true;
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	failed = false;
 	Logging::FMTDefaultLogger().logStamp();
 	if (Version::FMTVersion().hasFeature("OSI"))

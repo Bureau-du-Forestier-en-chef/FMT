@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTCON_Hm_included
-#define FMTCON_Hm_included
+#ifndef FMT_CONSTANTS_H_INCLUDED
+#define FMT_CONSTANTS_H_INCLUDED
 
 #include <boost/unordered_map.hpp>
 #include <boost/serialization/serialization.hpp>
@@ -24,7 +23,7 @@ namespace Core
 @brief Class holding the constants defined in the constants section of a model, used by the parsers.
 @details A constant is represented by a string and holds double values.
 */
-class FMTEXPORT FMTConstants : public FMTObject
+class FMT_EXPORT FMTConstants : public FMTObject
     {
     public:
 	// DocString: FMTConstants()

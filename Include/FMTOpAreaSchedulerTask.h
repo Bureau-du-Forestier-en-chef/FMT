@@ -4,9 +4,8 @@ Copyright (c) 2019 Gouvernement du Québec
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTopareaschedulertask_Hm_included
-#define FMTopareaschedulertask_Hm_included
+#ifndef FMT_OP_AREA_SCHEDULER_TASK_H_INCLUDED
+#define FMT_OP_AREA_SCHEDULER_TASK_H_INCLUDED
 
 #include "FMTutility.h"
 #include "FMTTask.h"
@@ -48,7 +47,7 @@ namespace Parallel
 	@brief Task to find a suboptimal schedule for the operating areas of a FMTLpModel.
 	@details It keeps the best scheduler in memory and tries to modify its schedule to get a better objective value, generating time yields for the operating areas.
 	*/
-	class FMTEXPORT FMTOpAreaSchedulerTask : public FMTTask
+	class FMT_EXPORT FMTOpAreaSchedulerTask : public FMTTask
 	{
 	public:
 		// DocString: FMTOpAreaSchedulerTask::FMTOpAreaSchedulerTask()

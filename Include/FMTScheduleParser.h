@@ -1,12 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-
-#ifndef FMTscheduleparser_Hm_included
-#define FMTscheduleparser_Hm_included
+#ifndef FMT_SCHEDULE_PARSER_H_INCLUDED
+#define FMT_SCHEDULE_PARSER_H_INCLUDED
 
 #include "FMTParser.h"
 #include "FMTutility.h"
@@ -25,7 +24,7 @@ namespace Parser
 /**
 @brief Parser reading and writing vectors of schedules, also used by the model parser.
 */
-class FMTEXPORT FMTScheduleParser: public FMTParser
+class FMT_EXPORT FMTScheduleParser: public FMTParser
     {
 	public:
 		// DocString: FMTScheduleParser()
@@ -109,4 +108,4 @@ class FMTEXPORT FMTScheduleParser: public FMTParser
 }
 
 
-#endif // FMTscheduleparser_Hm_included
+#endif // FMT_SCHEDULE_PARSER_H_INCLUDED

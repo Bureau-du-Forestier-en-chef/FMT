@@ -1,16 +1,15 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
+#ifndef FMT_LP_HEURISTIC_MT_HANDLER_H_INCLUDED
+#define FMT_LP_HEURISTIC_MT_HANDLER_H_INCLUDED
 
-#ifndef FMTlpheuristicmthandler_Hm_included
-#define FMTlpheuristicmthandler_Hm_included
 
-
-#if defined FMTWITHPYTHON
+#ifdef FMT_WITH_PYTHON
 	#include "boost/python.h"
 #endif
 
@@ -30,7 +29,7 @@ namespace Heuristics
 	/**
 	@brief Multithreading handler running several LP heuristics in parallel and keeping the best solution.
 	*/
-	class FMTEXPORT FMTLpHeuristicMtHandler
+	class FMT_EXPORT FMTLpHeuristicMtHandler
 		{
 		public:
 		// DocString: FMTLpHeuristicMtHandler()
@@ -52,8 +51,7 @@ namespace Heuristics
 		@param[in] linitialsolution the initial solution value.
 		*/
 		FMTLpHeuristicMtHandler(std::vector<FMTOperatingAreaClusterer>& lheuristics, const double& linitialsolution);
-		#if defined FMTWITHPYTHON
-			// DocString: FMTLpHeuristicMtHandler(boost::python::list&,const double&)
+		#ifdef FMT_WITH_PYTHON // DocString: FMTLpHeuristicMtHandler(boost::python::list&,const double&)
 			/**
 			@brief Construct a FMTLpHeuristicMtHandler from a Python list of heuristics and an initial solution.
 			@param[in] lheuristics the heuristics.

@@ -1,5 +1,5 @@
-#ifndef FMTInvalidRasterBlock_included
-#define FMTInvalidRasterBlock_included
+#ifndef FMT_INVALID_RASTER_BLOCK_H_INCLUDED
+#define FMT_INVALID_RASTER_BLOCK_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTInvalidRasterBlock: public FMTError
+	class FMT_EXPORT FMTInvalidRasterBlock: public FMTError
 		{
 			public:
 				// DocString: FMTInvalidRasterBlock(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

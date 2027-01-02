@@ -1,11 +1,11 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
-#ifndef FMTVIRTUALLINEGRAPH_H
-#define FMTVIRTUALLINEGRAPH_H
+#ifndef FMT_VIRTUAL_LINE_GRAPH_H_INCLUDED
+#define FMT_VIRTUAL_LINE_GRAPH_H_INCLUDED
 
 
 #include "FMTutility.h"
@@ -42,7 +42,7 @@ namespace Spatial
 	/**
 	@brief Lightweight handle to a line graph stored in a FMTSpatialGraphs, forwarding output and solution operations to the underlying graph.
 	*/
-	class FMTEXPORT FMTVirtualLineGraph
+	class FMT_EXPORT FMTVirtualLineGraph
 		{
 		public:
 			// DocString: FMTVirtualLineGraph()

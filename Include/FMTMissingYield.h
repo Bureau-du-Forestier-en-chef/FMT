@@ -1,5 +1,5 @@
-#ifndef FMTMissingYield_included
-#define FMTMissingYield_included
+#ifndef FMT_MISSING_YIELD_H_INCLUDED
+#define FMT_MISSING_YIELD_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTMissingYield: public FMTError
+	class FMT_EXPORT FMTMissingYield: public FMTError
 		{
 			public:
 				// DocString: FMTMissingYield(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)

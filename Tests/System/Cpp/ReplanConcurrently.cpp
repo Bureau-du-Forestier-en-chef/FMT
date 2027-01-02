@@ -1,12 +1,12 @@
 /*
-Copyright (c) 2019 Gouvernement du Québec
+Copyright (c) 2019 Gouvernement du QuÃ©bec
 
 SPDX-License-Identifier: LiLiQ-R-1.1
 License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 */
 
 #include <vector>
-#ifdef FMTWITHOSI
+#ifdef FMT_WITH_OSI
 	#include "FMTTaskHandler.h"
 	#include "FMTReplanningTask.h"
 	#include "FMTLpModel.h"
@@ -20,7 +20,7 @@ License-Filename: LICENSES/EN/LiLiQ-R11unicode.txt
 
 int main(int argc, char *argv[])
 	{
-	#ifdef FMTWITHOSI
+	#ifdef FMT_WITH_OSI
 	Logging::FMTDefaultLogger().logStamp();
 	const std::string folder = "../../../../Examples/Models/TWD_land/";
 	const std::string outputlocation = "../../tests/ReplanConcurrently/replanning";
@@ -66,13 +66,13 @@ int main(int argc, char *argv[])
 	//handler.onDemandRun();
 	handler.conccurentRun();
 
-	//On lis les schédules
+	//On lis les schÃ©dules
 	const std::vector<Core::FMTTheme> THEMES = models.at(0).getThemes();
 	const std::vector<Core::FMTAction> ACTIONS = models.at(0).getActions();
 	scheduleParser.read(THEMES, Core::FMTConstants(), ACTIONS, scheduleLocation);
 
 	#endif
-	/*#ifdef FMTWITHOSI
+	/*#ifdef FMT_WITH_OSI
 	Logging::FMTLogger().logstamp();
 	const std::string folder = "../../../../Examples/Models/TWD_land/";
 	const std::string primlocation = "D:/08762/PC_9429_U08762_4_Vg1_2023_vSSP03.pri";

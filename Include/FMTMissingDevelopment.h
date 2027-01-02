@@ -1,5 +1,5 @@
-#ifndef FMTMissingDevelopment_included
-#define FMTMissingDevelopment_included
+#ifndef FMT_MISSING_DEVELOPMENT_H_INCLUDED
+#define FMT_MISSING_DEVELOPMENT_H_INCLUDED
 
 #include "FMTError.h"
 #include "FMTutility.h"
@@ -9,7 +9,7 @@
 
 namespace Exception
 	{
-	class FMTEXPORT FMTMissingDevelopment: public FMTError
+	class FMT_EXPORT FMTMissingDevelopment: public FMTError
 		{
 			public:
 				// DocString: FMTMissingDevelopment(Core::FMTsection,const std::string&,const std::string&,const std::string&,int)
