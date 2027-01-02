@@ -144,7 +144,7 @@ namespace Heuristics
 		void load(Archive& ar, const unsigned int version)
 		{
 			ar & boost::serialization::make_nvp("lpsolve", boost::serialization::base_object<FMTLpSolver>(*this));
-			this->passInMessageHandler(*this->_logger);
+			this->passInMessageHandler(*this->getLogger());
 			ar & boost::serialization::make_nvp("seed", m_seed);
 			this->setGeneratorSeed(m_seed);
 			ar & boost::serialization::make_nvp("usingsolvercopy", m_usingsolvercopy);
